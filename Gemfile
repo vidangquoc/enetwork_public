@@ -89,5 +89,6 @@ group :test, :development do
   gem "thin"# fast ruby on rails server  
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display
   #gem "activerecord-tableless" # for creating active record class without associated table
-  gem "db_context", :path => '../db_context'
+  #gem "db_context", :path => '../db_context'
+  gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
 end

@@ -6,8 +6,9 @@ GIT
       actionpack (>= 4.0.0, < 4.1)
       activemodel (>= 4.0.0, < 4.1)
 
-PATH
-  remote: ../db_context
+GIT
+  remote: git@github.com:vidaica/db_context.git
+  revision: 5a88712a40d8463910aab1220bdfbff0c44e06ba
   specs:
     db_context (0.0.1)
       activerecord (>= 3.2.0)
