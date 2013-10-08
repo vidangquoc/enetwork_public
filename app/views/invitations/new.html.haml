@@ -1,0 +1,6 @@
+- if @contacts.any?
+  = simple_form_for 'flags', :url => invitations_path do |f|
+    - @contacts.each_pair do |key, email|       
+      = f.check_box "#{key}", checked:true, data_value: email
+      = f.label "#{key}", email                   
+    = f.submit id: 'send_invitations', value: 'Moi ban'

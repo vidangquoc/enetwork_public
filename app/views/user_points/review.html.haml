@@ -1,0 +1,64 @@
+= content_for :extra_javascripts do
+
+  = include_javascript 'user_points/review'
+  
+  %script{type: 'text/javascript'}
+    var points_review_path = "#{points_review_path}"
+    var process_review_path = "#{process_review_path}"
+    var review_modes = #{UserPoint::REVIEW_MODES.to_json.html_safe}
+    var swf_files_path = "#{asset_path('soundmanager2.swf')}"
+    var sound_path = "#{sound_path("(sound_id)")}"
+    var point_example_path = "#{example_point_path("(point_id)")}"
+
+= content_for :extra_stylesheets do
+  = stylesheet_link_tag 'user_points/review'
+
+= render 'shared/message_modal'
+  
+#progress_bar
+  .progress.progress-info
+    #progress_indicator.bar
+        
+.row-fluid  
+  #points.span3.well
+  #display_screen.span9.well.pull-right 
+    #current_point{:data_id => 0}
+        
+#review_from.well
+  = form_tag points_review_path, :id => 'review_form' do
+    = text_field_tag :number_of_points, 20    
+    = submit_tag  'GO', :id => 'start_review', :type => 'button', :class => 'btn btn-primary'
+      
+= content_for :footer do
+  %footer
+    #bottom_navbar.navbar.navbar-fixed-bottom
+      .navbar-inner
+        #footer_container.container-fluid
+          .row-fluid
+          
+            #footer_left.span3
+            
+              = select_tag :review_mode, options_for_select( review_modes, UserPoint::REVIEW_MODES[:en_vi] )
+              = check_box_tag :learn_by_example, '', true
+              Bang Vi Du
+              %input{:type=>'button', :value => 'Hoàn Tất', :id => 'finish_review', :class => 'btn btn-success', :disabled => true}
+                                         
+            #footer_right.span9{:style=>'text-align: center;'}
+            
+              %input{:type=>'button', :value => 'Trước', :id => 'previous_point', :class => 'btn btn-success', :disabled => true}
+              %input{:type=>'button', :value => 'Tiếp', :id => 'next_point', :class => 'btn btn-success', :disabled => true}
+              %input{:type=>'button', :value => '?', :id => 'remind', :class => 'btn btn-success', :disabled => true}
+              %input{:type=>'button', :value => 'Đọc', :id => 'listen_sound', :class => 'btn btn-success', :disabled => true}
+                          
+            
+              
+            
+          
+       
+      
+      
+  
+
+
+
+   

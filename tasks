@@ -1,0 +1,47 @@
++ right answer -> not a right answer -> not allow
+
+
++ mockups
+  - home anonymous
+  - home signed-in
+  - Gioi thieu
+  - Dang nhap
+
+
++ tom tat so lieu trong phan on tap
++ them tu moi
++ tim tu
++ liet ke danh muc( ? )
+
+
++ pages
+ - on tap
+ - bai hoc
+ - thi len cap
+ - nhac activate tai khoan
+ 
+
++ y tuong:
+  - them context cho vi du
+  - them box nhap tu khi on vi->en
+  - tu nao khong thuoc cho hoc lai ngay ngay hom sau
+  - thuong tien khi on tap xong, thi xong -> lay tien mua qua tang
+  
+  
++ for db_context:
+  Array.belongs_to associate_objects => truong hop so objects khong bang nhau
+  Array.has associate_objects
+  Array.serial_update
+  ActiveRecord.each_has_n_associates
+  ActiveRecord.build
+  ActiveRecord.all -> ActiveRecordRelation -> Need ActiveRecord.get_all?
+
++ immediate:
+    
+  stub email contacts for => cucumber features/user_invite_though_contacts.feature:31 # Scenario: empty contact list 
+  stub email contacts for => cucumber features/user_invite_though_contacts.feature:48 # Scenario: when an invited friend signs up he is added as my
+  
+  + Meaning in english -> optional for Grammar Point
+  
+  
+  

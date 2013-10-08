@@ -1,0 +1,185 @@
+class User < ActiveRecord::Base  
+  
+  attr_accessor :birthday_day, :birthday_month, :birthday_year, :password
+      
+  MONTHS = (1..12).collect {|month| [month, month]}  
+  DAYS = (1..31).collect {|day| [day, day] }
+  START_YEAR = Time.now.year - 100
+  END_YEAR = Time.now.year
+  YEAR_RANGE = START_YEAR..END_YEAR
+  GENDERS = ['male', 'female']
+  STATUSES = {:not_confirmed=>0, :active => 1}
+  EMAIL_FORMAT = /\A([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})\z/i
+  
+  validates :email, {
+    :presence => true,
+    :format => {:with => EMAIL_FORMAT },
+    :uniqueness => {:case_sensitive => false}
+  }
+  validates :nickname, {
+    :presence => true,
+    :length => {:minimum => 3, :maximum => 30},
+    :format => {:with => /\A[A-Za-z0-9]*\z/ },
+    :uniqueness => {:case_sensitive => false}
+  }  
+  validates :password, {
+    :presence => true,
+    :length => {:minimum => 5, :maximum => 100},
+    :format => {:with =>/\A[\x00-\x7F]*\z/ },
+    :confirmation => true,
+    :if => ->{ self.new_record? or self.password.present? }
+  }
+  validates :gender, {
+    :presence => true,
+    :inclusion => {:in => GENDERS }
+  }
+  
+  has_many :invitations, :foreign_key => 'sender_id'
+  #
+  has_many :friendships, :dependent => :destroy
+  has_many :friends, :through => :friendships
+  has_many :inverse_friendships, :class_name => "Friendship", :foreign_key => "friend_id", :dependent => :destroy
+  has_many :inverse_friends, :through => :inverse_friendships, :source => :user
+  #
+  belongs_to :level
+  has_many :current_questions, :through => :level, :source => :questions
+  #
+  has_many :taken_tests
+  #
+  has_many :user_points, :autosave => true
+  has_many :points, :through => :user_points
+    
+  #validate :validate_birthday, :on => :update
+     
+  before_save :prepare_birthday, :downcase_nickname
+  before_create :create_confirmation_hash, :set_level
+  
+  def points_for_review(number_of_points)    
+    user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)    
+    Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids])
+  end
+  
+  def allowed_to_take_test?
+    
+    last_failed_test = taken_tests.where(["level_id = ?", self.level_id]).order('created_on desc').first
+    
+    if last_failed_test.nil?
+      true 
+    elsif last_failed_test.created_on <= CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
+      true
+    else
+      false
+    end
+    
+  end
+  
+  def advance_to_next_level
+    self.level = self.level.next
+    self.save
+  end
+    
+  def previous_questions
+    Question.joins(:point => {:lesson => :level}).where(['levels.number < ?', self.level.number])
+  end
+       
+  def password=(passwd)
+    @password = passwd || ''
+    self.salt = generate_salt if new_record?
+    self.hashed_password = encrypt_password(@password, salt)
+  end  
+    
+  def self.authenticate(username, submitted_password)    
+    user = where(' email = ? OR nickname = ? ', username, username).first
+    return nil if user.nil?
+    return user if user.has_password?(submitted_password)
+  end
+
+  def self.authenticate_with_salt(id, cookie_salt)
+    user = find_by_id(id)
+    (user && user.salt == cookie_salt) ? user : nil
+  end
+  
+  def has_password?(passwd)
+    hashed_password == encrypt_password(passwd, self.salt)
+  end        
+  
+  def method_missing(method_name, *args, &block)    
+    matches = method_name.to_s.match(/^is_status_(.*)\?$/)    
+    if matches      
+      checked_status = STATUSES[:"#{matches[1]}"]
+      raise "#{matches[1]} is not a valid status" if checked_status.nil?
+      self.class.class_eval do # define the missing method        
+        define_method method_name do
+          status == checked_status
+        end        
+      end
+      self.send(method_name) #execute the method and return the result
+    else
+      super # if method_name does not match patern
+    end
+  end
+  
+  def confirm_registration(hash)
+    if confirmation_hash_valid?(hash)
+      activate
+      add_as_friend_of_inviter
+    end
+  end
+  
+  def activate    
+    update_attribute :status, STATUSES[:active]
+  end
+  
+  def friend_with?(user)
+    friends.where(:id => user.id ).any? or inverse_friends.where(:id => user.id ).any?
+  end   
+  
+  private
+  
+  def add_as_friend_of_inviter
+    inviter = Invitation.find_inviter_for_user(self)    
+    if not inviter.nil? and not friend_with?(inviter)      
+      inverse_friends << inviter
+    end
+  end
+    
+  def confirmation_hash_valid?(hash)
+    confirmation_hash == hash
+  end  
+  
+  def create_confirmation_hash    
+    self.confirmation_hash = Digest::SHA1.hexdigest(email+hashed_password)    
+  end
+  
+  def prepare_birthday
+    begin
+      unless birthday_year.blank? # in order to avoid Year like 0000
+        self.birthday = Date.new(self.birthday_year.to_i, self.birthday_month.to_i, self.birthday_day.to_i)
+      end
+        rescue ArgumentError
+      false
+    end
+  end  
+  
+  def validate_birthday
+    errors.add(:birthday, "Birthday is invalid") unless prepare_birthday
+  end   
+  
+  def generate_salt    
+    seeds =  [(0..9),('a'..'z'),('A'..'Z')].map{|i| i.to_a}.flatten
+    (0..15).map{ seeds[rand(seeds.length)]  }.join          
+  end
+  
+  def encrypt_password(passwd, salt)
+    Digest::SHA1.hexdigest(passwd+"_"+salt)
+  end
+  
+  def downcase_nickname
+    nickname.downcase!    
+  end
+  
+  def set_level    
+    self.level = Level.where(:number => 1).first
+  end
+  
+end

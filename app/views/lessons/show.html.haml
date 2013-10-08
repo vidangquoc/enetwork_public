@@ -1,0 +1,82 @@
+= content_for :extra_javascripts do
+
+  = javascript_include_tag 'lessons/show'
+  
+  %script{type: 'text/javascript'}  
+    var swf_files_path = "#{asset_path('soundmanager2.swf')}"
+    var sound_path = "#{sound_path("(sound_id)")}"
+    var points = #{@lesson.points.to_json.html_safe}
+
+= content_for :extra_stylesheets do
+  %style{type: 'text/css'}
+    table thead {margin-top: 10px}
+    table tbody {border-left: solid gray 1px; border-bottom:solid gray 1px}
+    table thead tr th:first-child { border:solid gray 1px; border-bottom-width:0px; text-align:left; width: 30% }
+    table tbody tr td { border-top: solid gray 1px; border-right:solid gray 1px }
+    table tbody tr td:last-child {line-height: 2em; width: 40%}
+        
+#lesson_content
+  = @lesson.content.html_safe
+  
+#lesson_video
+  %h1 VIDEO FOR LESSON GO HERE
+
+- @points.each do |category, points|     
+    
+  %table{cellpadding: '10em', border: '0px', style:'width:100%'}
+        
+    %thead
+      %tr
+        %th= category.name
+        %th
+        %th
+         
+    %tbody{id: "category_#{category.id}", class: "category", data_id: category.id}
+    
+      - points.each do |point|
+      
+        %tr{id: "point_#{point.id}"}
+        
+          %td
+                                                       
+            %img{src: asset_path('admin/speaker.png'), class: 'point_sound', style: 'cursor: pointer', 'data-point-id' => point.id }
+            
+            &nbsp;
+            
+            = point.content
+            
+          %td
+            = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
+            = point.meaning
+          
+          %td
+                        
+            - if point.main_example
+            
+              = point.main_example.content
+              
+              %br                
+              &raquo;
+              
+              = point.main_example.meaning
+              
+            - else
+            
+              - example = point.first_example
+              
+              - if example
+                
+                = example.content                                   
+                
+                %br                
+                &raquo;
+                
+                = example.meaning
+                
+              - else
+              
+                No example
+  
+  %br
+  %br
+  %br

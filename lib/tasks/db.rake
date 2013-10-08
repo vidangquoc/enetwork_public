@@ -1,0 +1,73 @@
+# coding: UTF-8
+
+namespace :db do
+  
+  namespace :development do
+    
+    desc "Load test data to development database"
+    
+    task :load => :environment do
+      
+      ActiveRecord::Base.transaction do
+        
+        Administrator.one
+        Administrator.one :factory=>:moderator
+        
+        puts 'Finish creating admin users'
+                     
+        5.Levels
+        Level.all.to_a.each_has_1_lessons
+        Lesson.all.to_a.each_has_12_points(:here)
+        Point.all.to_a.each {|point|
+          point.belongs_to FactoryGirl.create :sound, :for_content => point.content #in order for fake sound data to be created
+        }
+        Point.all.to_a.each_has_3_examples.each_has_4_questions
+        Point.all.to_a.each {|point|
+          main_example = point.examples.first
+          point.update_attribute :main_example_id, main_example.id
+          main_example.update_attribute :is_main, true
+          main_example.belongs_to FactoryGirl.create :sound, :for_content => "for example #{main_example.id}" #in order for fake sound data to be created
+        }
+        Question.all.to_a.each_has_4_answers
+                   
+
+        puts 'Finish creating levels'
+             
+        3.Categories
+        Category.serial_update({:name => ['Word','Expression','Grammar Point']})
+        category_ids = Category.all.map(&:id)
+        Point.all.each {|point| point.update_attribute :category_id, category_ids.sample }
+        
+        puts 'Finish creating categories'
+        
+        @user = User.one.belongs_to Level.third      
+        @user.has_50_user_points(:here).belongs_to( Point.first(50) )
+        
+        puts 'Finish creating user'
+        
+        user_ids = User.all.map(&:id)
+        100.Invitations.each {|invitation| invitation.update_attribute :sender_id, user_ids.sample }
+        
+        puts 'Finish creating invitations'
+        
+        level_ids = Level.all.map(&:id)
+        100.TakenTests.each {|test| test.update_attributes(:user_id => user_ids.sample, :level_id => level_ids.sample) }
+        
+        puts 'Finish creating taken tests'
+      
+      end
+      
+    end
+  end
+  
+  namespace :test do
+    
+    desc "Clean test database"
+    
+    task :clean => :test do
+      DatabaseCleaner.clean
+    end
+    
+  end
+  
+end

@@ -1,0 +1,4 @@
+= form_for(@user) do |f|
+  = render 'fields', :f => f
+  .actions
+    = f.submit :id => 'submit_btn' ,:value => "Xac nhan"

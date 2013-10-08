@@ -1,0 +1,12 @@
+= content_for :extra_javascripts do
+  = javascript_include_tag 'twitter/bootstrap/bootstrap-modal' 
+  = javascript_include_tag 'shared/message-modal'
+   
+#enetworkModal.modal.hide.fade{"aria-hidden" => "true", "aria-labelledby" => "myModalLabel", :role => "dialog", :tabindex => "-1"}
+  .modal-header
+    %button.close{"aria-hidden" => "true", "data-dismiss" => "modal", :type => "button"} ×
+    %h3#enetworkModalLabel &nbsp;
+  .modal-body
+    %p#enetworkModalBody
+  .modal-footer
+    %button.btn{"aria-hidden" => "true", "data-dismiss" => "modal"} Close

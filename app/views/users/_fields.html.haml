@@ -1,0 +1,52 @@
+-if @user.errors.any?
+  #error_explanation      
+    %h2
+      = pluralize(@user.errors.count, "error") 
+      prohibited this user from being saved:
+      
+    %ul
+      - @user.errors.full_messages.each do |msg|
+        %li
+          = msg
+    
+.field
+  = f.label :first_name, 'Tên:'
+  %br
+  = f.text_field :first_name
+
+.field
+  = f.label :middle_name, 'Tên lót:'
+  %br
+  = f.text_field :middle_name
+    
+.field
+  = f.label :last_name, 'Họ:'
+  %br
+  = f.text_field :last_name
+ 
+.field
+  = f.label :email
+  %br
+  = f.text_field :email
+
+.field
+  = f.label :nickname, 'Tên đăng nhập:'
+  %br
+  = f.text_field :nickname 
+
+.field
+  = f.label :password, 'Mật khẩu:'
+  %br
+  = f.password_field :password
+
+.field
+  = f.label :birthday, 'Ngày sinh:'
+  %br
+  = f.select :birthday_day, options_for_select(User::DAYS), :include_blank => "Ngày"
+  = f.select :birthday_month, options_for_select(User::MONTHS), :include_blank => "Tháng"
+  = f.select :birthday_year, options_for_select(User::YEAR_RANGE), :include_blank =>"Năm"
+
+.field
+  = f.label :gender, 'Bạn là:'
+  %br
+  = f.select :gender, options_for_select(User::GENDERS), :include_blank => "--Chon--"

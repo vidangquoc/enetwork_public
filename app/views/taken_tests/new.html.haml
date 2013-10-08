@@ -1,0 +1,28 @@
+- if current_user.allowed_to_take_test?
+
+  #pre_test_notice
+  
+    Lưu ý: Nếu bạn không vượt qua bải kiểm, bạn chỉ có thể làm lại bài kiểm sau 
+    %span{:id => 'retake_test_after'}
+      = CONSTANTS['allowed_to_retake_test_after']
+    ngày.
+    
+  %div
+  
+    %a{:href => root_path } Trở Lại
+    
+    %form{:id => 'create_test_form', :action => taken_tests_path, :method => 'POST', :style => 'display:inline'}
+      %input{:id => 'create_test_btn' ,:type => 'submit', :value => 'Tiếp tục'}
+        
+- else
+
+  #test_recently_failed_notice
+    Xin lỗi, gần đây bạn đã làm bải kiểm. Bạn chỉ có thể làm lại bài kiểm sau 
+    
+    %span{:id => 'retake_test_after'}
+      = CONSTANTS['allowed_to_retake_test_after']
+  
+  %div
+    
+    %a{:href => root_path } Trở Lại
+    

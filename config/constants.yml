@@ -1,0 +1,33 @@
+gmail_contacts:
+  production:
+    client_id:
+    client_secret:
+  development:
+    client_id: 372094775913-kt49f2542ikjrtaohrjvj39vuamdtc70.apps.googleusercontent.com
+    client_secret: dz2DJ1zzJTL8hnJjf5E4OwyL
+  test:
+    client_id: 372094775913-i7hsv1fbhm9o0su28qpoqm05veivkn6a.apps.googleusercontent.com
+    client_secret: sKrvoMAusUCXQHzUozCKLm2s
+
+yahoo_mail_contacts:
+  production:
+    consumer_id:
+    consumer_secret:  
+  development: 
+    consumer_id: dj0yJmk9eHJoNE96YkdBNFhtJmQ9WVdrOVVVdzFhVGg2TkhVbWNHbzlPVGN3TURnd05qWXkmcz1jb25zdW1lcnNlY3JldCZ4PTZm
+    consumer_secret: 0fd12382795f69cd71a1bde317103178fe02eee0
+  test:
+    consumer_id: dj0yJmk9eHJoNE96YkdBNFhtJmQ9WVdrOVVVdzFhVGg2TkhVbWNHbzlPVGN3TURnd05qWXkmcz1jb25zdW1lcnNlY3JldCZ4PTZm
+    consumer_secret: 0fd12382795f69cd71a1bde317103178fe02eee0
+    
+system_email: love@hocthuoclongtienganh.com
+
+domain: hocthuoclongtienganh.com
+
+questions_for_test:
+  total : 50
+  percent_from_current_level: 30
+  passing_percent: 70
+
+allowed_to_retake_test_after: 30    
+

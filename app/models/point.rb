@@ -1,0 +1,160 @@
+class Point < ActiveRecord::Base  
+  
+  POINT_TYPES = {
+    n:      'Noun',
+    pron:   'Pronoun',
+    adj:    'Adjective',
+    v:      'Verb',
+    adv:    'Adverb',
+    conj:   'Conjunction',
+    interj: 'Interjection',
+    prep:   'Preposition',
+    exp:    'Expression',
+    gp:     'Grammar Point'
+  }
+  
+  validates :content, {
+    :presence => true
+  }
+  
+  validates :lesson_id, {
+    :presence => true
+  }
+  
+  validates :meaning_in_english, {
+    :presence => true
+  }
+  
+  validates :meaning, {
+    :presence => true
+  }
+  
+  validates :category_id, {
+    :presence => true
+  }
+  
+  validates :point_type, {
+    :presence => true
+  } 
+    
+  belongs_to :lesson
+  belongs_to :category
+  belongs_to :sound
+  belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
+  belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'
+  
+  has_many :questions
+  has_many :valid_questions, -> {where :is_valid => true}, :class_name => 'Question'
+  has_many :examples
+  has_many :user_points
+  has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
+    
+  after_save :update_sound
+  
+  after_update :main_example_changed
+  
+  class << self
+    
+    def is_word?(string)
+      (/^(?=[a-z])([a-z_\-]*)[a-z]$/ =~ string) ? true : false
+    end
+    
+    def is_phase?(string)
+      ! is_word?(string)
+    end  
+    
+  end
+  
+  def random_example()
+    examples.sample
+  end
+  
+  def self.point_types
+    POINT_TYPES.map{|abbriviation, type| [type, abbriviation] }
+  end
+  
+  def update_validity
+    
+    if !main_example.nil? and valid_questions.any?
+      
+      update_column :is_valid, true #skip callbacks
+      
+    else
+      
+      update_column :is_valid, false #skip callbacks
+      
+    end
+    
+  end
+    
+  ### For Typus Admin
+  def to_label
+    content
+  end
+  
+  def sound_verifieds
+    [['Sound Verified',true]['Sound Un-verified',false]]
+  end
+  
+  def main_example?
+    self.main_example ? 'true' : 'false'
+  end
+  ### End For Typus Admin
+  
+  private
+  
+  def update_sound
+        
+    if content_changed?
+      
+      previous_sound = Sound.find_by_id(sound_id_was)
+      
+      find_sound
+                
+      previous_sound.destroy if previous_sound and ! Point.exists? ['sound_id=?', previous_sound.id]
+      
+    end  
+    
+  end
+  
+  
+  def find_sound
+    
+    sound = Sound.find_by_for_content(self.content)
+    
+    if sound.nil?
+      sound = Sound.where(['for_content = ? OR for_content = ?', "#{self.content}@1", "#{self.content}@2"]).to_a
+      sound = nil if sound.empty?
+    end
+    
+    if sound.instance_of?(Array)
+      
+      self.update_column('sound_id', sound[0].id) #skip callbacks
+      self.update_column('sound2_id', sound[1].id) #skip callbacks
+      self.update_column('sound_verified', false) #skip callbacks
+      
+    elsif ! sound.nil?
+           
+      self.update_column('sound_id', sound.id) #skip callbacks
+      
+    else           
+      
+      new_sound = Sound.create(:for_content => self.content)
+      self.update_column('sound_id', new_sound.id) #skip callbacks
+      
+    end    
+  end
+  
+  def main_example_changed
+       
+    if main_example_id_changed?
+    
+      main_example.find_sound if main_example
+      
+      update_validity
+      
+    end
+    
+  end  
+    
+end

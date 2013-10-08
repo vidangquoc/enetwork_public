@@ -1,0 +1,89 @@
+class Example < ActiveRecord::Base  
+  
+  attr_accessor :set_as_main_example
+  
+  belongs_to :point
+  belongs_to :sound 
+  
+  validates :content, {
+    :presence => true
+  }
+   
+  validates :meaning, {
+    :presence => true    
+  }
+  
+  validates :point_id, {
+    :presence => true
+  }
+  
+  
+  after_save :check_to_set_as_main_example
+  after_update :check_if_content_changed
+  after_create :check_if_first_example
+  after_destroy :tell_parent_point_to_update_validity
+  
+  def is_main
+    point && point.main_example_id == id
+  end
+  
+  def is_main=(value)
+    
+    self.set_as_main_example = true if value   
+  
+  end
+
+  def find_sound
+    
+    sound = Sound.find_by_for_content(self.content)
+    
+    if sound.nil?
+      
+      new_sound = Sound.create(:for_content => self.content)
+      self.update_column('sound_id', new_sound.id)
+            
+    else           
+      
+      self.update_column('sound_id', sound.id) #skip callbacks
+      
+    end
+    
+  end
+  
+  private
+  
+  def check_to_set_as_main_example
+        
+    point.update_attribute :main_example_id, self.id if self.set_as_main_example && !point.nil?
+    
+  end
+   
+  def check_if_content_changed
+     
+    if content_changed? 
+            
+      if is_main
+      
+        find_sound
+              
+      end
+            
+    end      
+        
+  end
+    
+  def check_if_first_example
+    
+    if point and point.examples.count == 1
+      point.update_attribute :main_example_id, self.id
+    end
+    
+  end
+  
+  def tell_parent_point_to_update_validity
+    
+    point.update_validity if point
+    
+  end
+    
+end

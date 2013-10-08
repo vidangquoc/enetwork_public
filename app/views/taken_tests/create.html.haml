@@ -1,0 +1,24 @@
+= form_for @test do |f|
+  
+  = f.fields_for :items do |builder|
+    
+    - question = @questions.detect {|q| q.id == builder.object.question_id}
+      
+    .question{id: "question_#{question.id}", data_id: question.id}
+    
+      = builder.hidden_field :id, value: builder.object.id
+    
+      = builder.hidden_field :question_id, value: question.id
+    
+      = question.content
+                 
+      - question.answers.each do |answer|
+      
+        %div
+        
+          = builder.radio_button :chosen_answer_id, answer.id, :class=> "answer answer_#{answer.id}"
+          
+          = builder.label "chosen_answer_id_#{answer.id}", answer.content, style:'display:inline'
+                  
+            
+  = f.submit :id => 'test_submit' ,:value => "Hoan tat"        

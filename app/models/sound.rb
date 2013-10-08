@@ -1,0 +1,56 @@
+class Sound < ActiveRecord::Base 
+  
+  validates :for_content, {
+    :presence => true,
+    :uniqueness => {:case_sensitive => false}
+  }
+  
+  after_create :schedule_fetching_sound
+  
+  def fetch_data
+    
+    mp3_data = of_a_word? ? TTS::Engine.word_to_speech(for_content) : TTS::Engine.phase_to_speech(for_content)       
+      
+    if mp3_data.instance_of?(Array)
+      
+      Sound.where(['for_content = ? OR for_content = ?', "#{self.for_content}@1", "#{self.for_content}@2" ]).destroy_all
+      
+      sound1 = Sound.create!( :for_content => "#{self.for_content}@1", :fetched => true, :mp3 => mp3_data[0] )
+      sound2 = Sound.create!( :for_content => "#{self.for_content}@2", :fetched => true, :mp3 => mp3_data[1] )          
+      
+      Point.where(['content = ?', self.for_content]).each do |point|               
+        
+        point.update_attributes :sound_id => sound1.id, :sound2_id => sound2.id, :sound_verified => false
+        
+      end
+      
+      self.destroy
+      
+    elsif ! mp3_data.blank?
+           
+      self.mp3 = mp3_data
+      self.fetched = true
+      save
+      
+    end
+    
+    self.fetched_times += 1  if ! self.destroyed?
+    
+  end  
+  handle_asynchronously :fetch_data
+  
+  private
+  
+  def schedule_fetching_sound
+    fetch_data if !self.fetched?
+  end
+  
+  def of_a_word?
+    Point.is_word?(self.for_content)
+  end
+  
+  def of_a_phase?
+    Point.is_phase?(self.for_content)
+  end
+  
+end

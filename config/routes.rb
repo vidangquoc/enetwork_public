@@ -1,0 +1,30 @@
+Enetwork::Application.routes.draw do
+              
+  root :to => 'pages#home'      
+  resources :friend_ships, only: [:create, :destroy]
+  resources :users
+  resources :user_points, only: [:update] do
+    match :review, on: :collection, via: [:get, :post]
+  end
+  resources :sessions, only: [:new, :create, :destroy]
+  resources :invitations, only: [:new, :create]
+  resources :lessons, only:[:index, :show]
+  resources :taken_tests, only: [:new, :create, :update]
+  resources :points, only: [] do
+    get :example, on: :member
+  end
+  resources :sounds, only: [:show]  
+    
+  get 'about_us' => 'pages#about_us'
+  match 'points_review' =>  'user_points#review', via: [:get, :post]
+  post 'process_review' => 'user_points#process_review'
+  get 'test' => 'taken_tests#new'
+  get 'remind_confirmation' => "pages#remind_confirmation"
+  get 'signin' => 'sessions#new'
+  get 'confirm_registration' => "users#confirm_registration"
+  get 'invite' => 'invitations#start'
+  match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]
+  match '/contacts/:importer/callback' => 'invitations#new', :as => :contacts_callback, via: [:get, :post]
+  match 'signout' => 'sessions#destroy', via: [:put, :get]
+  
+end

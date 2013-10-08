@@ -1,0 +1,41 @@
+#Active Record will look for messages in this order:
+
+#activerecord.errors.models.admin.attributes.name.blank
+#activerecord.errors.models.admin.blank
+#activerecord.errors.models.user.attributes.name.blank
+#activerecord.errors.models.user.blank
+#activerecord.errors.messages.blank
+#errors.attributes.name.blank
+#errors.messages.blank
+
+vi:
+  #errors:
+    #messages:
+      #signin_invalid: "Đăng nhập không hợp lệ"
+
+  activerecord:
+    errors:
+      messages:
+        record_invalid: 'record invalid'
+      models:
+        user:
+          attributes:
+            base:
+              signin_invalid: "Đăng nhập không hợp lệ"
+              not_activated: "Tài khoản của bạn chưa được kích hoạt."
+            password:
+              confirmation: Xac nhan password khong khop
+            password_confirmation:
+              confirmation: Xac nhan password khong khop
+  
+  #invitation_mailer:
+  #  invite:
+  #    subject: {user} moi ban tham gia hocthuoclongtienganh.com
+  
+  invitations:
+    new:
+      empty_contacts: "Không có email nào trong danh sách của bạn"
+    direct_invite:  
+      invitations_sent: "Thư mời đã được gửi"
+      email_addresses_required: "Hãy nhập địa chỉ email"
+      invalid_email_addresses: "Một số địa chỉ email không hợp lệ, hãy kiểm tra lại"

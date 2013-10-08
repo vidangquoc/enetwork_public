@@ -1,0 +1,23 @@
+%h1 Listing friend_ships
+
+%table
+  %tr
+    %th User
+    %th Friend
+    %th Is direct
+    %th
+    %th
+    %th
+
+  - @friend_ships.each do |friend_ship|
+    %tr
+      %td= friend_ship.user_id
+      %td= friend_ship.friend_id
+      %td= friend_ship.is_direct
+      %td= link_to 'Show', friend_ship
+      %td= link_to 'Edit', edit_friend_ship_path(friend_ship)
+      %td= link_to 'Destroy', friend_ship, :method => :delete, :data => { :confirm => 'Are you sure?' }
+
+%br
+
+= link_to 'New Friend ship', new_friend_ship_path
