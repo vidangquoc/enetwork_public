@@ -1,6 +1,12 @@
+load 'deploy/assets'
+require "rvm/capistrano"
+require "delayed/recipes"
+
+set :rails_env, "production" #added for delayed job
+
 set :application, "enetwork"
 
-set :repository,  "git@bitbucket.org:vidaica/enetwork_public.git"
+set :repository,  "file:///home/vidaica/workspace/deployed_projects/repositories/enetwork_public"
 
 set :scm, :git
 
@@ -14,12 +20,19 @@ role :app, "localhost"
 role :web, "localhost"
 role :db, "localhost", :primary => true
 
+role :delayed_job, 'localhost'
+set :delayed_job_server_role, :delayed_job #default delayed_job role is :app
+
 set :user, 'vidaica' # If you log into your server with a different user name than you are logged into your local machine with
 set :use_sudo, false
 
 after "deploy:setup", "deploy_custom:after_setup"
 after "deploy:update", "deploy_custom:symlink_config_files"
 after "deploy:restart", "deploy:cleanup"
+
+after "deploy:stop",    "delayed_job:stop"
+after "deploy:start",   "delayed_job:start"
+after "deploy:restart", "delayed_job:restart"
 
 namespace :deploy do
   
@@ -30,26 +43,6 @@ namespace :deploy do
   desc "Restart Passenger app"
   task :restart, :roles => :app, :except => { :no_release => true } do
     run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
-  end  
-  
-  namespace :assets do
-    
-    desc "Precompile assets locally and then rsync to app servers"
-    
-    task :precompile, :only => { :primary => true } do
-      
-      run_locally "bundle exec rake assets:precompile;"
-      
-      servers = find_servers :roles => [:app], :except => { :no_release => true }
-      
-      servers.each do |server|
-        run_locally "rsync -av ./public/assets/ #{user}@#{server}:#{release_path}/public/assets/;"
-      end
-      
-      run_locally "rm -rf public/assets"
-      
-    end
-
   end  
     
 end
@@ -66,8 +59,7 @@ namespace :deploy_custom do
   
   desc "Run after deploy:setup"  
   task :after_setup do
-    deploy_custom.create_configuration_folder
-    deploy_custom.create_asset_manifest
+    deploy_custom.create_configuration_folder    
     deploy_custom.upload_database_configuration
   end
   
@@ -77,14 +69,7 @@ namespace :deploy_custom do
     run "#{ try_sudo } mkdir #{ deploy_to }/shared/config"
     
   end
-  
-  desc "Create asset manifest file, hack for rails4"
-  task :create_asset_manifest do
     
-    run "#{ try_sudo } touch #{ deploy_to }/shared/config/manifest.yml"
-    
-  end
-  
   desc "Upload live database configuration file"
   task :upload_database_configuration do
     
