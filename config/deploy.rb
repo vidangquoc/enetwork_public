@@ -17,8 +17,9 @@ role :db, "localhost", :primary => true
 set :user, 'vidaica' # If you log into your server with a different user name than you are logged into your local machine with
 set :use_sudo, false
 
-after "deploy:setup", "custom:after_setup"
-after "deploy:update", "custom:symlink_config_files"
+after "deploy:setup", "deploy_custom:after_setup"
+after "deploy:update", "deploy_custom:symlink_config_files"
+after "deploy:restart", "deploy:cleanup"
 
 namespace :deploy do
   
@@ -49,11 +50,11 @@ namespace :deploy do
       
     end
 
-  end
+  end  
     
 end
 
-namespace :custom do
+namespace :deploy_custom do
     
   desc "Symlink shared config files"
   task :symlink_config_files do
@@ -65,9 +66,9 @@ namespace :custom do
   
   desc "Run after deploy:setup"  
   task :after_setup do
-    custom.create_configuration_folder
-    custom.create_asset_manifest
-    custom.upload_database_configuration
+    deploy_custom.create_configuration_folder
+    deploy_custom.create_asset_manifest
+    deploy_custom.upload_database_configuration
   end
   
   desc "Create configuration folder"
@@ -92,3 +93,4 @@ namespace :custom do
   end
   
 end
+
