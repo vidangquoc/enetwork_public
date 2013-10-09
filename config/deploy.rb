@@ -1,49 +1,94 @@
-set :application, "set your application name hereenetwork"
-
-default_run_options[:pty] = true
+set :application, "enetwork"
 
 set :repository,  "git@bitbucket.org:vidaica/enetwork_public.git"
 
-# set :scm, :git # You can set :scm explicitly or Capistrano will make an intelligent guess based on known version control directory names
-# Or: `accurev`, `bzr`, `cvs`, `darcs`, `git`, `mercurial`, `perforce`, `subversion` or `none`
 set :scm, :git
 
 set :deploy_to, "/home/vidaica/workspace/deployed_projects/enetwork_public"
 
-#role :web, "your web-server here"                          # Your HTTP server, Apache/etc
-#role :app, "your app-server here"                          # This may be the same as your `Web` server
-#role :db,  "your primary db-server here", :primary => true # This is where Rails migrations will run
-#role :db,  "your slave db-server here"
+set :keep_releases, 3
+
+default_run_options[:pty] = true # ensure any needed password prompts from SSH show up in your terminal so you can handle them.
 
 role :app, "localhost"
 role :web, "localhost"
 role :db, "localhost", :primary => true
 
-#server "localhost", :app, :web, :db, :primary => true
-#set :user, “foo”. If you log into your server with a different user name than you are logged into your local machine with
-#set :scm_username, “foo”. If you access your source repository with a different user name than you are logged into your local machine with
+set :user, 'vidaica' # If you log into your server with a different user name than you are logged into your local machine with
 set :use_sudo, false
 
-#cap -h => asking Capistrano what it knows about itself.
-#cap -H => like cap -h, but give you a verbose description of what each option does
-#cap -T => ask Capistrano what “tasks” it is aware of.
-#cap -e deploy:web:disable => get more in-depth help on any of tasks
-#cap deploy:check => check if all the dependencies are in place. 
+after "deploy:setup", "custom:after_setup"
+after "deploy:update", "custom:symlink_config_files"
 
-#cap deploy:setup => set up the basic directory tree
+namespace :deploy do
+  
+  task :start do ; end
+  
+  task :stop do ; end
+  
+  desc "Restart Passenger app"
+  task :restart, :roles => :app, :except => { :no_release => true } do
+    run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
+  end  
+  
+  namespace :assets do
+    
+    desc "Precompile assets locally and then rsync to app servers"
+    
+    task :precompile, :only => { :primary => true } do
+      
+      run_locally "bundle exec rake assets:precompile;"
+      
+      servers = find_servers :roles => [:app], :except => { :no_release => true }
+      
+      servers.each do |server|
+        run_locally "rsync -av ./public/assets/ #{user}@#{server}:#{release_path}/public/assets/;"
+      end
+      
+      run_locally "rm -rf public/assets"
+      
+    end
 
+  end
+    
+end
 
-# if you want to clean up old releases on each deploy uncomment this:
-# after "deploy:restart", "deploy:cleanup"
-
-# if you're still using the script/reaper helper you will need
-# these http://github.com/rails/irs_process_scripts
-
-# If you are using Passenger mod_rails uncomment this:
-# namespace :deploy do
-#   task :start do ; end
-#   task :stop do ; end
-#   task :restart, :roles => :app, :except => { :no_release => true } do
-#     run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
-#   end
-# end
+namespace :custom do
+    
+  desc "Symlink shared config files"
+  task :symlink_config_files do
+    
+    run "#{ try_sudo } rm #{ current_path }/config/database.yml"
+    run "#{ try_sudo } ln -s #{ deploy_to }/shared/config/database.yml #{ current_path }/config/database.yml"
+    
+  end
+  
+  desc "Run after deploy:setup"  
+  task :after_setup do
+    custom.create_configuration_folder
+    custom.create_asset_manifest
+    custom.upload_database_configuration
+  end
+  
+  desc "Create configuration folder"
+  task :create_configuration_folder do
+    
+    run "#{ try_sudo } mkdir #{ deploy_to }/shared/config"
+    
+  end
+  
+  desc "Create asset manifest file, hack for rails4"
+  task :create_asset_manifest do
+    
+    run "#{ try_sudo } touch #{ deploy_to }/shared/config/manifest.yml"
+    
+  end
+  
+  desc "Upload live database configuration file"
+  task :upload_database_configuration do
+    
+    upload(File.expand_path('config/live_database.yml'), "#{ deploy_to }/shared/config/database.yml")
+    
+  end
+  
+end
