@@ -32,13 +32,6 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 # To use Jbuilder templates for JSON
 # gem 'jbuilder'
 
-# Use unicorn as the app server
-# gem 'unicorn'
-
-# Deploy with Capistrano
-gem 'capistrano'
-gem 'rvm-capistrano'
-
 # To use debugger
 # gem 'debugger'
 
@@ -61,4 +54,8 @@ group :test, :development do
   gem "thin"# fast ruby on rails server  
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
   gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
+  gem 'capistrano'
+  gem 'rvm-capistrano'
+  #gem 'capistrano-rails'
+  #gem 'capistrano-bundler'
 end

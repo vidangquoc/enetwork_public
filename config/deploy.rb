@@ -12,7 +12,7 @@ set :scm, :git
 
 set :deploy_to, "/home/vidaica/workspace/deployed_projects/enetwork_public"
 
-set :keep_releases, 3
+#set :keep_releases, 3
 
 default_run_options[:pty] = true # ensure any needed password prompts from SSH show up in your terminal so you can handle them.
 
@@ -23,7 +23,7 @@ role :db, "localhost", :primary => true
 role :delayed_job, 'localhost'
 set :delayed_job_server_role, :delayed_job #default delayed_job role is :app
 
-set :user, 'vidaica' # If you log into your server with a different user name than you are logged into your local machine with
+#set :user, 'vidaica' # If you log into your server with a different user name than you are logged into your local machine with
 set :use_sudo, false
 
 after "deploy:setup", "deploy_custom:after_setup"
