@@ -19,23 +19,23 @@ describe TakenTest do
     describe 'passed?' do
       
       before :each do        
-        5.Levels.has_5_lessons(:here).has_60_points(:here).each_has_4_questions(:here).each_has_4_answers       
+        1.Lesson.has_5_points(:here).each_has_2_questions(:here).each_has_2_answers       
         Question.all.each {|question|
           question.right_answer = question.answers.sample
           question.save
         }
-        user = User.one.belongs_to Level.third
+        user = User.one.belongs_to Lesson.first, :associate => :current_lesson
         @test = TakenTest.create user_id: user.id
-        @test.items_from_questions Question.for_test(user)
+        @test.items_from_questions Question.for_lesson_test(user.current_lesson)
         @percent_to_pass = CONSTANTS['lesson_test_passing_percent']
       end
       
       it 'return true with right percent of correct answers' do
         
         items = @test.items.includes(:question=>:answers).to_a
-        items_with_right_answer = items.sample( @test.items.size*@percent_to_pass/100 )
+        items_with_right_answer = items.sample( ( @test.items.size*@percent_to_pass.fdiv(100) ).ceil )
         items_with_wrong_answer = items - items_with_right_answer
-        
+               
         items_with_right_answer.each do |item|
           item.update_attribute('chosen_answer_id', item.question.right_answer.id)
         end
@@ -44,7 +44,7 @@ describe TakenTest do
           item.update_attribute('chosen_answer_id', item.question.random_wrong_answer.id)
         end
         
-        @test.passed?.should be_true
+        @test.passed?.should be true
         
       end
       
@@ -61,8 +61,8 @@ describe TakenTest do
         items_with_right_answer.each do |item|
           item.update_attribute('chosen_answer_id', item.question.right_answer.id)          
         end
-              
-        @test.passed?.should be_false
+                
+        @test.passed?.should be false
         
       end
       

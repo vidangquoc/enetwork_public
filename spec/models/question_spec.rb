@@ -15,70 +15,7 @@ describe Question do
   end  
   
   describe 'methods' do
-    
-    describe 'for_test method' do
-      
-      before :each do
-        5.Levels.has_5_lessons(:here).has_60_points(:here).each_has_5_questions
-        @total_number_of_questions = CONSTANTS['questions_for_test']['total']
-        @percent_from_current_level = CONSTANTS['questions_for_test']['percent_from_current_level']
-      end
-      
-      describe "user's current level is not the first or second level" do
-      
-        before :each do          
-          @user = User.one.belongs_to Level.third
-          @questions = Question.for_test(@user)          
-        end
-        
-        it "takes right number of questions from user's current level" do              
-          number_of_questions_from_current_level = ( @questions.map(&:id) & @user.current_questions.map(&:id) ).count        
-          number_of_questions_from_current_level.should be_equal(@total_number_of_questions*@percent_from_current_level/100)
-        end
-        
-        it "takes right number of questions from user's previous levels" do
-          number_of_questions_from_previous_levels = ( @questions.map(&:id) & @user.previous_questions.map(&:id) ).count        
-          number_of_questions_from_previous_levels.should be_equal(@total_number_of_questions*(100 - @percent_from_current_level)/100)
-        end
-     
-      end 
-      
-      describe "user's current level is the first level" do
-      
-        it "takes 100% questions from first level" do
           
-          Level.serial_update :number => [1,2,3,4,5]                 
-          
-          @user = User.one.belongs_to Level.first
-          @questions = Question.for_test(@user)          
-                    
-          number_of_questions_from_current_level = ( @questions.map(&:id) & @user.current_questions.map(&:id) ).count
-          number_of_questions_from_current_level.should == CONSTANTS['questions_for_test']['total']
-          
-        end
-      
-      end
-      
-      describe "user's current level is the second level" do
-      
-        it "takes 50% questions from the second level, %50 question from the first level" do
-                             
-          Level.serial_update :number => [1,2,3,4,5]
-          @user = User.one.belongs_to Level.second
-          @questions = Question.for_test(@user)
-                    
-          number_of_questions_from_current_level = ( @questions.map(&:id) & @user.current_questions.map(&:id) ).count
-          number_of_questions_from_previous_level = ( @questions.map(&:id) & @user.previous_questions.map(&:id) ).count
-          
-          number_of_questions_from_current_level.should == @total_number_of_questions/2
-          number_of_questions_from_previous_level.should == @total_number_of_questions/2
-          
-        end
-      
-      end
-      
-    end
-    
     describe 'for_lesson_test method' do
       
       context 'lesson has less points than defined max number of questions' do

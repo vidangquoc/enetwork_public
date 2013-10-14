@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20131014024337) do
+ActiveRecord::Schema.define(version: 20131014084356) do
 
   create_table "admin_users", force: true do |t|
     t.string   "first_name",       default: "",    null: false
@@ -159,7 +159,6 @@ ActiveRecord::Schema.define(version: 20131014024337) do
     t.date    "created_on"
     t.boolean "is_passed"
     t.boolean "finished",   default: false
-    t.integer "level_id"
     t.integer "lesson_id"
   end
 

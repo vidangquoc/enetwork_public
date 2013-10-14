@@ -24,11 +24,6 @@ system_email: love@hocthuoclongtienganh.com
 
 domain: hocthuoclongtienganh.com
 
-questions_for_test:
-  total : 50
-  percent_from_current_level: 30
-  passing_percent: 70
-
 max_questions_for_lesson_test: 50
 lesson_test_passing_percent: 80
 

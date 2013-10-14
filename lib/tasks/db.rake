@@ -52,8 +52,8 @@ namespace :db do
         
         puts 'Finish creating invitations'
         
-        level_ids = Level.all.map(&:id)
-        100.TakenTests.each {|test| test.update_attributes(:user_id => user_ids.sample, :level_id => level_ids.sample) }
+        lesson_ids = Lesson.all.map(&:id)
+        100.TakenTests.each {|test| test.update_attributes(:user_id => user_ids.sample, :lesson_id => lesson_ids.sample) }
         
         puts 'Finish creating taken tests'
       

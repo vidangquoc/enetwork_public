@@ -13,23 +13,7 @@ class Question < ActiveRecord::Base
   belongs_to :right_answer, :class_name=>'Answer', :foreign_key=>'right_answer_id'
   
   after_update :right_answer_changed
-  after_destroy :tell_parent_point_to_update_validity
-  
-  def self.for_test(user)
-    
-    number_of_questions = CONSTANTS['questions_for_test']['total']
-    
-    percent_from_current_level = percent_of_test_questions_from_current_level(user)    
-    
-    ids_from_current_level = user.current_questions.select('questions.id').map(&:id).sample( number_of_questions*percent_from_current_level/100 )
-    
-    ids_from_previous_levels =   user.previous_questions.select('questions.id').map(&:id).sample( number_of_questions*(100 - percent_from_current_level)/100 )
-    
-    question_ids = ids_from_current_level + ids_from_previous_levels
-    
-    where(['id IN (?)', question_ids])
-    
-  end
+  after_destroy :tell_parent_point_to_update_validity  
   
   def self.for_lesson_test(lesson)      
     
