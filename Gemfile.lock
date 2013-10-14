@@ -8,7 +8,7 @@ GIT
 
 GIT
   remote: git@github.com:vidaica/db_context.git
-  revision: 5a88712a40d8463910aab1220bdfbff0c44e06ba
+  revision: fb3b1a0d33e6d5ebb5cd03a9939463b99030a8a1
   specs:
     db_context (0.0.1)
       activerecord (>= 3.2.0)

@@ -7,7 +7,7 @@ Given(/^I'm ready to take test/) do
   end
   Level.serial_update :number => [1,2,3,4,5]
   @user = User.one.belongs_to Level.third
-  signin @user
+  signin @user  
   
 end
 

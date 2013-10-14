@@ -144,6 +144,88 @@ describe User do
       
     end
     
+    describe 'advance_to_next_lesson' do
+      
+      before :each do
+        
+        @level = Level.one
+        @user.belongs_to @level        
+        @lesson1, @lesson2 = 2.Lessons.belongs_to([@level])
+        
+        @level2 = Level.one        
+        2.Lessons.belongs_to([@level2]) 
+   
+      end
+      
+      it 'advances user to the next lesson' do
+                
+        @user.belongs_to @lesson1, :associate => :current_lesson     
+        @user.advance_to_next_lesson
+                
+        @user.reload.current_lesson.id.should == @lesson1.next.id
+        
+      end
+      
+      it "updates user's level according to user's current lesson" do
+                       
+        @last_lesson_of_first_level = @level.lessons.last        
+        @first_lesson_of_the_second_level = @level2.lessons.first        
+        @user.belongs_to @last_lesson_of_first_level, :associate => :current_lesson         
+        @user.advance_to_next_lesson
+        
+        @user.current_lesson.id.should be @first_lesson_of_the_second_level.id
+        
+        @user.level.id.should be @level2.id              
+        
+      end
+      
+      it "keeps user's current lesson intact if user's current lesson is the last lesson of the last level" do
+        
+        @lesson = @level2.lessons.last
+        @lesson.move_to_bottom
+        @user.belongs_to @lesson, :associate => :current_lesson        
+        @user.advance_to_next_lesson
+        
+        @user.current_lesson.id.should be @lesson.id
+        
+      end
+      
+    end
+    
+    describe 'add_current_lesson_points' do
+      
+      before :each do
+        
+        @lesson = Lesson.one.has_2_points
+        @user.current_lesson = @lesson
+        @user.save
+        
+        @user.add_current_lesson_points
+        
+      end
+      
+      it "adds all points of current lesson to user's point bag" do
+                      
+        ( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count.should be @lesson.points.size
+        
+      end
+      
+      it 'considers added points to be learnt' do
+        
+        @user.user_points.each do |user_point|
+          
+          user_point.effectively_reviewed_times.should be 1
+          user_point.review_due_date.should == Date.today + 4
+          user_point.reviewed_times.should be 1
+          user_point.last_reviewed_date.should == Date.today
+          user_point.reminded_times.should be 0
+          
+        end
+        
+      end
+      
+    end
+    
     describe 'previous_questions' do
       
       it 'should returns all questions of previous levels' do              
@@ -324,27 +406,67 @@ describe User do
       
       before :each do
         @test = TakenTest.one
-        @user.belongs_to(Level.one)
-        @test.belongs_to(@user).belongs_to(@user.level)                               
+        @user.belongs_to(Lesson.one, :associate => :current_lesson)
+        @test.belongs_to(@user).belongs_to(@user.current_lesson)                               
       end
       
-      it 'return true if user has not taken the test for current level' do
+      it 'return true if user has not taken the test for current lesson' do
         @user.taken_tests.delete_all
         @user.allowed_to_take_test?.should be_true
       end
       
       it 'return true if last failed test for current level is long enough' do        
-        @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date        
+        @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date  
         @user.allowed_to_take_test?.should be_true
       end
       
-      it 'return false if last failed test for current level is not long enough' do
+      it 'return :wait if last failed test for current level is not long enough' do
         @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
-        @user.allowed_to_take_test?.should be_false
+        @user.allowed_to_take_test?.should be :wait
+      end
+      
+      it 'return :review_needed if user has points needed to be reviewed' do
+        
+        Lesson.one
+        
+        @lesson = @user.current_lesson
+        @lesson.has_3_points
+        @user.add_current_lesson_points
+             
+        @user.user_points.first.update_attribute :review_due_date, Date.today
+        
+        @user.allowed_to_take_test?.should be :review_needed
+        
       end
       
     end
+    
+    
   
-  end  
+  end
+  
+  describe 'callbacks' do
+    
+    context 'before create' do
+      
+      before :each do
+        @user = FactoryGirl.build :user
+      end
+      
+      it 'set level to the first level' do
+        1.Level       
+        @user.save!
+        @user.level.id.should be Level.order('number ASC').first.id
+      end
+      
+      it 'set current lesson to the first lesson' do
+        1.Lesson       
+        @user.save!
+        @user.current_lesson.id.should be Lesson.first.id
+      end
+      
+    end
+    
+  end
   
 end

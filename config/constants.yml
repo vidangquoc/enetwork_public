@@ -29,5 +29,8 @@ questions_for_test:
   percent_from_current_level: 30
   passing_percent: 70
 
-allowed_to_retake_test_after: 30    
+max_questions_for_lesson_test: 50
+lesson_test_passing_percent: 80
+
+allowed_to_retake_test_after: 1
 

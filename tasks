@@ -38,8 +38,10 @@
 
 + immediate:
     
-  stub email contacts for => cucumber features/user_invite_though_contacts.feature:31 # Scenario: empty contact list 
-  stub email contacts for => cucumber features/user_invite_though_contacts.feature:48 # Scenario: when an invited friend signs up he is added as my
+  + Test for every lesson
+    - load max 20 questions
+    - after test pass, -> add points of lesson to user's point bags -> update points effective_leanrt_time    
+    
   
   + Meaning in english -> optional for Grammar Point
   

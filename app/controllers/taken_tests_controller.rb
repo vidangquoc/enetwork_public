@@ -1,24 +1,34 @@
 class TakenTestsController < ApplicationController
 
-  def new      
+  def new
+    @allowed_to_take_test = current_user.allowed_to_take_test?
   end
    
   def create
     
-    @test = TakenTest.create user_id: current_user.id
-    @test.items_from_questions Question.for_test(current_user)
-    @questions = @test.questions.includes(:answers).to_a
-    store_test_id(@test.id)
-    
-  end
+    if current_user.allowed_to_take_test?
+      
+      @test = TakenTest.create( user_id: current_user.id, lesson_id: current_user.current_lesson.id )
+      @test.items_from_questions Question.for_lesson_test(current_user.current_lesson)
+      @questions = @test.questions.includes(:answers).to_a
+      store_test_id(@test.id)
+      
+    else
+      
+      redirect_to test_path
+      
+    end
+
+  end  
      
-  def update      
+  def update
        
     @test = TakenTest.find(get_test_id)
-    @test.update_attributes( test_params.merge(:finished => true) )    
+    @test.update_attributes( test_params.merge(:finished => true) )
     
     if @test.passed?
-      current_user.advance_to_next_level
+      current_user.add_current_lesson_points
+      current_user.advance_to_next_lesson
       flash[:info] = wrap_message_with_tag( t('test_passed_notice'), 'span', 'test_passed_notice' )
     else
       flash[:info] = wrap_message_with_tag( t('test_failed_notice'), 'span', 'test_failed_notice' )

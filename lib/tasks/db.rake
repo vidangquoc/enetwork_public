@@ -14,9 +14,8 @@ namespace :db do
         Administrator.one :factory=>:moderator
         
         puts 'Finish creating admin users'
-                     
-        5.Levels
-        Level.all.to_a.each_has_1_lessons
+                             
+        5.Lessons.belongs_to 5.Levels
         Lesson.all.to_a.each_has_12_points(:here)
         Point.all.to_a.each {|point|
           point.belongs_to FactoryGirl.create :sound, :for_content => point.content #in order for fake sound data to be created
@@ -29,7 +28,10 @@ namespace :db do
           main_example.belongs_to FactoryGirl.create :sound, :for_content => "for example #{main_example.id}" #in order for fake sound data to be created
         }
         Question.all.to_a.each_has_4_answers
-                   
+        Question.all.each do |question|
+          question.right_answer = question.answers.sample
+          question.save
+        end           
 
         puts 'Finish creating levels'
              
@@ -40,7 +42,7 @@ namespace :db do
         
         puts 'Finish creating categories'
         
-        @user = User.one.belongs_to Level.third      
+        @user = User.one.belongs_to Level.third 
         @user.has_50_user_points(:here).belongs_to( Point.first(50) )
         
         puts 'Finish creating user'

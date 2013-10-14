@@ -25,13 +25,25 @@ end
 Then(/^Categories are sorted by their pre\-defined positions in accending order$/) do
   get_ids('category').should == [@category1, @category2].sort_by(&:position).map(&:id)  
 end
-Then(/^I can open the associated video of the lesson$/) do
-  page.should have_css("#lesson_video")
-end
+
 
 Given(/^Some category has no points$/) do
   @category2.points.destroy_all
 end
 Then(/^I don't see that category listed$/) do
   page.should_not have_css("#category_#{@category2.id}")
+end
+
+Given(/^The lesson has a associated video$/) do
+  @lesson.update_attribute :video_url, "http://mysite.com/some_video"
+end
+Then(/^I see the video$/) do
+  page.should have_css("#lesson_video")
+end
+
+Given(/^The lesson do not have associated video$/) do
+   @lesson.update_attribute :video_url, nil
+end
+Then(/^I do not see any video$/) do
+  page.should_not have_css("#lesson_video")
 end

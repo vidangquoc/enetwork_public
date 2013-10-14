@@ -59,7 +59,7 @@ class UserPoint < ActiveRecord::Base
   end  
   
   def update_review_due_date()
-    self.review_due_date = Date.today + 2**(effectively_reviewed_times + 1)   
+    self.review_due_date = Date.today + 2**(effectively_reviewed_times + 1)  
   end
   
   def increase_reviewed_times()

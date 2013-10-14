@@ -5,78 +5,95 @@
   %script{type: 'text/javascript'}  
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
     var sound_path = "#{sound_path("(sound_id)")}"
-    var points = #{@lesson.points.to_json.html_safe}
+    var points = #{@lesson.points.to_json(:include => [:category, :main_example]).html_safe}
 
 = content_for :extra_stylesheets do
-  %style{type: 'text/css'}
-    table thead {margin-top: 10px}
-    table tbody {border-left: solid gray 1px; border-bottom:solid gray 1px}
-    table thead tr th:first-child { border:solid gray 1px; border-bottom-width:0px; text-align:left; width: 30% }
-    table tbody tr td { border-top: solid gray 1px; border-right:solid gray 1px }
-    table tbody tr td:last-child {line-height: 2em; width: 40%}
-        
-#lesson_content
-  = @lesson.content.html_safe
+  = stylesheet_link_tag 'lessons/view'
+
+#lesson_title
+  %h3
+    = @lesson.name
+  %br
   
-#lesson_video
-  %h1 VIDEO FOR LESSON GO HERE
+%ul.nav.nav-tabs
+  %li.active
+    %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Nội dung
+    
+  - @points.each do |category, points|
+    %li
+      %a.tab_item{href: "#", 'data-content-id' => "category_container_#{category.id}"} 
+        = category.name
+    
+  %li
+    %a.tab_item{href: '#', 'data-content-id' => "test" } Bài Kiểm
+
+#lesson_content{class: "tab_content"}
+
+  - if ! @lesson.video_url.nil?
+    #lesson_video
+
+  = @lesson.content.html_safe
 
 - @points.each do |category, points|     
-    
-  %table{cellpadding: '10em', border: '0px', style:'width:100%'}
-        
-    %thead
-      %tr
-        %th= category.name
-        %th
-        %th
-         
-    %tbody{id: "category_#{category.id}", class: "category", data_id: category.id}
-    
-      - points.each do |point|
-      
-        %tr{id: "point_#{point.id}"}
-        
-          %td
-                                                       
-            %img{src: asset_path('admin/speaker.png'), class: 'point_sound', style: 'cursor: pointer', 'data-point-id' => point.id }
-            
-            &nbsp;
-            
-            = point.content
-            
-          %td
-            = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
-            = point.meaning
+  
+  .tab_content{id: "category_container_#{category.id}"}
+  
+    %table{cellpadding: '10em', border: '0px', style:'width:100%'}
           
-          %td
-                        
-            - if point.main_example
+      %thead
+        %tr
+          %th= category.name
+          %th
+          %th
+           
+      %tbody{id: "category_#{category.id}", class: "category", data_id: category.id}
+      
+        - points.each do |point|
+        
+          %tr{id: "point_#{point.id}"}
+          
+            %td
+                                                         
+              %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
+              
+              &nbsp;
+              
+              = point.content
+              
+            %td
+              = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
+              = point.meaning
             
-              = point.main_example.content
+            %td
+                          
+              - if point.main_example
               
-              %br                
-              &raquo;
+                %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
+                 
+                &nbsp;
               
-              = point.main_example.meaning
-              
-            - else
-            
-              - example = point.first_example
-              
-              - if example
-                
-                = example.content                                   
+                = point.main_example.content
                 
                 %br                
                 &raquo;
                 
-                = example.meaning
+                = point.main_example.meaning
                 
               - else
               
-                No example
+                - example = point.first_example
+                
+                - if example
+                  
+                  = example.content                                   
+                  
+                  %br                
+                  &raquo;
+                  
+                  = example.meaning
+                              
+
+#test{class: "tab_content"}
+
+  Content for TEST
   
-  %br
-  %br
-  %br

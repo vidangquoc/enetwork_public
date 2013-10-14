@@ -1,28 +1,35 @@
-- if current_user.allowed_to_take_test?
+- if @allowed_to_take_test == true
 
   #pre_test_notice
-  
-    Lưu ý: Nếu bạn không vượt qua bải kiểm, bạn chỉ có thể làm lại bài kiểm sau 
-    %span{:id => 'retake_test_after'}
-      = CONSTANTS['allowed_to_retake_test_after']
-    ngày.
     
+    %span{:id => 'retake_test_tomorrow'}
+      Lưu ý: Nếu bạn không vượt qua bải kiểm, bạn phải đợi đến ngày mai để có thể làm lại bài kiểm.
+        
   %div
   
-    %a{:href => root_path } Trở Lại
+    %a{:href => lesson_path(current_user.current_lesson) } Xem bài học
     
     %form{:id => 'create_test_form', :action => taken_tests_path, :method => 'POST', :style => 'display:inline'}
       %input{:id => 'create_test_btn' ,:type => 'submit', :value => 'Tiếp tục'}
         
-- else
+- elsif @allowed_to_take_test == :wait
 
   #test_recently_failed_notice
-    Xin lỗi, gần đây bạn đã làm bải kiểm. Bạn chỉ có thể làm lại bài kiểm sau 
-    
-    %span{:id => 'retake_test_after'}
-      = CONSTANTS['allowed_to_retake_test_after']
+    Xin lỗi, bạn phải đợi đến ngày mai để có thể làm lại bài kiểm.    
   
   %div
     
-    %a{:href => root_path } Trở Lại
+    %a{:href => lesson_path(current_user.current_lesson) } Xem bài học
+
+- elsif @allowed_to_take_test == :review_needed
+  
+  #review_needed_notice
+    Xin lỗi bạn không thể làm bải kiểm vì bạn đang có từ cần phải ôn. Hãy ôn lại tất cả từ cần phải ôn trước khi làm bài kiểm.
     
+  %div
+    
+    %a{:href => lesson_path(current_user.current_lesson) } Xem bài học
+    
+    %a{:href => points_review_path } Ôn tập
+
+  

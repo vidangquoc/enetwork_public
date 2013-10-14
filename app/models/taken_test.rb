@@ -1,7 +1,8 @@
 class TakenTest < ActiveRecord::Base    
   
   belongs_to :user
-  belongs_to :level
+  #belongs_to :level
+  belongs_to :lesson
   
   has_many :items, :class_name => 'TakenTestItem'
   has_many :questions, through: :items  
@@ -26,7 +27,7 @@ class TakenTest < ActiveRecord::Base
   private  
   
   def check_if_passed?
-    percent_to_pass = CONSTANTS['questions_for_test']['passing_percent']
+    percent_to_pass = CONSTANTS['lesson_test_passing_percent']
     number_of_right_answers = 0    
     items.includes(:chosen_answer).includes(:question => :answers).each do |item|      
       number_of_right_answers += 1 if item.right?

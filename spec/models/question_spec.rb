@@ -14,7 +14,7 @@ describe Question do
   
   end  
   
-  describe 'methods' do          
+  describe 'methods' do
     
     describe 'for_test method' do
       
@@ -77,6 +77,63 @@ describe Question do
       
       end
       
+    end
+    
+    describe 'for_lesson_test method' do
+      
+      context 'lesson has less points than defined max number of questions' do
+      
+        it "takes the right number of valid questions from the passed-in lesson" do
+          
+          CONSTANTS['max_questions_for_lesson_test'] = 20
+          
+          2.Lessons.each_has_25_points(:here).each_has_2_questions(:here).each_has_2_answers         
+          Question.all.each do |question|
+            question.right_answer = question.answers.sample
+            question.save
+          end
+          
+          @lesson = Lesson.second
+          
+          @questions = Question.for_lesson_test(@lesson)
+                                 
+          @questions.count.should be CONSTANTS['max_questions_for_lesson_test']
+          
+          ( @questions.map(&:id) & @lesson.questions.map(&:id) ).count.should be CONSTANTS['max_questions_for_lesson_test']
+          
+          @questions.select {|question| question.is_valid }.count.should be CONSTANTS['max_questions_for_lesson_test']
+          
+        end            
+        
+      end
+      
+      context 'lesson has less points than defined max number of questions' do
+              
+        it "takes a number of valid questions, total count of which is equal to the number of points the passed-in lesson has" do
+          
+          CONSTANTS['max_questions_for_lesson_test'] = 20
+          
+          2.Lessons.each_has_15_points(:here).each_has_2_questions(:here).each_has_2_answers
+          
+          Question.all.each do |question|
+            question.right_answer = question.answers.sample
+            question.save
+          end
+          
+          @lesson = Lesson.second
+          
+          @questions = Question.for_lesson_test(@lesson)
+                               
+          @questions.count.should be @lesson.points.size
+          
+          ( @questions.map(&:id) & @lesson.questions.map(&:id) ).count.should be @lesson.points.size
+          
+          @questions.select {|question| question.is_valid }.count.should be @lesson.points.size
+          
+        end
+        
+      end
+     
     end
     
     describe 'is_right?' do

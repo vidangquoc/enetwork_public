@@ -1,0 +1,136 @@
+Given(/^I am ready to take lesson test$/) do
+  
+  6.Lessons.belongs_to(3.Levels).each_has_10_points(:here).each_has_2_questions(:here).each_has_2_answers  
+  Question.all.each do |question|
+    question.right_answer = question.answers.sample
+    question.save
+  end
+  Level.serial_update :number => [1,2,3]
+  
+  @user = User.one.belongs_to(Level.second)
+  @lesson = @user.level.lessons.first
+  @user.belongs_to @lesson, :associate => :current_lesson
+  
+  signin @user  
+  
+end
+
+Given(/^My current lesson has "(.*?)" points$/) do |number_of_points|
+  
+  @user.current_lesson.points.destroy_all
+  @user.current_lesson.send("has_#{number_of_points}_points")  
+  @user.current_lesson.points(true).to_a.each_has_2_questions(:here).each_has_2_answers
+    
+  @user.current_lesson.questions.each do |question|
+    question.right_answer = question.answers.sample
+    question.save
+  end
+  
+end
+
+When(/^I access the lesson test page$/) do  
+  visit test_path
+  click 'create_test_btn'
+end
+
+Then(/^I see "(.*?)" questions presented$/) do |number_of_questions|
+  get_ids('question').count.should be number_of_questions.to_i
+end
+
+Then(/^All questions are chosen randomly from my current lesson$/) do
+  question_ids = get_ids('question')
+  ( question_ids & @user.current_lesson.questions.map(&:id) ).count.should be question_ids.count
+  question_ids.sort.should_not == @user.current_lesson.questions.map(&:id).sort.first(question_ids.count)
+end
+
+
+When(/^I answer "(.*?)" of the questions in the lesson test corectly$/) do |percent|
+  
+  answer_questions_correclty(percent.to_i)
+  
+end
+When(/^I submit the lesson test$/) do
+  click 'test_submit'
+end
+Then(/^My current lesson is updated$/) do
+  has_tag_with_id('span','test_passed_notice')  
+  @user.reload.current_lesson.id.should == @lesson.lower_item.id
+end
+
+
+Then(/^I'm told that I has failed the lesson test$/) do
+  has_tag_with_id "span", "test_failed_notice"
+end
+
+
+Given(/^My curren lesson is the last lesson of my current level$/) do
+  @lesson.move_to_bottom
+end
+When(/^I pass my current lesson test$/) do
+  visit test_path
+  click 'create_test_btn'
+  answer_questions_correclty(100)
+  click 'test_submit'
+end
+Then(/^My level is updated to the next level$/) do
+  @user.reload.level.id.should be Level.third.id
+end
+
+
+Given(/^My curren lesson is the last lesson of the last level$/) do
+  @lesson = Level.last.lessons.last
+  @lesson.move_to_bottom  
+  @user.belongs_to @lesson, :associate => :current_lesson
+end
+Then(/^My current lesson remains intact$/) do
+  @user.current_lesson.id.should be @lesson.id
+end
+
+
+Then(/^All points of the lesson are added to my point bags for reviewing later$/) do  
+  ( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count.should be @lesson.points.size
+end
+Then(/^All added points are considered to be learnt$/) do
+  
+  @user.user_points.each do |user_point|
+          
+    user_point.effectively_reviewed_times.should be 1
+    user_point.review_due_date.should == Date.today + 4
+    user_point.reviewed_times.should be 1
+    user_point.last_reviewed_date.should == Date.today
+    user_point.reminded_times.should be 0
+    
+  end
+  
+end
+
+
+When(/^I answer (\d+) percent of the questions in the lesson test corectly$/) do |number|
+  answer_questions_correclty(number.to_i, true)
+end
+
+
+
+
+def answer_questions_correclty(percent, leave_the_rest_unanswered = false)
+  
+  question_ids = get_ids('question')
+  question_ids_with_right_answer = question_ids.sample( question_ids.count*(percent)/100 )
+  question_ids_with_wrong_answer = question_ids - question_ids_with_right_answer
+  
+  question_ids_with_right_answer.each do |question_id|
+    question = Question.find(question_id)
+    choose find(".answer_#{question.right_answer.id}")['id']
+  end
+  
+  if !leave_the_rest_unanswered
+    
+    question_ids_with_wrong_answer.each do |question_id|
+      question = Question.find(question_id)
+      choose find(".answer_#{question.random_wrong_answer.id}")['id']
+    end
+    
+  end
+    
+end
+

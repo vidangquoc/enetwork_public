@@ -16,3 +16,4 @@
 /public/assets
 *.komodoproject
 /config/live_database.yml
+*.sql

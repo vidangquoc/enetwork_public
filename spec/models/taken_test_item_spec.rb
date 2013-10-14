@@ -17,12 +17,18 @@ describe TakenTestItem do
       
       it 'returns true if it has a right chosen answer' do                      
         @test_item.chosen_answer = @question.right_answer
-        @test_item.right?.should be_true
+        @test_item.right?.should be true
       end
       
       it 'returns false if it has a wrong chosen answer' do        
         @test_item.chosen_answer = @question.answers.where(['id != ?', @question.right_answer_id]).first
-        @test_item.right?.should be_false
+        @test_item.right?.should be false
+      end
+      
+      it 'returns false if it has no answer' do
+        @test_item.chosen_answer = nil
+        @test_item.save
+        @test_item.right?.should be false
       end
       
     end

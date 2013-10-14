@@ -5,7 +5,7 @@ class TakenTestItem < ActiveRecord::Base
   belongs_to :chosen_answer, :class_name => 'Answer', :foreign_key => 'chosen_answer_id'
   
   def right?    
-    chosen_answer.id == question.right_answer.id    
+    ! chosen_answer.nil? && chosen_answer.id == question.right_answer.id 
   end
   
 end

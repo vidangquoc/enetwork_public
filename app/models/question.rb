@@ -31,6 +31,21 @@ class Question < ActiveRecord::Base
     
   end
   
+  def self.for_lesson_test(lesson)      
+    
+    number_of_questions = CONSTANTS['max_questions_for_lesson_test']
+    
+    points = Point.select("id").includes(:questions).where(["lesson_id = ?", lesson.id]).sample(number_of_questions)
+       
+    question_ids = points.map do |point|
+      question = point.questions.select{|question| question.is_valid }.sample
+      question.nil? ? nil : question.id
+    end
+       
+    where(['id IN (?)', question_ids.compact])
+    
+  end
+  
   def random_wrong_answer
     answers.select {|answer| answer.id != right_answer_id }.sample
   end

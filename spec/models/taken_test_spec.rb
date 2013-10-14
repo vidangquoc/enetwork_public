@@ -27,7 +27,7 @@ describe TakenTest do
         user = User.one.belongs_to Level.third
         @test = TakenTest.create user_id: user.id
         @test.items_from_questions Question.for_test(user)
-        @percent_to_pass = CONSTANTS['questions_for_test']['passing_percent']
+        @percent_to_pass = CONSTANTS['lesson_test_passing_percent']
       end
       
       it 'return true with right percent of correct answers' do

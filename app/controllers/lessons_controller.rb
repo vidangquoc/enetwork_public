@@ -13,7 +13,7 @@ class LessonsController < ApplicationController
     @points = group_lesson_points_in_categories(@lesson)
     
   end
-  
+    
   private
   
   def group_lesson_points_in_categories(lesson)
@@ -37,5 +37,5 @@ class LessonsController < ApplicationController
     points
     
   end
-  
+ 
 end

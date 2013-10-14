@@ -48,11 +48,13 @@ class User < ActiveRecord::Base
   #
   has_many :user_points, :autosave => true
   has_many :points, :through => :user_points
+  #
+  belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
     
   #validate :validate_birthday, :on => :update
      
   before_save :prepare_birthday, :downcase_nickname
-  before_create :create_confirmation_hash, :set_level
+  before_create :create_confirmation_hash, :set_level, :set_current_lesson
   
   def points_for_review(number_of_points)    
     user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)    
@@ -61,14 +63,22 @@ class User < ActiveRecord::Base
   
   def allowed_to_take_test?
     
-    last_failed_test = taken_tests.where(["level_id = ?", self.level_id]).order('created_on desc').first
+    last_failed_test = taken_tests.where(["lesson_id = ?", self.current_lesson_id]).order('created_on desc').first
     
-    if last_failed_test.nil?
-      true 
-    elsif last_failed_test.created_on <= CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-      true
+    review_due = has_review_due_points?
+    
+    if ! review_due
+    
+      if last_failed_test.nil?
+        true 
+      elsif last_failed_test.created_on <= CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
+        true
+      else
+        :wait
+      end
+      
     else
-      false
+      :review_needed
     end
     
   end
@@ -76,6 +86,18 @@ class User < ActiveRecord::Base
   def advance_to_next_level
     self.level = self.level.next
     self.save
+  end
+  
+  def advance_to_next_lesson
+    
+    next_lesson = self.current_lesson.next
+    
+    if ! next_lesson.nil?
+      self.current_lesson = self.current_lesson.next
+      self.level = self.current_lesson.level
+      self.save
+    end
+    
   end
     
   def previous_questions
@@ -132,7 +154,19 @@ class User < ActiveRecord::Base
   
   def friend_with?(user)
     friends.where(:id => user.id ).any? or inverse_friends.where(:id => user.id ).any?
-  end   
+  end
+  
+  def add_current_lesson_points
+    
+    built_items = []
+    self.current_lesson.points.each do |point|
+      user_point = UserPoint.new user_id: self.id, point_id: point.id
+      user_point.process_review(0)
+      built_items.push( user_point )
+    end
+    UserPoint.import built_items
+    
+  end
   
   private
   
@@ -179,7 +213,15 @@ class User < ActiveRecord::Base
   end
   
   def set_level    
-    self.level = Level.where(:number => 1).first
+    self.level = Level.order('number ASC').first
+  end
+  
+  def set_current_lesson
+    self.current_lesson = Lesson.first
+  end
+  
+  def has_review_due_points?
+    user_points.where(["review_due_date <= ?", Date.today]).any?
   end
   
 end

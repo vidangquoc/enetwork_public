@@ -2,11 +2,23 @@ Feature: view lesson content
   In order to see the content of a lesson
   As an english learner
   I want to view a lesson
-    
-  Scenario: view lesson content
+  
+  Background: a lesson exist
     Given A lesson exists
-    And I view the lesson
+    
+  Scenario: view lesson content    
+    When I view the lesson
     Then I see content of the lesson
     And I see lists of points grouped in categories
     And Categories are sorted by their pre-defined positions in accending order
-    And I can open the associated video of the lesson  
+    #And I can open the associated video of the lesson
+  
+  Scenario: see video if one exists
+    Given The lesson has a associated video
+    When I view the lesson
+    Then I see the video
+    
+  Scenario: don't see video if none exist
+    Given The lesson do not have associated video
+    When I view the lesson
+    Then I do not see any video
