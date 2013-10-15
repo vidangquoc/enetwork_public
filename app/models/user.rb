@@ -61,7 +61,7 @@ class User < ActiveRecord::Base
     Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids])
   end
   
-  def allowed_to_take_test?
+  def can_take_test?
     
     last_failed_test = taken_tests.where(["lesson_id = ?", self.current_lesson_id]).order('created_on desc').first
     
@@ -156,15 +156,19 @@ class User < ActiveRecord::Base
     friends.where(:id => user.id ).any? or inverse_friends.where(:id => user.id ).any?
   end
   
-  def add_current_lesson_points
+  def add_points_of_current_lesson
     
-    built_items = []
-    self.current_lesson.points.each do |point|
-      user_point = UserPoint.new user_id: self.id, point_id: point.id
-      user_point.process_review(0)
-      built_items.push( user_point )
+    if ! points_of_current_lesson_added?
+      
+      built_items = []
+      self.current_lesson.points.each do |point|
+        user_point = UserPoint.new user_id: self.id, point_id: point.id
+        user_point.process_review(0)
+        built_items.push( user_point )
+      end
+      UserPoint.import built_items
+      
     end
-    UserPoint.import built_items
     
   end
   
@@ -222,6 +226,10 @@ class User < ActiveRecord::Base
   
   def has_review_due_points?
     user_points.where(["review_due_date <= ?", Date.today]).any?
+  end
+  
+  def points_of_current_lesson_added?
+    ! self.user_points.select('id').where(["point_id IN (?)", current_lesson.points.map(&:id)]).first.nil?
   end
   
 end

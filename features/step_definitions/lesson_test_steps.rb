@@ -29,8 +29,8 @@ Given(/^My current lesson has "(.*?)" points$/) do |number_of_points|
 end
 
 When(/^I access the lesson test page$/) do  
-  visit test_path
-  click 'create_test_btn'
+  visit pre_test_path
+  click 'ready_for_test_lnk'
 end
 
 Then(/^I see "(.*?)" questions presented$/) do |number_of_questions|
@@ -67,8 +67,8 @@ Given(/^My curren lesson is the last lesson of my current level$/) do
   @lesson.move_to_bottom
 end
 When(/^I pass my current lesson test$/) do
-  visit test_path
-  click 'create_test_btn'
+  visit pre_test_path
+  click 'ready_for_test_lnk'
   answer_questions_correclty(100)
   click 'test_submit'
 end

@@ -164,7 +164,7 @@ class Reviewer
        
     for point in @points()
   
-      $("#points").append("<div id='point_" + point.id + "' class='reviewed_point' data_id = '" + point.id +  "' >" + @point_content_to_show(point) + "</div>")
+      $("#points").append("<div id='point_" + point.id + "' class='reviewed_point' data-id = '" + point.id +  "' >" + @point_content_to_show(point) + "</div>")
         
     @display_point @review_tracker.current_point(), false
     
@@ -195,7 +195,7 @@ class Reviewer
     #@SlideStarted = true;
     #@EnglishWordShown = false;
     #@ExampleBeingShown = false;
-    $("#current_point").attr('data_id', point.id)      
+    $("#current_point").attr('data-id', point.id)      
     
     @draw_point_on_screen @point_content_to_show(point)
     

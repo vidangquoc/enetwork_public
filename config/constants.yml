@@ -25,7 +25,10 @@ system_email: love@hocthuoclongtienganh.com
 domain: hocthuoclongtienganh.com
 
 max_questions_for_lesson_test: 50
+
 lesson_test_passing_percent: 80
+
+allowed_time_per_question: 30
 
 allowed_to_retake_test_after: 1
 

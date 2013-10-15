@@ -127,6 +127,9 @@ Given(/^I click the button to invite friends$/) do
   click 'invite_friends'
 end
 #-> I'm redirected to home page
+Then(/^I'm redirected to home page$/) do
+  current_path.should == root_path
+end
 Then (/^I see a message telling me that invitations has been sent$/) do
   has_tag_with_id("span", "invitations_sent")
 end

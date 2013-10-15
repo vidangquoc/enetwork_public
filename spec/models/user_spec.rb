@@ -192,7 +192,7 @@ describe User do
       
     end
     
-    describe 'add_current_lesson_points' do
+    describe 'add_points_of_current_lesson' do
       
       before :each do
         
@@ -200,7 +200,7 @@ describe User do
         @user.current_lesson = @lesson
         @user.save
         
-        @user.add_current_lesson_points
+        @user.add_points_of_current_lesson
         
       end
       
@@ -221,6 +221,13 @@ describe User do
           user_point.reminded_times.should be 0
           
         end
+        
+      end
+      
+      it 'does not add points of the same lesson twice' do
+        
+        @user.add_points_of_current_lesson
+        @user.user_points.size.should be @lesson.points.size
         
       end
       
@@ -402,27 +409,27 @@ describe User do
       
     end
     
-    describe 'allowed_to_take_test? method' do
+    describe 'can_take_test? method' do
       
       before :each do
         @test = TakenTest.one
         @user.belongs_to(Lesson.one, :associate => :current_lesson)
-        @test.belongs_to(@user).belongs_to(@user.current_lesson)                               
+        @test.belongs_to(@user).belongs_to(@user.current_lesson)
       end
       
       it 'return true if user has not taken the test for current lesson' do
         @user.taken_tests.delete_all
-        @user.allowed_to_take_test?.should be_true
+        @user.can_take_test?.should be_true
       end
       
       it 'return true if last failed test for current level is long enough' do        
         @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date  
-        @user.allowed_to_take_test?.should be_true
+        @user.can_take_test?.should be_true
       end
       
       it 'return :wait if last failed test for current level is not long enough' do
         @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
-        @user.allowed_to_take_test?.should be :wait
+        @user.can_take_test?.should be :wait
       end
       
       it 'return :review_needed if user has points needed to be reviewed' do
@@ -431,18 +438,16 @@ describe User do
         
         @lesson = @user.current_lesson
         @lesson.has_3_points
-        @user.add_current_lesson_points
+        @user.add_points_of_current_lesson
              
         @user.user_points.first.update_attribute :review_due_date, Date.today
         
-        @user.allowed_to_take_test?.should be :review_needed
+        @user.can_take_test?.should be :review_needed
         
       end
-      
+            
     end
-    
-    
-  
+        
   end
   
   describe 'callbacks' do

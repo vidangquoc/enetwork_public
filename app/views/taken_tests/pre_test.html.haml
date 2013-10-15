@@ -1,0 +1,43 @@
+- if @allowed_to_take_test == true
+
+  #pre_test_notice.hero-unit
+    
+    %h2 Lưu ý:
+    
+    %p#retake_test_tomorrow
+    
+      Nếu bạn không vượt qua bài kiểm, ngày mai bạn mới có thể làm lại. Bạn đã sẵn sàng?
+    
+    %div
+         
+      %a{href: test_path, class: 'btn btn-primary btn-large', id: 'ready_for_test_lnk'} Sẵn sàng
+      
+      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large'} Xem lại bài học
+      
+- elsif @allowed_to_take_test == :wait
+
+  #test_recently_failed_notice.hero-unit
+    
+    %p 
+      Hôm nay bạn đã làm bài kiểm cho <a href="#{ lesson_path(current_user.current_lesson) }" > #{current_user.current_lesson.name}</a>.
+      Ngày mai bạn mới có thể làm lại.
+       
+    %p
+      
+      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large' } Xem lại bài học
+
+- elsif @allowed_to_take_test == :review_needed
+  
+  #review_needed_notice.hero-unit
+  
+    %p
+    
+      Bạn chưa thể làm bài kiểm vì bạn đang có từ cần ôn.
+    
+    %p
+    
+      %a{href: points_review_path, class: 'btn btn-primary btn-large' } Ôn tập
+    
+      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large' } Xem bài học        
+
+  

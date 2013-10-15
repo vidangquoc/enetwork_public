@@ -29,7 +29,9 @@ namespace :db do
         }
         Question.all.to_a.each_has_4_answers
         Question.all.each do |question|
-          question.right_answer = question.answers.sample
+          right_answer = question.answers.sample
+          right_answer.update_attribute :content, 'Choose me!'
+          question.right_answer = right_answer
           question.save
         end           
 
@@ -42,18 +44,18 @@ namespace :db do
         
         puts 'Finish creating categories'
         
-        @user = User.one.belongs_to Level.third 
-        @user.has_50_user_points(:here).belongs_to( Point.first(50) )
+        @user = User.one
+        @user2 = User.one
         
         puts 'Finish creating user'
         
         user_ids = User.all.map(&:id)
-        100.Invitations.each {|invitation| invitation.update_attribute :sender_id, user_ids.sample }
+        10.Invitations.each {|invitation| invitation.update_attribute :sender_id, @user2.id }
         
         puts 'Finish creating invitations'
         
         lesson_ids = Lesson.all.map(&:id)
-        100.TakenTests.each {|test| test.update_attributes(:user_id => user_ids.sample, :lesson_id => lesson_ids.sample) }
+        10.TakenTests.each {|test| test.update_attributes(:user_id => @user2.id, :lesson_id => Lesson.first.id) }
         
         puts 'Finish creating taken tests'
       

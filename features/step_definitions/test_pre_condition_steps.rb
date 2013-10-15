@@ -11,7 +11,7 @@ Given(/^I have not taken the test$/) do
   @user.taken_tests.delete_all
 end
 When(/^I access pre-condition test page$/) do
-  visit test_path
+  visit pre_test_path
 end
 Then(/^I see a message telling me that if I failed the test I would not be able to re-take it after (\d+) days$/) do |arg1|
   has_tag_with_id("div", "pre_test_notice")

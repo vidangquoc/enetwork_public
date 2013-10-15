@@ -23,6 +23,10 @@ class TakenTest < ActiveRecord::Base
     is_passed?
   end
   
+  def allowed_time
+    self.items.size * CONSTANTS['allowed_time_per_question'] 
+  end
+  
   private  
   
   def check_if_passed?

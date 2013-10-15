@@ -23,9 +23,7 @@
     %li
       %a.tab_item{href: "#", 'data-content-id' => "category_container_#{category.id}"} 
         = category.name
-    
-  %li
-    %a.tab_item{href: '#', 'data-content-id' => "test" } Bài Kiểm
+        
 
 #lesson_content{class: "tab_content"}
 
@@ -46,7 +44,7 @@
           %th
           %th
            
-      %tbody{id: "category_#{category.id}", class: "category", data_id: category.id}
+      %tbody{id: "category_#{category.id}", class: "category", 'data-id' => category.id}
       
         - points.each do |point|
         
@@ -92,8 +90,4 @@
                   
                   = example.meaning
                               
-
-#test{class: "tab_content"}
-
-  Content for TEST
   

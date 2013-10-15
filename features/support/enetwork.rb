@@ -49,11 +49,11 @@ end
 
 module EnetworkFunctions
   
-  def get_ids(class_name, id_attribute = 'data_id')
+  def get_ids(class_name, id_attribute = 'data-id')
     page.all(".#{class_name}").map { |item| item[id_attribute] }.select{ |val| !val.blank? }.map(&:to_i)
   end
   
-  def get_id(element_id, id_attribute = 'data_id')
+  def get_id(element_id, id_attribute = 'data-id')
     find("##{element_id}")[id_attribute].to_i
   end
   

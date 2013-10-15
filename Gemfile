@@ -55,7 +55,5 @@ group :test, :development do
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
   gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
   gem 'capistrano'
-  gem 'rvm-capistrano'
-  #gem 'capistrano-rails'
-  #gem 'capistrano-bundler'
+  gem 'rvm-capistrano' 
 end

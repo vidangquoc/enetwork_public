@@ -33,4 +33,16 @@ describe 'String' do
     
   end
   
+  describe 'digits_to_ascii_characters' do
+    
+    it 'converts string of digits to equivalent string of ascii characters' do
+      
+      "0123456789".to_ascii_characters.should == 'abcdefghij'
+      
+      "0246813579".to_ascii_characters.should == 'acegibdfhj'
+      
+    end
+    
+  end
+  
 end

@@ -9,7 +9,8 @@ Enetwork::Application.routes.draw do
   resources :sessions, only: [:new, :create, :destroy]
   resources :invitations, only: [:new, :create]
   resources :lessons, only:[:index, :show]
-  resources :taken_tests, only: [:new, :create, :update]
+  #resources :taken_tests, only: [] do
+  #end
   resources :points, only: [] do
     get :example, on: :member
   end
@@ -18,7 +19,7 @@ Enetwork::Application.routes.draw do
   get 'about_us' => 'pages#about_us'
   match 'points_review' =>  'user_points#review', via: [:get, :post]
   post 'process_review' => 'user_points#process_review'
-  get 'test' => 'taken_tests#new'
+  #get 'test' => 'taken_tests#new'
   get 'remind_confirmation' => "pages#remind_confirmation"
   get 'signin' => 'sessions#new'
   get 'confirm_registration' => "users#confirm_registration"
@@ -26,5 +27,9 @@ Enetwork::Application.routes.draw do
   match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]
   match '/contacts/:importer/callback' => 'invitations#new', :as => :contacts_callback, via: [:get, :post]
   match 'signout' => 'sessions#destroy', via: [:put, :get]
+  
+  get 'pre_test' => 'taken_tests#pre_test'
+  get 'test' => 'taken_tests#test'
+  patch 'submit_test' => 'taken_tests#submit'
   
 end

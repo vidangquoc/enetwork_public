@@ -34,7 +34,7 @@ When(/^I click to see next point$/) do
 end
 Then(/^I see the next point shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find(@point_ids[1]).content
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[1]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
 end
 Then(/^I hear sound of the next point$/) do
   Lg.manual_check.log "Sound should be played when viewing next point" 
@@ -184,7 +184,7 @@ end
 
 Then(/^I see meaning of the next point shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find(@point_ids[1]).meaning
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[1]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
 end
 Then(/^I don't hear sound of the next point$/) do
   Lg.manual_check.log 'Check that sound is not played when moving to next point in Vietnamease to English review mode'
@@ -255,7 +255,7 @@ When(/^I move to the next point$/) do
 end
 Then(/^Content of the main example of the next point is shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find(@point_ids[1]).main_example.content
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[1]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
 end
 Then(/^I hear sound of the main example of the next point$/) do
   Lg.manual_check.log "In English To Vietnamease mode and Learn By Example method, sound of the main example should be played when moving to next point"
@@ -267,7 +267,7 @@ When(/^I move back to the previous point$/) do
 end
 Then(/^Content of the main example of the previous point is shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find( @point_ids[2] ).main_example.content
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[2]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[2]
 end
 Then(/^I hear sound of the main example of the previous point$/) do
   Lg.manual_check.log "In English To Vietnamease mode and Learn By Example method, sound of the main example should be played when moving to previous point"
@@ -303,7 +303,7 @@ end
 
 Then(/^Meaning of the main example of the next point is shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find(@point_ids[1]).main_example.meaning
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[1]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
 end
 Then(/^I don't hear any sound of the next point$/) do
   Lg.manual_check.log "Learn By Example method and Vietnamease To English mode, sound should not be played when moving to next point"
@@ -312,7 +312,7 @@ end
 
 Then(/^Meaning of the main example of the previous point is shown on display screen and highlighted on point list$/) do
   get_text("current_point").should == Point.find( @point_ids[2] ).main_example.meaning
-  find(".highlighted_point")['data_id'].to_i.should == @point_ids[2]
+  find(".highlighted_point")['data-id'].to_i.should == @point_ids[2]
 end
 Then(/^I don't hear any sound of the previous point$/) do
   Lg.manual_check.log "Learn By Example method and Vietnamease To English mode, sound should not be played when moving back to previous point"

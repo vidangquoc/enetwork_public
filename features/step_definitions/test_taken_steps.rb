@@ -13,7 +13,7 @@ end
 
 
 When(/^I access the test page$/) do
-  visit test_path
+  visit pre_test_path
   click 'create_test_btn'
 end
 And(/^I answer "(.*?)" of the questions corectly and submit the test$/) do |percent|     

@@ -22,7 +22,7 @@
 .row-fluid  
   #points.span3.well
   #display_screen.span9.well.pull-right 
-    #current_point{:data_id => 0}
+    #current_point{'data-id' => 0}
         
 #review_from.well
   = form_tag points_review_path, :id => 'review_form' do

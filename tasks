@@ -38,11 +38,8 @@
 
 + immediate:
     
-  + Test for every lesson
-    - load max 20 questions
-    - after test pass, -> add points of lesson to user's point bags -> update points effective_leanrt_time    
-    
-  
+  + Lesson test
+     
   + Meaning in english -> optional for Grammar Point
   
   

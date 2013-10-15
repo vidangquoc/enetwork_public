@@ -1,5 +1,5 @@
 - @lessons.each do |lesson|
 
-  = link_to lesson.name, lesson, id: "lesson_#{lesson.id}", class: 'lesson', data_id: lesson.id
+  = link_to lesson.name, lesson, id: "lesson_#{lesson.id}", class: 'lesson', 'data-id' => lesson.id
   
   %br

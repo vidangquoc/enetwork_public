@@ -68,6 +68,20 @@ describe TakenTest do
       
     end
     
+    describe 'allowed_time' do
+      
+      it 'returns right number of minutes and seconds' do
+        
+        CONSTANTS['allowed_time_per_question'] = 45
+        
+        @test = TakenTest.one.has_3_items :factory => :taken_test_item
+              
+        @test.allowed_time.should be 3*45
+                      
+      end
+      
+    end
+    
   end
   
 end
