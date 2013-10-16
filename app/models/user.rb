@@ -83,18 +83,18 @@ class User < ActiveRecord::Base
     
   end
   
-  def advance_to_next_level
-    self.level = self.level.next
-    self.save
-  end
+  #def advance_to_next_level
+  #  self.level = self.level.next
+  #  self.save
+  #end
   
-  def advance_to_next_lesson
+  def advance_to_next_active_lesson
     
-    next_lesson = self.current_lesson.next
+    next_lesson = self.current_lesson.next_active
     
     if ! next_lesson.nil?
-      self.current_lesson = self.current_lesson.next
-      self.level = self.current_lesson.level
+      self.current_lesson = next_lesson
+      self.level_id = self.current_lesson.level_id
       self.save
     end
     

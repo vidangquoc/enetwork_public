@@ -18,4 +18,8 @@ class Level < ActiveRecord::Base
     Level.where(['number > ?', self.number]).first
   end
   
+  def first_active_lesson
+    lessons.active.position_ascending.first
+  end
+  
 end

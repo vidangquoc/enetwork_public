@@ -41,7 +41,7 @@ class TakenTestsController < ApplicationController
           
       if @test.passed?
         current_user.add_points_of_current_lesson
-        current_user.advance_to_next_lesson
+        current_user.advance_to_next_active_lesson
         flash[:info] = wrap_message_with_tag( t('test_passed_notice'), 'span', 'test_passed_notice' )
       else
         flash[:info] = wrap_message_with_tag( t('test_failed_notice'), 'span', 'test_failed_notice' )

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20131014084356) do
+ActiveRecord::Schema.define(version: 20131016032626) do
 
   create_table "admin_users", force: true do |t|
     t.string   "first_name",       default: "",    null: false
@@ -94,12 +94,13 @@ ActiveRecord::Schema.define(version: 20131014084356) do
 
   create_table "lessons", force: true do |t|
     t.string   "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at",                 null: false
+    t.datetime "updated_at",                 null: false
     t.integer  "level_id"
     t.string   "video_url"
     t.text     "content"
     t.integer  "position"
+    t.boolean  "active",     default: false
   end
 
   create_table "levels", force: true do |t|

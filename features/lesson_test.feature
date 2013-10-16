@@ -25,7 +25,7 @@ Feature: user takes test
     When I access the lesson test page
     And I answer "<80% or more>" of the questions in the lesson test corectly
     And I submit the lesson test
-    Then My current lesson is updated   
+    Then My current lesson is updated to the next active lesson
     
     Examples:
       |80% or more|

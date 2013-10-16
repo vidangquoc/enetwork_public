@@ -52,9 +52,9 @@ end
 When(/^I submit the lesson test$/) do
   click 'test_submit'
 end
-Then(/^My current lesson is updated$/) do
+Then(/^My current lesson is updated to the next active lesson$/) do
   has_tag_with_id('span','test_passed_notice')  
-  @user.reload.current_lesson.id.should == @lesson.lower_item.id
+  @user.reload.current_lesson.id.should == @lesson.next_active.id
 end
 
 

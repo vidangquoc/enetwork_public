@@ -133,18 +133,18 @@ describe User do
       
     end
     
-    describe 'advance_to_next_level' do
-      
-      it 'advances user to the next level' do
-        Level.create_3
-        @user.belongs_to Level.second        
-        @user.advance_to_next_level
-        @user.reload.level.should == Level.third
-      end           
-      
-    end
+    #describe 'advance_to_next_level' do
+    #  
+    #  it 'advances user to the next level' do
+    #    Level.create_3
+    #    @user.belongs_to Level.second        
+    #    @user.advance_to_next_level
+    #    @user.reload.level.should == Level.third
+    #  end           
+    #  
+    #end
     
-    describe 'advance_to_next_lesson' do
+    describe 'advance_to_next_active_lesson' do
       
       before :each do
         
@@ -157,23 +157,25 @@ describe User do
    
       end
       
-      it 'advances user to the next lesson' do
+      it 'advances user to the next active lesson' do
                 
         @user.belongs_to @lesson1, :associate => :current_lesson     
-        @user.advance_to_next_lesson
+        @user.advance_to_next_active_lesson
                 
-        @user.reload.current_lesson.id.should == @lesson1.next.id
+        @user.reload.current_lesson.id.should == @lesson1.next_active.id
         
       end
       
       it "updates user's level according to user's current lesson" do
-                       
-        @last_lesson_of_first_level = @level.lessons.last        
-        @first_lesson_of_the_second_level = @level2.lessons.first        
-        @user.belongs_to @last_lesson_of_first_level, :associate => :current_lesson         
-        @user.advance_to_next_lesson
         
-        @user.current_lesson.id.should be @first_lesson_of_the_second_level.id
+        @lesson2.update_attribute :active, false
+        
+        @last_active_lesson_of_first_level = @level.lessons.active.last
+        @first_active_lesson_of_the_second_level = @level2.first_active_lesson       
+        @user.belongs_to @last_active_lesson_of_first_level, :associate => :current_lesson
+        @user.advance_to_next_active_lesson
+        
+        @user.current_lesson.id.should be @first_active_lesson_of_the_second_level.id
         
         @user.level.id.should be @level2.id              
         
@@ -181,10 +183,10 @@ describe User do
       
       it "keeps user's current lesson intact if user's current lesson is the last lesson of the last level" do
         
-        @lesson = @level2.lessons.last
+        @lesson = @level2.lessons.active.last
         @lesson.move_to_bottom
         @user.belongs_to @lesson, :associate => :current_lesson        
-        @user.advance_to_next_lesson
+        @user.advance_to_next_active_lesson
         
         @user.current_lesson.id.should be @lesson.id
         

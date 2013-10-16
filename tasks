@@ -38,9 +38,16 @@
 
 + immediate:
     
-  + Lesson test
+  + Admin
+    
+    - add available column to lesson
+    - verify sound
+  
+  + User interface
+  
+    - Logged-in home -> show level, show nex goal, button for taking test (check if user can take test first), button for review
      
-  + Meaning in english -> optional for Grammar Point
+    - Meaning in english -> optional for Grammar Point
   
   
   

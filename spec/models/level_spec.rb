@@ -50,6 +50,24 @@ describe Level do
       
     end
     
+    describe 'first_active_lesson' do
+      
+      it 'returns the first active lesson of the level' do
+      
+        level = Level.one
+        
+        @lesson1, @lesson2, @lesson3 = 3.Lessons.belongs_to([level])
+        
+        @lesson1.update_attribute :active, false
+        
+        @lesson2.move_to_bottom
+        
+        level.first_active_lesson.id.should be @lesson3.id
+        
+      end
+      
+    end
+    
   end
   
 end

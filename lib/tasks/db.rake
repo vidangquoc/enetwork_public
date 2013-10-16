@@ -15,7 +15,7 @@ namespace :db do
         
         puts 'Finish creating admin users'
                              
-        5.Lessons.belongs_to 5.Levels
+        10.Lessons.belongs_to 5.Levels
         Lesson.all.to_a.each_has_12_points(:here)
         Point.all.to_a.each {|point|
           point.belongs_to FactoryGirl.create :sound, :for_content => point.content #in order for fake sound data to be created

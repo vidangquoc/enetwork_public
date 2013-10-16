@@ -16,7 +16,6 @@ gem 'json'
 gem 'soundmanager2-rails' # for playing audio on web
 gem "twitter-bootstrap-rails"
 
-#gem 'kaminari'
 gem 'acts_as_list'
 gem "cancan"
 
