@@ -39,8 +39,7 @@
 + immediate:
     
   + Admin
-    
-    - add available column to lesson
+        
     - verify sound
   
   + User interface

@@ -1,1 +1,11 @@
-Content for loggedin user
+.span6.hero-unit
+
+  #current_level
+    Your current level is: #{current_user.level.name}
+
+.span6.hero-unit
+    
+  #next_goal
+    
+    = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-large'
+    = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-large'
