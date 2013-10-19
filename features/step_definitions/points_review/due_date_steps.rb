@@ -1,5 +1,5 @@
 Given(/^I am visiting reviewing page$/) do
-  @user = User.one  
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
   signin @user
   visit points_review_path
 end

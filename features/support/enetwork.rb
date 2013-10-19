@@ -12,6 +12,54 @@ module EnetworkActions
     click_on target
   end
   
+  def choose_bootstrap_button(target)
+       
+    page.execute_script(%{
+                        
+      var target_elm = $('##{target}, [name=#{target}]');
+      
+      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
+                        
+      $('##{target}, [name=#{target}]').closest('label.btn').click()
+      
+    })
+    
+  end
+   
+  def check_bootstrap_button(target)
+   
+    page.execute_script(%{
+                                                  
+      var target_elm = $('##{target}, [name=#{target}]');
+      
+      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
+            
+      if ( !target_elm.is(':checked') )  target_elm.closest('label.btn').click();
+        
+    })
+    
+  end
+  
+  def uncheck_bootstrap_button(target)
+    
+    page.execute_script(%{
+                                                  
+      var target_elm = $('##{target}, [name=#{target}]');
+      
+      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
+           
+      if (target_elm.is(':checked'))  target_elm.closest('label.btn').click();
+                          
+    })
+    
+  end
+  
+  private
+  
+  def show_element(target)
+    page.execute_script(" $('##{target}, [name=#{target}]').show() ")
+  end
+  
   #def signin(user)
   #  post '/foo', data: "here"
   #  last_response.body.should contain("Hello World")

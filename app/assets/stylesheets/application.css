@@ -10,14 +10,11 @@
  *
  *= require_self
  *= require bootstrap_and_overrides
- *= require bootstrap_themes/bootstrap.orange
+ *= equire bootstrap_themes/bootstrap.orange
  */
 
 #main_container{
-  margin: 42px 0px;
-  padding: 10px;
+  padding: 50px 10px; 
 }
 
-#home_icon{
-  font-size: 3em
-}
+#main_container .row{margin: 0px}

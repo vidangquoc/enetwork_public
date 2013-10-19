@@ -1,28 +1,28 @@
 Given(/I am on point review page/) do
     
   @user = User.one
-  @user.has_20_user_points(:here).belongs_to(20.Points, :here).each_has_3_examples.belongs_to( 20.Sounds(:factory) )
+  @user.has_10_user_points(:here).belongs_to(10.Points, :here).each_has_3_examples.belongs_to( 10.Sounds(:factory) )
+  @user.belongs_to(Level.one).belongs_to Lesson.one, associate: :current_lesson 
   choose_main_example_for_points
   signin @user
   visit points_review_path
   
 end
-And (/^I choose English to Vietnamease as review mode$/) do
-  select 'review_mode', 'EN => VI'
+And (/^I choose English to Vietnamease as review mode$/) do  
+  choose_bootstrap_button 'review_mode_en_vi'
 end
 And(/^I choose Normal as learning method$/) do
-  uncheck 'learn_by_example'
+  uncheck_bootstrap_button 'learn_by_example'  
 end
 And(/^I get (\d+) points for review$/) do |number_of_points|  
-  fillin 'number_of_points', number_of_points
+  fillin 'number_of_points', number_of_points 
   click 'start_review'
   ajax_complete?
-  @point_ids = get_ids('reviewed_point')  
+  @point_ids = get_point_ids
 end
 
-
-Then(/^I see the first point shown on display screen$/) do
-  get_text("current_point").should == Point.find( get_ids('reviewed_point').first ).content
+Then(/^I see the first point shown on display screen$/) do 
+  get_text("current_point").should == Point.find( @point_ids.first ).content
 end
 But(/^I don't hear sound of the first point$/) do
   Lg.manual_check.log "Sound should not be played when the first point is first displayed" 
@@ -32,9 +32,8 @@ end
 When(/^I click to see next point$/) do 
   click "next_point"  
 end
-Then(/^I see the next point shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find(@point_ids[1]).content
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
+Then(/^I see the next point shown on display screen$/) do
+  get_text("current_point").should == Point.find(@point_ids[1]).content 
 end
 Then(/^I hear sound of the next point$/) do
   Lg.manual_check.log "Sound should be played when viewing next point" 
@@ -141,13 +140,6 @@ Then(/^I can only reach to the first point of the next turn$/) do
 end
 
 
-Then(/^On the next turn, none-reminded points are un-highlighted and reminded points are highlighted$/) do
-  click 'next_point'  
-  get_ids('inactive_point').sort.should == (@point_ids - @reminded_point_ids).sort
-  get_ids('active_point').sort.should == @reminded_point_ids.sort
-end
-
-
 When(/^I confirm that I have finished reviewing$/) do
   click 'finish_review'
   ajax_complete?
@@ -161,19 +153,17 @@ end
 
 
 When(/^I switch review mode to "Vietnamease to English"$/) do
-  select 'review_mode', 'VI => EN'  
-end
-Then(/^Meaning of points is displayed on point list$/) do
-  @point_id = get_id("current_point")
-  get_text( "point_#{@point_id}" ).should == Point.find(@point_id).meaning
+  click 'review_options_trigger' 
+  choose_bootstrap_button 'review_mode_vi_en'
 end
 Then(/^Meaning of points is displayed on point screen$/) do
-  get_text( 'current_point' ).should == Point.find(@point_id).meaning
+  get_text( 'current_point' ).should == Point.find( get_id("current_point") ).meaning
 end
 
 #
 And (/^I choose Vietnamease to English as review mode$/) do
-  select 'review_mode', 'VI => EN'
+  #select 'review_mode', 'VI => EN'
+  choose_bootstrap_button 'review_mode_vi_en'
 end
 
 
@@ -182,9 +172,8 @@ Then(/^I see meaning of the first point shown on display screen$/) do
 end
 
 
-Then(/^I see meaning of the next point shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find(@point_ids[1]).meaning
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
+Then(/^I see meaning of the next point shown on display screen$/) do
+  get_text("current_point").should == Point.find(@point_ids[1]).meaning  
 end
 Then(/^I don't hear sound of the next point$/) do
   Lg.manual_check.log 'Check that sound is not played when moving to next point in Vietnamease to English review mode'
@@ -211,38 +200,28 @@ end
 
 
 When(/^I switch review mode to "English to Vietnamease"$/) do
-  select 'review_mode', 'EN => VI'
+  click 'review_options_trigger' 
+  choose_bootstrap_button 'review_mode_en_vi'
 end
-Then(/^Conten of points is displayed on point list$/) do
-  @point_id = get_id("current_point")
-  get_text( "point_#{@point_id}" ).should == Point.find(@point_id).content
-end
-Then(/^Conten of points is displayed on point screen$/) do
-  get_text( 'current_point' ).should == Point.find(@point_id).content
+Then(/^Content of points is displayed on point screen$/) do
+  get_text( 'current_point' ).should == Point.find( get_id( 'current_point' ) ).content
 end
 
 
-Given(/^I choose By Example as learning method$/) do
-  check 'learn_by_example'
-end
-Then(/^Content of the main examples of the points are shown on point list$/) do
-  point_id = get_id("current_point")
-  get_text( "point_#{point_id}" ).should == Point.find( point_id ).main_example.content
+Given(/^I choose By Example as learning method$/) do 
+  check_bootstrap_button 'learn_by_example'
 end
 Then(/^Content of the main example of the first point is shown on display screen$/) do
-  get_text("current_point").should == Point.find( get_ids('reviewed_point').first ).main_example.content
+  get_text("current_point").should == Point.find( @point_ids.first ).main_example.content
 end
 
 
 Given(/^I switch learning method to Normal$/) do
-  uncheck 'learn_by_example'
-end
-Then(/^Content of the points are shown on point list$/) do
-  point_id = get_id("current_point")
-  get_text( "point_#{point_id}" ).should == Point.find(point_id).content
+  click 'review_options_trigger'  
+  uncheck_bootstrap_button 'learn_by_example'
 end
 Then(/^Content of the first point is shown on display screen$/) do
-   get_text("current_point").should == Point.find( get_ids('reviewed_point').first ).content
+   get_text("current_point").should == Point.find( @point_ids.first ).content
 end
 
 
@@ -253,9 +232,8 @@ end
 When(/^I move to the next point$/) do
   click "next_point"
 end
-Then(/^Content of the main example of the next point is shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find(@point_ids[1]).main_example.content
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
+Then(/^Content of the main example of the next point is shown on display screen$/) do 
+  get_text("current_point").should == Point.find( @point_ids[1] ).main_example.content 
 end
 Then(/^I hear sound of the main example of the next point$/) do
   Lg.manual_check.log "In English To Vietnamease mode and Learn By Example method, sound of the main example should be played when moving to next point"
@@ -265,9 +243,8 @@ end
 When(/^I move back to the previous point$/) do
    click "previous_point" 
 end
-Then(/^Content of the main example of the previous point is shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find( @point_ids[2] ).main_example.content
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[2]
+Then(/^Content of the main example of the previous point is shown on display screen$/) do
+  get_text("current_point").should == Point.find( @point_ids[2] ).main_example.content 
 end
 Then(/^I hear sound of the main example of the previous point$/) do
   Lg.manual_check.log "In English To Vietnamease mode and Learn By Example method, sound of the main example should be played when moving to previous point"
@@ -287,32 +264,26 @@ Then(/^I hear sound of the main example of the current point$/) do
 end
 
 
-Then(/^Meaning of the main examples of the points are shown on point list$/) do
-  @point_id = get_id("current_point")
-  get_text( "point_#{@point_id}" ).should == Point.find(@point_id).main_example.meaning
-end
 Then(/^Meaning of the main example of the curren point is shown on point screen$/) do
-  get_text("current_point").should == Point.find(@point_id).main_example.meaning
+  get_text("current_point").should == Point.find( get_id("current_point") ).main_example.meaning
 end
 
 
 Then(/^Meaning of the main example of the first point is shown on display screen$/) do
-  get_text("current_point").should == Point.find( get_ids('reviewed_point').first ).main_example.meaning
+  get_text("current_point").should == Point.find( @point_ids.first ).main_example.meaning
 end
 
 
-Then(/^Meaning of the main example of the next point is shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find(@point_ids[1]).main_example.meaning
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[1]
+Then(/^Meaning of the main example of the next point is shown on display screen$/) do
+  get_text("current_point").should == Point.find(@point_ids[1]).main_example.meaning  
 end
 Then(/^I don't hear any sound of the next point$/) do
   Lg.manual_check.log "Learn By Example method and Vietnamease To English mode, sound should not be played when moving to next point"
 end
 
 
-Then(/^Meaning of the main example of the previous point is shown on display screen and highlighted on point list$/) do
-  get_text("current_point").should == Point.find( @point_ids[2] ).main_example.meaning
-  find(".highlighted_point")['data-id'].to_i.should == @point_ids[2]
+Then(/^Meaning of the main example of the previous point is shown on display screen$/) do
+  get_text("current_point").should == Point.find( @point_ids[2] ).main_example.meaning  
 end
 Then(/^I don't hear any sound of the previous point$/) do
   Lg.manual_check.log "Learn By Example method and Vietnamease To English mode, sound should not be played when moving back to previous point"
@@ -324,16 +295,13 @@ Then(/^Content of the main example of the curren point is shown on display scree
 end
 
 
-Then(/^Meaning of the points are shown on point list$/) do
-  point_id = get_id("current_point")
-  get_text( "point_#{point_id}" ).should == Point.find(point_id).meaning
-end
 Then(/^Meaning of the current point is shown on display screen$/) do
   get_text("current_point").should == Point.find( get_id "current_point" ).meaning
 end
 
 Given(/^I switch learning method to By Example$/) do
-  check 'learn_by_example'
+  click 'review_options_trigger'
+  check_bootstrap_button 'learn_by_example'  
 end
 Then(/^Content of the main example of the current point is shown on display screen$/) do
   get_text("current_point").should == Point.find( get_id 'current_point' ).main_example.content

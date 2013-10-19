@@ -32,11 +32,6 @@ Feature: Points review
     Then I can only reach to the first point of the next turn
     
   
-  Scenario: gray out none-reminded points
-    Given Some points on current turn are reminded    
-    Then On the next turn, none-reminded points are un-highlighted and reminded points are highlighted
-  
-  
   Scenario: finish review
     When I confirm that I have finished reviewing
     Then I see that point list is empty

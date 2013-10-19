@@ -1,16 +1,29 @@
-<header>
-	<div class="navbar navbar-fixed-top" id='top_navbar' >
-		<div class="navbar-inner">
-			<div class="container-fluid">
-				<ul class="nav">
-					<li><%= link_to "<i class='icon icon-home' id='home_icon'></i>".html_safe, root_path  %></li>
-					<li><%= link_to "Ôn tập", points_review_path  %></li>
-					<li><%= link_to "Bài học", lessons_path  %></li>
-				</ul>	
-				<ul class="nav pull-right">
-					<li><%= link_to "Thoát", signout_path, :class => 'signout'  %></li>					
-				</ul>
-			</div>
+<div class="navbar navbar-default navbar-fixed-top" id='top_navbar' >
+	
+	<div class="container">
+		
+		<div class="navbar-header">
+			<%= link_to "<i class='icon icon-home' id='home_icon'></i>".html_safe, root_path, class: 'navbar-brand'  %>
+			<button data-target="#navbar-main" data-toggle="collapse" type="button" class="navbar-toggle collapsed">
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
 		</div>
+				
+		<div id="navbar-main" class="navbar-collapse collapse">
+			
+			<ul class="nav navbar-nav">				
+				<li><%= link_to "Ôn tập", points_review_path  %></li>
+				<li><%= link_to "Bài học", lessons_path  %></li>
+			</ul>
+			
+			<ul class="nav navbar-nav navbar-right">
+				<li><%= link_to "Thoát", signout_path, :class => 'signout'  %></li>					
+			</ul>
+			
+		</div>
+		
 	</div>
-</header>
+		
+</div>

@@ -52,13 +52,31 @@ class Reviewer
     
     $('#remind').mouseout           -> $(this).popover('hide')
     
-    $('#review_mode').change        => @list_points()
+    $('.review_mode').change        => @list_points()
     
     $('#learn_by_example').change   => @list_points()
     
     $('#number_of_points').keyup    -> $('#number_of_points').val $('#number_of_points').val().replace(/[^0-9]+/,'')
     
     $(window).resize                => @organize_ui()
+    
+    $(window).load                  => @organize_ui(); @maximize_review_form()
+    
+    $('#learn_by_example').change   -> $(this).closest('label').toggleClass('icon-ok-sign', $(this).is(':checked') )
+    
+    $('input[name=review_mode]').change ->
+        
+      $('input[name=review_mode]').each ->
+        
+        $(this).closest('label').toggleClass('icon-ok-sign active', $(this).is(':checked') )
+        
+    $('#review_options_trigger').click (event)=>
+      
+      event.stopPropagation()
+      
+      $('#review_form_container').show()
+      
+      $(document).on('click.enetwork', @document_clicked)
     
                                   
   load_points: ->
@@ -76,6 +94,8 @@ class Reviewer
       
         @init_review(response)
         
+        @minimize_review_form()
+        
       .error ->
         
          Enetwork.showMessage('There is some error!')                
@@ -83,16 +103,69 @@ class Reviewer
   
   organize_ui: ->
   
+    @resize_display_screen()
+    
+    @center_review_form()
+        
+    @align_text_on_screen()
+    
+  
+  resize_display_screen: ->
+    
     top_navbar = $('#top_navbar').height()
     
     bottom_navbar = $('#bottom_navbar').height()
     
     body = $('body').height()
     
-    $('#points, #display_screen').css( height: body - (top_navbar + bottom_navbar) - 10, marginTop: top_navbar + 5 )
+    $('#display_screen').css( height: body - (top_navbar + bottom_navbar) - 10, marginTop: 5 ).show()
     
-    @align_text_on_screen()
   
+  maximize_review_form: ->    
+    
+    $('#review_form_container').css('height', '190px')
+    
+    $('#number_of_points, #start_review').closest('.input-group').show()
+    
+    $('#review_options_trigger').hide()
+    
+    $('#review_form_container').data('maximized', true)
+    
+    @center_review_form()
+    
+               
+  minimize_review_form: ->
+     
+    $('#number_of_points, #start_review').closest('.input-group').hide()
+    
+    $('#review_form_container').css('height', '90px').css( 'top', 0 ).css( 'right', 0 ).hide()
+    
+    $('#review_options_trigger').show()
+       
+    $('#review_form_container').data('maximized', false)
+    
+  
+  center_review_form: ->
+    
+    if $('#review_form_container').data('maximized') == true
+    
+      $('#review_form_container').css( 'top', ( $('#display_screen').height() - $('#review_form_container').height() )/2 )
+      
+      $('#review_form_container').css( 'right', ( $('#display_screen').width() - $('#review_form_container').outerWidth() )/2 )
+  
+  
+  document_clicked: (event) ->
+    
+    console.log 'I am clicked'
+    
+    if ! $(event.target).is("#review_form_container, #review_form_container *")
+    
+      $(document).off("click.enetwork", @document_clicked)
+      
+      $('#review_form_container').hide()
+      
+    
+      
   init_review: (points) ->
     
     @reset()
@@ -105,8 +178,7 @@ class Reviewer
   
   
   disable_elements: ->
-  
-    #$('#review_mode, #finish_review, #previous_point, #next_point, #remind, #listen_sound').attr('disabled', true)
+     
     $('#finish_review, #previous_point, #next_point, #remind, #listen_sound').attr('disabled', true)
     
   
@@ -118,11 +190,11 @@ class Reviewer
   reset: ->
   
     @review_tracker = null
-    
-    $("#points").empty()
-    
+       
     $("#current_point").text('')
-    #buttonAlreadyLearnt.Enabled = false;
+    
+    @maximize_review_form()
+   
     #@IncreaseInstructionImplementTimes("review_memorized_confirm");
           
           
@@ -159,13 +231,7 @@ class Reviewer
     return if @no_points()
     
     @organize_ui()
-      
-    $("#points").empty()
-       
-    for point in @points()
-  
-      $("#points").append("<div id='point_" + point.id + "' class='reviewed_point' data-id = '" + point.id +  "' >" + @point_content_to_show(point) + "</div>")
-        
+          
     @display_point @review_tracker.current_point(), false
     
     @set_background_for_points()
@@ -179,36 +245,25 @@ class Reviewer
     
     @display_point @review_tracker.next_point()
     
-    @set_background_for_points()
-    #@IncreaseInstructionImplementTimes("review_next_point");
+    @set_background_for_points()    
   
   
   display_previous_point: ->
   
     return if @no_points()
     
-    @display_point @review_tracker.previous_point()
-    #@IncreaseInstructionImplementTimes("review_previous_point");
+    @display_point @review_tracker.previous_point()    
   
   
   display_point:(point, play_sound = true) ->    
-    #@SlideStarted = true;
-    #@EnglishWordShown = false;
-    #@ExampleBeingShown = false;
+    
     $("#current_point").attr('data-id', point.id)      
     
     @draw_point_on_screen @point_content_to_show(point)
-    
-    @scroll_list_to point
-    
-    @highlight_point point
-    
+      
     @play_sound() if @en_to_vi() && play_sound
   
-  
-  scroll_list_to: (point) -> $('#points').scrollTo '#point_' + point.id     
-  
-     
+    
   listen_current_point_sound: ->
   
     return if @no_points()
@@ -217,14 +272,7 @@ class Reviewer
     
     @review_tracker.record_reminding() if @vi_to_en()
   
-  
-  highlight_point: (point)->
-  
-    $('.highlighted_point').removeClass('highlighted_point')
     
-    $('#point_' + point.id).addClass('highlighted_point')
-  
-  
   play_sound: -> @sound_handler.play( @current_point(), @learn_by_example() )
   
   
@@ -257,15 +305,7 @@ class Reviewer
   
   remind_title: ->
   
-    return '' if @no_points()
-    
-    #remind_title = if @en_to_vi()
-    #
-    #                 @current_point().content
-    #                 
-    #               else
-    #               
-    #                 @current_point().meaning
+    return '' if @no_points()    
               
     "<span id = 'remind_title' >" + @current_point().content + "</span>"
     
@@ -273,15 +313,7 @@ class Reviewer
   remind_content: ->
   
     return '' if @no_points()
-    
-    #remind_content = if @en_to_vi()
-    #
-    #                   @current_point().meaning
-    #                   
-    #                 else
-    #                 
-    #                   @current_point().content
-              
+       
     "<span id = 'remind_content' >" + @current_point().meaning + "</span>"
   
   
@@ -290,8 +322,7 @@ class Reviewer
     return if @no_points()
     
     $("#remind").popover('toggle')
-    
-    #@ShowWordExample(point);
+        
     @review_tracker.record_reminding()
     #string instruction = @CurrentReviewMode == ReviewMode.EnToVi ? "review_view_meaning" : "review_view_point";
     #@get_example()
@@ -303,7 +334,7 @@ class Reviewer
     ! @review_tracker? || @points().length == 0
   
   
-  update_reviewed_times: ->      
+  update_reviewed_times: ->
     
     $.postJSON( process_review_path, reminded_times: @review_tracker.reminded_times() )
     
@@ -313,10 +344,10 @@ class Reviewer
     
     .error ->
       
-      Enetwork.showMessage('There is some error!')  
+      Enetwork.showMessage('There is some error!')
   
   
-  set_background_for_points:  ->     
+  set_background_for_points:  ->
     
     for point in @points()
     
@@ -331,10 +362,10 @@ class Reviewer
         $("#point_" + point.id).addClass('inactive_point')
     
     
-  vi_to_en: -> $('#review_mode').val() == review_modes.vi_en.toString()
+  vi_to_en: -> $('#review_mode_vi_en').is(':checked')
     
                                                
-  en_to_vi: -> $('#review_mode').val() == review_modes.en_vi.toString()
+  en_to_vi: -> $('#review_mode_en_vi').is(':checked')
   
   
   learn_by_example: -> $('#learn_by_example').is(':checked')

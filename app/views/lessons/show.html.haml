@@ -36,13 +36,7 @@
   
   .tab_content{id: "category_container_#{category.id}"}
   
-    %table{cellpadding: '10em', border: '0px', style:'width:100%'}
-          
-      %thead
-        %tr
-          %th= category.name
-          %th
-          %th
+    %table{cellpadding: '10em', border: '0px', style:'width:100%'}              
            
       %tbody{id: "category_#{category.id}", class: "category", 'data-id' => category.id}
       

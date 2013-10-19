@@ -32,29 +32,27 @@
     <%= yield_or :header do %>
     <%= render (signed_in? ? "shared/header_signedin" : "shared/header_anonymous" )%>
     <% end %>
-    <div class="container-fluid" id = 'main_container'>
-      <div class="row-fluid">        
-	<%= bootstrap_flash %>
-	<%= yield %>        
+    <div class="container" id = 'main_container'>     
+      <div class="row">	
+				<%= bootstrap_flash %>
+				<%= yield %>	
       </div>
       <!--/row-->			
     </div>
     <!-- /container -->
-    <%= yield_or :footer do %>
-    <footer>
-      <div class="navbar navbar-fixed-bottom" id='bottom_navbar'>
-        <div class="navbar-inner">
-          <div class="container-fluid">
-            <a class="brand" href="#">&copy; Lavic 2012</a>
-            <ul class="nav pull-right">
-              <li>
-                <a href="http://bootswatch.com/united/">Theme Example</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <%= yield_or :footer do %>    
+			<div class="navbar navbar-default navbar-fixed-bottom" id='bottom_navbar'>     
+				<div class="container">		
+					<div class="navbar-header">	  
+						<a class="navbar-brand" href="#">&copy; Lavic 2012</a>
+					</div>						
+					<div id="navbar-main" class="navbar-collapse collapse">							
+						<ul class="nav navbar-nav navbar-right">
+							<li><a href="http://bootswatch.com/united/">Theme Example</a></li>					
+						</ul>					
+					</div>	      
+				</div>      
+			</div> 
     <% end %>
     <img id='ajax_loader' style='display: none; position: absolute' src= '<%= asset_path 'ajax-loader.gif' %>' >
     <!-- Javascripts

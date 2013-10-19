@@ -16,3 +16,21 @@ def choose_main_example_for_points
     point.update_attribute(:main_example_id, main_example.id)
   end
 end
+
+def get_point_ids
+  
+  point_ids = []
+    
+  current_point_id = get_id 'current_point'
+  
+  begin   
+     
+    point_ids.push current_point_id    
+    click "next_point"
+    current_point_id = get_id 'current_point'
+   
+  end while ! point_ids.include?(current_point_id)
+    
+  point_ids
+  
+end

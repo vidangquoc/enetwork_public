@@ -18,47 +18,55 @@
 #progress_bar
   .progress.progress-info
     #progress_indicator.bar
+      
+#points{style: 'display:none'}
+
+#display_screen.well
+
+  #current_point{'data-id' => 0}
+  
+  %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
         
-.row-fluid  
-  #points.span3.well
-  #display_screen.span9.well.pull-right 
-    #current_point{'data-id' => 0}
+  #review_form_container.well
+  
+    = form_tag points_review_path, :id => 'review_form' do
+            
+      .input-group
+      
+        .btn-group.btn-group-justified
+          %label.btn.btn-primary
+            %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} Tiếng Anh
+          %label.btn.btn-primary.active.icon-ok-sign
+            %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} Tiếng Việt
+         
+      .input-group
+      
+        .btn-group.btn-group-justified{"data-toggle" => "buttons"}
+          %label.btn.btn-primary.active.icon-ok-sign
+            %input#learn_by_example{type: "checkbox", checked: 'checked'} Ôn Bằng Ví Dụ       
+               
+      .input-group
         
-#review_from.well
-  = form_tag points_review_path, :id => 'review_form' do
-    = text_field_tag :number_of_points, 20    
-    = submit_tag  'GO', :id => 'start_review', :type => 'button', :class => 'btn btn-primary'
+        %span.input-group-addon Số từ
+        
+        = text_field_tag :number_of_points, 20, class: 'form-control'
+        
+      .input-group
+      
+        = submit_tag  'Bắt Đầu', :id => 'start_review', :type => 'button', :class => 'btn btn-primary btn-lg'
+        
       
 = content_for :footer do
-  %footer
-    #bottom_navbar.navbar.navbar-fixed-bottom
-      .navbar-inner
-        #footer_container.container-fluid
-          .row-fluid
+
+  #bottom_navbar.navbar-default.navbar-fixed-bottom
+    
+    .container
+            
+      %form.navbar-form.navbar-left{role: "search"}
+        .form-group
+          %button.btn.btn-default.icon-backward{id: 'previous_point', type: 'button', disabled: true}         
+          %button.btn.btn-default.icon-forward{id: 'next_point', type: 'button', disabled: true}         
+          %button.btn.btn-default.icon-question-sign{id: 'remind', type: 'button', disabled: true}            
+          %button.btn.btn-default.icon-volume-up{id: 'listen_sound', type: 'button', disabled: true}          
+          %button.btn.btn-default{id: 'finish_review', type: 'button', disabled: true} Ôn Xong
           
-            #footer_left.span3
-            
-              = select_tag :review_mode, options_for_select( review_modes, UserPoint::REVIEW_MODES[:en_vi] )
-              = check_box_tag :learn_by_example, '', true
-              Bang Vi Du
-              %input{:type=>'button', :value => 'Hoàn Tất', :id => 'finish_review', :class => 'btn btn-success', :disabled => true}
-                                         
-            #footer_right.span9{:style=>'text-align: center;'}
-            
-              %input{:type=>'button', :value => 'Trước', :id => 'previous_point', :class => 'btn btn-success', :disabled => true}
-              %input{:type=>'button', :value => 'Tiếp', :id => 'next_point', :class => 'btn btn-success', :disabled => true}
-              %input{:type=>'button', :value => '?', :id => 'remind', :class => 'btn btn-success', :disabled => true}
-              %input{:type=>'button', :value => 'Đọc', :id => 'listen_sound', :class => 'btn btn-success', :disabled => true}
-                          
-            
-              
-            
-          
-       
-      
-      
-  
-
-
-
-   

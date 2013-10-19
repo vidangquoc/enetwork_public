@@ -9,7 +9,7 @@ Feature: Points review in Vietnamease to English mode
     Given I am on point review page
     And I choose Normal as learning method
     And I choose Vietnamease to English as review mode    
-    And I get 10 points for review
+    And I get 5 points for review
     
   
   Scenario: first point is shown on screen
@@ -19,7 +19,7 @@ Feature: Points review in Vietnamease to English mode
     
   Scenario: see next point
     When I click to see next point
-    Then I see meaning of the next point shown on display screen and highlighted on point list
+    Then I see meaning of the next point shown on display screen
     But I don't hear sound of the next point
         
  
@@ -49,14 +49,12 @@ Feature: Points review in Vietnamease to English mode
   
   
   Scenario: switch review mode
-    When I switch review mode to "English to Vietnamease"
-    Then Conten of points is displayed on point list
-    And Conten of points is displayed on point screen
+    When I switch review mode to "English to Vietnamease"    
+    And Content of points is displayed on point screen
     
   
   Scenario: switch learning method
-    Given I switch learning method to By Example
-    Then Meaning of the main examples of the points are shown on point list
+    Given I switch learning method to By Example    
     And Meaning of the main example of the current point is shown on display screen    
     
   

@@ -1,5 +1,5 @@
 Given(/^I am on reviewing page$/) do
-  @user = User.one  
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson) 
   signin @user
   visit points_review_path
 end
@@ -12,11 +12,12 @@ Given(/^I have 20 points in my learning bag$/) do
 end
 When(/^I get (\d+) points for reviewing$/) do |number_of_points|
   fillin 'number_of_points', number_of_points
-  click 'start_review'   
+  click 'start_review'
   ajax_complete?
+  @point_ids = get_point_ids
 end
 Then(/^I see a list of (\d+) points$/) do |number_of_points|
-  get_ids('reviewed_point').count.should be_equal(10)
+  @point_ids.count.should be_equal(number_of_points.to_i)
 end
 
 
@@ -53,7 +54,7 @@ Given(/^I have following points in my learning bag$/) do |table|
   
 end
 Then(/^I see the following points$/) do |table|   
-  get_ids('reviewed_point').sort.should == @user.user_points.joins(:point).where( ['content in (?)', table.raw.flatten! ]).map(&:id).sort  
+  @point_ids.sort.should == @user.user_points.joins(:point).where( ['content in (?)', table.raw.flatten! ]).map(&:id).sort  
 end
 
 

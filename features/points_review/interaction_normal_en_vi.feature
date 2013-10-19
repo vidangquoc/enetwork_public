@@ -9,17 +9,17 @@ Feature: Points review
     Given I am on point review page
     And I choose Normal as learning method
     And I choose English to Vietnamease as review mode    
-    And I get 10 points for review
+    And I get 5 points for review
   
-  
+ 
   Scenario: first point is shown on screen    
     * I see the first point shown on display screen
     But I don't hear sound of the first point
   
-       
+ 
   Scenario: see next point
     When I click to see next point
-    Then I see the next point shown on display screen and highlighted on point list
+    Then I see the next point shown on display screen
     And I hear sound of the next point
     
  
@@ -48,14 +48,12 @@ Feature: Points review
   
   
   Scenario: switch review mode
-    When I switch review mode to "Vietnamease to English"
-    Then Meaning of points is displayed on point list
-    And Meaning of points is displayed on point screen
+    When I switch review mode to "Vietnamease to English"   
+    Then Meaning of points is displayed on point screen
     
    
   Scenario: switch learning method
-    Given I switch learning method to By Example
-    Then Content of the main examples of the points are shown on point list
-    And Content of the main example of the current point is shown on display screen  
+    Given I switch learning method to By Example    
+    Then Content of the main example of the current point is shown on display screen  
              
   

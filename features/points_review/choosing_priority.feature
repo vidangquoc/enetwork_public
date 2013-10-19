@@ -7,13 +7,13 @@ Feature: Points Choosing
   Background:
     Given I am on reviewing page
   
-  @dev     
+  
   Scenario: showing the right number of points
     Given I have 20 points in my learning bag
     When I get 10 points for reviewing
     Then I see a list of 10 points
     
-  @dev    
+  
   Scenario: due points have higher priorities than new points
     Given I have following points in my learning bag        
     
@@ -29,7 +29,7 @@ Feature: Points Choosing
       | review due    |
       | review due 2  |
       
-  @dev          
+  
   Scenario: new points have higher priorities than not-due points
     Given I have following points in my learning bag
     
@@ -46,7 +46,7 @@ Feature: Points Choosing
       | new              |
       | new 2            |
       
-  @dev        
+       
   Scenario: not-due points have higher priorities than reviewed-today points
     Given I have following points in my learning bag
     
@@ -63,7 +63,7 @@ Feature: Points Choosing
       | none due              |
       | none due 2            |    
       
-  @dev  
+  
   Scenario: For due points, points having less effectively reviewed times have higher priorities
     Given I have following points in my learning bag
       
@@ -79,7 +79,7 @@ Feature: Points Choosing
       | due 1            |
       | due 2            |    
   
-  @dev  
+  
   Scenario: For due points with the same effectively reviewed time, points having less reviewed times have higher priorities
     Given I have following points in my learning bag
       
@@ -95,7 +95,7 @@ Feature: Points Choosing
       | due 1            |
       | due 2            |
   
-  @dev    
+      
   Scenario: For not-due points, points having less effectively reviewed times have higher priorities
     Given I have following points in my learning bag
       
@@ -111,7 +111,7 @@ Feature: Points Choosing
       | not due 1            |
       | not due 2            |    
   
-  @dev  
+   
   Scenario: For not-due points with the same effectively reviewed time, points having less reviewed times have higher priorities
     Given I have following points in my learning bag
       
@@ -127,7 +127,7 @@ Feature: Points Choosing
       | not due 1            |
       | not due 2            |
          
-  @dev    
+      
   Scenario: For reviewed-today points, points having less reviewed times have higher priorities
     Given I have following points in my learning bag
       

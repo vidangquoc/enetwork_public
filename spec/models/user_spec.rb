@@ -131,18 +131,7 @@ describe User do
         
       end
       
-    end
-    
-    #describe 'advance_to_next_level' do
-    #  
-    #  it 'advances user to the next level' do
-    #    Level.create_3
-    #    @user.belongs_to Level.second        
-    #    @user.advance_to_next_level
-    #    @user.reload.level.should == Level.third
-    #  end           
-    #  
-    #end
+    end      
     
     describe 'advance_to_next_active_lesson' do
       
