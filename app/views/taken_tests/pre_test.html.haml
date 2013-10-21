@@ -1,6 +1,6 @@
 - if @allowed_to_take_test == true
 
-  #pre_test_notice.hero-unit
+  #pre_test_notice.jumbotron
     
     %h2 Lưu ý:
     
@@ -16,7 +16,7 @@
       
 - elsif @allowed_to_take_test == :wait
 
-  #test_recently_failed_notice.hero-unit
+  #test_recently_failed_notice.jumbotron
     
     %p 
       Hôm nay bạn đã làm bài kiểm cho <a href="#{ lesson_path(current_user.current_lesson) }" > #{current_user.current_lesson.name}</a>.
@@ -28,7 +28,7 @@
 
 - elsif @allowed_to_take_test == :review_needed
   
-  #review_needed_notice.hero-unit
+  #review_needed_notice.jumbotron
   
     %p
     

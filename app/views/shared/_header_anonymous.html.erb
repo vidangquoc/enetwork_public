@@ -1,13 +1,32 @@
-<div class="navbar navbar-fixed-top">
-	<div class="navbar-inner">
-		<div class="container">			
-			<a class="brand" href="#">Enetwork</a>
-			<div class="container nav-collapse">
-				<ul class="nav">
-					<li><%= link_to "Giới thiệu", about_us_path  %></li>					
-				</ul>						
-				<%= render 'shared/signin_form' if not current_page?(new_session_path) %>							
-			</div><!--/.nav-collapse -->
+<div class="navbar navbar-default navbar-fixed-top" id='top_navbar' >
+	
+	<div class="container">
+		
+		<div class="navbar-header">
+			<%= link_to "<i class='icon icon-home' id='home_icon'></i>".html_safe, root_path, class: 'navbar-brand'  %>				
+			<button data-target="#navbar-main" data-toggle="collapse" type="button" class="navbar-toggle collapsed">
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
 		</div>
+				
+		<div id="navbar-main" class="navbar-collapse collapse">
+			
+			<ul class="nav navbar-nav">				
+				<li><%= link_to "Giới thiệu", about_us_path  %></li>				
+			</ul>
+			
+			<ul class="nav navbar-nav navbar-right">
+				<li><%= link_to "Đăng kí", signup_path %></li>
+			</ul>
+			
+			<ul class="nav navbar-nav navbar-right">
+				<li><%= link_to "Đăng nhập", signin_path %></li>
+			</ul>
+			
+		</div>
+		
 	</div>
+		
 </div>

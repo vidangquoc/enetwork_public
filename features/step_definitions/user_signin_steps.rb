@@ -1,5 +1,5 @@
 Given(/^I have an account$/) do
-  @user = FactoryGirl.create :user
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
 end
 
 Given(/^My account has not been activated$/) do

@@ -27,6 +27,7 @@ Enetwork::Application.routes.draw do
   match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]
   match '/contacts/:importer/callback' => 'invitations#new', :as => :contacts_callback, via: [:get, :post]
   match 'signout' => 'sessions#destroy', via: [:put, :get]
+  get 'signup' => 'users#new'
   
   get 'pre_test' => 'taken_tests#pre_test'
   get 'test' => 'taken_tests#test'

@@ -1,4 +1,61 @@
-= form_for(@user) do |f|
-  = render 'fields', :f => f
-  .actions
-    = f.submit :id => 'submit_btn' ,:value => "Xac nhan"
+= include_javascript 'users/new'
+
+= content_for :extra_javascripts do
+
+  :javascript
+  
+    var users_path = "#{users_path}"
+
+= content_for :extra_stylesheets do
+  
+  %style
+ 
+    #{"#"}gender_container div label{padding-right: 8px; padding-left: 3px}      
+
+.well
+
+  = form_for @user, html: {class: 'form-horizontal'} do |f|
+  
+    %fieldset
+    
+      %legend Đăng kí
+      
+      .form-group
+      
+        = f.label :email, 'Email', class: 'col-lg-2 control-label'
+        .col-lg-10
+          = f.text_field :email, placeholder: 'Email', autocomplete: 'off', class: 'form-control'
+          
+      .form-group
+      
+        = f.label :nickname, 'Biệt danh', class: 'col-lg-2 control-label'
+        .col-lg-10
+          = f.text_field :nickname, placeholder: 'Biệt danh', autocomplete: 'off', class: 'form-control'   
+      
+      .form-group
+      
+        = f.label :password, 'Mật khẩu', class: 'col-lg-2 control-label'
+        .col-lg-10
+          = f.text_field :password, placeholder: 'Mật khẩu', autocomplete: 'off', class: 'form-control'     
+      
+      .form-group
+      
+        = f.label :password_confirmation, 'Nhập lại mật khẩu', class: 'col-lg-2 control-label'
+        .col-lg-10
+          = f.text_field :password_confirmation, placeholder: 'Nhập lại mật khẩu', autocomplete: 'off', class: 'form-control' 
+      
+      .form-group#gender_container
+              
+        .col-lg-10.col-lg-offset-2
+          
+          = f.collection_radio_buttons :gender, {:female => 'Nữ', :male => 'Nam'}, :first, :last
+      
+      .form-group
+      
+        .col-lg-10.col-lg-offset-2
+        
+          = f.submit "Đăng kí", id: 'create_user' , class: 'btn btn-primary'
+          
+          %span#create_user_error.error
+          
+      

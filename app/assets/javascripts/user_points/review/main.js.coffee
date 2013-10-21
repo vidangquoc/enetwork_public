@@ -129,7 +129,7 @@ class Reviewer
     
     $('#review_options_trigger').hide()
     
-    $('#review_form_container').data('maximized', true)
+    $('#review_form_container').data('maximized', true).show()
     
     @center_review_form()
     
@@ -155,9 +155,7 @@ class Reviewer
   
   
   document_clicked: (event) ->
-    
-    console.log 'I am clicked'
-    
+        
     if ! $(event.target).is("#review_form_container, #review_form_container *")
     
       $(document).off("click.enetwork", @document_clicked)
@@ -168,7 +166,7 @@ class Reviewer
       
   init_review: (points) ->
     
-    @reset()
+    @reset_display_creen()
             
     @review_tracker = new ReviewTracker(points)
     
@@ -187,7 +185,7 @@ class Reviewer
     $('#finish_review, #previous_point, #next_point, #remind, #listen_sound').attr('disabled', false)    
   
   
-  reset: ->
+  reset_display_creen: ->
   
     @review_tracker = null
        
@@ -204,7 +202,7 @@ class Reviewer
     
     @update_reviewed_times()
     
-    @reset()
+    @reset_display_creen()
   
   
   register_sounds: ->
@@ -338,9 +336,9 @@ class Reviewer
     
     $.postJSON( process_review_path, reminded_times: @review_tracker.reminded_times() )
     
-    .success (response) ->
+    .success (response) =>
     
-      Enetwork.showMessage(response.message)
+      Enetwork.showMessage(response.message)          
     
     .error ->
       

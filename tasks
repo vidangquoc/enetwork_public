@@ -43,8 +43,12 @@
     - verify sound
   
   + User interface
-  
-    - Point Review -> interaction features
+         
+    - Home Anonymous -> introduction about the project
+    
+    - Point Review -> Due date Feature -> Scenarios for remiding times
+    
+    - Point Review -> On xong -> sumary      
   
     - Logged-in home -> show level, show nex goal, button for taking test (check if user can take test first), button for review
      

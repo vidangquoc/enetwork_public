@@ -2,7 +2,7 @@ module SignupForm
   
   def submit_signup (details, overides={})
            
-    visit root_path
+    visit signup_path
     
     fields = {
       :user_email  => details.email,

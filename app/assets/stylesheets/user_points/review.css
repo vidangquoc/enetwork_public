@@ -16,7 +16,7 @@ header .navbar {margin: 0}
 
 #progress_indicator{width: 0%}
 
-/*#number_of_points {width: 30px; margin-top: 8px}*/
+#main_container .row{margin: 0px; padding: 0px}
 
 #display_screen {
   padding: 0;

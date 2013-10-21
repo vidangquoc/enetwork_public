@@ -6,7 +6,7 @@ gem 'rubyzip', '0.9.9'
 gem 'mysql2'
 gem 'jquery-rails'
 gem 'haml-rails'
-gem 'simple_form', :git => 'git://github.com/plataformatec/simple_form.git'
+#gem 'simple_form', :git => 'git://github.com/plataformatec/simple_form.git'
 gem 'mail'
 gem "omnicontacts"
 gem 'delayed_job_active_record'

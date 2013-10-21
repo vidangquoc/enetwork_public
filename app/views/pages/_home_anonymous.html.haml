@@ -1,13 +1,1 @@
-= include_javascript 'pages/home'
-= content_for :extra_javascripts do
-  %script{type: 'text/javascript'}
-    var users_path = "#{users_path}"
-  
-= simple_form_for @user, defaults: { label: false, required: false } do |f|  
-  = f.input :email, placeholder: "Email"
-  = f.input :nickname, placeholder: 'Biệt danh'
-  = f.input :password, placeholder: 'Mật khẩu'
-  = f.input :password_confirmation, placeholder: 'Nhập lại mật khẩu'
-  = f.collection_radio_buttons :gender, {:female => 'Nu', :male => 'Nam'}, :first, :last  
-  = f.submit id: 'create_user' ,value: "Đăng kí", type: :button, class: 'btn btn-primary'
-  #create_user_error.error
+HOME

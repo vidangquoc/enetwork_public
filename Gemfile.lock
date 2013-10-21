@@ -1,12 +1,4 @@
 GIT
-  remote: git://github.com/plataformatec/simple_form.git
-  revision: 50c4ac4a8bd0cb883ddaa309b779978e4207fef4
-  specs:
-    simple_form (3.0.0)
-      actionpack (>= 4.0.0, < 4.1)
-      activemodel (>= 4.0.0, < 4.1)
-
-GIT
   remote: git@github.com:vidaica/db_context.git
   revision: fb3b1a0d33e6d5ebb5cd03a9939463b99030a8a1
   specs:
@@ -282,7 +274,6 @@ DEPENDENCIES
   sass-rails
   selenium-webdriver
   shoulda-matchers
-  simple_form!
   soundmanager2-rails
   spork-rails
   therubyracer

@@ -1,36 +1,18 @@
 class UsersController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:create, :confirm_registration]
-    
-  # GET /users/1
-  # GET /users/1.json
-  #def show
-  #  @user = User.find(params[:id])
-  #
-  #  respond_to do |format|
-  #    format.html # show.html.erb
-  #    format.json { render json: @user }
-  #  end
-  #end
+  skip_before_filter :authenticate, :only => [:new, :create, :confirm_registration]    
 
   # GET /users/new
-  # GET /users/new.json
-  #def new
-  #  @user = User.new
-  #
-  #  respond_to do |format|
-  #    format.html # new.html.erb
-  #    format.json { render json: @user }
-  #  end
-  #end
+  def new
+    @user = User.new  
+  end
 
   # GET /users/1/edit
   #def edit
   #  @user = User.find(params[:id])
   #end
 
-  # POST /users
-  # POST /users.json
+  # POST /users 
   def create
     
     @user = User.new(user_params)

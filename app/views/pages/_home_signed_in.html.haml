@@ -1,11 +1,17 @@
-.col-md-6.jumbotron
+.col-sm-6
 
-  #current_level
-    Your current level is: #{current_user.level.name}
+  .panel.panel-primary#current_level
+    .panel-heading
+      %h3.panel-title Cấp độ
+    .panel-body
+      Your current level is: #{current_user.level.name}   
 
-.col-md-6.jumbotron
-    
-  #next_goal
-    
-    = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-large'
-    = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-large'
+
+.col-sm-6
+
+  .panel.panel-primary#next_goal
+    .panel-heading
+      %h3.panel-title Bài học: #{ current_user.current_lesson.name }
+    .panel-body
+      = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-lg'
+      = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-lg'
