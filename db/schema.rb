@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20131016032626) do
+ActiveRecord::Schema.define(version: 20131021080954) do
 
   create_table "admin_users", force: true do |t|
     t.string   "first_name",       default: "",    null: false
@@ -106,6 +106,7 @@ ActiveRecord::Schema.define(version: 20131016032626) do
   create_table "levels", force: true do |t|
     t.string  "name"
     t.integer "number", default: 1
+    t.string  "image"
   end
 
   create_table "lists", force: true do |t|
@@ -189,6 +190,7 @@ ActiveRecord::Schema.define(version: 20131016032626) do
     t.datetime "updated_at",                    null: false
     t.integer  "level_id"
     t.integer  "current_lesson_id"
+    t.date     "test_passed_date"
   end
 
   add_index "users", ["email"], name: "index_users_on_email", using: :btree

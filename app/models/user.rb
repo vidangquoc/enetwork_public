@@ -50,6 +50,9 @@ class User < ActiveRecord::Base
   has_many :points, :through => :user_points
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
+  
+  scope :best_studying, -> { includes(:level).includes(:current_lesson).order('levels.number desc').order('lessons.position desc').order('users.test_passed_date') }
+  scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update
      
@@ -57,15 +60,15 @@ class User < ActiveRecord::Base
   before_create :create_confirmation_hash, :set_level, :set_current_lesson
   
   def points_for_review(number_of_points)    
-    user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id).shuffle   
-    Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids])
+    user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)
+    Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids]).shuffle
   end
   
   def can_take_test?
     
     last_failed_test = taken_tests.where(["lesson_id = ?", self.current_lesson_id]).order('created_on desc').first
     
-    review_due = has_review_due_points?
+    review_due = has_due_points?
     
     if ! review_due
     
@@ -95,6 +98,7 @@ class User < ActiveRecord::Base
     if ! next_lesson.nil?
       self.current_lesson = next_lesson
       self.level_id = self.current_lesson.level_id
+      self.test_passed_date = Date.today
       self.save
     end
     
@@ -153,7 +157,7 @@ class User < ActiveRecord::Base
   end
   
   def friend_with?(user)
-    friends.where(:id => user.id ).any? or inverse_friends.where(:id => user.id ).any?
+    ! friends.where(:id => user.id ).first.nil? or ! inverse_friends.where(:id => user.id ).first.nil?
   end
   
   def add_points_of_current_lesson
@@ -170,6 +174,15 @@ class User < ActiveRecord::Base
       
     end
     
+  end
+  
+  def has_due_points?
+    user_points.where(["review_due_date <= ?", Date.today]).any?
+  end
+  
+  def top_friends(max=10)    
+    ids = friends.select('users.id').map(&:id).push(self.id)
+    User.best_studying.with_ids(ids).limit(max)
   end
   
   private
@@ -222,11 +235,7 @@ class User < ActiveRecord::Base
   
   def set_current_lesson
     self.current_lesson = Lesson.first
-  end
-  
-  def has_review_due_points?
-    user_points.where(["review_due_date <= ?", Date.today]).any?
-  end
+  end  
   
   def points_of_current_lesson_added?
     ! self.user_points.select('id').where(["point_id IN (?)", current_lesson.points.map(&:id)]).first.nil?

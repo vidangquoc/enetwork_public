@@ -35,6 +35,7 @@
   ActiveRecord.each_has_n_associates
   ActiveRecord.build
   ActiveRecord.all -> ActiveRecordRelation -> Need ActiveRecord.get_all?
+  Add :data options for methods
 
 + immediate:
     
@@ -43,14 +44,29 @@
     - verify sound
   
   + User interface
+  
+    - i18n
          
     - Home Anonymous -> introduction about the project
     
     - Point Review -> Due date Feature -> Scenarios for remiding times
     
-    - Point Review -> On xong -> sumary      
+    - Point Review -> On xong -> sumary
+    
+    - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
   
-    - Logged-in home -> show level, show nex goal, button for taking test (check if user can take test first), button for review
+    - Logged-in home ->
+    
+        + show level
+        
+        + show current lesson
+        
+          -> button for viewing lesson
+          -> button for taking test
+          -> button for review (when there are due points)
+          
+        + top friends list
+        
      
     - Meaning in english -> optional for Grammar Point
   

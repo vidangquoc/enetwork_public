@@ -8,6 +8,8 @@ FactoryGirl.define do
     
     sequence(:name){|n| "Level #{n}" }
     
+    sequence(:image){|n| "level_#{n}" } 
+    
     factory :another_level do      
     end
     

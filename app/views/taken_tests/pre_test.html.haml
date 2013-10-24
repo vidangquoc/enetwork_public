@@ -1,3 +1,9 @@
+= content_for :extra_stylesheets do
+  
+  %style
+  
+    #{"."}jumbotron .btn{margin-bottom: 5px}
+
 - if @allowed_to_take_test == true
 
   #pre_test_notice.jumbotron
@@ -8,11 +14,17 @@
     
       Nếu bạn không vượt qua bài kiểm, ngày mai bạn mới có thể làm lại. Bạn đã sẵn sàng?
     
-    %div
-         
-      %a{href: test_path, class: 'btn btn-primary btn-large', id: 'ready_for_test_lnk'} Sẵn sàng
+    %p
+    
+      .row
       
-      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large'} Xem lại bài học
+        .col-sm-3
+         
+          %a{href: test_path, class: 'btn btn-primary btn-lg btn-block', id: 'ready_for_test_lnk'} Sẵn sàng
+        
+        .col-sm-3
+        
+          %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-lg btn-block'} Xem bài học
       
 - elsif @allowed_to_take_test == :wait
 
@@ -23,8 +35,12 @@
       Ngày mai bạn mới có thể làm lại.
        
     %p
+    
+      .row
       
-      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large' } Xem lại bài học
+        .col-sm-3
+      
+          %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-lg btn-block' } Xem bài học
 
 - elsif @allowed_to_take_test == :review_needed
   
@@ -36,8 +52,14 @@
     
     %p
     
-      %a{href: points_review_path, class: 'btn btn-primary btn-large' } Ôn tập
+      .row
+        
+        .col-sm-3
+        
+          %a{href: points_review_path, class: 'btn btn-primary btn-lg btn-block' } Ôn tập
     
-      %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-large' } Xem bài học        
+        .col-sm-3
+        
+          %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-lg btn-block' } Xem bài học        
 
   

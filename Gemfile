@@ -52,7 +52,8 @@ group :test, :development do
   gem 'faker'
   gem "thin"# fast ruby on rails server  
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
-  gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
+  #gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
+  gem "db_context", :path => '../db_context'
   gem 'capistrano'
   gem 'rvm-capistrano' 
 end

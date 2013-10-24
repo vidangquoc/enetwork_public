@@ -107,7 +107,6 @@ describe User do
     
     before :each do      
       @user = FactoryGirl.create :user
-      @new_user = FactoryGirl.build :user
     end
     
     describe 'points_for_review' do
@@ -181,6 +180,14 @@ describe User do
         
       end
       
+      it "updates the date user passes the test" do
+        
+        @user.belongs_to @lesson1, :associate => :current_lesson
+        @user.advance_to_next_active_lesson
+        @user.test_passed_date.should == Date.today
+        
+      end
+      
     end
     
     describe 'add_points_of_current_lesson' do
@@ -237,7 +244,10 @@ describe User do
   
     describe 'password= method' do
       
-      describe 'create new user' do     
+      describe 'create new user' do
+        before :each do
+          @new_user = FactoryGirl.build :user
+        end
         it 'should create salt' do        
           @new_user.salt.should_not be_blank
         end
@@ -414,7 +424,7 @@ describe User do
       end
       
       it 'return true if last failed test for current level is long enough' do        
-        @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date  
+        @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
         @user.can_take_test?.should be_true
       end
       
@@ -424,19 +434,79 @@ describe User do
       end
       
       it 'return :review_needed if user has points needed to be reviewed' do
-        
-        Lesson.one
-        
-        @lesson = @user.current_lesson
-        @lesson.has_3_points
-        @user.add_points_of_current_lesson
-             
-        @user.user_points.first.update_attribute :review_due_date, Date.today
+                
+        @user.should_receive(:has_due_points?).and_return(true)
         
         @user.can_take_test?.should be :review_needed
         
       end
             
+    end
+    
+    describe 'has_due_points?' do
+      
+      before :each do
+        
+        @user.belongs_to (Lesson.one.has_3_points), associate: :current_lesson
+              
+        @user.add_points_of_current_lesson
+        
+      end
+      
+      it 'returns true if user has at least one due points' do
+                          
+        @user.user_points.first.update_attribute :review_due_date, Date.today
+        
+        @user.has_due_points?.should be true
+        
+      end
+      
+      it 'returns false if user has at least one due points' do              
+        
+        @user.has_due_points?.should be false
+        
+      end
+      
+    end
+    
+    describe 'top_friends' do
+      
+      before :each do
+        
+        3.Users
+        4.Levels
+        Level.serial_update(number: [1, 2, 3, 4])
+        
+        @user    = User.first.belongs_to  Level.fourth
+        @friend1 = User.third.belongs_to  Level.third
+        @friend2 = User.fourth.belongs_to Level.second
+        @friend3 = User.second.belongs_to Level.first
+                                
+        @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
+        
+      end
+      
+      it 'orders user and friends according to highest level' do
+        
+        @user.top_friends.map(&:id).should == [@user, @friend1, @friend2, @friend3].map(&:id)
+        
+      end
+      
+      it 'does not include non-friend users' do
+        
+        @not_a_friend = User.one.belongs_to Level.fourth
+        
+        @user.top_friends.map(&:id).include?(@not_a_friend.id).should be false
+        
+      end
+      
+      it 'returns the right number of users according passed-in max parameter' do
+        maxs = [2,3]
+        maxs.each do |max|
+          @user.top_friends(max).map(&:id).count.should be max
+        end
+      end
+      
     end
         
   end

@@ -44,18 +44,19 @@ namespace :db do
         
         puts 'Finish creating categories'
         
-        @user = User.one
-        @user2 = User.one
+        user = User.one
+        user.has_friendships( 20.Users.map {|friend| {friend_id: friend.id} } )
+        user2 = User.one
         
         puts 'Finish creating user'
         
         user_ids = User.all.map(&:id)
-        10.Invitations.each {|invitation| invitation.update_attribute :sender_id, @user2.id }
+        10.Invitations.each {|invitation| invitation.update_attribute :sender_id, user2.id }
         
         puts 'Finish creating invitations'
         
         lesson_ids = Lesson.all.map(&:id)
-        10.TakenTests.each {|test| test.update_attributes(:user_id => @user2.id, :lesson_id => Lesson.first.id) }
+        10.TakenTests.each {|test| test.update_attributes(:user_id => user2.id, :lesson_id => Lesson.first.id) }
         
         puts 'Finish creating taken tests'
       

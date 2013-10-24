@@ -12,7 +12,9 @@ FactoryGirl.define do
     birthday_year 1981
     birthday_month 5
     birthday_day 1
-    gender "male"    
+    gender "male"
+    level_id 0
+    current_lesson_id 0
     after(:build) do |user|
       user.status = User::STATUSES[:active] # for attribute that is not attr_accessible
     end
