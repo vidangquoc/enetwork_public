@@ -1,7 +1,7 @@
 gmail_contacts:
   production:
-    client_id:
-    client_secret:
+    client_id: 372094775913-l4045dho6firrel7ut8i322306769u6g.apps.googleusercontent.com
+    client_secret: 1kt3bsSZ_TmQy7ybCJWhnbey
   development:
     client_id: 372094775913-kt49f2542ikjrtaohrjvj39vuamdtc70.apps.googleusercontent.com
     client_secret: dz2DJ1zzJTL8hnJjf5E4OwyL
