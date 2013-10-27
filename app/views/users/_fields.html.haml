@@ -1,52 +1,76 @@
--if @user.errors.any?
-  #error_explanation      
-    %h2
-      = pluralize(@user.errors.count, "error") 
-      prohibited this user from being saved:
+- if ! f.object.new_record?
+
+  .form-group
+        
+    = f.label :last_name, 'Họ & Tên', class: 'col-sm-2 control-label'
+    
+    .col-sm-3
+    
+      = f.text_field :last_name, placeholder: 'Họ', autocomplete: 'off', class: 'form-control'
       
-    %ul
-      - @user.errors.full_messages.each do |msg|
-        %li
-          = msg
+    .col-sm-3
     
-.field
-  = f.label :first_name, 'Tên:'
-  %br
-  = f.text_field :first_name
+      = f.text_field :middle_name, placeholder: 'Tên Lót', autocomplete: 'off', class: 'form-control'
+      
+    .col-sm-4
+    
+      = f.text_field :first_name, placeholder: 'Tên', autocomplete: 'off', class: 'form-control'
+    
 
-.field
-  = f.label :middle_name, 'Tên lót:'
-  %br
-  = f.text_field :middle_name
+.form-group
+        
+  %label.col-sm-2.control-label{for: 'user_email'}
+    Email
+    %span.required *
+  
+  .col-sm-10
+  
+    = f.text_field :email, placeholder: 'Email', autocomplete: 'off', class: 'form-control'
     
-.field
-  = f.label :last_name, 'Họ:'
-  %br
-  = f.text_field :last_name
+.form-group
+  
+  %label.col-sm-2.control-label{for: 'user_nickname'}
+    Biệt danh
+    %span.required *
+  
+  .col-sm-10
+  
+    = f.text_field :nickname, placeholder: 'Biệt danh', autocomplete: 'off', class: 'form-control'   
+
+.form-group
  
-.field
-  = f.label :email
-  %br
-  = f.text_field :email
+  %label.col-sm-2.control-label{for: 'user_password'}
+    Mật khẩu
+    %span.required *
+  
+  .col-sm-10
+  
+    = f.password_field :password, placeholder: 'Mật khẩu', autocomplete: 'off', class: 'form-control'     
 
-.field
-  = f.label :nickname, 'Tên đăng nhập:'
-  %br
-  = f.text_field :nickname 
+.form-group
+  
+  %label.col-sm-2.control-label{for: 'user_password_confirmation'}
+    Nhập lại mật khẩu
+    %span.required *
+  
+  .col-sm-10
+  
+    = f.password_field :password_confirmation, placeholder: 'Nhập lại mật khẩu', autocomplete: 'off', class: 'form-control'
 
-.field
-  = f.label :password, 'Mật khẩu:'
-  %br
-  = f.password_field :password
-
-.field
-  = f.label :birthday, 'Ngày sinh:'
-  %br
-  = f.select :birthday_day, options_for_select(User::DAYS), :include_blank => "Ngày"
-  = f.select :birthday_month, options_for_select(User::MONTHS), :include_blank => "Tháng"
-  = f.select :birthday_year, options_for_select(User::YEAR_RANGE), :include_blank =>"Năm"
-
-.field
-  = f.label :gender, 'Bạn là:'
-  %br
-  = f.select :gender, options_for_select(User::GENDERS), :include_blank => "--Chon--"
+.form-group
+      
+  = f.label :avatar, 'Hình đại diện', class: 'col-sm-2 control-label'  
+  
+  .col-sm-10
+  
+    = image_tag(f.object.avatar.thumb.url) if f.object.avatar?
+    
+    %span.btn.btn-default.btn-file
+    
+      = f.file_field :avatar
+      
+.form-group.gender_container
+        
+  .col-sm-10.col-sm-offset-2
+    
+    = f.collection_radio_buttons :gender, {:female => 'Nữ', :male => 'Nam'}, :first, :last

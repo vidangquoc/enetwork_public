@@ -16,22 +16,33 @@ class User < ActiveRecord::Base
     :format => {:with => EMAIL_FORMAT },
     :uniqueness => {:case_sensitive => false}
   }
+    
   validates :nickname, {
-    :presence => true,
+    :presence => {on: :update, :allow_nil => false},
     :length => {:minimum => 3, :maximum => 30},
-    :format => {:with => /\A[A-Za-z0-9]*\z/ },
-    :uniqueness => {:case_sensitive => false}
+    :format => {:with => /\A[A-Za-z0-9]*\z/},
+    :uniqueness => {:case_sensitive => false},
+    :allow_nil => true
   }  
   validates :password, {
     :presence => true,
     :length => {:minimum => 5, :maximum => 100},
     :format => {:with =>/\A[\x00-\x7F]*\z/ },
-    :confirmation => true,
+    :confirmation => {on: :update},
     :if => ->{ self.new_record? or self.password.present? }
   }
   validates :gender, {
     :presence => true,
     :inclusion => {:in => GENDERS }
+  }
+  validates :first_name, {
+    :presence => true,
+    :on => :update
+  }
+  
+  validates :last_name, {
+    :presence => true,
+    :on => :update
   }
   
   has_many :invitations, :foreign_key => 'sender_id'
@@ -51,13 +62,15 @@ class User < ActiveRecord::Base
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   
-  scope :best_studying, -> { includes(:level).includes(:current_lesson).order('levels.number desc').order('lessons.position desc').order('users.test_passed_date') }
+  scope :best_studying, -> { includes(:level).includes(:current_lesson).order('levels.number desc, lessons.position desc, users.test_passed_date') }
   scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update
      
   before_save :prepare_birthday, :downcase_nickname
   before_create :create_confirmation_hash, :set_level, :set_current_lesson
+  
+  mount_uploader :avatar, AvatarUploader
   
   def points_for_review(number_of_points)    
     user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)
@@ -109,9 +122,11 @@ class User < ActiveRecord::Base
   end
        
   def password=(passwd)
+    
     @password = passwd || ''
     self.salt = generate_salt if new_record?
-    self.hashed_password = encrypt_password(@password, salt)
+    self.hashed_password = encrypt_password(@password, salt) if !passwd.blank?
+    
   end  
     
   def self.authenticate(username, submitted_password)    
@@ -226,7 +241,7 @@ class User < ActiveRecord::Base
   end
   
   def downcase_nickname
-    nickname.downcase!    
+    nickname.downcase! if ! nickname.nil?
   end
   
   def set_level    

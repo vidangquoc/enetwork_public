@@ -5,11 +5,10 @@ module SignupForm
     visit signup_path
     
     fields = {
-      :user_email  => details.email,
-      :user_nickname => details.nickname,
-      :user_password => details.password,
-      :user_password_confirmation => details.password,
+      :user_email  => details.email,      
+      :user_password => details.password,      
       :user_gender => [:choose, details.gender],
+      :user_avatar => [:attach, Rails.root.join('spec','factories','sample_images/lovely_woman.jpeg')],
       :create_user => :click
     }
        

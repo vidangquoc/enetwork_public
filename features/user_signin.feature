@@ -4,7 +4,7 @@ Feature: User sign in
   I want to sign in
   
   Background:    
-    And I have an account
+    Given I have an account
    
   Scenario: account has not been activated
     Given My account has not been activated

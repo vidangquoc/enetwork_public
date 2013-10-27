@@ -14,9 +14,33 @@ class InvitationsController < ApplicationController
   def new
            
     @contacts = request.env['omnicontacts.contacts']
-    #@contacts = [{:name => 'Vi Dang', :email => 'laogia@gia.com'}, {:name => 'Hoai Dang', :email => 'hoaima@gia.com'}]       
+    #@contacts = [
+    #              {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+    #              {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+    #              {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+    #              {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+    #              {:name => 'Vi Dang', :email => 'dangquocvi@gmail.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
+    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'}
+    #            ]
+    
     if( @contacts.any? )    
-      @contacts = Hash[ (1..@contacts.length).to_a.zip @contacts.collect{ |contact| contact[:email] } ]    
+      @contacts = Hash[ (1..@contacts.length).to_a.zip @contacts.collect{ |contact| contact[:email] } ]
       store_contacts_to_session(@contacts)
     else
       redirect_to direct_invite_path      
@@ -27,7 +51,7 @@ class InvitationsController < ApplicationController
   def create            
     selected_emails = get_contacts_from_session.map { |key, email| email if params[:flags][key.to_s] == '1' }.compact        
     send_invitations_to selected_emails
-    redirect_to root_path        
+    redirect_to root_path
   end
   
   def direct_invite

@@ -1,1 +1,19 @@
-#next_goal .btn{margin-bottom: 5px}
+#current_lesson .btn{  
+  margin-bottom: 5px  
+}
+
+.top_person{
+  position: relative;
+  width: 105px;
+  height: 105px;
+  padding:5px;
+  display:inline-block ;
+}
+
+.top_person .badge{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: white;
+  color:  #999999;
+}

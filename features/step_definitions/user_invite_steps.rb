@@ -1,10 +1,10 @@
 Given(/^I have signed in$/) do
-  @me = FactoryGirl.create :user
-  signin @me  
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
+  signin @user  
 end
 Given(/^My registered "(.*?)" is from a supported email service "(.*?)"/) do |email_address, provider|
   @provider = provider
-  @me.update_attribute(:email, email_address)
+  @user.update_attribute(:email, email_address)
 end
 And(/^I have some emails in my contact list$/) do
   @contacts = if @provider == 'gmail'
@@ -21,11 +21,12 @@ Then(/^I'm redirected to my email service provider's login page$/) do
 end
 Given(/^I fill in login form with my email and "(.*?)"$/) do |password|
   
+  sleep 5 # wait for the page to fully loaded
   if @provider == 'gmail'
-    fillin 'Email', @me.email
+    fillin 'Email', @user.email
     fillin 'Passwd', password
   else
-    fillin 'username', @me.email
+    fillin 'username', @user.email
     fillin 'passwd', password
   end
   
@@ -38,7 +39,7 @@ Then(/^I give permission to get my contacts$/) do
     click 'submit_approve_access' if page.has_css?('#submit_approve_access')
   else
     sleep 5 # wait for the page to fully loaded
-    click 'agree' if page.has_css?('#agree')
+    click 'agree'
   end
 end
 Then(/^I'm redirected back to enetwork$/) do   
@@ -75,15 +76,14 @@ end
 Then(/^I'm redirected back to direct inviting page$/) do
   current_path.should == direct_invite_path
 end
-#Then(/^I see a message telling me that there is no contact in my contact list$/) do  
-#  has_tag_with_id("span","no_contacts_message") 
-#end
 
 
 Given(/^I invited a friend through and invitation email$/) do
-  @me = FactoryGirl.create :user
+  Level.one
+  Lesson.one
+  @user = FactoryGirl.create(:user)
   @friend = FactoryGirl.build :user, :email => "friend@abc.com", :nickname => "myfriend"
-  @me.invitations.create! :receiver_email => @friend.email
+  @user.invitations.create! :receiver_email => @friend.email
 end
 Given(/^my friend opens the email and clicks the link to enetwork$/) do
   open_last_email
@@ -92,11 +92,11 @@ end
 Then(/^he is lead to enetwork home page$/) do
   current_path.should == root_path
 end
-Given(/^he fills in registration form with all valid information$/) do  
-  fill_in_signup_form(@friend)
+Given(/^he visit the registration page$/) do
+  visit signup_path
 end
-Given(/^he submits the signup form$/) do  
-  click 'create_user'
+Given(/^he registers with all valid information$/) do  
+  submit_signup @friend
 end
 Then(/^his account is created$/) do
   User.last.email.should == @friend.email
@@ -110,8 +110,8 @@ Then(/^his account is activated$/) do
   @friend_saved.is_status_active?.should be_true  
 end
 Then(/^he becomes my friend on enetwork$/) do    
-  @friend_saved.should be_friend_with(@me)
-  @me.should be_friend_with(@friend_saved)
+  @friend_saved.should be_friend_with(@user)
+  @user.should be_friend_with(@friend_saved)
 end
 
 
@@ -126,7 +126,6 @@ end
 Given(/^I click the button to invite friends$/) do
   click 'invite_friends'
 end
-#-> I'm redirected to home page
 Then(/^I'm redirected to home page$/) do
   current_path.should == root_path
 end
@@ -145,7 +144,6 @@ end
 Given(/^I let the textbox for entering email addresses empty$/) do
   fillin 'invited_emails', ''
 end
-#-> I click the button to invite friends
 Then(/^I should see a messaging telling me that I should enter email addresses$/) do
   has_tag_with_id("span", "email_addresses_required")
 end
@@ -156,7 +154,6 @@ Given(/^I enter some valid email addresses and some invalid email addresses$/) d
   @invalid_email1, @invalid_email2 = 'abc@abc@com', 'abc@abc;com'
   fillin 'invited_emails', [@valid_email1, @valid_email2, @invalid_email1, @invalid_email2].join("\n")  
 end
-#-> I click the button to invite friends
 Then(/^only valid email addresses receive invitation emails$/) do
   ActionMailer::Base.deliveries.count.should == 2
   find_email(@valid_email1).should_not be_nil

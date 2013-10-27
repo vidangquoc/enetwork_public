@@ -8,9 +8,9 @@ FactoryGirl.define do
     
     sequence(:name){|n| "Level #{n}" }
     
-    sequence(:image){|n| "level_#{n}" } 
+    sequence(:image){|n| "level_#{n > 10 ? 10 : n}.gif" } 
     
-    factory :another_level do      
+    factory :another_level do
     end
     
     factory :invalid_level do

@@ -37,9 +37,11 @@ describe User do
         
     describe 'nickname' do
       
-      it { should validate_presence_of :nickname }
+      it { should validate_presence_of(:nickname).on(:update) }
       
-      it { should ensure_length_of(:nickname).is_at_least(3).is_at_most(30) }           
+      it { should_not validate_presence_of(:nickname).on(:create) }
+      
+      it { should ensure_length_of(:nickname).is_at_least(3).is_at_most(30) }
       
       it 'should accept characters in {A->Z, a->z, 0->9}' do
         for valid_nickname in %w{ ABCDEFGHIJKLMNOPKRSTUVWXYZ abcdefghijklmnopkrstuvwxyz 0123456789AFGHKJaicefk } do
@@ -73,13 +75,19 @@ describe User do
       it 'should reject non-ascii characters' do
         should_not allow_value('vĩđạica').for :password
       end
-      
-      it 'validates password confirmaton' do       
+           
+      it 'does not require password confirmation on create' do
         user = FactoryGirl.build :user
         user.password_confirmation = 'wrong'
-        user.valid?.should be false
-      end      
+        user.should be_valid
+      end
       
+      it 'requires password confirmaton on update' do       
+        user = FactoryGirl.create :user
+        user.password_confirmation = 'wrong'
+        user.should_not be_valid
+      end
+            
       it 'should not require password on update' do
         user = FactoryGirl.create :user
         user.password = nil
@@ -93,6 +101,20 @@ describe User do
       it {  should validate_presence_of :gender }
       
       it {  should ensure_inclusion_of(:gender).in_array User::GENDERS  }
+      
+    end
+    
+    describe 'first_name' do
+      
+      it { should_not validate_presence_of(:first_name).on(:create) }
+      it { should validate_presence_of(:first_name).on(:update) }
+      
+    end
+    
+    describe 'last_name' do
+      
+      it { should_not validate_presence_of(:last_name).on(:create) }
+      it { should validate_presence_of(:last_name).on(:update) }
       
     end
     
@@ -245,28 +267,35 @@ describe User do
     describe 'password= method' do
       
       describe 'create new user' do
+        
         before :each do
           @new_user = FactoryGirl.build :user
         end
+        
         it 'should create salt' do        
           @new_user.salt.should_not be_blank
         end
+        
         it 'should create hashed_password' do
           @new_user.hashed_password.should_not be_blank
         end
+        
       end
       
-      describe 'update password for user' do      
+      describe 'update password for user' do
+        
         it 'should not create salt' do
-          expect{
-            @user.password = 'somenewpassword'
-          }.to_not change{@user.salt}      
+          expect{ @user.password = 'somenewpassword'}.not_to change{@user.salt}
         end
-        it 'should change hashed_password' do       
-          expect{
-            @user.password = 'somenewpassword'
-          }.to change{@user.hashed_password}      
+        
+        it 'should change hashed_password' do
+          expect{ @user.password = 'somenewpassword' }.to change{@user.hashed_password} 
+        end              
+        
+        it 'keeps hashed password unchanged if passed-in value is blank' do
+          expect{ @user.password = ''}.not_to change{@user.hashed_password}
         end
+        
       end
         
     end

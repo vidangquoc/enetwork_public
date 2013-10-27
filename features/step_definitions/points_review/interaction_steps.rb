@@ -86,21 +86,22 @@ Given(/^If some points are reminded on current turn, on next turned only reminde
   
   table = table.raw.to_hashes headers_keys
   
-  table.first(2).each do |row|
+  table.each do |row|
     turn = row[:turn].to_i
     displayed_points = row[:displayed_points].split(',').map(&:to_i)
     reminded_points = row[:remindeds_points].split(',').map(&:to_i)
-    
-    if turn == 1
-      click "remind" if reminded_points.include?( get_id 'current_point' )
+        
+    if turn == 1     
+      click "remind" if reminded_points.include?( get_id 'current_point' )     
       (displayed_points.count - 1).times do
-        click 'next_point'
+        click 'next_point'       
         click "remind" if reminded_points.include?( get_id 'current_point' )
       end  
     else
-      displayed_points.each do |id|
-        click 'next_point'
-        get_id('current_point').should == id
+      
+      displayed_points.count.times do
+        click 'next_point'       
+        displayed_points.include?(get_id 'current_point').should be true
         click "remind" if reminded_points.include?( get_id 'current_point' )
       end  
     end

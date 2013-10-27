@@ -59,6 +59,10 @@ GEM
     capybara-webkit (1.0.0)
       capybara (~> 2.0, >= 2.0.2)
       json
+    carrierwave (0.9.0)
+      activemodel (>= 3.2.0)
+      activesupport (>= 3.2.0)
+      json (>= 1.7)
     childprocess (0.3.9)
       ffi (~> 1.0, >= 1.0.11)
     coffee-rails (4.0.0)
@@ -130,6 +134,8 @@ GEM
       treetop (~> 1.4.8)
     method_source (0.8.2)
     mime-types (1.25)
+    mini_magick (3.6.0)
+      subexec (~> 0.2.1)
     mini_portile (0.5.1)
     minitest (4.7.5)
     multi_json (1.8.1)
@@ -208,6 +214,7 @@ GEM
       actionpack (>= 3.0)
       activesupport (>= 3.0)
       sprockets (~> 2.8)
+    subexec (0.2.3)
     therubyracer (0.12.0)
       libv8 (~> 3.16.14.0)
       ref
@@ -246,6 +253,7 @@ DEPENDENCIES
   capistrano
   capybara
   capybara-webkit
+  carrierwave
   coffee-rails
   cucumber (= 1.2.5)
   cucumber-rails
@@ -263,6 +271,7 @@ DEPENDENCIES
   less-rails
   mail
   method_source
+  mini_magick
   mysql2
   omnicontacts
   parallel_tests

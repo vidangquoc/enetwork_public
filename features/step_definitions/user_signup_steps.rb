@@ -2,6 +2,7 @@
 Given(/^I am ready with all valid details for signup$/) do
   2.Levels
   Level.serial_update :number => [1,2]
+  2.Lessons.belongs_to([Level.first])
   @details = FactoryGirl.build :user
 end
 # 
@@ -12,7 +13,10 @@ Then(/^My account is created$/) do
   User.count.should be_equal(1)
 end
 And(/^My level is the first level$/) do
-  User.last.level.should == Level.where(:number=>1).first
+  User.last.level.id.should == Level.where(:number=>1).first.id
+end
+And(/^My lesson is the first lesson of the first level$/) do
+  User.last.current_lesson.id.should == Level.where(:number=>1).first.lessons.where(:position => 1).first.id
 end
 But(/^My account is not activated$/) do
   User.last.status == User::STATUSES[:not_confirmed]
@@ -61,7 +65,7 @@ end
 #
 When(/^I sign up with an email that has been registered$/) do
   FactoryGirl.create :user    
-  submit_signup @details, :user_email => User.last.email, :user_nickname => 'another'
+  submit_signup @details, :user_email => User.last.email
 end
 Then(/^I'm told that the email has been used$/) do
   has_error_on :email, :taken

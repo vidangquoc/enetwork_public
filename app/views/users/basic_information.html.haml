@@ -1,0 +1,15 @@
+.well
+
+  = form_for current_user, url: update_basic_information_path, html: {class: 'form-horizontal'} do |f|
+  
+    %fieldset
+      
+      = render partial: 'fields', locals: {f: f}
+      
+      .form-group
+      
+        .col-sm-10.col-sm-offset-2
+        
+          = f.submit "Cập nhật", id: 'update_user_information' , class: 'btn btn-primary'
+          
+      

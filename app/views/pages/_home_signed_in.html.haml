@@ -1,8 +1,6 @@
 = content_for :extra_stylesheets do
 
-  %style
-  
-    #{"#"}next_goal .btn{margin-bottom: 5px}
+  = stylesheet_link_tag 'pages/home_signed_in'
 
 .col-sm-6
 
@@ -18,12 +16,12 @@
         
     .panel-body
     
-      %img{src: image_path("levels/#{current_user.level.image}.gif")}
+      %img{src: image_path("levels/#{current_user.level.image}")}
 
 
 .col-sm-6
 
-  .panel.panel-primary#next_goal
+  .panel.panel-primary#current_lesson
   
     .panel-heading
     
@@ -38,13 +36,17 @@
       .row
       
         - if current_user.has_due_points?
+        
           .col-md-4
+          
             = link_to "Ôn tập", points_review_path, class: 'btn btn-primary btn-lg btn-block'
             
         .col-md-4
+        
           = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-lg btn-block'
                 
         .col-md-4
+        
           = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-lg btn-block'
 
 .clearfix
@@ -57,18 +59,28 @@
     
       %h3.panel-title
       
-        Bạn giỏi nhất              
+        Học giỏi nhất              
         
     .panel-body
-    
-      .row
-        - Lg.log current_user.top_friends.to_a
-        - current_user.top_friends.each do |user|
+         
+      - if @top_people.count > 1
       
-          .col-md-4
+        - @top_people.each_with_index do |person, index|
+                
+          .top_person{'data-id' => person.id}
           
-            = user.id
+            %span.badge= index+1
+            
+            = image_tag person.avatar.thumb.url
+        
+      - else
           
+        Bạn chưa có bạn.
+                  
+        = link_to "Mời bạn", invite_path, class: 'btn btn-primary btn-lg'
+            
+          
+            
           
           
 

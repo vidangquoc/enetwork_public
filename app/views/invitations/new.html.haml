@@ -1,6 +1,11 @@
 - if @contacts.any?
-  = simple_form_for 'flags', :url => invitations_path do |f|
-    - @contacts.each_pair do |key, email|       
-      = f.check_box "#{key}", checked:true, data_value: email
-      = f.label "#{key}", email                   
-    = f.submit id: 'send_invitations', value: 'Moi ban'
+  = form_for 'flags', :url => invitations_path do |f|
+     
+    %ul.list-group      
+      - @contacts.each_pair do |key, email|
+        %li.list-group-item
+          = f.check_box "#{key}", checked:true, data_value: email
+          = f.label "#{key}", email
+          
+          
+    = f.submit 'Mời', id: 'send_invitations', class: 'btn btn-primary btn-lg'        

@@ -81,8 +81,16 @@ module EnetworkMatchers
     page.should have_xpath("//#{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
   end
   
+  def not_have_tag_with_attributes(tag,attributes_hash, container_selector = nil)
+    page.should_not have_xpath("//#{container_selector.nil? ? '' : container_selector } #{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
+  end
+  
   def has_link(attributes_hash)
     has_tag_with_attributes('a',attributes_hash)
+  end
+  
+  def not_have_link(attributes_hash, container_selector = nil)
+    not_have_tag_with_attributes('a',attributes_hash, container_selector)
   end
   
   def find_tag_with_attributes(tag,attributes_hash)    

@@ -6,7 +6,7 @@ FactoryGirl.define do
     sequence(:for_content){|n| "content #{n}" }
     
     after (:create) do |s|
-      sound_file = Point.where(:content => s.for_content).any? ? 'admiration.mp3' : 'i_love_you.mp3'
+      sound_file = Point.where(:content => s.for_content).any? ? 'sample_sounds/admiration.mp3' : 'sample_sounds/i_love_you.mp3'
       s.mp3 = File.open(Rails.root.join('spec','factories',sound_file), 'rb'){ |io| io.read }    
       s.save
     end

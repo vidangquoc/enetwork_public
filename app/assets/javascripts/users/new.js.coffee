@@ -3,7 +3,8 @@
 $ = jQuery
 
 $ ->
-  $('#create_user').click ->
+  $('#create_user').click (event)->
+    event.preventDefault()
     $.ajax
       type: 'post'
       dataType: 'json'

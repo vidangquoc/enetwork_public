@@ -3,12 +3,14 @@ Given(/^I visit lesson listing page$/) do
   #set context
   @user = User.one
   5.Levels  
-  @user.belongs_to Level.third
+  @user.belongs_to  Level.third
   @lesson1                = Level.first.has_1_lessons(:here).first
   @lesson2                = Level.second.has_1_lessons(:here).first
   @lesson3_1, @lesson3_2  = Level.third.has_2_lessons(:here)
   @lesson4                = Level.fourth.has_1_lessons(:here).first
-  @lesson5                = Level.fifth.has_1_lessons(:here).first  
+  @lesson5                = Level.fifth.has_1_lessons(:here).first
+  
+  @user.belongs_to(@user.level.lessons.first, associate: :current_lesson)
   
   signin @user
   visit lessons_path

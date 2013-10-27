@@ -7,35 +7,29 @@ class UsersController < ApplicationController
     @user = User.new  
   end
 
-  # GET /users/1/edit
-  #def edit
-  #  @user = User.find(params[:id])
-  #end
-
-  # POST /users 
+  # POST /users
   def create
     
     @user = User.new(user_params)
 
     respond_to do |format|
-      if @user.save
-        #format.html { redirect_to remind_confirmation_path, notice: 'User was successfully created.' }
+      if @user.save        
         UserMailer.confirm_registration(@user).deliver
         format.js { render json: {status: 'ok', redirect_to: remind_confirmation_path} }
-      else        
-        #format.html { render controller: "pages", :action => "home" }
+      else 
         error = @user.first_error [:email, :nickname, :password, :password_confirmation, :gender]        
         format.js { render json: {status: 'error', error: error} }
       end
     end
+    
   end
   
   def confirm_registration
-    @user = User.find_by_email params[:email]
+    @user = User.find_by_email params[:email]    
     if not @user.nil?
       @user.confirm_registration params[:confirmation_hash]
-      if @user.is_status_active?        
-        sign_in @user        
+      if @user.is_status_active?
+        sign_in @user
       end
     else
       #TODO: tell user email not existed
@@ -43,27 +37,35 @@ class UsersController < ApplicationController
     redirect_to root_path
        
   end
-
-  # PUT /users/1
-  # PUT /users/1.json
-  #def update
-  #  @user = User.find(params[:id])
-  #
-  #  respond_to do |format|
-  #    if @user.update_attributes(params[:user])
-  #      format.html { redirect_to @user, notice: 'User was successfully updated.' }
-  #      format.json { head :no_content }
-  #    else
-  #      format.html { render action: "edit" }
-  #      format.json { render json: @user.errors, status: :unprocessable_entity }
-  #    end
-  #  end
-  #end
+  
+  def basic_information  
+  end
+  
+  def update_basic_information    
+    if current_user.update_attributes(user_update_params)      
+      flash_update_successfully
+    else     
+      flash_error current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender])
+    end
+    render 'basic_information'
+  end
 
   private
   
   def user_params
-    params.require(:user).permit(:email, :nickname, :password, :password_confirmation, :gender)
+    params.require(:user).permit(:email, :nickname, :password, :password_confirmation, :gender, :avatar)
+  end
+  
+  def user_update_params
+    params.require(:user).permit(:first_name, :middle_name, :last_name, :nickname, :password, :password_confirmation, :gender, :avatar)
+  end
+  
+  def flash_update_successfully
+    flash.now[:info] = wrap_message_with_tag(t('users.basic_information.update_success'), 'span', 'update_basic_information_success')
+  end
+  
+  def flash_error(error)    
+    flash.now[:error] = wrap_message_with_tag(error.message, 'span', "#{error.on_attribute}_#{error.type}_error")
   end
   
 end
