@@ -45,6 +45,12 @@
   
   + User interface
   
+    - invite through contacts -> search db -> add friends. automatically send mail to the rest.
+    
+    - invite directy -> layout
+    
+    - test -> layout
+  
     - i18n
          
     - Home Anonymous -> introduction about the project

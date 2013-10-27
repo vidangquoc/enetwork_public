@@ -45,12 +45,8 @@ Feature: invite friends
       
   
   Scenario: when an invited friend signs up he is added as my friend on enetwork
-    Given I invited a friend through and invitation email
-    #And my friend opens the email and clicks the link to enetwork
-    And my friend opens the email and clicks the link to enetwork
-    #Then he is lead to enetwork home page
-    #Given he fills in registration form with all valid information
-    #And he submits the signup form
+    Given I invited a friend through and invitation email    
+    And my friend opens the email and clicks the link to enetwork    
     Then he is lead to enetwork home page
     Given he visit the registration page
     And he registers with all valid information

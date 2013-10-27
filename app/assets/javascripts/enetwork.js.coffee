@@ -2,21 +2,21 @@
 
 $ = jQuery
 
-class @Enetwork
+#class @Enetwork
   
-  @show_loading: ->  $('#ajax_loader').show()
+  #@show_loading: ->  $('#ajax_loader').show()
+  #  
+  #    
+  #@hide_loading: ->  $('#ajax_loader').hide()
     
-      
-  @hide_loading: ->  $('#ajax_loader').hide()
-    
   
-  @position_ajax_loader: (event) ->
-  
-    $('#ajax_loader').css
-                
-      top: event.pageY - $('#ajax_loader').height()
-      
-      left: event.pageX - $('#ajax_loader').width()
+  #@position_ajax_loader: (event) ->
+  #
+  #  $('#ajax_loader').css
+  #              
+  #    top: event.pageY - $('#ajax_loader').height()
+  #    
+  #    left: event.pageX - $('#ajax_loader').width()
     
     
 
@@ -46,23 +46,23 @@ class @jQuery extends jQuery
     )
     
                
-$ ->
-   
-  $(document).bind 'mousemove.loading', (event)->
-    
-    Enetwork.position_ajax_loader(event)
-  
-
-  $(document).ajaxStart ->      
-    
-    $('body').removeClass('ajax-completed')
-    
-    Enetwork.show_loading()
-    
-  .ajaxStop ->     
-  
-    $('body').addClass('ajax-completed')
-  
-    Enetwork.hide_loading()
-  
-  
+#$ ->
+#   
+#  $(document).bind 'mousemove.loading', (event)->
+#    
+#    Enetwork.position_ajax_loader(event)
+#  
+#
+#  $(document).ajaxStart ->      
+#    
+#    $('body').removeClass('ajax-completed')
+#    
+#    Enetwork.show_loading()
+#    
+#  .ajaxStop ->     
+#  
+#    $('body').addClass('ajax-completed')
+#  
+#    Enetwork.hide_loading()
+#  
+#  
