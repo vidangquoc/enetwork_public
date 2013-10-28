@@ -200,7 +200,31 @@ class User < ActiveRecord::Base
     User.best_studying.with_ids(ids).limit(max)
   end
   
+  def send_invitations_to(emails)
+       
+    existing_members  = User.select('id, email').where(['email IN (?)', emails])
+         
+    add_users_as_friends existing_members
+        
+    create_invitations_to_emails( emails - existing_members.map(&:email) )
+    
+  end
+  
+  def pick_out_emails_of_friends(emails)
+    friends.select('email').map(&:email) & emails
+  end
+  
   private
+  
+  def create_invitations_to_emails(emails)
+    invitations.create(emails.map {|email| {:receiver_email => email} })
+  end
+  
+  def add_users_as_friends(users)
+    existing_friend_ids = friendships.map(&:id)
+    new_friends         = users.select{|user| ! existing_friend_ids.include?(user.id) }
+    friendships.create(new_friends.map {|friend| {:friend_id => friend.id} })
+  end
   
   def add_as_friend_of_inviter
     inviter = Invitation.find_inviter_for_user(self)    

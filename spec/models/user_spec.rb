@@ -537,6 +537,63 @@ describe User do
       end
       
     end
+    
+    describe 'send_invitations_to' do
+      
+      before :each do
+        
+        @unregistered_emails = ['new@example.com', 'new2@example.com']
+        
+        @registered_emails   = ['existing@example.com', 'existing2@example.com']
+        User.has @registered_emails.map{|email| {email: email} }
+       
+        @user.send_invitations_to(@registered_emails + @unregistered_emails)        
+        
+      end
+      
+      it 'only sends invitation to unregistered emails' do
+                
+        @user.invitations.map(&:receiver_email).should == @unregistered_emails
+          
+      end          
+      
+      it 'makes members with registered emails become friends' do
+        
+        @user.friends.map(&:email).should == @registered_emails
+        
+      end
+      
+      it 'does not raise error if passed-in array of emails is empty' do
+        expect{ @user.send_invitations_to [] }.not_to raise_error
+      end
+      
+    end
+    
+    describe 'pick_friend_emails' do
+      
+      before :each do
+        
+        @friend_emails   = ['friend1@example.com', 'friend2@example.com']
+        @stranger_emails = ['strainger1@example.com', 'strainger2@example.com']
+        
+        friends = User.has( @friend_emails.map{|friend_email| { email: friend_email } } )
+        @user.has_friendships( friends.map{|friend| { friend_id: friend.id } } )
+        
+      end
+      
+      it "picks out friends' emails from a list of email" do
+                      
+        @user.pick_out_emails_of_friends( @friend_emails + @stranger_emails ).sort.should == @friend_emails.sort
+        
+      end
+      
+      it "returns an empty array if there are no friends's mails" do
+        
+        @user.pick_out_emails_of_friends( @stranger_emails ).should == []
+        
+      end
+      
+    end
         
   end
   

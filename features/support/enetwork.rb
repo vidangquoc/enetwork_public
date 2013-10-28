@@ -128,6 +128,10 @@ module EnetworkFunctions
   def ajax_complete?   
     page.document.should have_selector("body.ajax-completed")    
   end
+  
+  def get_texts(class_name)
+    page.all(".#{class_name}").map { |item| item.text() }
+  end
     
 end
 

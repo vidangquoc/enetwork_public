@@ -17,10 +17,10 @@
   padding: 50px 10px; 
 }
 
-#main_container .row{margin: 0px; padding: 10px 0px}
+#main_container > .row{margin: 0px; padding: 10px 0px}
 
 
-input[type=text], input[type=password], input[type=file]{ 
+input[type=text], input[type=password], input[type=file], input[type=submit], input[type=button]{ 
   width: 100%
 }
 

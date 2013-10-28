@@ -14,42 +14,56 @@ class InvitationsController < ApplicationController
   def new
            
     @contacts = request.env['omnicontacts.contacts']
-    #@contacts = [
-    #              {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-    #              {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-    #              {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-    #              {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-    #              {:name => 'Vi Dang', :email => 'dangquocvi@gmail.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},
-    #              {:name => 'Hoai Dang', :email => 'hoaima@gia.com'}
-    #            ]
     
-    if( @contacts.any? )    
-      @contacts = Hash[ (1..@contacts.length).to_a.zip @contacts.collect{ |contact| contact[:email] } ]
-      store_contacts_to_session(@contacts)
+    @contacts = [
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambuicambuicambuicambuigia@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
+                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
+                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
+                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
+                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
+                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'}, 
+                ]
+    
+    
+    contact_emails          = @contacts.collect{ |contact| contact[:email] }
+    friend_emails           = current_user.pick_out_emails_of_friends( contact_emails )
+    available_emails        = contact_emails - friend_emails
+    @available_emails_hash  = Hash[ (1..available_emails.length).to_a.zip available_emails ]
+          
+    if( @available_emails_hash.any? )
+      store_avaliable_emails_to_session(@available_emails_hash)
     else
       redirect_to direct_invite_path      
     end
                  
   end
   
-  def create            
-    selected_emails = get_contacts_from_session.map { |key, email| email if params[:flags][key.to_s] == '1' }.compact        
+  def create   
+    selected_emails = get_available_emails_from_session.map { |key, email| email if params[:flags][key.to_s] == '1' }.compact   
     send_invitations_to selected_emails
     redirect_to root_path
   end
@@ -103,15 +117,15 @@ class InvitationsController < ApplicationController
     Invitation.get_invalid_emails( params[:invited_emails] )
   end
   
-  def send_invitations_to(emails)
-    current_user.invitations.create! emails.map {|email| {:receiver_email => email} }
+  def send_invitations_to(emails)   
+    current_user.send_invitations_to(emails)
   end  
   
-  def store_contacts_to_session(contacts)    
+  def store_avaliable_emails_to_session(contacts)    
     session["contacts"] = contacts
   end
   
-  def get_contacts_from_session
+  def get_available_emails_from_session
     session["contacts"] || nil
   end
   

@@ -8,7 +8,7 @@ Given(/^My registered "(.*?)" is from a supported email service "(.*?)"/) do |em
 end
 And(/^I have some emails in my contact list$/) do
   @contacts = if @provider == 'gmail'
-                ['hocthuoclongtienganh@yahoo.com','hocthuoclongtienganh2@yahoo.com']
+                ['hocthuoclongtienganh@yahoo.com','hocthuoclongtienganh2@yahoo.com', 'laogiangongan@yahoo.com', 'nhucam@yahoo.com']
               else
                 ['hocthuoclongtienganh@gmail.com','hocthuoclongtienganh2@gmail.com']              
               end
@@ -51,11 +51,10 @@ Then(/^I see checkboxes for me to choose the email addresses$/) do
   end     
 end
 Given(/^I choose an email address$/) do
-  @choosen_email = @contacts[0]  
-  @contacts.each do |email|
-    find_tag_with_attributes('input', :data_value => email).click # click to uncheck
-  end
-  find_tag_with_attributes('input', :data_value => @choosen_email).click  # click to check again
+  @choosen_email = @contacts.sample
+  (@contacts - [@choosen_email] ).each do |email|    
+    uncheck email   
+  end  
 end
 Given(/^I confirm the invitations$/) do
   click "send_invitations"
@@ -165,3 +164,66 @@ end
 Then(/^invalid email addresses are presented in the textbox$/) do
   find_tag_with_attributes("textarea",id: "invited_emails").value.should == [@invalid_email1, @invalid_email2].join("\n")
 end
+
+
+Given(/^I have chosen some emails of some people from my email contact list to invite$/) do
+  
+  @user = FactoryGirl.create(:user, email: 'hocthuoclongtienganh@gmail.com').belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)  
+  signin @user
+  visit invite_path
+  
+  complete_getting_google_email_contact_list(@user.email, 'noisehead')
+  
+  @emails = get_texts('email') 
+  @emails.each {|email| check email  }
+  
+end
+Given(/^Some of them have already registered$/) do
+  @registered_emails = @emails.sample(2)
+  User.has @registered_emails.map{ |email| {email: email} }
+end
+Then(/^Those registered people become my friends on enetwork$/) do
+  @registered_emails.each do |email|
+    @user.friends.map(&:email).include?(email).should be true
+  end
+end
+Then(/^Invitation emails are only sent to people who have not registed$/) do
+  to_emails = ActionMailer::Base.deliveries.map{ |to_mail| to_mail.to.first }
+  to_emails.sort.should == (@emails - @registered_emails).sort  
+end
+
+Given(/^Some of my friends have emails on my email contact list$/) do
+  
+  @user = FactoryGirl.create(:user, email: 'hocthuoclongtienganh@gmail.com').belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson) 
+  
+  @friend_emails = ['hocthuoclongtienganh@yahoo.com.com', 'hocthuoclongtienganh2@yahoo.com']
+  friends = User.has( @friend_emails.map{|friend_email| {email: friend_email} } )
+  @user.has_friendships( friends.map{ |friend| {friend_id: friend.id} } )
+  
+  signin @user
+  
+end
+When(/^I visit invite friend page and provide account information for email service provider$/) do
+  
+  visit invite_path
+  
+  complete_getting_google_email_contact_list(@user.email, 'noisehead')
+  
+end
+Then(/^I don't see emails of my friends on available email list$/) do
+  available_emails = get_texts('email')
+  (available_emails & @friend_emails).should be_empty
+end
+
+def complete_getting_google_email_contact_list(email, password)
+  
+  fillin 'Email', email
+  fillin 'Passwd', password
+  click 'signIn'
+  
+  sleep 5
+  click 'submit_approve_access'
+  
+end
+
+

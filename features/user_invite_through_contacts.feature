@@ -26,7 +26,7 @@ Feature: invite friends
       |hocthuoclongtienganh@gmail.com    |gmail       |noisehead                |
       |hocthuoclongtienganh@yahoo.com    |yahoo       |noisehead                |
   
-  @dev
+  
   Scenario Outline: empty contact list
     Given I have signed in
     And My registered "<email_address>" is from a supported email service "<provider>"
@@ -40,9 +40,23 @@ Feature: invite friends
     
     Examples:
       |email_address                          |provider    |password                 |
-      |hocthuoclongtienganhempty@gmail.com    |gmail       |noisehead               |
+      |hocthuoclongtienganhempty@gmail.com    |gmail       |noisehead                |
       |hocthuoclongtienganhempty@yahoo.com    |yahoo       |noisehead                |
-      
+  
+ 
+  Scenario: invite people that have been registered    
+    Given I have chosen some emails of some people from my email contact list to invite
+    But Some of them have already registered
+    When I confirm the invitations
+    Then Those registered people become my friends on enetwork
+    And Invitation emails are only sent to people who have not registed
+  
+  
+  Scenario: emails of friends are not shown on available email list
+    Given Some of my friends have emails on my email contact list
+    When I visit invite friend page and provide account information for email service provider
+    Then I don't see emails of my friends on available email list
+  
   
   Scenario: when an invited friend signs up he is added as my friend on enetwork
     Given I invited a friend through and invitation email    

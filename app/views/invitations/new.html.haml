@@ -1,11 +1,32 @@
-- if @contacts.any?
+  
+= content_for :extra_stylesheets do
+
+  = stylesheet_link_tag 'invitations/new'
+      
+.well
+    
   = form_for 'flags', :url => invitations_path do |f|
-     
-    %ul.list-group      
-      - @contacts.each_pair do |key, email|
-        %li.list-group-item
-          = f.check_box "#{key}", checked:true, data_value: email
-          = f.label "#{key}", email
+  
+    %fieldset.break-word
+    
+      .form-group
+    
+        .col-lg-12{style: 'height: 300px; overflow-y: scroll'}
+        
+          %ul.list-group
           
-          
-    = f.submit 'Mời', id: 'send_invitations', class: 'btn btn-primary btn-lg'        
+            - @available_emails_hash.each_pair do |key, email|
+            
+              %li.list-group-item
+              
+                %div{style: 'width: 100%; overflow: hidden'}
+              
+                  = f.check_box "#{key}", checked:true, data_value: email
+                                                                                  
+                  = f.label "#{key}", email  , class: 'email', style: 'word-wrap: break-all;'
+                
+      .form-group
+      
+        .col-sm-5.col-md-3
+              
+          = f.submit 'Mời bạn', id: 'send_invitations', class: 'btn btn-primary btn-lg btn-block'        

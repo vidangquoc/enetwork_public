@@ -1,3 +1,17 @@
-= form_tag do
-  = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join("\n")
-  = submit_tag 'Moi ban', id: 'invite_friends'
+.well
+
+  = form_tag do
+  
+    %fieldset
+    
+      .form-group
+      
+        .col-lg-12
+
+          = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join("\n"), class: 'form-control', style: 'height: 300px'
+      
+      .form-group
+      
+        .col-sm-5.col-md-3
+              
+          = submit_tag 'Mời bạn', id: 'invite_friends', class: 'btn btn-primary btn-lg btn-block'        
