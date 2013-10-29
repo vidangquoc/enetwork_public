@@ -2,82 +2,84 @@
 
   = stylesheet_link_tag 'pages/home_signed_in'
 
-.col-sm-6
+.well
 
-  .panel.panel-primary#current_level
+  .col-sm-6
   
-    .panel-heading
+    .panel.panel-primary#current_level
     
-      %h3.panel-title
+      .panel-heading
       
-        Cấp độ:
+        %h3.panel-title
         
-        %strong #{current_user.level.name}
-        
-    .panel-body
-    
-      %img{src: image_path("levels/#{current_user.level.image}")}
-
-
-.col-sm-6
-
-  .panel.panel-primary#current_lesson
+          Cấp độ:
+          
+          %strong #{current_user.level.name}
+          
+      .panel-body
+      
+        %img{src: image_path("levels/#{current_user.level.image}")}
   
-    .panel-heading
+  
+  .col-sm-6
+  
+    .panel.panel-primary#current_lesson
     
-      %h3.panel-title
+      .panel-heading
       
-        Bài học:
+        %h3.panel-title
         
-        %strong #{ current_user.current_lesson.name }
-        
-    .panel-body
-    
-      .row
+          Bài học:
+          
+          %strong #{ current_user.current_lesson.name }
+          
+      .panel-body
       
-        - if current_user.has_due_points?
+        .row
         
+          - if current_user.has_due_points?
+          
+            .col-md-4
+            
+              = link_to "Ôn tập", points_review_path, class: 'btn btn-primary btn-lg btn-block'
+              
           .col-md-4
           
-            = link_to "Ôn tập", points_review_path, class: 'btn btn-primary btn-lg btn-block'
-            
-        .col-md-4
-        
-          = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-lg btn-block'
-                
-        .col-md-4
-        
-          = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-lg btn-block'
-
-.clearfix
-
-.col-sm-12
-
-  .panel.panel-primary
-  
-    .panel-heading
-    
-      %h3.panel-title
-      
-        Học giỏi nhất              
-        
-    .panel-body
-         
-      - if @top_people.count > 1
-      
-        - @top_people.each_with_index do |person, index|
-                
-          .top_person{'data-id' => person.id}
-          
-            %span.badge= index+1
-            
-            = image_tag person.avatar.thumb.url
-        
-      - else
-          
-        Bạn chưa có bạn.
+            = link_to "Xem bài học", current_user.current_lesson, class: 'btn btn-primary btn-lg btn-block'
                   
-        = link_to "Mời bạn", invite_path, class: 'btn btn-primary btn-lg'
+          .col-md-4
+          
+            = link_to "Làm bài kiểm", pre_test_path, class: 'btn btn-primary btn-lg btn-block'
+  
+  .clearfix
+  
+  .col-sm-12
+  
+    .panel.panel-primary#top_people_panel
+    
+      .panel-heading
+      
+        %h3.panel-title
+        
+          Học giỏi nhất              
+          
+      .panel-body#top_people
+           
+        - if @top_people.count > 1
+        
+          - @top_people.each_with_index do |person, index|
+                  
+            .top_person{'data-id' => person.id}
+            
+              %span.badge= index+1
+              
+              = image_tag person.avatar.thumb.url
+          
+        - else
+            
+          Bạn chưa có bạn.
+                    
+          = link_to "Mời bạn", invite_path, class: 'btn btn-primary btn-lg'
             
           
             

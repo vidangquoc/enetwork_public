@@ -7,7 +7,9 @@ Enetwork::Application.routes.draw do
     match :review, on: :collection, via: [:get, :post]
   end
   resources :sessions, only: [:new, :create, :destroy]
-  resources :invitations, only: [:new, :create]
+  resources :invitations, only: [:new, :create] do
+    get :test_layout_for_new, on: :collection
+  end
   resources :lessons, only:[:index, :show]  
   resources :points, only: [] do
     get :example, on: :member

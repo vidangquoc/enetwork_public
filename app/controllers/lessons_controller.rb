@@ -1,9 +1,9 @@
 class LessonsController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:show]
+  skip_before_filter :authenticate, :only => [:show, :index]
   
   def index    
-    @lessons = Lesson.where(['level_id <= ?', current_user.level.id])
+    @levels = Level.order('number asc').includes(:lessons)
   end
 
   def show

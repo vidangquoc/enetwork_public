@@ -118,7 +118,7 @@ class Reviewer
     
     body = $('body').height()
     
-    $('#display_screen').css( height: body - (top_navbar + bottom_navbar) - 10, marginTop: 5 ).show()
+    $('#display_screen').css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
     
   
   maximize_review_form: ->    

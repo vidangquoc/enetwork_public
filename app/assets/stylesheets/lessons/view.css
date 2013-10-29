@@ -1,9 +1,8 @@
-table thead {margin-top: 10px}
-table tbody {border-left: solid gray 1px; border-bottom:solid gray 1px}
-table thead tr th:first-child { border:solid gray 1px; border-bottom-width:0px; text-align:left; width: 30% }
-table tbody tr td { border-top: solid gray 1px; border-right:solid gray 1px; padding: 10px }
-table tbody tr td:last-child {line-height: 2em;}
+.tab_content table {margin: 0px}
+.tab_content table tbody tr td{line-height: 2em !important}
 .point_sound {cursor:pointer}
 .point_example_sound {cursor:pointer}
 .tab_content{display:none}
-#lesson_content{display: block}
+#lesson_title h3{margin: 0px}
+#lesson_content{display: block;}
+#tabs{margin-bottom: 20px; border: 0}

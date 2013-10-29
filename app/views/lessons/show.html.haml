@@ -10,78 +10,80 @@
 = content_for :extra_stylesheets do
   = stylesheet_link_tag 'lessons/view'
 
-#lesson_title
-  %h3
-    = @lesson.name
-  %br
-  
-%ul.nav.nav-tabs
-  %li.active
-    %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Nội dung
+.well
+
+  #lesson_title
+    %h3
+      = @lesson.name
+    %br
     
-  - @points.each do |category, points|
-    %li
-      %a.tab_item{href: "#", 'data-content-id' => "category_container_#{category.id}"} 
-        = category.name
-        
-
-#lesson_content{class: "tab_content"}
-
-  - if ! @lesson.video_url.nil?
-    #lesson_video
-
-  = @lesson.content.html_safe
-
-- @points.each do |category, points|     
-  
-  .tab_content{id: "category_container_#{category.id}"}
-  
-    %table{cellpadding: '10em', border: '0px', style:'width:100%'}              
-           
-      %tbody{id: "category_#{category.id}", class: "category", 'data-id' => category.id}
+  %ul#tabs.nav.nav-tabs
+    %li.active
+      %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Nội dung
       
-        - points.each do |point|
-        
-          %tr{id: "point_#{point.id}"}
+    - @points.each do |category, points|
+      %li
+        %a.tab_item{href: "#", 'data-content-id' => "category_container_#{category.id}"} 
+          = category.name
           
-            %td
-                                                         
-              %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
-              
-              &nbsp;
-              
-              = point.content
-              
-            %td
-              = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
-              = point.meaning
+  
+  #lesson_content{class: "tab_content"}
+  
+    - if ! @lesson.video_url.nil?
+      #lesson_video
+  
+    = @lesson.content.html_safe
+  
+  - @points.each do |category, points|     
+    
+    .tab_content{id: "category_container_#{category.id}"}
+    
+      %table.table
+             
+        %tbody{id: "category_#{category.id}", class: "category", 'data-id' => category.id}
+        
+          - points.each do |point|
+          
+            %tr{id: "point_#{point.id}"}
             
-            %td
-                          
-              - if point.main_example
-              
-                %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
-                 
+              %td
+                                                           
+                %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
+                
                 &nbsp;
+                
+                = point.content
+                
+              %td
+                = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
+                = point.meaning
               
-                = point.main_example.content
+              %td
+                            
+                - if point.main_example
                 
-                %br                
-                &raquo;
+                  %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
+                   
+                  &nbsp;
                 
-                = point.main_example.meaning
-                
-              - else
-              
-                - example = point.first_example
-                
-                - if example
-                  
-                  = example.content                                   
+                  = point.main_example.content
                   
                   %br                
                   &raquo;
                   
-                  = example.meaning
+                  = point.main_example.meaning
+                  
+                - else
+                
+                  - example = point.first_example
+                  
+                  - if example
+                    
+                    = example.content                                   
+                    
+                    %br                
+                    &raquo;
+                    
+                    = example.meaning
                               
   

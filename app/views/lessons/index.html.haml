@@ -1,5 +1,27 @@
-- @lessons.each do |lesson|
-
-  = link_to lesson.name, lesson, id: "lesson_#{lesson.id}", class: 'lesson', 'data-id' => lesson.id
-  
-  %br
+.well
+      
+  #accordion.panel-group
+      
+    - @levels.each do |level|        
+    
+      .panel.panel-default
+      
+        .panel-heading
+        
+          %h4.panel-title
+          
+            %a.accordion-toggle{"data-parent" => "#accordion", "data-toggle" => "collapse", href: "#level_#{level.id}"}
+            
+              = level.name
+              
+        .panel-collapse.collapse.level{id:"level_#{level.id}", 'data-id' => level.id }
+        
+          .panel-body
+          
+            %ul.list-group{style: 'margin: 0px'}
+           
+              - level.lessons.active.sort_by(&:position).each do |lesson|
+              
+                %li.list-group-item
+            
+                  = link_to lesson.name, lesson, id: "lesson_#{lesson.id}", class: 'lesson', 'data-id' => lesson.id

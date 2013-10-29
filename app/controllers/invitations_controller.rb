@@ -12,44 +12,8 @@ class InvitationsController < ApplicationController
   end
   
   def new
-           
-    @contacts = request.env['omnicontacts.contacts']
-    
-    @contacts = [
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambuicambuicambuicambuigia@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'},
-                  {:name => 'Vi Dang', :email => 'laogia@gia.com'},
-                  {:name => 'Hoai Dang', :email => 'hoaima@gia.com'},                  
-                  {:name => 'Cam Bui', :email => 'cambui@gia.com'},
-                  {:name => 'Lam Dang', :email => 'danglam@gia.com'},
-                  {:name => 'Cuong Dang', :email => 'cuongdang@gia.com'}, 
-                ]
-    
-    
-    contact_emails          = @contacts.collect{ |contact| contact[:email] }
+                 
+    contact_emails          = request.env['omnicontacts.contacts'].collect{ |contact| contact[:email] }
     friend_emails           = current_user.pick_out_emails_of_friends( contact_emails )
     available_emails        = contact_emails - friend_emails
     @available_emails_hash  = Hash[ (1..available_emails.length).to_a.zip available_emails ]
@@ -60,6 +24,48 @@ class InvitationsController < ApplicationController
       redirect_to direct_invite_path      
     end
                  
+  end
+  
+  def test_layout_for_new
+    
+    emails = [
+      
+              'laogia@gia.com',
+              'hoaima@gia.com',               
+              'cambui@gia.com',
+              'danglam@gia.com',
+              'cuongdang@gia.com',              
+              'cambuicambuicambuicambuigia@gia.com',
+               'laogia@gia.com',
+              'hoaima@gia.com',               
+              'cambui@gia.com',
+              'danglam@gia.com',
+              'cuongdang@gia.com',              
+              'cambuicambuicambuicambuigia@gia.com',
+              'laogia@gia.com',
+              'hoaima@gia.com',               
+              'cambui@gia.com',
+              'danglam@gia.com',
+              'cuongdang@gia.com',              
+              'cambuicambuicambuicambuigia@gia.com',
+              'laogia@gia.com',
+              'hoaima@gia.com',               
+              'cambui@gia.com',
+              'danglam@gia.com',
+              'cuongdang@gia.com',              
+              'cambuicambuicambuicambuigia@gia.com',
+              'laogia@gia.com',
+              'hoaima@gia.com',               
+              'cambui@gia.com',
+              'danglam@gia.com',
+              'cuongdang@gia.com',              
+              'cambuicambuicambuicambuigia@gia.com',              
+            ]
+    
+      @available_emails_hash = Hash[ (1..emails.length).to_a.zip emails ]
+    
+    render 'new'
+    
   end
   
   def create   

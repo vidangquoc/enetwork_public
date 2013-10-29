@@ -14,19 +14,18 @@
  */
 
 #main_container{
-  padding: 50px 10px; 
+  padding: 50px 0px 0px 0px;
 }
 
-#main_container > .row{margin: 0px; padding: 10px 0px}
+#main_container > .row{margin: 0px; padding: 3px 7px}
 
-
-input[type=text], input[type=password], input[type=file], input[type=submit], input[type=button]{ 
+input[type=text], input[type=password], input[type=file]{
   width: 100%
 }
 
 span.required {
-    color: #EE3322;
-    padding-left: 1px;
+  color: #EE3322;
+  padding-left: 1px;
 }
 .gender_container div{padding-top: 7px}
 .gender_container div label{padding-right: 8px; padding-left: 3px;  margin:0}
