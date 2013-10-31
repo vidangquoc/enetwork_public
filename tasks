@@ -45,12 +45,8 @@
   
   + User interface
   
-    - invite through contacts -> search db -> add friends. automatically send mail to the rest.
+    - Đăng nhập: lưu password, khôi phục password, gửi email kích hoạt tài khoản
     
-    - invite directy -> layout
-    
-    - test -> layout
-  
     - i18n
          
     - Home Anonymous -> introduction about the project

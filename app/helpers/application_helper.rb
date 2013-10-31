@@ -1,9 +1,15 @@
 module ApplicationHelper  
-  #def error_on(model, attribute, id_prefix = nil)
-    #render(:partial =>'shared/error_message', :locals => {:model =>model, :attribute => attribute, :id_prefix => id_prefix })
-  #end
+  
   def include_javascript(file)
-    render :partial => 'shared/include_javascript', :locals => {:file => file}
+    content_for :extra_javascripts do
+      javascript_include_tag file
+    end     
+  end
+  
+  def include_stylesheet(file)
+    content_for :extra_stylesheets do
+      stylesheet_link_tag file
+    end     
   end
    
   def wrap_message_with_tag(message, tag, tag_id)
@@ -29,6 +35,13 @@ module ApplicationHelper
     else
       block_given? ? capture(&block) : content
      end
+  end
+  
+  def readable_domain_name
+    %w{hoc thuoc long tieng anh.com}.map do |word|
+      "<span style='margin-left:2px'>#{word}</span>"
+    end
+    .join('').html_safe
   end
   
 end

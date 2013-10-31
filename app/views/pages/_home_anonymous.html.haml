@@ -1,3 +1,22 @@
-HOME
-= link_to 'Dang nhap', signin_path
-%input
+.jumbotron
+  
+  %h1 Sự quên cản trở bạn học anh ngữ?
+  /%p Với hocthuoclongtienganh.com bạn sẽ tiến bộ vững chắc vì nó giúp bạn khắc phục sự quên trong việc học tiếng anh.
+ 
+  %div
+    %strong= readable_domain_name
+    giúp bạn:
+      
+    %ul
+      %li Ôn tập thông minh với <strong>giải thuật <a href='http://www.supermemo.com'>supermemo</a></strong>
+      %li Ghi nhớ hiệu quả hơn với việc <strong>học bằng cách học câu</strong>
+      %li Tăng hiệu quả học tập với việc <strong>nghe, nhìn và phát âm cùng lúc</strong>
+      %li Tăng hứng thú học tập với việc <strong>xếp hạng với bạn bè</strong>
+      
+  %p
+    .row
+      .col-sm-4.col-md-3
+        = link_to 'Đăng kí', signup_path, class: 'btn btn-primary btn-lg btn-block', style: 'margin-bottom: 3px'
+      .col-sm-4.col-md-3
+        = link_to 'Tìm hiểu thêm', about_us_path, class: 'btn btn-primary btn-lg btn-block'
+

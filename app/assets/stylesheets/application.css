@@ -13,6 +13,12 @@
  *= equire bootstrap_themes/bootstrap.orange
  */
 
+.alert-error {
+    background-color: #F2DEDE;
+    border-color: #EED3D7;
+    color: #B94A48;
+}
+
 #main_container{
   padding: 50px 0px 0px 0px;
 }
@@ -33,4 +39,3 @@ span.required {
 
 .name_part{padding:0px 1px 0px 0px !important}
 .name_part:last-child{padding:0px !important}
-

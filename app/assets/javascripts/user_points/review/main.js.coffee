@@ -68,8 +68,8 @@ class Reviewer
         
       $('input[name=review_mode]').each ->
         
-        $(this).closest('label').toggleClass('icon-ok-sign active', $(this).is(':checked') )
-        
+        $(this).closest('label').toggleClass('icon-eye-open active', $(this).is(':checked') )
+               
     $('#review_options_trigger').click (event)=>
       
       event.stopPropagation()
@@ -86,19 +86,30 @@ class Reviewer
         
     if load
       
-      #@show_progress_bar()     
+      #@show_progress_bar()
+      @loading_start()
       
       $.postJSON( points_review_path, $('#review_form').serialize() )
       
       .success (response) =>
+        
+        @loading_end()        
       
         @init_review(response)
         
         @minimize_review_form()
-        
+                
       .error ->
         
-         Enetwork.showMessage('There is some error!')                
+        @loading_end()
+        
+        Enetwork.showMessage('There is some error!')
+        
+  
+  loading_start: -> $('#start_review').btn_loading()
+    
+        
+  loading_end: -> $('#start_review').btn_normal()
   
   
   organize_ui: ->
@@ -288,14 +299,14 @@ class Reviewer
     
     if @learn_by_example()
         
-        if @en_to_vi()
-            if point.main_example? then point.main_example.content else ''
-        else
-            if point.main_example? then point.main_example.meaning else ''
+      if @en_to_vi()
+          if point.main_example? then point.main_example.content else ''
+      else
+          if point.main_example? then point.main_example.meaning else ''
             
     else
         
-        if @en_to_vi() then point.content else point.meaning
+      if @en_to_vi() then point.content else point.meaning
   
     
   current_point: -> @review_tracker.current_point()

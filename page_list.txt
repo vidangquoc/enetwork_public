@@ -1,0 +1,14 @@
+http://development.public.hocthuoclongtienganh.com/lessons
+http://development.public.hocthuoclongtienganh.com/lessons/1
+http://development.public.hocthuoclongtienganh.com/(signed-in and non-signed-in)
+http://development.public.hocthuoclongtienganh.com/points_review
+http://development.public.hocthuoclongtienganh.com/basic_information
+http://development.public.hocthuoclongtienganh.com/invitations/new -> test: http://development.public.hocthuoclongtienganh.com/invitations/test_layout_for_new
+http://development.public.hocthuoclongtienganh.com/pre_test
+http://development.public.hocthuoclongtienganh.com/test
+http://development.public.hocthuoclongtienganh.com/signin
+http://development.public.hocthuoclongtienganh.com/signup
+http://development.public.hocthuoclongtienganh.com/remind_confirmation
+http://development.public.hocthuoclongtienganh.com/direct_invite
+
+http://development.public.hocthuoclongtienganh.com/about_us

@@ -71,6 +71,7 @@ class InvitationsController < ApplicationController
   def create   
     selected_emails = get_available_emails_from_session.map { |key, email| email if params[:flags][key.to_s] == '1' }.compact   
     send_invitations_to selected_emails
+    flash_invitations_sent
     redirect_to root_path
   end
   
@@ -78,7 +79,7 @@ class InvitationsController < ApplicationController
     if request.post?
       
       flash_email_addresses_required and return if invited_emails_blank?
-       
+             
       send_invitations_to valid_emails
       
       if no_invalid_emails?
@@ -115,7 +116,7 @@ class InvitationsController < ApplicationController
     not invalid_emails.any?
   end
   
-  def valid_emails
+  def valid_emails    
     Invitation.get_valid_emails( params[:invited_emails] )
   end
   

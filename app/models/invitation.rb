@@ -15,11 +15,11 @@ class Invitation < ActiveRecord::Base
   end
   
   def self.get_valid_emails(emails_string)
-    emails_string.split("\s").select{ |item| item =~ User::EMAIL_FORMAT }
+    emails_string.split(/\s*,\s*/).select{ |item| item =~ User::EMAIL_FORMAT }
   end
   
   def self.get_invalid_emails(emails_string)
-    emails_string.split("\s").select{ |item| item !~ User::EMAIL_FORMAT }
+    emails_string.split(/\s*,\s*/).select{ |item| item !~ User::EMAIL_FORMAT }
   end
   
   private

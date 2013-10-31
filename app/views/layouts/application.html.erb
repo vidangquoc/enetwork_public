@@ -31,7 +31,7 @@
   </head>
   <body>
     <%= yield_or :header do %>
-    <%= render (signed_in? ? "shared/header_signedin" : "shared/header_anonymous" )%>
+    <%= render (signed_in? ? "shared/header_signedin" : "shared/header_anonymous" ) %>
     <% end %>
     <div class="container" id = 'main_container'>     
       <div class="row">	
@@ -50,7 +50,7 @@
 				</div>      
 			</div>--> 
     <% end %>
-    <img id='ajax_loader' style='display: none; position: absolute' src= '<%= asset_path 'ajax-loader.gif' %>' >
+    <!--<img id='ajax_loader' style='display: none; position: absolute' src= '<%= asset_path 'ajax-loader.gif' %>' >-->
     <!-- Javascripts
       ================================================== -->
     <!-- Placed at the end of the document so the pages load faster -->

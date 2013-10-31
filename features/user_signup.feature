@@ -1,4 +1,3 @@
-@javascript
 Feature: User signup
   In order to use enetwork to improve my english
   As an english learner

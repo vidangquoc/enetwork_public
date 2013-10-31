@@ -62,8 +62,10 @@ module Enetwork
     # eager loading libraries
     config.eager_load = true
     
-    #config.assets.precompile += %w(twitter/bootstrap/*.js ckeditor/*)
-       
+    config.action_view.field_error_proc = Proc.new { |html_tag, instance| 
+      "#{html_tag}".html_safe 
+    }
+    
     # includes all .css .js files in app/assets
     config.assets.precompile << Proc.new do |path|
       if path =~ /\.(css|js)\z/

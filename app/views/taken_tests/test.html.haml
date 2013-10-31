@@ -1,7 +1,3 @@
-= content_for :extra_stylesheets do
-
-  = stylesheet_link_tag 'taken_tests/create'
-  
 = content_for :extra_javascripts do
 
   = javascript_include_tag 'jquery.storageapi'
@@ -16,42 +12,51 @@
     
     var number_of_questions = #{@test.items.size}
     
-  
-#count_down
+.well
 
-#question_number
+  = form_for @test, :url => submit_test_path do |f|
   
-= form_for @test, :url => submit_test_path do |f|
-
-  = f.fields_for :items do |builder|
-    
-    - question = @questions.detect {|q| q.id == builder.object.question_id}
+    = f.fields_for :items do |builder|
       
-    .question{id: "question_#{question.id}", 'data-id' => question.id}
-    
-      = builder.hidden_field :id, value: builder.object.id
-    
-      = builder.hidden_field :question_id, value: question.id
-    
-      = question.content
-      
-      %br
-                 
-      - question.answers.each do |answer|
-      
-        %div
+      - question = @questions.detect {|q| q.id == builder.object.question_id}
         
-          = builder.radio_button :chosen_answer_id, answer.id, :class=> "answer answer_#{answer.id}", 'data-id' => "#{answer.id}"
+      .question{id: "question_#{question.id}", 'data-id' => question.id}
+      
+        = builder.hidden_field :id, value: builder.object.id
+      
+        = builder.hidden_field :question_id, value: question.id
+      
+        %h4= question.content
+               
+        %ul.list-group
+                   
+        - question.answers.each do |answer|
+        
+          %li.list-group-item
           
-          = builder.label "chosen_answer_id_#{answer.id}", answer.content, style:'display:inline'
-  
-  %br
-  
-  = f.button "Trước", id: 'previous_btn', class: 'btn btn-primary', type: 'button'
-  
-  = f.button "Tiếp", id: 'next_btn', class: 'btn btn-primary', type: 'button'       
-  
-  %br
-  %br
-  
-  = f.submit "Hoàn Tất", id: 'test_submit', class: 'btn btn-primary btn-large'  
+            = builder.radio_button :chosen_answer_id, answer.id, :class=> "answer answer_#{answer.id}", 'data-id' => "#{answer.id}"
+            
+            = builder.label "chosen_answer_id_#{answer.id}", answer.content, style:'display:inline'
+    
+    %br
+    
+    .row
+    
+      %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
+      
+        %button.btn.btn-primary.btn-lg.pull-left.icon-backward{id: 'previous_btn', type: 'button'}
+        
+        %span.badge#question_number{style: 'margin-top: 12px'}
+        
+        %span.badge#count_down{style: 'margin-top: 12px'}
+        
+        %button.btn.btn-primary.btn-lg.pull-right.icon-forward{id: 'next_btn', type: 'button'}
+      
+    .clearfix
+    
+    .row
+    
+      %div.col-sm-6.col-md-4{style: 'margin-top: 15px; text-align:center'}
+              
+        = f.submit "Hoàn Tất", id: 'test_submit', class: 'btn btn-primary btn-lg'
+   

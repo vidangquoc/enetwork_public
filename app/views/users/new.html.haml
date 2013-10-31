@@ -1,10 +1,11 @@
-= include_javascript 'users/new'
+/= include_javascript 'users/new'
 
-= content_for :extra_javascripts do
-
-  :javascript
+/
+  = content_for :extra_javascripts do
   
-    var users_path = "#{users_path}"      
+    :javascript
+    
+      var users_path = "#{users_path}"      
 
 .well
 
@@ -58,7 +59,7 @@
       
         .col-sm-10.col-sm-offset-2
         
-          = f.button "Đăng kí", id: 'create_user', type:'button',  class: 'btn btn-primary'
+          = f.button "Đăng kí", id: 'create_user', type:'submit',  class: 'btn btn-primary'
           
           %span#create_user_error.error                              
       

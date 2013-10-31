@@ -6,7 +6,12 @@
       
       .form-group
       
-        = f.label :last_name, 'Họ & Tên', class: 'col-sm-2 control-label'
+        /= f.label :last_name, 'Họ & Tên', class: 'col-sm-2 control-label'
+        %label.col-sm-2.control-label{for: 'user_last_name'}
+        
+          Họ & Tên
+          
+          %span.required *
         
         .col-sm-10
         
@@ -54,9 +59,7 @@
         %label.col-sm-2.control-label{for: 'user_password'}
         
           Mật khẩu
-          
-          %span.required *
-        
+                  
         .col-sm-10
         
           = f.password_field :password, placeholder: 'Mật khẩu', autocomplete: 'off', class: 'form-control'     
@@ -66,9 +69,7 @@
         %label.col-sm-2.control-label{for: 'user_password_confirmation'}
         
           Nhập lại mật khẩu
-          
-          %span.required *
-        
+                   
         .col-sm-10
         
           = f.password_field :password_confirmation, placeholder: 'Nhập lại mật khẩu', autocomplete: 'off', class: 'form-control'

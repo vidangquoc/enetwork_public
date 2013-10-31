@@ -33,16 +33,16 @@
             
       .input-group
       
-        .btn-group.btn-group-justified
-          %label.btn.btn-primary
+        .btn-group.btn-group-justified{style: 'margin-bottom:1px'}
+          %label.btn.btn-default.active.icon-eye-open
+            %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} Tiếng Việt  
+          %label.btn.btn-default
             %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} Tiếng Anh
-          %label.btn.btn-primary.active.icon-ok-sign
-            %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} Tiếng Việt
-         
+            
       .input-group
       
         .btn-group.btn-group-justified{"data-toggle" => "buttons"}
-          %label.btn.btn-primary.active.icon-ok-sign
+          %label.btn.btn-default.active.icon-ok-sign
             %input#learn_by_example{type: "checkbox", checked: 'checked'} Ôn Bằng Ví Dụ       
                
       .input-group
@@ -52,8 +52,8 @@
         = text_field_tag :number_of_points, 20, class: 'form-control'
         
       .input-group
-      
-        = submit_tag  'Bắt Đầu', :id => 'start_review', :type => 'button', :class => 'btn btn-primary btn-lg'
+             
+        %button.btn.btn-lg.btn-default.icon-play{id: 'start_review', type: 'button'}          
         
       
 = content_for :footer do

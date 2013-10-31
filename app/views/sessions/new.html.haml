@@ -3,9 +3,9 @@
   = stylesheet_link_tag 'sessions/new'
           
           
-= form_for :signin, url: sessions_path, html: {class: 'form-signin'} do |f|
+= form_for :signin, url: sessions_path, html: {class: 'form-signin', novalidate: ''} do |f|
   
-  = f.text_field :username, placeholder: 'Emai hoặc bí danh', class: 'form-control', autofocus: ""
+  = f.email_field :username, placeholder: 'Emai hoặc bí danh', class: 'form-control', autofocus: ""
   
   = f.password_field :password, placeholder: 'Mật khẩu', class: 'form-control'
   

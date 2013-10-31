@@ -42,9 +42,9 @@ class TakenTestsController < ApplicationController
       if @test.passed?
         current_user.add_points_of_current_lesson
         current_user.advance_to_next_active_lesson
-        flash[:info] = wrap_message_with_tag( t('test_passed_notice'), 'span', 'test_passed_notice' )
+        flash_test_passed
       else
-        flash[:info] = wrap_message_with_tag( t('test_failed_notice'), 'span', 'test_failed_notice' )
+        flash_test_failed
       end
       
       cleanup_session
@@ -56,6 +56,14 @@ class TakenTestsController < ApplicationController
   end
   
   private
+  
+  def flash_test_passed
+    flash[:info] = wrap_message_with_tag( t('test_passed_notice'), 'span', 'test_passed_notice' )
+  end
+  
+  def flash_test_failed
+    flash[:info] = wrap_message_with_tag( t('test_failed_notice'), 'span', 'test_failed_notice' )
+  end
   
   def test_params
     params.require(:taken_test).permit(:finished).tap do |whitelisted|

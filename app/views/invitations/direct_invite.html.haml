@@ -1,3 +1,11 @@
+
+- include_javascript 'bootstrap-tokenfield'
+- include_stylesheet 'bootstrap-tokenfield'
+
+= content_for :extra_javascripts do
+  :javascript
+    $('#invited_emails').tokenfield();
+
 .well
 
   = form_tag do
@@ -7,8 +15,12 @@
       .form-group
       
         .col-lg-12
+        
+          = label_tag :invited_emails, 'Hãy nhập emails:'
+      
+        .col-lg-12
 
-          = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join("\n"), class: 'form-control', style: 'height: 300px'
+          = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join(","), class: 'form-control', style: 'height: 300px'
       
       .form-group
       

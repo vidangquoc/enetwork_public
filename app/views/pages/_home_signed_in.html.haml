@@ -61,25 +61,29 @@
       
         %h3.panel-title
         
-          Học giỏi nhất              
+          Học giỏi nhất
           
-      .panel-body#top_people
+      .panel-body
            
         - if @top_people.count > 1
         
-          - @top_people.each_with_index do |person, index|
-                  
-            .top_person{'data-id' => person.id}
-            
-              %span.badge= index+1
+          #top_people
+        
+            - @top_people.each_with_index do |person, index|
+                    
+              .top_person{'data-id' => person.id}
               
-              = image_tag person.avatar.thumb.url
+                %span.badge= index+1
+                
+                = image_tag person.avatar.thumb.url
           
         - else
+          
+          #no_friends
             
-          Bạn chưa có bạn.
-                    
-          = link_to "Mời bạn", invite_path, class: 'btn btn-primary btn-lg'
+            Chưa có bạn
+                      
+            = link_to "Mời", invite_path, class: 'btn btn-primary btn-lg'
             
           
             

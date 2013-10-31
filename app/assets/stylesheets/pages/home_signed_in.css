@@ -5,13 +5,15 @@
 
 #top_people_panel{ margin-bottom: 5px }
 
-#top_people_panel .panel-body{ padding: 0px; font-size: 0 }
+#top_people_panel .panel-body{ padding: 0px }
 
 .top_person{
   position: relative;  
   margin: 2px 0px 2px 2px;
   display:inline-block ;
 }
+
+#top_people{font-size: 0}
 
 .top_person:last-child{margin-right: 2px}
 
@@ -22,3 +24,5 @@
   background-color: white;
   color:  #999999;
 }
+
+#no_friends{padding:15px}

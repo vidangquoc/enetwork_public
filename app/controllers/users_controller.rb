@@ -12,15 +12,18 @@ class UsersController < ApplicationController
     
     @user = User.new(user_params)
 
-    respond_to do |format|
+    #respond_to do |format|
       if @user.save        
         UserMailer.confirm_registration(@user).deliver
-        format.js { render json: {status: 'ok', redirect_to: remind_confirmation_path} }
+        redirect_to remind_confirmation_path
+        #format.js { render json: {status: 'ok', redirect_to: remind_confirmation_path} }
       else 
-        error = @user.first_error [:email, :nickname, :password, :password_confirmation, :gender]        
-        format.js { render json: {status: 'error', error: error} }
+        #error = @user.first_error [:email, :nickname, :password, :password_confirmation, :gender]        
+        #format.js { render json: {status: 'error', error: error} }
+        flash_error @user.first_error([:email, :password, :gender])
+        render 'new'
       end
-    end
+    #end
     
   end
   
@@ -44,10 +47,12 @@ class UsersController < ApplicationController
   def update_basic_information    
     if current_user.update_attributes(user_update_params)      
       flash_update_successfully
+      redirect_to basic_information_path
     else     
       flash_error current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender])
+      render 'basic_information'
     end
-    render 'basic_information'
+    
   end
 
   private
@@ -61,7 +66,7 @@ class UsersController < ApplicationController
   end
   
   def flash_update_successfully
-    flash.now[:info] = wrap_message_with_tag(t('users.basic_information.update_success'), 'span', 'update_basic_information_success')
+    flash[:info] = wrap_message_with_tag(t('users.basic_information.update_success'), 'span', 'update_basic_information_success')
   end
   
   def flash_error(error)    

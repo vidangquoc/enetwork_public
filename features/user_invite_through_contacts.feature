@@ -3,7 +3,8 @@ Feature: invite friends
   In order to communicate with more people on enetwork
   As a user
   I want to invite my friends   
-      
+  
+  @happy    
   Scenario Outline: invite friends by choosing email addresses from mail box's contact list
     Given I have signed in
     And My registered "<email_address>" is from a supported email service "<provider>"
@@ -18,13 +19,14 @@ Feature: invite friends
     Given I choose an email address
     And I confirm the invitations
     Then I'm redirected to home page
+    And I see a message telling me that invitations has been sent
     And an invitation email is sent to the email address I chose
     And the email contains link to enetwork
     
     Examples:
       |email_address                     |provider    |password                 |
       |hocthuoclongtienganh@gmail.com    |gmail       |noisehead                |
-      |hocthuoclongtienganh@yahoo.com    |yahoo       |noisehead                |
+      #|hocthuoclongtienganh@yahoo.com    |yahoo       |noisehead                |
   
   
   Scenario Outline: empty contact list
