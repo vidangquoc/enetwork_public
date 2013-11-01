@@ -9,10 +9,15 @@
 #errors.messages.blank
 
 vi:
-  #errors:
-    #messages:
-      #signin_invalid: "Đăng nhập không hợp lệ"
-
+    
+  errors:
+    messages:
+      carrierwave_processing_error: "Không thể thay đổi kích thước hình."
+      carrierwave_integrity_error: "Không phải là file hình."
+      carrierwave_download_error: "Không thể tải hình xuống."
+      extension_white_list_error: "Bạn không được phép tải lên file dạng %{extension}, các dạng được phép: %{allowed_types}"
+      extension_black_list_error: "Bạn không được phép tải lên file dạng %{extension}, các dạng bị cấm: %{prohibited_types}"
+    
   activerecord:
     errors:
       messages:
@@ -21,16 +26,40 @@ vi:
         user:
           attributes:
             base:
-              signin_invalid: "Đăng nhập không hợp lệ"
-              not_activated: "Tài khoản của bạn chưa được kích hoạt."
+              signin_invalid: Tên đăng nhập hoặc mật khẩu không đúng.
+              not_activated: Tài khoản của bạn chưa được kích hoạt.
+            email:
+              blank: Hãy nhập email.
+              invalid: Email không hợp lệ.
+              taken: Email này đã được đăng kí. Hãy chọn email khác.            
             password:
-              confirmation: Xac nhan password khong khop
+              blank: Hãy nhập mật khẩu
+              too_short: Mật khẩu cần ít nhất %{count} kí tự.
+              too_long: Mật khẩu chứa tối đa %{count} kí tự.
+              invalid: Mật khẩu không được chứa kí tự unicode.              
             password_confirmation:
-              confirmation: Xac nhan password khong khop
+              confirmation: Xác nhận mật khẩu không khớp.
+            gender:
+              blank: Hãy chọn giới tính.
+              inclusion: Giới tính chỉ có thể là nam hay nữ.
+            nickname:
+              blank: Hãy nhập biệt danh.
+              too_short: Biệt danh cần ít nhấp %{count} kí tự.
+              too_long: Biệt danh chứa tối đa %{count} kí tự.
+              invalid: Biệt danh chỉ có thể chứa các kí tự [A-Z, a-z, 0-9].
+              taken: Biệt danh đã được sử dụng.
+            first_name:
+              blank: Hãy nhập tên.
+            last_name:
+              blank: Hãy nhập họ.
   
-  #invitation_mailer:
-  #  invite:
-  #    subject: {user} moi ban tham gia hocthuoclongtienganh.com
+  test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
+  
+  test_failed_notice: Bạn chưa vượt qua bài kiểm rồi! Hãy xem lại bài học và thử lại lúc khác nhé!
+  
+  users:
+    basic_information:
+      update_success: Đã cập nhật.
   
   invitations:
     new:
@@ -39,3 +68,5 @@ vi:
       invitations_sent: "Thư mời đã được gửi"
       email_addresses_required: "Hãy nhập địa chỉ email"
       invalid_email_addresses: "Một số địa chỉ email không hợp lệ, hãy kiểm tra lại"
+      
+      

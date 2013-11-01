@@ -9,7 +9,7 @@
 
 .well
 
-  = form_for @user, html: {class: 'form-horizontal'} do |f|
+  = form_for @user, html: {class: 'form-horizontal', novalidate: ''} do |f|
   
     %fieldset
                
@@ -21,7 +21,7 @@
         
         .col-sm-10
         
-          = f.text_field :email, placeholder: 'Email', autocomplete: 'off', class: 'form-control'
+          = f.email_field :email, placeholder: 'Email', autocomplete: 'off', class: 'form-control'
       
       .form-group
  

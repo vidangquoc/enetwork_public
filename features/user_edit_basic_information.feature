@@ -52,21 +52,22 @@ Feature: invite friends
   Scenario: email is unchangeable
     Given I update basic information with a new email
     Then My email still keeps unchanged
-  
-  
+    
   Scenario: keep password unchanged if password is absent
     Given I update basic information with a blank password
     Then My password is unchanged 
-  
- 
+   
   Scenario: first name is absent
     When I update basic information without first name
     Then A message show me that first name is required   
-  
-  
+    
   Scenario: last name is absent
     When I update basic information without last name
     Then A message show me that last name is required    
+    
+  Scenario: upload prohibited files
+    When I update my avatar with a file, extension of which is not allowed
+    Then A message show me that I am not allowed to upload file with that extension
   
   
 #  Scenario: invalid birthday

@@ -4,11 +4,12 @@
 
 = content_for :extra_javascripts do
   :javascript
-    $('#invited_emails').tokenfield();
+    $('#invited_emails').tokenfield({minLength:5, createTokensOnBlur: true});
+    $('#invited_emails-tokenfield').attr('type', 'email')
 
 .well
 
-  = form_tag do
+  = form_tag html: {novalidate: ''} do
   
     %fieldset
     
@@ -20,7 +21,7 @@
       
         .col-lg-12
 
-          = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join(","), class: 'form-control', style: 'height: 300px'
+          = text_area_tag 'invited_emails', @invalid_emails.nil? ? '' : @invalid_emails.join(","), type: 'email', class: 'form-control', style: 'height: 300px'
       
       .form-group
       

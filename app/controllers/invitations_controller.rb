@@ -101,7 +101,7 @@ class InvitationsController < ApplicationController
   end
   
   def flash_invalid_email_addresses
-    flash[:error] = wrap_message_with_tag(t('invitations.direct_invite.invalid_email_addresses'), 'span', 'invalid_email_addresses')
+    flash.now[:error] = wrap_message_with_tag(t('invitations.direct_invite.invalid_email_addresses'), 'span', 'invalid_email_addresses')
   end
   
   def flash_email_addresses_required

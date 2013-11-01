@@ -34,7 +34,7 @@ When(/^I get all of them for reviewing$/) do
   click 'start_review'  
   ajax_complete?
 end
-When(/^I confirm that they has been reviewed$/) do
+When(/^I confirm that they has been reviewed$/) do  
   click 'finish_review'
   ajax_complete?
 end

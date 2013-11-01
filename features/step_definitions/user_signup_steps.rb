@@ -149,3 +149,11 @@ Then(/^I'm told that gender is required$/) do
   has_error_on :gender, :blank
 end
 
+When(/^I sign up with an avatar image file, extension of which is not allowed$/) do
+  submit_signup @details, :user_avatar  => [:attach, Rails.root.join('spec','factories','sample_images/invalid.exe')]
+end
+Then(/^I'm told that I am not allowed to upload file with that extension$/) do
+  has_tag_with_id('span', 'avatar_error')
+end
+
+

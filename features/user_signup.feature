@@ -81,6 +81,10 @@ Feature: User signup
   Scenario: gender is absent
     Given I sign up without choosing a gender
     Then I'm told that gender is required
+      
+  Scenario: upload prohibited files
+    When I sign up with an avatar image file, extension of which is not allowed
+    Then I'm told that I am not allowed to upload file with that extension
           
     
     

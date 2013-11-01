@@ -118,4 +118,13 @@ Then(/^A message show me that last name is required$/) do
   has_error_on :last_name, :blank
 end
 
+When(/^I update my avatar with a file, extension of which is not allowed$/) do
+  submit_basic_information @user, :user_avatar  => [:attach, Rails.root.join('spec','factories','sample_images/invalid.exe')]
+end
+
+Then(/^A message show me that I am not allowed to upload file with that extension$/) do
+  has_tag_with_id('span', 'avatar_error')
+end
+
+
 

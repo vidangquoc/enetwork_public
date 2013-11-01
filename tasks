@@ -43,34 +43,21 @@
         
     - verify sound
   
-  + User interface
-  
-    - Đăng nhập: lưu password, khôi phục password, gửi email kích hoạt tài khoản
+  + User interface      
     
-    - i18n
+    - i18n, (notice: photo upload)
          
-    - Home Anonymous -> introduction about the project
+    - About page
     
-    - Point Review -> Due date Feature -> Scenarios for remiding times
+    - Point Review -> Due date Feature -> Scenarios for reminding times
     
     - Point Review -> On xong -> sumary
     
-    - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
-  
-    - Logged-in home ->
-    
-        + show level
-        
-        + show current lesson
-        
-          -> button for viewing lesson
-          -> button for taking test
-          -> button for review (when there are due points)
-          
-        + top friends list
-        
+    - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc    
      
     - Meaning in english -> optional for Grammar Point
+    
+    - Đăng nhập: lưu password, khôi phục password, gửi email kích hoạt tài khoản
   
   
   
