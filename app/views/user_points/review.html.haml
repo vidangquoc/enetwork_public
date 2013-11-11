@@ -34,15 +34,18 @@
       .input-group
       
         .btn-group.btn-group-justified{style: 'margin-bottom:1px'}
-          %label.btn.btn-default.active.icon-eye-open
+          %label.btn.btn-default.active
+            %span.icon-eye-open
             %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} Tiếng Việt  
           %label.btn.btn-default
+            %span
             %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} Tiếng Anh
             
       .input-group
       
         .btn-group.btn-group-justified{"data-toggle" => "buttons"}
-          %label.btn.btn-default.active.icon-ok-sign
+          %label.btn.btn-default.active
+            %span.icon-ok-sign
             %input#learn_by_example{type: "checkbox", checked: 'checked'} Ôn Bằng Ví Dụ       
                
       .input-group

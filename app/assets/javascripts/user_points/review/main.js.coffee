@@ -62,13 +62,15 @@ class Reviewer
     
     $(window).load                  => @organize_ui(); @maximize_review_form()
     
-    $('#learn_by_example').change   -> $(this).closest('label').toggleClass('icon-ok-sign', $(this).is(':checked') )
+    $('#learn_by_example').change   -> $(this).prev('span').toggleClass('icon-ok-sign', $(this).is(':checked') )
     
     $('input[name=review_mode]').change ->
         
       $('input[name=review_mode]').each ->
         
-        $(this).closest('label').toggleClass('icon-eye-open active', $(this).is(':checked') )
+        $(this).closest('label').toggleClass('active', $(this).is(':checked') )
+        
+        $(this).prev('span').toggleClass('icon-eye-open', $(this).is(':checked') )
                
     $('#review_options_trigger').click (event)=>
       

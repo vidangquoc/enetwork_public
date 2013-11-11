@@ -1,13 +1,3 @@
-+ right answer -> not a right answer -> not allow
-
-
-+ mockups
-  - home anonymous
-  - home signed-in
-  - Gioi thieu
-  - Dang nhap
-
-
 + tom tat so lieu trong phan on tap
 + them tu moi
 + tim tu
@@ -43,21 +33,21 @@
         
     - verify sound
   
-  + User interface      
+  + User interface
+  
+    - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
     
-    - i18n, (notice: photo upload)
-         
     - About page
     
-    - Point Review -> Due date Feature -> Scenarios for reminding times
+    - Point Review -> Show number of due points
     
     - Point Review -> On xong -> sumary
     
-    - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc    
-     
-    - Meaning in english -> optional for Grammar Point
-    
     - Đăng nhập: lưu password, khôi phục password, gửi email kích hoạt tài khoản
-  
+             
+    - Point Review -> Due date Feature -> Scenarios for reminding times
+                
+    - Meaning in english -> optional for Grammar Point          
+    
   
   
