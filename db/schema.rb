@@ -23,8 +23,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
     t.string   "salt",                             null: false
     t.string   "crypted_password",                 null: false
     t.string   "preferences"
-    t.datetime "created_at",                       null: false
-    t.datetime "updated_at",                       null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
 
   add_index "admin_users", ["email"], name: "index_admin_users_on_email", unique: true, using: :btree
@@ -41,14 +41,13 @@ ActiveRecord::Schema.define(version: 20131025143417) do
   create_table "answers", force: true do |t|
     t.integer "question_id"
     t.string  "content"
-    t.boolean "is_right",    default: false
   end
 
   create_table "categories", force: true do |t|
     t.string   "name"
     t.integer  "position"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
 
   create_table "delayed_jobs", force: true do |t|
@@ -61,8 +60,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
     t.datetime "failed_at"
     t.string   "locked_by"
     t.string   "queue"
-    t.datetime "created_at",             null: false
-    t.datetime "updated_at",             null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
 
   add_index "delayed_jobs", ["priority", "run_at"], name: "delayed_jobs_priority", using: :btree
@@ -71,7 +70,6 @@ ActiveRecord::Schema.define(version: 20131025143417) do
     t.integer "point_id"
     t.string  "content"
     t.string  "meaning"
-    t.boolean "is_main",  default: false
     t.integer "sound_id"
   end
 
@@ -94,8 +92,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
 
   create_table "lessons", force: true do |t|
     t.string   "name"
-    t.datetime "created_at",                 null: false
-    t.datetime "updated_at",                 null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
     t.integer  "level_id"
     t.string   "video_url"
     t.text     "content"
@@ -105,7 +103,7 @@ ActiveRecord::Schema.define(version: 20131025143417) do
 
   create_table "levels", force: true do |t|
     t.string  "name"
-    t.integer "number", default: 1
+    t.integer "number"
     t.string  "image"
   end
 
@@ -113,8 +111,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
     t.string   "name"
     t.boolean  "is_standard"
     t.integer  "list_order"
-    t.datetime "created_at",  null: false
-    t.datetime "updated_at",  null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
 
   create_table "points", force: true do |t|
@@ -136,8 +134,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
   create_table "questions", force: true do |t|
     t.integer  "point_id"
     t.string   "content"
-    t.datetime "created_at",                      null: false
-    t.datetime "updated_at",                      null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
     t.boolean  "is_valid",        default: false
     t.integer  "right_answer_id"
   end
@@ -186,8 +184,8 @@ ActiveRecord::Schema.define(version: 20131025143417) do
     t.string   "gender"
     t.integer  "status",            default: 0
     t.string   "confirmation_hash"
-    t.datetime "created_at",                    null: false
-    t.datetime "updated_at",                    null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
     t.integer  "level_id"
     t.integer  "current_lesson_id"
     t.date     "test_passed_date"
