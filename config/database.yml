@@ -15,7 +15,7 @@ development:
   database: enetwork_development
   pool: 5
   username: root
-  password: root
+  password:
   socket: /var/run/mysqld/mysqld.sock
 
 # Warning: The database defined as "test" will be erased and
@@ -28,7 +28,7 @@ test: &test
   database: enetwork_test<%= ENV['TEST_ENV_NUMBER'] %>
   pool: 5
   username: root
-  password: root
+  password:
   socket: /var/run/mysqld/mysqld.sock
 
 production:
@@ -38,7 +38,7 @@ production:
   database: enetwork_production
   pool: 5
   username: root
-  password: root
+  password:
   socket: /var/run/mysqld/mysqld.sock
 
 cucumber:
