@@ -19,3 +19,4 @@ public/uploads
 *.komodoproject
 /config/live_database.yml
 *.sql
+.env
