@@ -63,5 +63,6 @@ end
 group :production do
   gem 'rails_12factor' # for deployment on heroku
   ruby "2.0.0"
+  gem 'unicorn' # for deployment on heroku
 end
   
