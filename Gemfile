@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 gem 'rails'
 
 gem 'rubyzip', '0.9.9'
-gem 'mysql2'
+gem 'pg'
 gem 'jquery-rails'
 gem 'haml-rails'
 #gem 'simple_form', :git => 'git://github.com/plataformatec/simple_form.git'
@@ -59,3 +59,9 @@ group :test, :development do
   gem 'capistrano'
   gem 'rvm-capistrano' 
 end
+
+group :production do
+  gem 'rails_12factor' # for deployment on heroku
+  ruby "2.0.0"
+end
+  
