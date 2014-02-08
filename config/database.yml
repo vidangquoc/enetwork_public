@@ -54,10 +54,12 @@ test: &test
 production:
   adapter: postgresql
   encoding: unicode
-  database: pg_project_production
   pool: 5
-  #username: postgres
-  #password:
+  database: d51da0hdce5aj3  
+  username: postgres
+  password: ezbvlofubzwmvt
+  host: ec2-54-204-47-58.compute-1.amazonaws.com
+  port: 5432
   
 cucumber:
   <<: *test  
