@@ -2,16 +2,11 @@
 lock '3.1.0'
 
 set :application, 'enetwork'
-
+set :rails_env, 'production'
 set :ssh_options, { user: 'vidaica' }
 
-#after "deploy:setup", "deploy_custom:after_setup"
-after "deploy:updated", "deploy_custom:symlink_config_files"
+#after 'deploy:publishing', 'delayed_job:restart'
 after "deploy:restart", "deploy:cleanup"
-#
-#after "deploy:finished",    "delayed_job:stop"
-#after "deploy:started",   "delayed_job:start"
-#after "deploy:restart", "delayed_job:restart"
 
 # Default branch is :master
 # ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }
@@ -32,7 +27,7 @@ after "deploy:restart", "deploy:cleanup"
 # set :pty, true
 
 # Default value for :linked_files is []
-# set :linked_files, %w{config/database.yml}
+set :linked_files, %w{config/database.yml}
 
 # Default value for linked_dirs is []
 # set :linked_dirs, %w{bin log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system}
