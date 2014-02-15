@@ -147,6 +147,7 @@ GEM
     mini_portile (0.5.1)
     minitest (4.7.5)
     multi_json (1.8.1)
+    mysql2 (0.3.14)
     net-scp (1.1.2)
       net-ssh (>= 2.6.5)
     net-ssh (2.8.0)
@@ -158,7 +159,6 @@ GEM
     parallel (0.8.4)
     parallel_tests (0.16.0)
       parallel
-    pg (0.17.1)
     polyglot (0.3.3)
     rack (1.5.2)
     rack-test (0.6.2)
@@ -294,9 +294,9 @@ DEPENDENCIES
   mail
   method_source
   mini_magick
+  mysql2
   omnicontacts
   parallel_tests
-  pg
   rails
   rails_12factor
   rspec-rails

@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 gem 'rails'
 
 gem 'rubyzip', '0.9.9'
-gem 'pg'
+gem 'mysql2'
 gem 'jquery-rails'
 gem 'haml-rails'
 #gem 'simple_form', :git => 'git://github.com/plataformatec/simple_form.git'

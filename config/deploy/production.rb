@@ -1,4 +1,4 @@
-set :deploy_to, "/home/vidaica/www"
+set :deploy_to, "/home/vidaica/www/enetwork_public"
 set :repo_url,  'git@bitbucket.org:vidaica/enetwork_public.git'
 set :stage, :production
 set :branch, 'production'
