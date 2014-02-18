@@ -52,6 +52,11 @@ vi:
               blank: Hãy nhập tên.
             last_name:
               blank: Hãy nhập họ.
+              
+        administrator:
+          attributes:
+            email:
+              taken: Email này đã được đăng kí. Hãy chọn email khác.
   
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   

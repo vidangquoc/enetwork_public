@@ -5,6 +5,9 @@ set :application, 'enetwork'
 set :rails_env, 'production'
 set :ssh_options, { user: 'vidaica' }
 
+set :delayed_job_server_role, :worker
+set :delayed_job_args, "-n 2"
+
 #after 'deploy:publishing', 'delayed_job:restart'
 after "deploy:restart", "deploy:cleanup"
 
