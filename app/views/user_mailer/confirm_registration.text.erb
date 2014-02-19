@@ -1,0 +1,10 @@
+Chào bạn,
+
+Cảm ơn bạn đã đăng kí với hocthuoclongtienganh.com. Hãy nhấn vào link dưới đây để kích hoạt tài khoản.
+
+<%= "#{confirm_registration_url}?email=#{CGI.escape(@user.email)}&confirmation_hash=#{CGI.escape(@user.confirmation_hash)}" %>
+
+Sau đây là thông tin tài khoản của bạn:
+
+Tên đăng nhập: <%= @user.email %>
+Mật khẩu: <%= @user.password %>

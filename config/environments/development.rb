@@ -28,6 +28,17 @@ Enetwork::Application.configure do
   
   # eager loading libraries
   config.eager_load = false
+     
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    :address              => "smtp.gmail.com",
+    :port                 => 587,
+    :domain               => 'hocthuoclongtienganh.com',
+    :user_name            => 'hocthuoclongtienganh',
+    :password             => 'vidaica.vidaica',
+    :authentication       => 'plain',
+    :enable_starttls_auto => true
+  }
   
   Rails.application.routes.default_url_options[:host] = 'localhost:3000'
   

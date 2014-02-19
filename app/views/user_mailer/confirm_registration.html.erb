@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Xác nhận đăng kí</title>  
+</head>
+<body>
+  
+Chào bạn,<br/>
+<br/>
+Cảm ơn bạn đã đăng kí với hocthuoclongtienganh.com. Hãy
+<a href = "<%= "#{confirm_registration_url}?email=#{CGI.escape(@user.email)}&confirmation_hash=#{CGI.escape(@user.confirmation_hash)}" %>">
+  click vào đây
+</a>
+để kích hoạt tài khoản.<br/>
+<br/>
+
+<b>Sau đây là thông tin tài khoản của bạn:</b><br>
+Tên đăng nhập: <%= @user.email %><br/>
+Mật khẩu: <%= @user.password %>
+
+</body>
+</html>
+
