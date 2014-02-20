@@ -22,10 +22,11 @@ end
 
 namespace :deploy_custom do    
 
-  desc "Upload database configuration file"
-  task :upload_database_configuration do
+  desc "Upload configuration files"
+  task :upload_configuration_files do
     on roles(:web) do
       upload!(File.expand_path('config/database.yml'), "#{ deploy_to }/shared/config/database.yml")
+      upload!(File.expand_path('config/constants.yml'), "#{ deploy_to }/shared/config/constants.yml")
     end    
   end
   

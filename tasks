@@ -32,8 +32,16 @@
   + Admin
         
     - verify sound
-  
+          
   + User interface
+  
+    - invitation on live site: sai secret key
+    
+    - thong tin ca nhan: Ho, ten lot , ten -> thay cho ten, ten lot, ho
+  
+    - Trang danh sach bai hoc -> khong hien thi bai hoc
+  
+    - Trang bai hoc: hien thi nut 'Lam bai kiem' neu la bai hoc hien tai
   
     - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
     

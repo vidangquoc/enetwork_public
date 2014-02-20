@@ -4,7 +4,7 @@ Cảm ơn bạn đã đăng kí với hocthuoclongtienganh.com. Hãy nhấn vào
 
 <%= "#{confirm_registration_url}?email=#{CGI.escape(@user.email)}&confirmation_hash=#{CGI.escape(@user.confirmation_hash)}" %>
 
-Sau đây là thông tin tài khoản của bạn:
+Sau khi kích hoạt tài khoản bạn có thể đăng nhập với thông tin sau:
 
 Tên đăng nhập: <%= @user.email %>
 Mật khẩu: <%= @user.password %>

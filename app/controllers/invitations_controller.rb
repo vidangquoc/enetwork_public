@@ -4,7 +4,7 @@ class InvitationsController < ApplicationController
     
     email_importer = Invitation.get_email_importer(current_user.email)    
     if email_importer.nil?
-      redirect_to new_invitation_path  
+      redirect_to direct_invite_path  
     else
       redirect_to "/contacts/#{email_importer}"
     end

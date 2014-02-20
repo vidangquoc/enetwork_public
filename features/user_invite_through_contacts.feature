@@ -25,7 +25,7 @@ Feature: invite friends
     
     Examples:
       |email_address                     |provider    |password                 |
-      |hocthuoclongtienganh@gmail.com    |gmail       |noisehead                |
+      |hocthuoclongtienganh@gmail.com    |gmail       |vidaica.vidaica                |
       #|hocthuoclongtienganh@yahoo.com    |yahoo       |noisehead                |
   
   
