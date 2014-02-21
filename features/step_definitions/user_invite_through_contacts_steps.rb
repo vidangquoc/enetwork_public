@@ -2,6 +2,9 @@ Given(/^I have signed in$/) do
   @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
   signin @user  
 end
+Given(/^My email is from a supported email service provider$/) do
+  @user.update_attribute(:email, 'example@gmail.com')
+end
 Given(/^I have some emails in my contact list/) do
   @contacts = ['email1@example.com', 'email2@example.com', 'email3@example.com', 'email4@example.com', 'email5@example.com']  
   OmniContacts.integration_test.mock(:gmail, @contacts.map{|email| {email: email} })
@@ -104,6 +107,10 @@ end
 Then(/^Invitation emails are only sent to unregisted emails$/) do  
   to_emails = ActionMailer::Base.deliveries.map{ |to_mail| to_mail.to.first } 
   to_emails.sort.should == (@choosen_emails - @registered_emails).sort
+end
+
+Given(/^My email is not from a supported email service provider$/) do
+  @user.update_attribute :email, 'vidaica@not_supported.com'
 end
 
 

@@ -6,6 +6,7 @@ Feature: invite friends
   @happy
   Scenario: invite friends by choosing email addresses from mail box's contact list
     Given I have signed in
+    And My email is from a supported email service provider
     And I have some emails in my contact list
     When I visit invite friend page
     Then I see checkboxes for me to choose the email addresses    
@@ -16,16 +17,10 @@ Feature: invite friends
     And an invitation email is sent to the email address I chose
     And the email contains link to enetwork  
     
-  
-  Scenario: empty contact list
-    Given I have signed in   
-    And I have no emails in my contact list
-    When I visit invite friend page    
-    Then I'm redirected back to direct inviting page
     
-      
   Scenario: invite people that have been registered
     Given I have signed in
+    And My email is from a supported email service provider
     And I have some emails in my contact list
     And I visit invite friend page
     And I choose some emails to invite
@@ -37,6 +32,7 @@ Feature: invite friends
    
   Scenario: emails of friends are not shown on available email list
     Given I have signed in
+    And My email is from a supported email service provider
     And I have some emails in my contact list    
     But Some of the emails belong to my friends
     When I visit invite friend page    
@@ -53,9 +49,21 @@ Feature: invite friends
     Given He opens his confirmation email and clicks on confirmation link
     Then His account is activated
     And He becomes my friend on enetwork
-    
-    
   
+  
+  Scenario: empty contact list
+    Given I have signed in
+    And My email is from a supported email service provider
+    But I have no emails in my contact list
+    When I visit invite friend page    
+    Then I'm redirected back to direct inviting page
+    
+      
+  Scenario: My email is not from a supported email service provider  
+    Given I have signed in   
+    And My email is not from a supported email service provider 
+    When I visit invite friend page    
+    Then I'm redirected back to direct inviting page
   
   
     

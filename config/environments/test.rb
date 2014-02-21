@@ -37,3 +37,12 @@ Enetwork::Application.configure do
   Rails.application.routes.default_url_options[:port] = '3001'
   
 end
+
+module Enetwork # patch for viewing error while running test with javascript
+  class Application < Rails::Application
+    if Rails.env == 'test'
+      require 'diagnostic'
+      config.middleware.use(Enetwork::DiagnosticMiddleware)
+    end
+  end
+end
