@@ -15,7 +15,19 @@ Feature: invite friends
     Then I'm redirected to home page
     And I see a message telling me that invitations has been sent
     And an invitation email is sent to the email address I chose
-    And the email contains link to enetwork  
+    And the email contains link to enetwork
+    
+  
+  Scenario: when an invited friend signs up he is added as my friend on enetwork
+    Given I invited a friend through and invitation email    
+    And My friend opens the email and clicks the link to enetwork    
+    Then He is lead to enetwork home page
+    Given He visit the registration page
+    And He registers with all valid information
+    Then His account is created  
+    Given He opens his confirmation email and clicks on confirmation link
+    Then His account is activated
+    And He becomes my friend on enetwork  
     
     
   Scenario: invite people that have been registered
@@ -38,19 +50,7 @@ Feature: invite friends
     When I visit invite friend page    
     Then I don't see emails of my friends on available email list
   
- 
-  Scenario: when an invited friend signs up he is added as my friend on enetwork
-    Given I invited a friend through and invitation email    
-    And My friend opens the email and clicks the link to enetwork    
-    Then He is lead to enetwork home page
-    Given He visit the registration page
-    And He registers with all valid information
-    Then His account is created  
-    Given He opens his confirmation email and clicks on confirmation link
-    Then His account is activated
-    And He becomes my friend on enetwork
-  
-  
+   
   Scenario: empty contact list
     Given I have signed in
     And My email is from a supported email service provider

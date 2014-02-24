@@ -1,8 +1,10 @@
 Chào bạn,
 
-Cảm ơn bạn đã đăng kí với hocthuoclongtienganh.com. Hãy nhấn vào link dưới đây để kích hoạt tài khoản.
+Cảm ơn bạn đã đăng kí với hocthuoclongtienganh.com. Hãy nhấn vào liên kết dưới đây để kích hoạt tài khoản.
 
-<%= "#{confirm_registration_url}?email=#{CGI.escape(@user.email)}&confirmation_hash=#{CGI.escape(@user.confirmation_hash)}" %>
+<%= @confirm_url %>
+
+Lưu ý: Nếu liên kết trên không nhấn được, bạn hãy dán nó trực tiếp vào thanh địa chỉ của trình duyệt.
 
 Sau khi kích hoạt tài khoản bạn có thể đăng nhập với thông tin sau:
 

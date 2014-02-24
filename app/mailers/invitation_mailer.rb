@@ -4,7 +4,7 @@ class InvitationMailer < ActionMailer::Base
   def invite(sender, email)
     @sender = sender
     @url = "http://#{CONSTANTS['domain']}"
-    mail to: email
+    mail to: email, subject: "#{sender.email} muốn cùng bạn thi đua trên hocthuoclongtienganh.com"
   end
   
 end
