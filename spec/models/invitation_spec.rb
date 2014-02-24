@@ -45,13 +45,13 @@ describe Invitation do
         @valid1, @valid2, @valid3 = 'abc@abc.com', 'ABC@abc.com', 'abc@abc.com.vn'
         @invalid1, @invalid2, @invalid3 = 'abc@abc', 'abc@abc@com', 'abc@abc;com'
         @emails_string = [
-                         ' '  << @valid1   << " ",
-                         "\n" << @valid2   << " ",
-                         "\t" << @invalid1 << "  ",
-                         "\t" << @invalid2 << "\n",
-                         "\t" << @valid3   << "\t",
-                         " "  << @invalid3 << " "
-                        ].join("\n")
+                         ' '  << @valid1   << ",   ",
+                         " " << @valid2   << "  , ",
+                         "   " << @invalid1 << "  ,  ",
+                         "   " << @invalid2 << " ,  ",
+                         "    " << @valid3   << ",  ",
+                         "      "  << @invalid3 << ", "
+                        ].join("")
       end
     
       describe 'get_valid_emails method' do               
@@ -61,7 +61,7 @@ describe Invitation do
         end
         
         it 'should return and empty array if there is no valid emails' do          
-          Invitation.get_valid_emails( [@invalid1, @invalid2, @invalid3].join("\n") ).should == []
+          Invitation.get_valid_emails( [@invalid1, @invalid2, @invalid3].join(",") ).should == []
           Invitation.get_valid_emails('').should == []
         end
         
@@ -74,7 +74,7 @@ describe Invitation do
         end
         
         it 'should return and empty array if there is no invalid emails' do          
-          Invitation.get_invalid_emails( [@valid1, @valid2, @valid3].join("\n") ).should == []
+          Invitation.get_invalid_emails( [@valid1, @valid2, @valid3].join(",") ).should == []
           Invitation.get_invalid_emails('').should == []
         end
         

@@ -21,7 +21,7 @@ Then(/^invitation emails is sent to the email addresses I entered$/) do
 end
 Then(/^the emails contain link to enetwork$/) do
   open_last_email
-  current_email.should have_body_text(/https?:\/\/#{CONSTANTS['domain']}/)
+  current_email.should have_body_text(/users\/new/)
 end
 
 Given(/^I let the textbox for entering email addresses empty$/) do
