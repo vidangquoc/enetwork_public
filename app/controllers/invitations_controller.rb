@@ -15,7 +15,7 @@ class InvitationsController < ApplicationController
                  
     contact_emails          = request.env['omnicontacts.contacts'].collect{ |contact| contact[:email] }
     friend_emails           = current_user.pick_out_emails_of_friends( contact_emails )
-    available_emails        = contact_emails - friend_emails
+    available_emails        = Invitation.exclude_invalid_emails(contact_emails - friend_emails)
     @available_emails_hash  = Hash[ (1..available_emails.length).to_a.zip available_emails ]
           
     if( @available_emails_hash.any? )

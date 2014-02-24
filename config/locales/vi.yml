@@ -57,6 +57,75 @@ vi:
           attributes:
             email:
               taken: Email này đã được đăng kí. Hãy chọn email khác.
+              
+        answer:
+          attributes:
+            content:
+              blank: Hãy nhập câu trả lời
+            question_id:
+              blank: Hãy chọn câu hỏi
+              
+        category:
+          attributes:
+            name:
+              blank: Hãy nhập loại
+              
+        example:
+          attributes:
+            content:
+              blank: Hãy nhập ví dụ
+            meaning:
+              blank: Hãy nhập nghĩa
+            point_id:
+              blank: Hãy chọn điểm nhớ
+              
+        lesson:
+          attributes:
+            name:
+              blank: Hãy nhập tên bài học
+            content:
+              blank: Hãy nhập nội dung bài học
+            level_id:
+              blank: Hãy chọn cấp độ
+              
+        level:
+          attributes:
+            name:
+              blank: Hãy nhập tên
+            number:
+              blank: Hãy nhập số thứ tự
+              not_a_number: Số thứ tự phải là một con số
+              not_an_integer: Số thứ tự phải là số nguyên
+              taken: Số thứ tự này đã được sử dụng
+        
+        point:
+          attributes:
+            content:
+              blank: Hãy nhập nội dung điểm nh
+            lesson_id:
+              blank: Hãy chọn bài học
+            meaning_in_english:
+              blank: Hãy nhập nghĩa tiếng anh
+            meaning:
+              blank: Hãy nhập nghĩa tiếng việt
+            category_id:
+              blank: Hãy chọn loại
+            point_type:
+              blank: Hãy chọn từ loại
+        
+        question:
+          attributes:
+            content:
+              blank : Hãy nhập câu hỏi
+            point_id:
+              blank: Hãy chọn điểm nhớ
+        
+        sound:
+          attributes:
+            for_content:
+              blank: Hãy nhập nội dung
+              taken: Nội dung này đã được sử dụng
+              
   
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   

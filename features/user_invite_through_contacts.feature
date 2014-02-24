@@ -66,4 +66,11 @@ Feature: invite friends
     Then I'm redirected back to direct inviting page
   
   
+  Scenario: exclude invalid emails from available email list
+    Given I have signed in
+    And My email is from a supported email service provider
+    But My contact list contains some invalid emails    
+    When I visit invite friend page    
+    Then I don't see invalid emails on available email list
+  
     

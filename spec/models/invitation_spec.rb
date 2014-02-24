@@ -79,6 +79,14 @@ describe Invitation do
         end
         
       end
+      
+      describe 'exclude_invalid_emails' do
+        
+        it 'should exclude invalid emails' do                                 
+          Invitation.exclude_invalid_emails([@valid1, @valid2, @valid3, @invalid1, @invalid2, @invalid3]).should == [@valid1, @valid2, @valid3]
+        end
+        
+      end
     
     end
     

@@ -14,12 +14,16 @@ class Invitation < ActiveRecord::Base
     where(:receiver_email => user.email).first.sender rescue nil
   end
   
-  def self.get_valid_emails(emails_string)
-    emails_string.split(/\s*,\s*/).select{ |item| item =~ User::EMAIL_FORMAT }
+  def self.get_valid_emails(emails_string)    
+    emails_string.split("\s").select{ |email| email =~ User::EMAIL_FORMAT }
   end
   
   def self.get_invalid_emails(emails_string)
-    emails_string.split(/\s*,\s*/).select{ |item| item !~ User::EMAIL_FORMAT }
+    emails_string.split("\s").select{ |item| item !~ User::EMAIL_FORMAT }
+  end
+    
+  def self.exclude_invalid_emails(emails)    
+    emails.select{ |email| email =~ User::EMAIL_FORMAT }
   end
   
   private

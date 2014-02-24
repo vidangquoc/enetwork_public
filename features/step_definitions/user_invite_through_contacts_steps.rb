@@ -113,5 +113,15 @@ Given(/^My email is not from a supported email service provider$/) do
   @user.update_attribute :email, 'vidaica@not_supported.com'
 end
 
+Given(/^My contact list contains some invalid emails$/) do
+  @invalid_emails = ['invalid1', 'invalid2']
+  @contacts = ['email1@example.com', 'email2@example.com'] + @invalid_emails
+  OmniContacts.integration_test.mock(:gmail, @contacts.map{|email| {email: email} })
+end
+Then(/^I don't see invalid emails on available email list$/) do
+  available_emails = get_texts('email')
+  (available_emails & @invalid_emails).should be_empty
+end
+
 
 
