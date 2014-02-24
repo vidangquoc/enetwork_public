@@ -20,9 +20,7 @@ Then(/^I see checkboxes for me to choose the email addresses$/) do
 end
 Given(/^I choose an email address$/) do
   @choosen_email = @contacts.sample
-  (@contacts - [@choosen_email] ).each do |email|    
-    uncheck email   
-  end  
+  check @choosen_email  
 end
 Given(/^I confirm the invitations$/) do
   click "send_invitations"
@@ -92,8 +90,8 @@ Then(/^I don't see emails of my friends on available email list$/) do
 end
 
 Given(/^I choose some emails to invite$/) do
-  @choosen_emails = @contacts.sample(4)  
-  (@contacts-@choosen_emails).each {|email| uncheck email  }
+  @choosen_emails = @contacts.sample(4)
+  @choosen_emails.each {|email| check email  }  
 end
 Given(/^Some of the emails have already registered$/) do
   @registered_emails = @choosen_emails.sample(2)
