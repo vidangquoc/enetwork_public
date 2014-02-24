@@ -56,7 +56,7 @@ Given(/^My friend opens the email and clicks the link to enetwork$/) do
   click_email_link_matching(/#{root_path}/)
 end
 Then(/^He is lead to enetwork home page$/) do
-  current_path.should == root_path
+  current_path.should == new_user_path
 end
 Given(/^He visit the registration page$/) do
   visit signup_path
