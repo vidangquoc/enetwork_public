@@ -97,12 +97,7 @@ class User < ActiveRecord::Base
       :review_needed
     end
     
-  end
-  
-  #def advance_to_next_level
-  #  self.level = self.level.next
-  #  self.save
-  #end
+  end  
   
   def advance_to_next_active_lesson
     
@@ -172,7 +167,7 @@ class User < ActiveRecord::Base
   end
   
   def friend_with?(user)
-    ! friends.where(:id => user.id ).first.nil? or ! inverse_friends.where(:id => user.id ).first.nil?
+    ! friends.where(:id => user.id ).first.nil?
   end
   
   def add_points_of_current_lesson
@@ -230,6 +225,7 @@ class User < ActiveRecord::Base
     inviter = Invitation.find_inviter_for_user(self)    
     if not inviter.nil? and not friend_with?(inviter)      
       inverse_friends << inviter
+      friends << inviter
     end
   end
     

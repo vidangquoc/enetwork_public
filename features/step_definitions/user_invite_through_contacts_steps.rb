@@ -73,7 +73,7 @@ Then(/^His account is activated$/) do
   @friend_saved = User.find_by_email(@friend.email)
   @friend_saved.is_status_active?.should be_true  
 end
-Then(/^He becomes my friend on enetwork$/) do    
+Then(/^We become friends on enetwork$/) do    
   @friend_saved.should be_friend_with(@user)
   @user.should be_friend_with(@friend_saved)
 end

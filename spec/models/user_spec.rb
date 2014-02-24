@@ -431,10 +431,10 @@ describe User do
         @user.friend_with?(@another_user).should be_false
       end
       
-      it 'should return true if two users are friends' do
+      it 'should return true if passed-in user is a friend' do
         @user.friends << @another_user        
-        @user.friend_with?(@another_user).should be_true
-        @another_user.friend_with?(@user).should be_true
+        @user.friend_with?(@another_user).should be true
+        @another_user.friend_with?(@user).should be false
       end
       
     end

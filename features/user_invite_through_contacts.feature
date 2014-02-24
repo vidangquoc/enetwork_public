@@ -17,7 +17,7 @@ Feature: invite friends
     And an invitation email is sent to the email address I chose
     And the email contains link to enetwork
     
-  
+  @dev
   Scenario: when an invited friend signs up he is added as my friend on enetwork
     Given I invited a friend through and invitation email    
     And My friend opens the email and clicks the link to enetwork    
@@ -27,7 +27,7 @@ Feature: invite friends
     Then His account is created  
     Given He opens his confirmation email and clicks on confirmation link
     Then His account is activated
-    And He becomes my friend on enetwork  
+    And We become friends on enetwork 
     
     
   Scenario: invite people that have been registered
