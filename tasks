@@ -33,11 +33,7 @@
         
     - verify sound
           
-  + User interface       
-    
-    - Dang ki, them ho ten
-    
-    - Data updated => Đã xác nhận 
+  + User interface                
     
     - Hom page -> chuyen phan nhan manh qua loi ich khong phai tinh nang
   
@@ -46,6 +42,8 @@
     - Trang bai hoc: hien thi nut 'Lam bai kiem' neu la bai hoc hien tai
   
     - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
+    
+    - Ôn xong -> bỏ alert, cập nhật số từ cần ôn
     
     - About page
     
