@@ -8,7 +8,7 @@ Given(/I am on point review page/) do
   visit points_review_path
   
 end
-And (/^I choose English to Vietnamease as review mode$/) do  
+And(/^I choose English to Vietnamease as review mode$/) do  
   choose_bootstrap_button 'review_mode_en_vi'
 end
 And(/^I choose Normal as learning method$/) do
@@ -162,7 +162,7 @@ Then(/^Meaning of points is displayed on point screen$/) do
 end
 
 #
-And (/^I choose Vietnamease to English as review mode$/) do
+And(/^I choose Vietnamease to English as review mode$/) do
   #select 'review_mode', 'VI => EN'
   choose_bootstrap_button 'review_mode_vi_en'
 end

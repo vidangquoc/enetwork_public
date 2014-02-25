@@ -1,10 +1,6 @@
-Given(/^I am visiting reviewing page$/) do
-  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
-  signin @user
-  visit points_review_path
-end
-
 Given(/^I have the following points$/) do |table|
+  
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)  
   
   headers_keys  = {
                     'POINT'                       => :content,                    
@@ -29,7 +25,11 @@ Given(/^I have the following points$/) do |table|
   choose_main_example_for_points
   
 end
-When(/^I get all of them for reviewing$/) do
+Given(/^I go to reviewing page$/) do
+  signin @user
+  visit points_review_path
+end
+Given(/^I get all of them for reviewing$/) do
   fillin 'number_of_points', 100
   click 'start_review'  
   ajax_complete?

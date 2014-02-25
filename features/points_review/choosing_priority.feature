@@ -3,13 +3,14 @@ Feature: Points Choosing
   In order to increase effectiveness of review
   As a product owner
   I want points to be chosen in priorities according to their statuses
-  
+    
   Background:
-    Given I am on reviewing page
+    Given My account exists
   
-  
+    
   Scenario: showing the right number of points
     Given I have 20 points in my learning bag
+    And I visit review page
     When I get 10 points for reviewing
     Then I see a list of 10 points
     
@@ -23,6 +24,7 @@ Feature: Points Choosing
       | review due        | 4 days ago         | yesterday          |
       | review due 2      | yesterday          | today              |
     
+    And I visit review page
     When I get 2 points for reviewing
     Then I see the following points
       
@@ -39,7 +41,7 @@ Feature: Points Choosing
       | new               | none               | none               |
       | new 2             | none               | none               |
       
-    
+    And I visit review page
     When I get 2 points for reviewing
     Then I see the following points
       
@@ -56,7 +58,7 @@ Feature: Points Choosing
       | reviewed today    | today              | 2 days from today  |
       | reviewed today 2  | today              | 3 days from today  |
       
-    
+    And I visit review page
     When I get 2 points for reviewing
     Then I see the following points    
       
@@ -72,7 +74,8 @@ Feature: Points Choosing
       | due 4  | yesterday          | today              | 4                          |
       | due 1  | yesterday          | today              | 1                          |
       | due 2  | yesterday          | today              | 2                          |
-      
+    
+    And I visit review page  
     When I get 2 points for reviewing
     Then I see the following points    
       
@@ -88,7 +91,8 @@ Feature: Points Choosing
       | due 4  | yesterday          | today              | 1                          | 4              |
       | due 1  | yesterday          | today              | 1                          | 1              |
       | due 2  | yesterday          | today              | 1                          | 2              |
-      
+    
+    And I visit review page  
     When I get 2 points for reviewing
     Then I see the following points    
       
@@ -104,7 +108,8 @@ Feature: Points Choosing
       | not due 4  | yesterday             | tomorrow              | 4                          |
       | not due 1  | yesterday             | tomorrow              | 1                          |
       | not due 2  | yesterday             | tomorrow              | 2                          |
-      
+    
+    And I visit review page  
     When I get 2 points for reviewing
     Then I see the following points    
       
@@ -120,7 +125,8 @@ Feature: Points Choosing
       | not due 4  | yesterday             | tomorrow              | 1                          | 4              |
       | not due 1  | yesterday             | tomorrow              | 1                          | 1              |
       | not due 2  | yesterday             | tomorrow              | 1                          | 2              |
-      
+    
+    And I visit review page  
     When I get 2 points for reviewing
     Then I see the following points    
       
@@ -136,7 +142,8 @@ Feature: Points Choosing
       | reviewed-today 4  | today              | tomorrow           | 1                          | 4              |
       | reviewed-today 1  | today              | tomorrow           | 2                          | 1              |
       | reviewed-today 2  | today              | tomorrow           | 2                          | 2              |
-      
+    
+    And I visit review page  
     When I get 2 points for reviewing
     Then I see the following points    
       

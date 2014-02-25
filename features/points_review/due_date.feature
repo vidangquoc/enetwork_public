@@ -4,8 +4,8 @@ Feature: updating due dates of points
   As a product owner
   I want points to be reviewed on due dates after reviewing
   
-  Background:
-    Given I am visiting reviewing page
+  #Background:
+  #  Given I am visiting reviewing page
     
   
   Scenario: normal case
@@ -24,8 +24,9 @@ Feature: updating due dates of points
       | point 9 | 9                           | today    |
       | point 10| 10                          | today    |
     
-    When I get all of them for reviewing
-    And I confirm that they has been reviewed
+    And I go to reviewing page
+    And I get all of them for reviewing
+    When I confirm that they has been reviewed
     Then They will be updated as the following
     
       | POINT   | EFFECTIVELY REVIEWED TIMES  | DUE DATE            |

@@ -1,14 +1,13 @@
-Given(/^I am on reviewing page$/) do
+Given(/^My account exists$/) do
   @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson) 
+end
+Given(/^I visit review page$/) do
   signin @user
   visit points_review_path
 end
-
-Given(/^I have 20 points in my learning bag$/) do
-  
+Given(/^I have 20 points in my learning bag$/) do    
   @user.has_20_user_points(:here).belongs_to(20.Points, :here).each_has_3_examples.belongs_to( 20.Sounds(:factory) )
-  choose_main_example_for_points
-  
+  choose_main_example_for_points  
 end
 When(/^I get (\d+) points for reviewing$/) do |number_of_points|
   fillin 'number_of_points', number_of_points
@@ -21,9 +20,8 @@ Then(/^I see a list of (\d+) points$/) do |number_of_points|
 end
 
 
-
 Given(/^I have following points in my learning bag$/) do |table|
-      
+  
   headers_keys  = {
                     'POINT'                       => :content,
                     'NEXT REVIEWED DATE'          => :review_due_date,

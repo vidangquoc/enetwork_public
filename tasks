@@ -33,17 +33,15 @@
         
     - verify sound
           
-  + User interface                
-    
-    - Hom page -> chuyen phan nhan manh qua loi ich khong phai tinh nang
-  
-    - Trang danh sach bai hoc -> khong hien thi bai hoc
-  
-    - Trang bai hoc: hien thi nut 'Lam bai kiem' neu la bai hoc hien tai
+  + User interface
   
     - Point Review -> Chua co tu nao -> Nhac nguoi dung lam bai thi truoc
+  
+    - Trang bai hoc: hien thi nut 'Lam bai kiem' neu la bai hoc hien tai     
     
     - Ôn xong -> bỏ alert, cập nhật số từ cần ôn
+    
+    - Trang danh sach bai hoc: chi hien thi bai hoc hien tai va cac bai hoc truoc do
     
     - About page
     
