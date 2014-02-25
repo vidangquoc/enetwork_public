@@ -47,3 +47,24 @@ end
 Then(/^I do not see any video$/) do
   page.should_not have_css("#lesson_video")
 end
+
+
+Given(/^I have already signed in$/) do
+  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson) 
+  signin @user
+end
+Given(/^The lesson is my current lesson$/) do
+  @user.current_lesson = @lesson
+  @user.save
+end
+Then(/^I see a link for me to take test$/) do
+  has_link href: test_path
+end
+
+Given(/^The lesson is not my current lesson$/) do
+  @user.current_lesson = Lesson.one
+  @user.save
+end
+Then(/^I don't see a link for me to take test$/) do
+  not_have_link href: test_path
+end

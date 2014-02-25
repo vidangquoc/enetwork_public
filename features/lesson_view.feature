@@ -22,3 +22,17 @@ Feature: view lesson content
     Given The lesson do not have associated video
     When I view the lesson
     Then I do not see any video
+   
+  @dev 
+  Scenario: see link to test page if the viewed lesson is the current lesson
+    Given I have already signed in
+    And The lesson is my current lesson
+    When I view the lesson
+    Then I see a link for me to take test
+  
+  @dev  
+  Scenario: doesn't see link to test page if the viewed lesson is not the current lesson
+    Given I have already signed in
+    And The lesson is not my current lesson
+    When I view the lesson
+    Then I don't see a link for me to take test
