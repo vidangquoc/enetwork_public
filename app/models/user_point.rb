@@ -4,6 +4,8 @@ class UserPoint < ActiveRecord::Base
   
   belongs_to :user
   belongs_to :point
+  
+  scope :due, ->{where ['review_due_date <= ?', Date.today]}
     
   def review_priority
                  

@@ -62,6 +62,12 @@ header .navbar {margin: 0}
   height: 45px;  
 }
 
+#number_of_points_container{
+  position: absolute;
+  top: 0;
+  left: 3px;
+}
+
 input.review_mode{display:none}
 
 #bottom_navbar form.navbar-form{margin: 0px; border: 0px; padding: 6px 0px; width: 100%}

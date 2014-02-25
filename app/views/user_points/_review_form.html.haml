@@ -21,7 +21,18 @@
       
 #points{style: 'display:none'}
 
-#display_screen.well  
+#display_screen.well
+
+  #number_of_points_container
+    %h5
+      Tổng:     
+      %span#total_points.text-primary
+        = current_user.user_points.size
+      ,      
+      Cần ôn:     
+      %span#due_points.text-primary
+        = current_user.user_points.due.size             
+  
   #current_point{'data-id' => 0}
     
   %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
