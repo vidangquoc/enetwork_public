@@ -156,4 +156,18 @@ Then(/^I'm told that I am not allowed to upload file with that extension$/) do
   has_tag_with_id('span', 'avatar_error')
 end
 
+When(/^I sign up without first name$/) do
+  submit_signup @details, :user_first_name => ''
+end
+Then(/^I'm told that first name is required$/) do
+  has_error_on :first_name, :blank
+end
+
+When(/^I sign up without last name$/) do
+  submit_signup @details, :user_last_name => ''
+end
+Then(/^I'm told that last name is required$/) do
+  has_error_on :last_name, :blank
+end
+
 

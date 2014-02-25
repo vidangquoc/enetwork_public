@@ -16,7 +16,7 @@ class UsersController < ApplicationController
       UserMailer.confirm_registration(@user).deliver
       redirect_to remind_confirmation_path        
     else     
-      flash_error @user.first_error([:email, :password, :gender, :avatar])
+      flash_error @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar])
       render 'new'
     end    
     
@@ -54,7 +54,7 @@ class UsersController < ApplicationController
   private
   
   def user_params
-    params.require(:user).permit(:email, :nickname, :password, :password_confirmation, :gender, :avatar)
+    params.require(:user).permit(:first_name, :middle_name, :last_name, :email, :nickname, :password, :password_confirmation, :gender, :avatar)
   end
   
   def user_update_params

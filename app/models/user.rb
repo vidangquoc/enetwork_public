@@ -36,13 +36,11 @@ class User < ActiveRecord::Base
     :inclusion => {:in => GENDERS }
   }
   validates :first_name, {
-    :presence => true,
-    :on => :update
+    :presence => true   
   }
   
   validates :last_name, {
-    :presence => true,
-    :on => :update
+    :presence => true  
   }
   
   has_many :invitations, :foreign_key => 'sender_id'

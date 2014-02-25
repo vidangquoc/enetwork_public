@@ -105,16 +105,14 @@ describe User do
     end
     
     describe 'first_name' do
-      
-      it { should_not validate_presence_of(:first_name).on(:create) }
-      it { should validate_presence_of(:first_name).on(:update) }
+            
+      it { should validate_presence_of(:first_name)}
       
     end
     
     describe 'last_name' do
-      
-      it { should_not validate_presence_of(:last_name).on(:create) }
-      it { should validate_presence_of(:last_name).on(:update) }
+            
+      it { should validate_presence_of(:last_name) }
       
     end
     

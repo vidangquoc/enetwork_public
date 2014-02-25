@@ -33,11 +33,13 @@
         
     - verify sound
           
-  + User interface
-  
-    - invitation on live site: sai secret key
+  + User interface       
     
-    - thong tin ca nhan: Ho, ten lot , ten -> thay cho ten, ten lot, ho
+    - Dang ki, them ho ten
+    
+    - Data updated => Đã xác nhận 
+    
+    - Hom page -> chuyen phan nhan manh qua loi ich khong phai tinh nang
   
     - Trang danh sach bai hoc -> khong hien thi bai hoc
   

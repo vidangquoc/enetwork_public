@@ -19,11 +19,15 @@ Feature: User signup
     Given I follow confirmation link
     Then My account is activated
     And I'm signed in      
-   
-  #Scenario: automatically lowercase nickname
-  #  Given I sign up with a nickname containing uppercase letters    
-  #  Then The nickname becomes all-lowercase
-      
+    
+	Scenario: first name is absent
+		When I sign up without first name
+		Then I'm told that first name is required   
+  
+  Scenario: last name is absent
+    When I sign up without last name
+    Then I'm told that last name is required
+	    
   Scenario: email is absent
     When I sign up without an email
     Then I'm told that email is required
@@ -34,28 +38,7 @@ Feature: User signup
       
   Scenario: email existed
     When I sign up with an email that has been registered
-    Then I'm told that the email has been used
-   				 
-  #Scenario: nickname is absent
-  #  When I sign up without a nickname
-  #  Then I'm told that nickname is required      
-    
-  #Scenario: nickname is too short
-  #  When I sign up with a nickname having less than 3 characters
-  #  Then I'm told that nickname is too short
-    
-  #Scenario: nickname is too long
-  #  When I sign up with a nickname having more than 30 characters
-  #  Then I'm told that nickname is too long  
-     
-  #Scenario: nickname with invalid charaters
-  #  # note: valid nickname can contains only letters in [A-Z, a-z, 0-9]
-  #  When I sign up with a nickname containing invalid characters
-  #  Then I'm told that nickname is invalid
-    
-  #Scenario: nickname existed
-  #  When I sign up with an nickname that has been registered
-  #  Then I'm told that the nickname has been used
+    Then I'm told that the email has been used   				  
      
   Scenario: password is absent
     When I sign up without password
@@ -72,11 +55,7 @@ Feature: User signup
   Scenario: password contains non-ascii characters
     #note: valid password can contain only ascii characters
     When I sign up with a password containing non-ascii characters    
-    Then I'm told that password is invalid
-   
-  #Scenario: password confirmation does not match
-  #  When I sign up with a password confirmation not matching password    
-  #  Then I'm told that password confirmation does not match
+    Then I'm told that password is invalid     
     
   Scenario: gender is absent
     Given I sign up without choosing a gender
