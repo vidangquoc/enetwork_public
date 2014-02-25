@@ -35,4 +35,20 @@ Feature: Initialize review
       | a number of due points | The number of due points |
       | 10                     | 10                     |
       | 15                     | 15                     |
-      | 30                     | 30                     |    
+      | 30                     | 30                     |
+  
+  @javascript   
+  Scenario Outline: update the number of due points
+    Given I have "<a number of due points>" in my bag of points
+    And I visit point review page
+    When I get "<a number of points for review>" for review
+    And I confirm that I have finished reviewing those points
+    Then I see "<the right number of due point left>" shown
+    
+  Examples:
+    |a number of due points|a number of points for review|the right number of due point left|
+    |30                    |10                           |20                                |
+    |20                    |5                            |15                                |
+    |5                     |10                           |0                                |
+    
+    

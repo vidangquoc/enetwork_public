@@ -18,7 +18,7 @@ class UserPointsController < ApplicationController
     end
               
     if current_user.save
-      render :json => {status: 'ok', message: 'Đã xác nhận'}
+      render :json => {status: 'ok', due_points: current_user.user_points.due.size }
     else
       render :json => {status: 'failed', message: 'Lỗi! Không thể lưu dữ liệu'}
     end          

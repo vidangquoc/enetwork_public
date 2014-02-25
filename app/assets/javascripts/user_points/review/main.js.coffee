@@ -350,12 +350,12 @@ class Reviewer
     $.postJSON( process_review_path, reminded_times: @review_tracker.reminded_times() )
     
     .success (response) =>
-    
-      Enetwork.showMessage(response.message)          
+         
+      $("#due_points").html(' ' + response.due_points)
     
     .error ->
       
-      Enetwork.showMessage('There is some error!')
+      Enetwork.showMessage('Lỗi! Hãy xác nhận lại.')
   
   
   set_background_for_points:  ->
