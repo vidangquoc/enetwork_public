@@ -14,6 +14,10 @@
   - them box nhap tu khi on vi->en
   - tu nao khong thuoc cho hoc lai ngay ngay hom sau
   - thuong tien khi on tap xong, thi xong -> lay tien mua qua tang
+  - Gui thong diep:
+    + Khi gui thong diep cho nguoi co cap nho hon hay bang -> khong mat tien
+    + Khi gui thong diep cho nguoi co cap cao hon -> mat tien
+    + Khi tra loi thong diep phai mat tien -> duoc thuong 1/3 so tien
   
   
 + for db_context:
@@ -31,11 +35,11 @@
         
     - verify sound
           
-  + User interface       
+  + User interface
     
-    - Trang danh sach bai hoc: chi hien thi bai hoc hien tai va cac bai hoc truoc do
+    - About page
     
-    - About page       
+    - Level image on production
     
     - Point Review -> On xong -> sumary
     
