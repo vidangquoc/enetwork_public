@@ -592,6 +592,52 @@ describe User do
       end
       
     end
+    
+    describe 'previous_active_lessons' do
+      
+      before :each do
+        
+        25.Lessons.belongs_to 5.Levels
+  
+        Level.first.update_attribute(:number, Level.last.number + 1)
+        
+        Level.all.each {|level| level.lessons.last.move_higher  } # change lesson position
+          
+        Lesson.first.update_attribute :active, false        
+        
+        @current_level = Level.order(:number).first(3).last
+        
+        current_lesson = @current_level.lessons.order(:position).first(3).last
+            
+        @user.current_lesson = current_lesson
+        
+        @user.save
+        
+      end
+      
+      it 'contains all active lessons from previous level' do
+                      
+        previous_levels = Level.where(['number < ?',  @user.current_lesson.level.number]).map(&:id)
+        
+        active_lessons_from_previous_levels =  Lesson.where(['active = ? AND level_id IN (?)', true, previous_levels]).map(&:id).sort
+        
+        previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
+        
+        ( previous_active_lessons & active_lessons_from_previous_levels ).should == active_lessons_from_previous_levels
+        
+      end
+      
+      it 'contains all previous active lessons from current level and the current lesson' do
+        
+        previous_active_lessons_from_current_level = Lesson.where(['active = ? AND level_id = ? AND position <= ?', true, @user.current_lesson.level.id, @user.current_lesson.position]).map(&:id).sort
+        
+        previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
+        
+        ( previous_active_lessons & previous_active_lessons_from_current_level ).should == previous_active_lessons_from_current_level
+        
+      end
+      
+    end
         
   end
   

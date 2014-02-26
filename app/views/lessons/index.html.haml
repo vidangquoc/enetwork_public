@@ -2,7 +2,7 @@
       
   #accordion.panel-group
       
-    - @levels.each do |level|        
+    - @levels.each do |level, lessons|        
     
       .panel.panel-default
       
@@ -19,8 +19,8 @@
           .panel-body
           
             %ul.list-group{style: 'margin: 0px'}
-           
-              - level.lessons.active.sort_by(&:position).each do |lesson|
+                                   
+              - lessons.each do |lesson|
               
                 %li.list-group-item
             

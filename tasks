@@ -3,14 +3,12 @@
 + tim tu
 + liet ke danh muc( ? )
 
-
 + pages
  - on tap
  - bai hoc
  - thi len cap
  - nhac activate tai khoan
  
-
 + y tuong:
   - them context cho vi du
   - them box nhap tu khi on vi->en
@@ -33,15 +31,11 @@
         
     - verify sound
           
-  + User interface        
-    
-    - Ôn xong -> bỏ alert, cập nhật số từ cần ôn
+  + User interface       
     
     - Trang danh sach bai hoc: chi hien thi bai hoc hien tai va cac bai hoc truoc do
     
-    - About page
-    
-    - Point Review -> Show number of due points
+    - About page       
     
     - Point Review -> On xong -> sumary
     

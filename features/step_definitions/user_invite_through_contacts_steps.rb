@@ -1,7 +1,3 @@
-Given(/^I have signed in$/) do
-  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)
-  signin @user  
-end
 Given(/^My email is from a supported email service provider$/) do
   @user.update_attribute(:email, 'example@gmail.com')
 end

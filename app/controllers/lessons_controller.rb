@@ -1,9 +1,11 @@
 class LessonsController < ApplicationController
-  
-  skip_before_filter :authenticate, :only => [:show, :index]
-  
-  def index    
-    @levels = Level.order('number asc').includes(:lessons)
+    
+  def index
+    
+    lessons = current_user.previous_active_lessons.includes(:level).order('levels.number, lessons.position')
+    
+    @levels = group_lessons_in_levels(lessons)
+    
   end
 
   def show
@@ -22,7 +24,7 @@ class LessonsController < ApplicationController
     
     lesson.points.includes(:category, :main_example).each do |point|
       
-      group = points.detect {|group| group[0].id == point.category_id }
+      group = points.detect {|g| g[0].id == point.category_id }
       
       if group
         group[1] << point
@@ -35,6 +37,26 @@ class LessonsController < ApplicationController
     points.group_by{ |category, pts| category.position }
     
     points
+    
+  end
+  
+  def group_lessons_in_levels(lessons)      
+    
+    levels = []
+    
+    lessons.each  do |lesson|
+      
+      group = levels.detect {|g| g[0].id == lesson.level_id }
+      
+      if group
+        group[1] << lesson
+      else
+        levels << [lesson.level, [lesson] ]
+      end
+      
+    end
+    
+    levels
     
   end
  

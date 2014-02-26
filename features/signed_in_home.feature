@@ -4,7 +4,7 @@ Feature: User sign in
   I want users to see motivational information when they sign in
   
   Background:    
-    Given I have singed in
+    Given I have signed in
     
   Scenario: see current level
     When I visit home page

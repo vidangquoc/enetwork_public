@@ -14,11 +14,13 @@
         
           Cấp độ:
           
-          %strong #{current_user.level.name}
+          %strong #{current_user.level.name rescue '' }
           
       .panel-body
       
-        %img{src: image_path("levels/#{current_user.level.image}")}
+        - if ! current_user.level.nil?
+      
+          %img{src: image_path("levels/#{current_user.level.image}")}
   
   
   .col-sm-6
@@ -31,7 +33,7 @@
         
           Bài học:
           
-          %strong #{ current_user.current_lesson.name }
+          %strong #{ current_user.current_lesson.name rescue '' }
           
       .panel-body
       

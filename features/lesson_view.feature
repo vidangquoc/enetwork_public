@@ -5,6 +5,8 @@ Feature: view lesson content
   
   Background: a lesson exist
     Given A lesson exists
+    And I have signed in
+    
     
   Scenario: view lesson content    
     When I view the lesson
@@ -13,24 +15,26 @@ Feature: view lesson content
     And Categories are sorted by their pre-defined positions in accending order
     #And I can open the associated video of the lesson
   
+  
   Scenario: see video if one exists
     Given The lesson has a associated video
     When I view the lesson
     Then I see the video
+    
     
   Scenario: don't see video if none exist
     Given The lesson do not have associated video
     When I view the lesson
     Then I do not see any video
    
-  @dev 
+  
   Scenario: see link to test page if the viewed lesson is the current lesson
     Given I have already signed in
     And The lesson is my current lesson
     When I view the lesson
     Then I see a link for me to take test
   
-  @dev  
+  
   Scenario: doesn't see link to test page if the viewed lesson is not the current lesson
     Given I have already signed in
     And The lesson is not my current lesson

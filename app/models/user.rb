@@ -207,7 +207,19 @@ class User < ActiveRecord::Base
     friends.select('email').map(&:email) & emails
   end
   
+  def previous_active_lessons   
+    Lesson.joins(:level).where(['levels.number < ? OR (levels.number=? AND lessons.position <= ? )', current_level_number, current_level_number, current_lesson.position])
+  end
+  
   private
+  
+  def current_level_number
+    current_lesson.level.number
+  end
+  
+  def current_lesson_position(args)
+    current_lesson
+  end
   
   def create_invitations_to_emails(emails)
     invitations.create(emails.map {|email| {:receiver_email => email} })

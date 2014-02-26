@@ -1,30 +1,29 @@
-Given(/^I visit lesson listing page$/) do  
+Given(/^I visit lesson listing page$/) do
     
   9.Lessons.belongs_to 3.Levels
   
   Level.first.update_attribute(:number, Level.last.number + 1)
   
   Level.all.each {|level| level.lessons.last.move_higher  } # change lesson position
-  
-  Lesson.all.to_a.sample(3).each {|lesson| lesson.update_attribute :active, false  }
     
-  visit lessons_path  
+  Lesson.first.update_attribute :active, false
+  Lesson.last.update_attribute :active, false
   
-end
-
-Then(/^I see a list of all active lessons$/) do  
-  get_ids('lesson').sort.should == Lesson.where(['active=?', true]).map(&:id).sort
+  @user = User.one.belongs_to(Level.second.lessons.first, associate: :current_lesson)
+   
+  signin @user
+    
+  visit lessons_path
+  
 end
 
 Then(/^I see lessons are grouped into their corresponding levels$/) do
   
-  Level.all.each do |level|
+  lessons = get_previous_active_lessons.includes(:level)
     
-    level.lessons.where(['active=?', true]).each do |lesson|
-      
-      page.should have_css("#level_#{level.id} #lesson_#{lesson.id}")
-      
-    end
+  lessons.each do |lesson|
+    
+    page.should have_css("#level_#{lesson.level.id} #lesson_#{lesson.id}")
     
   end
   
@@ -32,19 +31,29 @@ end
 
 Then(/^The lessons are sorted ascendingly according to their positions$/) do
   
-  Level.all.each do |level|
+  Level.where(['number <= ?', @user.current_lesson.level.number]).each do |level|
     
-    expected_lesson_ids = level.lessons.where(['active=?', true]).order('position asc').map { |lesson| lesson.id }
+    conditions = level.number < @user.current_lesson.level.number ? ['active=?', true] : ['active=? AND position <= ?', true, @user.current_lesson.position]
+    
+    expected_lesson_ids = level.lessons.where(conditions).order('position asc').map { |lesson| lesson.id }
       
-    lesson_ids_on_pages = page.all("#level_#{level.id} .lesson").map{|element| element['data-id'] }.map(&:to_i)
-    
-    lesson_ids_on_pages.should == expected_lesson_ids    
+    lesson_ids_on_page = page.all("#level_#{level.id} .lesson").map{|element| element['data-id'] }.map(&:to_i)
+        
+    lesson_ids_on_page.should == expected_lesson_ids
     
   end
+    
 end
 
 Then(/^The levels are also sorted ascendingly according to their positions$/) do
-  get_ids('level').should == Level.order('number asc').map(&:id)
+  get_ids('level').should == Level.where(['number <= ?', @user.current_lesson.level.number]).order('number asc').map(&:id)
 end
 
+Then(/^I see a list of all active lessions that less than my current lesson$/) do
+  get_ids('lesson').sort.should == get_previous_active_lessons.map(&:id).sort
+end
+
+def get_previous_active_lessons
+  Lesson.joins(:level).where(['lessons.active= ? and lessons.position <= ? and levels.number <= ?', true, @user.current_lesson.position, @user.current_lesson.level.number])
+end
 
