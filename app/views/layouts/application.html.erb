@@ -31,7 +31,7 @@
   </head>
   <body>
     <%= yield_or :header do %>
-    <%= render (signed_in? ? "shared/header_signedin" : "shared/header_anonymous" ) %>
+    <%= render(signed_in? ? "shared/header_signedin" : "shared/header_anonymous" ) %>
     <% end %>
     <div class="container" id = 'main_container'>     
       <div class="row">	
