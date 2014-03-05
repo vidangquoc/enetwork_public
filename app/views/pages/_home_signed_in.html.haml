@@ -62,9 +62,15 @@
       .panel-heading
       
         %h3.panel-title
-        
-          Học giỏi nhất
+                  
+          Xếp hạng
           
+          -  if @top_people.count > 1
+          
+            %span.badge.info
+            
+              = link_to "Mời bạn", invite_path      
+                   
       .panel-body
            
         - if @top_people.count > 1
@@ -85,7 +91,7 @@
             
             Chưa có bạn
                       
-            = link_to "Mời", invite_path, class: 'btn btn-primary btn-lg'
+            = link_to "Mời bạn", invite_path, class: 'btn btn-primary'
             
           
             

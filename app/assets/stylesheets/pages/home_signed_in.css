@@ -20,7 +20,10 @@
 .top_person .badge{
   position: absolute;
   bottom: 0;
-  right: 0;
+  right: 0;  
+}
+
+#top_people_panel .badge{
   background-color: white;
   color:  #999999;
 }

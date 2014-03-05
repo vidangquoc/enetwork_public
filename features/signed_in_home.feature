@@ -15,7 +15,7 @@ Feature: User sign in
     Then I see a link to view my current lesson
     And I see a link to take current lesson test
     
-  Scenario: see link to review page
+  Scenario: see link to review page if user has due points
     Given I have some due points
     When I visit home page
     Then I see a link to point review page
@@ -52,15 +52,14 @@ Feature: User sign in
       |Level_2_lesson_1        |
       |me                      |
     
-    Scenario: maximum of 10 best studying people are listed
-      Given I have 20 friends
-      When I visit home page
-      Then I see 10 best studying people
+  Scenario: maximum of 10 best studying people are listed
+    Given I have 20 friends
+    When I visit home page
+    Then I see 10 best studying people  
     
-    
-    Scenario: show link for inviting friends if user has no friends
-      Given I have no friends
-      When I visit home page
-      Then I see link for me to invite friends
+  
+  Scenario: show link for inviting friends
+    When I visit home page
+    Then I see link for me to invite friends
     
       
