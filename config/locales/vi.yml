@@ -125,7 +125,13 @@ vi:
             for_content:
               blank: Hãy nhập nội dung
               taken: Nội dung này đã được sử dụng
-              
+        
+        grammar_point:
+          attributes:
+            lesson_id:
+              blank: Hãy chọn bài học
+            content:
+              blank: Hãy nhập nội dung
   
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   

@@ -13,11 +13,12 @@ class Lesson < ActiveRecord::Base
   }
   
   belongs_to :level
+  has_many :grammar_points
   has_many :points
   has_many :questions, :through => :points
   
   scope :active, -> { where ["active = ?", true] }
-  scope :within_level, -> (level_id) { where ["level_id = ?", level_id] }
+  scope :within_level, ->(level_id) { where ["level_id = ?", level_id] }
   scope :position_ascending, -> { order('position ASC') }
   scope :position_greater_than, ->(position) { where ["position > ?", position] }
   
