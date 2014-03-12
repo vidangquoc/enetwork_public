@@ -56,6 +56,11 @@ group :test, :development do
   gem "thin"# fast ruby on rails server  
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
   gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
+  gem 'better_errors'
+  gem 'binding_of_caller'
+  gem 'bullet'
+  #gem 'rack-mini-profiler'
+  gem 'brakeman' #check for security holes
   #gem "db_context", :path => '../db_context'
   gem 'capistrano', '~> 3.1.0'
   gem 'capistrano-rails', '~> 1.1.0'
@@ -64,8 +69,9 @@ group :test, :development do
 end
 
 group :production do
-  gem 'rails_12factor' # for deployment on heroku
+  #gem 'rails_12factor' # for deployment on heroku
+  #gem 'unicorn' # for deployment on heroku
   #ruby "2.0.0"
-  gem 'unicorn' # for deployment on heroku
+  
 end
   
