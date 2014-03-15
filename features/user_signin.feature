@@ -14,19 +14,11 @@ Feature: User sign in
   Scenario: correct email and password
     When I sign in with correct email and password 
     Then I get signed in
-    
-  Scenario: correct nickname and password  
-    When I sign in with correct nickname and password
-    Then I get signed in
-   
+      
   Scenario: incorrect email
     When I sign in with incorrect email    
     Then I'm told that the login is invalid
-      
-  Scenario: incorrect nickname
-    When I sign in with incorrect nickname 
-    Then I'm told that the login is invalid
-    
+        
   Scenario: incorrect password
     When I sign in with incorrect password 
     Then I'm told that the login is invalid 

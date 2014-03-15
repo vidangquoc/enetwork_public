@@ -28,7 +28,7 @@ describe Invitation do
       end
       
       it 'should return the sender if user has been invited' do
-        sender = FactoryGirl.create :user, :email => 'sender@abc.com', :nickname => 'sender'        
+        sender = FactoryGirl.create :user, :email => 'sender@abc.com'
         sender.invitations.create(:receiver_email => @user.email)
         Invitation.find_inviter_for_user(@user).should == sender
       end

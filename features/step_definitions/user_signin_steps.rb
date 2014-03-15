@@ -19,19 +19,11 @@ Then(/^I get signed in$/) do
   page.should have_css('.signout')
 end
 
-When(/^I sign in with correct nickname and password$/) do
-  submit_signin(@user, :signin_username => @user.nickname)
-end
-
 When(/^I sign in with incorrect email$/) do
   submit_signin(@user, :signin_username => 'incorect_email@abc.com')
 end
 Then(/^I'm told that the login is invalid$/) do
   has_error_on :base, :signin_invalid
-end
-
-When(/^I sign in with incorrect nickname$/) do
-  submit_signin(@user, :signin_username => 'incorect_nickname')
 end
 
 When(/^I sign in with incorrect password$/) do

@@ -6,7 +6,7 @@ FactoryGirl.define do
     middle_name "Quoc "
     last_name "Dang"    
     sequence(:email){ |n| "dangquocvi#{ n == 1 ? '' : "_#{n}" }@gmail.com" }
-    sequence(:nickname){ |n| "vidaica#{ n == 1 ? '' : "#{n.to_s.to_ascii_characters}" }" }
+    #sequence(:nickname){ |n| "vidaica#{ n == 1 ? '' : "#{n.to_s.to_ascii_characters}" }" }
     password "vidaica"
     password_confirmation "vidaica"
     birthday_year 1981

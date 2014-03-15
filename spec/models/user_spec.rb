@@ -34,34 +34,7 @@ describe User do
       end
       
     end
-        
-    describe 'nickname' do
-      
-      it { should validate_presence_of(:nickname).on(:update) }
-      
-      it { should_not validate_presence_of(:nickname).on(:create) }
-      
-      it { should ensure_length_of(:nickname).is_at_least(3).is_at_most(30) }
-      
-      it 'should accept characters in {A->Z, a->z, 0->9}' do
-        for valid_nickname in %w{ ABCDEFGHIJKLMNOPKRSTUVWXYZ abcdefghijklmnopkrstuvwxyz 0123456789AFGHKJaicefk } do
-          should allow_value(valid_nickname).for :nickname
-        end          
-      end
-      
-      it 'should reject characters not in {A->Z, a->z, 0->9}' do        
-        for invalid_nickname in ['abc;123', 'abc.123', 'abc\\123', 'abc-123', 'abc>123', 'abc/123', 'abc#123', 'abc!123', 'abc~123', 'abc_123', 'vĩđạica'] do 
-          should_not allow_value(invalid_nickname).for :nickname
-        end                       
-      end
-      
-      it 'should reject duplicate nickname' do
-        FactoryGirl.create :user
-        should validate_uniqueness_of(:nickname).case_insensitive
-      end
-      
-    end
-    
+            
     describe 'password' do
       
       it { should validate_presence_of :password }
@@ -119,8 +92,7 @@ describe User do
   end
   
   describe 'database indexes' do
-    it { should have_db_index :email }
-    it { should have_db_index :nickname }
+    it { should have_db_index :email }    
   end
   
   describe 'methods ' do
@@ -302,23 +274,14 @@ describe User do
         
       it 'should return user object with correct email and password' do      
         User.authenticate(@user.email, @user.password).should == @user
-      end
-      
-      it 'should return user object with correct nickname and password' do      
-        User.authenticate(@user.nickname, @user.password).should == @user
-      end
+      end      
       
       it 'should return nil with wrong email' do
         User.authenticate("wrongemail@mail.com", @user.password).should be_nil  
       end
-      
-      it 'should return nil with wrong nickname' do
-        User.authenticate("wrong nickname", @user.password).should be_nil  
-      end
-      
+            
       it 'should return nil with wrong password' do
-        User.authenticate(@user.email, "wrongpassword").should be_nil
-        User.authenticate(@user.nickname, "wrongpassword").should be_nil  
+        User.authenticate(@user.email, "wrongpassword").should be_nil        
       end
       
     end
@@ -350,7 +313,7 @@ describe User do
     describe 'confirm_registration method' do
       
       before :each do
-        @inviter = FactoryGirl.create :user, :email => 'inviter@abc.com', :nickname => 'inviter'
+        @inviter = FactoryGirl.create :user, :email => 'inviter@abc.com'
         @inviter.invitations.create(:receiver_email => @user.email)
         @user.update_attribute :status, User::STATUSES[:not_confirmed]
       end
@@ -422,7 +385,7 @@ describe User do
     describe 'friend_with? method' do
       
       before :each do      
-        @another_user = FactoryGirl.create :user, :email => 'anotheruser@abc.com', :nickname => 'anotheruser'        
+        @another_user = FactoryGirl.create :user, :email => 'anotheruser@abc.com'
       end
       
       it 'should return false if two users are not friends' do

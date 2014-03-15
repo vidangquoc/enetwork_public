@@ -16,20 +16,13 @@ class User < ActiveRecord::Base
     :format => {:with => EMAIL_FORMAT },
     :uniqueness => {:case_sensitive => false}
   }
-    
-  validates :nickname, {
-    :presence => {on: :update, :allow_nil => false},
-    :length => {:minimum => 3, :maximum => 30},
-    :format => {:with => /\A[A-Za-z0-9]*\z/},
-    :uniqueness => {:case_sensitive => false},
-    :allow_nil => true
-  }  
+      
   validates :password, {
     :presence => true,
     :length => {:minimum => 5, :maximum => 100},
     :format => {:with =>/\A[\x00-\x7F]*\z/ },
-    :confirmation => {on: :update, if: ->{self.password.present?} },
-    :on => :create
+    :confirmation => {on: :update},
+    :if => ->{ self.new_record? or self.password.present? }
   }
   validates :gender, {
     :presence => true,
@@ -64,8 +57,7 @@ class User < ActiveRecord::Base
   scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update
-     
-  before_save :prepare_birthday, :downcase_nickname
+       
   before_create :create_confirmation_hash, :set_level, :set_current_lesson
   
   mount_uploader :avatar, AvatarUploader
@@ -122,8 +114,8 @@ class User < ActiveRecord::Base
     
   end  
     
-  def self.authenticate(username, submitted_password)    
-    user = where(' email = ? OR nickname = ? ', username, username).first
+  def self.authenticate(email, submitted_password)    
+    user = where(' email = ? ', email).first
     return nil if user.nil?
     return user if user.has_password?(submitted_password)
   end
@@ -269,11 +261,7 @@ class User < ActiveRecord::Base
   def encrypt_password(passwd, salt)
     Digest::SHA1.hexdigest(passwd+"_"+salt)
   end
-  
-  def downcase_nickname
-    nickname.downcase! if ! nickname.nil?
-  end
-  
+    
   def set_level    
     self.level = Level.order('number ASC').first
   end

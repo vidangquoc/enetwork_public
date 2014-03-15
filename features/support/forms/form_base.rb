@@ -2,7 +2,7 @@ module FormBase
   
   def signin(user)
     visit signin_path
-    fillin 'signin_username', user.nickname
+    fillin 'signin_username', user.email
     fillin 'signin_password', user.password
     find("#signin_submit").click
   end      

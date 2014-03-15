@@ -5,33 +5,11 @@ Feature: invite friends
   
   Background:
     Given I want to update my basic information
-    
-  
+      
   Scenario: all information valid
     When I update my basic information with all valid details   
-    Then I should see a message telling me that information has been updated
+    Then I should see a message telling me that information has been updated    
      
-  Scenario: nickname is absent
-    When I update basic information without a nickname
-    Then A message show me that nickname is required      
-     
-  Scenario: nickname is too short
-    When I update basic information with a nickname having less than 3 characters
-    Then A message show me that nickname is too short
-    
-  Scenario: nickname is too long
-    When I update basic information with a nickname having more than 30 characters
-    Then A message show me that nickname is too long  
-     
-  Scenario: nickname with invalid charaters
-    # note: valid nickname can contains only letters in [A-Z, a-z, 0-9]
-    When I update basic information with a nickname containing invalid characters
-    Then A message show me that nickname is invalid
-    
-  Scenario: nickname existed
-    When I update basic information with an nickname that has been registered
-    Then A message show me that the nickname has been used      
-   
   Scenario: password is too short
     When I update basic information with a password having less than 5 characters
     Then A message show me that password is too short

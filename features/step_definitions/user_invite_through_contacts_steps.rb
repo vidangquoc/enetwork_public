@@ -42,7 +42,7 @@ end
 Given(/^I invited a friend through and invitation email$/) do
   Level.one; Lesson.one
   @user = FactoryGirl.create(:user)
-  @friend = FactoryGirl.build :user, :email => "friend@abc.com", :nickname => "myfriend"
+  @friend = FactoryGirl.build :user, :email => "friend@abc.com"
   @user.invitations.create! :receiver_email => @friend.email
 end
 Given(/^My friend opens the email and clicks the link to enetwork$/) do
