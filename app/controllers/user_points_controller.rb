@@ -23,6 +23,14 @@ class UserPointsController < ApplicationController
       render :json => {status: 'failed', message: 'Lỗi! Không thể lưu dữ liệu'}
     end          
     
-  end  
+  end
+  
+  private
+  
+  def get_user_points(args)
+    reviewed_point_ids = params[:reminded_times].keys
+    user_points = current_user.user_points.where(['id IN (?)', reviewed_point_ids])
+    user_points
+  end
   
 end

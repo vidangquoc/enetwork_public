@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140312083457) do
+ActiveRecord::Schema.define(version: 20140315040712) do
 
   create_table "admin_users", force: true do |t|
     t.string   "first_name",       default: "",    null: false
@@ -71,6 +71,7 @@ ActiveRecord::Schema.define(version: 20140312083457) do
     t.string  "content"
     t.string  "meaning"
     t.integer "sound_id"
+    t.integer "grammar_point_id"
   end
 
   create_table "friendships", force: true do |t|

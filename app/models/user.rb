@@ -28,8 +28,8 @@ class User < ActiveRecord::Base
     :presence => true,
     :length => {:minimum => 5, :maximum => 100},
     :format => {:with =>/\A[\x00-\x7F]*\z/ },
-    :confirmation => {on: :update},
-    :if => ->{ self.new_record? or self.password.present? }
+    :confirmation => {on: :update, if: ->{self.password.present?} },
+    :on => :create
   }
   validates :gender, {
     :presence => true,

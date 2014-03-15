@@ -3,7 +3,8 @@ class Example < ActiveRecord::Base
   attr_accessor :set_as_main_example
   
   belongs_to :point
-  belongs_to :sound 
+  belongs_to :sound
+  belongs_to :grammar_point
   
   validates :content, {
     :presence => true
