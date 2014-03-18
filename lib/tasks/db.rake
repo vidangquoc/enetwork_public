@@ -16,7 +16,7 @@ namespace :db do
         puts 'Finish creating admin users'
                              
         10.Lessons.belongs_to 5.Levels
-        Lesson.all.to_a.each_has_12_points(:here)
+        Lesson.all.to_a.each_has_12_points.each_has_3_grammar_points
         Point.all.to_a.each {|point|
           point.belongs_to FactoryGirl.create :sound, :for_content => point.content #in order for fake sound data to be created
         }
@@ -27,6 +27,9 @@ namespace :db do
           main_example.update_attribute :is_main, true
           main_example.belongs_to FactoryGirl.create :sound, :for_content => "for example #{main_example.id}" #in order for fake sound data to be created
         }
+        Example.all.to_a.each do |example|
+          example.belongs_to(example.point.lesson.grammar_points.sample, associate: :grammar_point)
+        end
         Question.all.to_a.each_has_4_answers
         Question.all.each do |question|
           right_answer = question.answers.sample
