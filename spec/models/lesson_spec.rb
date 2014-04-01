@@ -63,8 +63,9 @@ describe Lesson do
       
       before :each do
         
-        @lesson = Lesson.one
+        Lesson.one.has_3_grammar_points(:here).each_has_3_examples
         
+        @lesson = Lesson.one        
         @grammar_point_with_10_examples = GrammarPoint.one.has_10_examples
         @grammar_point_with_5_examples = GrammarPoint.one.has_5_examples
         @grammar_point_with_1_examples = GrammarPoint.one.has_1_examples
@@ -73,7 +74,7 @@ describe Lesson do
         
       end
       
-      it 'gets the grammar point which has the less examples in the lesson' do                      
+      it 'gets the grammar point which has the less examples in the lesson' do                   
         @lesson.the_grammar_point_with_the_less_examples.id.should be @grammar_point_with_1_examples.id
       end
       
