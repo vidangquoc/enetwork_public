@@ -64,28 +64,7 @@ describe Example do
         @none_main_example.is_main.should be false
       end
       
-    end
-    
-    #describe 'is_main=' do
-    #  
-    #  before :each do
-    #    @point = Point.one
-    #    @example = @point.has_1_examples(:here).first
-    #    @example.is_main = true
-    #    @example.save
-    #  end
-    #  
-    #  it 'makes the answer to be the right answer of parent question if the passed-in argument is true' do      
-    #    @point.reload.main_example_id.should be @example.id
-    #  end
-    #  
-    #  it 'does not turn the right answer to become a wrong answer if the passed-in argument is false' do        
-    #    @example.is_main = false
-    #    @example.save
-    #    @point.reload.main_example_id.should be @example.id
-    #  end
-    #  
-    #end
+    end        
     
     describe 'is_main=' do
           

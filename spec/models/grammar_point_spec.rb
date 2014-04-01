@@ -14,5 +14,6 @@ describe GrammarPoint do
     
     it { should validate_presence_of(:content) }
     
-  end
+  end  
+  
 end
