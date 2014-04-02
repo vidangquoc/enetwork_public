@@ -14,6 +14,35 @@ describe GrammarPoint do
     
     it { should validate_presence_of(:content) }
     
-  end  
+  end
+  
+  describe 'methods' do
+  
+    describe 'the_grammar_point_with_the_less_examples' do
+      
+      before :each do
+              
+        @grammar_point_with_10_examples = GrammarPoint.one.has_10_examples
+        @grammar_point_with_5_examples = GrammarPoint.one.has_5_examples
+        @grammar_point_with_1_examples = GrammarPoint.one.has_1_examples
+               
+      end
+           
+      it 'gets the grammar point which has the less examples' do                   
+        GrammarPoint.the_grammar_point_with_the_less_examples.id.should be @grammar_point_with_1_examples.id
+      end
+      
+      it 'excludes the passed-in grammar point ids' do        
+        GrammarPoint.the_grammar_point_with_the_less_examples([@grammar_point_with_1_examples.id, @grammar_point_with_5_examples]).id.should be @grammar_point_with_10_examples.id
+      end
+           
+      it 'returns nil if no grammar point is found' do
+        GrammarPoint.destroy_all
+        GrammarPoint.the_grammar_point_with_the_less_examples.should be nil
+      end
+      
+    end
+   
+  end
   
 end

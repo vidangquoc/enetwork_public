@@ -38,25 +38,6 @@ class Lesson < ActiveRecord::Base
     
     next_active_lesson
     
-  end
-  
-  def the_grammar_point_with_the_less_examples(excluded_grammar_point_ids=[])
-    
-    query = GrammarPoint
-            .joins(:examples)
-            .references(:examples)
-            .select("grammar_points.id, IF(grammar_points.lesson_id = #{self.id}, 1, 0) AS in_lesson, count(examples.id) AS example_count")
-            .group('grammar_points.id')
-            .order('in_lesson DESC, example_count ASC')
-    
-    if excluded_grammar_point_ids.any?
-      query = query.where(['grammar_points.id NOT IN (?)', excluded_grammar_point_ids])
-    end
-    
-    grammar_point = query.first      
-    
-    grammar_point.nil? ? nil : GrammarPoint.find(grammar_point.id)
-    
-  end
+  end  
   
 end
