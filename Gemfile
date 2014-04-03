@@ -17,6 +17,8 @@ gem 'soundmanager2-rails' # for playing audio on web
 gem "twitter-bootstrap-rails"
 gem 'mini_magick'
 gem 'carrierwave'
+gem 'paranoia' # hide record when deleted
+gem "espinita"
 
 gem 'acts_as_list'
 gem "cancan"

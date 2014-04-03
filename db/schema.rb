@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140315132353) do
+ActiveRecord::Schema.define(version: 20140403054836) do
 
   create_table "admin_users", force: true do |t|
     t.string   "first_name",       default: "",    null: false
@@ -39,16 +39,22 @@ ActiveRecord::Schema.define(version: 20140315132353) do
   end
 
   create_table "answers", force: true do |t|
-    t.integer "question_id"
-    t.string  "content"
+    t.integer  "question_id"
+    t.string   "content"
+    t.datetime "deleted_at"
   end
+
+  add_index "answers", ["deleted_at"], name: "index_answers_on_deleted_at", using: :btree
 
   create_table "categories", force: true do |t|
     t.string   "name"
     t.integer  "position"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.datetime "deleted_at"
   end
+
+  add_index "categories", ["deleted_at"], name: "index_categories_on_deleted_at", using: :btree
 
   create_table "delayed_jobs", force: true do |t|
     t.integer  "priority",   default: 0
@@ -66,13 +72,33 @@ ActiveRecord::Schema.define(version: 20140315132353) do
 
   add_index "delayed_jobs", ["priority", "run_at"], name: "delayed_jobs_priority", using: :btree
 
-  create_table "examples", force: true do |t|
-    t.integer "point_id"
-    t.string  "content"
-    t.string  "meaning"
-    t.integer "sound_id"
-    t.integer "grammar_point_id"
+  create_table "espinita_audits", force: true do |t|
+    t.integer  "auditable_id"
+    t.string   "auditable_type"
+    t.integer  "user_id"
+    t.string   "user_type"
+    t.text     "audited_changes"
+    t.string   "comment"
+    t.integer  "version"
+    t.string   "action"
+    t.string   "remote_address"
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
+
+  add_index "espinita_audits", ["auditable_id", "auditable_type"], name: "index_espinita_audits_on_auditable_id_and_auditable_type", using: :btree
+  add_index "espinita_audits", ["user_id", "user_type"], name: "index_espinita_audits_on_user_id_and_user_type", using: :btree
+
+  create_table "examples", force: true do |t|
+    t.integer  "point_id"
+    t.string   "content"
+    t.string   "meaning"
+    t.integer  "sound_id"
+    t.integer  "grammar_point_id"
+    t.datetime "deleted_at"
+  end
+
+  add_index "examples", ["deleted_at"], name: "index_examples_on_deleted_at", using: :btree
 
   create_table "friendships", force: true do |t|
     t.integer  "user_id"
@@ -88,7 +114,10 @@ ActiveRecord::Schema.define(version: 20140315132353) do
     t.string   "content"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.datetime "deleted_at"
   end
+
+  add_index "grammar_points", ["deleted_at"], name: "index_grammar_points_on_deleted_at", using: :btree
 
   create_table "invitations", force: true do |t|
     t.integer  "sender_id"
@@ -107,13 +136,19 @@ ActiveRecord::Schema.define(version: 20140315132353) do
     t.text     "content"
     t.integer  "position"
     t.boolean  "active",     default: false
+    t.datetime "deleted_at"
   end
 
+  add_index "lessons", ["deleted_at"], name: "index_lessons_on_deleted_at", using: :btree
+
   create_table "levels", force: true do |t|
-    t.string  "name"
-    t.integer "number"
-    t.string  "image"
+    t.string   "name"
+    t.integer  "number"
+    t.string   "image"
+    t.datetime "deleted_at"
   end
+
+  add_index "levels", ["deleted_at"], name: "index_levels_on_deleted_at", using: :btree
 
   create_table "lists", force: true do |t|
     t.string   "name"
@@ -124,20 +159,23 @@ ActiveRecord::Schema.define(version: 20140315132353) do
   end
 
   create_table "points", force: true do |t|
-    t.integer "list_id"
-    t.integer "lesson_id"
-    t.boolean "is_standard",        default: true
-    t.string  "content"
-    t.integer "category_id"
-    t.string  "point_type"
-    t.string  "meaning_in_english"
-    t.string  "meaning"
-    t.integer "sound_id"
-    t.integer "sound2_id"
-    t.boolean "sound_verified",     default: true
-    t.integer "main_example_id"
-    t.boolean "is_valid",           default: false
+    t.integer  "list_id"
+    t.integer  "lesson_id"
+    t.boolean  "is_standard",        default: true
+    t.string   "content"
+    t.integer  "category_id"
+    t.string   "point_type"
+    t.string   "meaning_in_english"
+    t.string   "meaning"
+    t.integer  "sound_id"
+    t.integer  "sound2_id"
+    t.boolean  "sound_verified",     default: true
+    t.integer  "main_example_id"
+    t.boolean  "is_valid",           default: false
+    t.datetime "deleted_at"
   end
+
+  add_index "points", ["deleted_at"], name: "index_points_on_deleted_at", using: :btree
 
   create_table "questions", force: true do |t|
     t.integer  "point_id"
@@ -146,7 +184,10 @@ ActiveRecord::Schema.define(version: 20140315132353) do
     t.datetime "updated_at"
     t.boolean  "is_valid",        default: false
     t.integer  "right_answer_id"
+    t.datetime "deleted_at"
   end
+
+  add_index "questions", ["deleted_at"], name: "index_questions_on_deleted_at", using: :btree
 
   create_table "sounds", force: true do |t|
     t.string  "for_content"

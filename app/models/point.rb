@@ -1,5 +1,8 @@
-class Point < ActiveRecord::Base  
+class Point < ActiveRecord::Base
   
+  acts_as_paranoid
+  auditable
+    
   POINT_TYPES = {
     n:      'Noun',
     pron:   'Pronoun',

@@ -1,5 +1,8 @@
 class Question < ActiveRecord::Base 
   
+  acts_as_paranoid
+  auditable
+    
   validates :content, {
     :presence => true    
   }
@@ -13,7 +16,7 @@ class Question < ActiveRecord::Base
   belongs_to :right_answer, :class_name=>'Answer', :foreign_key=>'right_answer_id'
   
   after_update :right_answer_changed
-  after_destroy :tell_parent_point_to_update_validity  
+  after_destroy :tell_parent_point_to_update_validity
   
   def self.for_lesson_test(lesson)      
     

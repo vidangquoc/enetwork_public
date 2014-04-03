@@ -1,5 +1,8 @@
-class Lesson < ActiveRecord::Base 
+class Lesson < ActiveRecord::Base
   
+  acts_as_paranoid
+  auditable
+    
   validates :name, {
     :presence => true    
   }

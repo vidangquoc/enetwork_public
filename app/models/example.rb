@@ -1,5 +1,8 @@
-class Example < ActiveRecord::Base  
+class Example < ActiveRecord::Base
   
+  acts_as_paranoid
+  auditable
+   
   attr_accessor :set_as_main_example
   
   belongs_to :point
