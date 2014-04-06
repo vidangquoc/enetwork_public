@@ -67,12 +67,17 @@ Enetwork::Application.configure do
   
   #action mailer
   config.action_mailer.default_url_options = { :host => 'hocthuoclongtienganh.com' }
-  
+  #
   config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = { 
-    address: "127.0.0.1", 
-    port: 25, 
-    enable_starttls_auto: false 
+  config.action_mailer.smtp_settings = {
+    authentication: :plain,
+    address: "smtp.mailgun.org",
+    port: 587,
+    domain: "hocthuoclongtienganh.com",
+    user_name: AppConfig[:smtp_username],
+    password: AppConfig[:smtp_password],
+    openssl_verify_mode: 'none',
+    enable_starttls_auto: true
   }
   
 end
