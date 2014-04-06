@@ -3,7 +3,7 @@ lock '3.1.0'
 
 set :application, 'enetwork'
 set :rails_env, 'production'
-set :ssh_options, { user: 'vidaica' }
+set :ssh_options, { user: 'deployer' }
 
 set :delayed_job_server_role, :worker
 set :delayed_job_args, "-n 2"
