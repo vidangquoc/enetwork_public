@@ -320,6 +320,7 @@ DEPENDENCIES
   delayed_job_active_record
   email_spec
   espinita
+  execjs
   factory_girl_rails
   faker
   haml-rails
