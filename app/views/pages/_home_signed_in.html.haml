@@ -80,11 +80,13 @@
             - @top_people.each_with_index do |person, index|
                     
               .top_person{'data-id' => person.id}
-              
-                %span.badge= index+1
+                                                          
+                %span.badge.order= index+1
+                
+                %span.badge.name= person.first_name
                 
                 = image_tag person.avatar.thumb.url
-          
+                
         - else
           
           #no_friends

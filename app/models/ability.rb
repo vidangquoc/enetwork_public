@@ -11,7 +11,7 @@ class Ability
     if admin.super?
       can :manage, :all
     elsif admin.moderator?
-      can :manage,[Level, Lesson, Category, Point, Example, Question, Answer]
+      can :manage,[Level, Lesson, Category, Point, Example, Question, Answer, GrammarPoint]
       cannot :activate, Lesson
     end
     

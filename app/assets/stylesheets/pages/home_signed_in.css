@@ -10,17 +10,25 @@
 .top_person{
   position: relative;  
   margin: 2px 0px 2px 2px;
-  display:inline-block ;
+  display:inline-block;
+  width: 100px;
+  height: 100px;
 }
 
 #top_people{font-size: 0}
 
 .top_person:last-child{margin-right: 2px}
 
-.top_person .badge{
+.top_person .order{
+  position: absolute;
+  top: 0;
+  left: 0; 
+}
+
+.top_person .name{
   position: absolute;
   bottom: 0;
-  right: 0;  
+  left: 0;  
 }
 
 #top_people_panel .badge{
