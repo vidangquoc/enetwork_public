@@ -51,36 +51,26 @@ class Reviewer
     $('#remind').click              => @remind()
     
     $('#remind').mouseout           -> $(this).popover('hide')
-    
-    $('.review_mode').change        => @list_points()
-    
-    #$('#learn_by_example').change   => @list_points()
-    
+        
     $('#number_of_points').keyup    -> $('#number_of_points').val $('#number_of_points').val().replace(/[^0-9]+/,'')
     
     $(window).resize                => @organize_ui()
     
-    $(window).load                  => @organize_ui(); @maximize_review_form()
+    $(window).load                  => @organize_ui(); @maximize_review_form()    
     
-    #$('#learn_by_example').change   -> $(this).prev('span').toggleClass('icon-ok-sign', $(this).is(':checked') )
-    
-    $('input[name=review_mode]').change ->
-        
+    $('input[name=review_mode]').change =>
+      
+      #alert('change')
+            
       $('input[name=review_mode]').each ->
         
         $(this).closest('label').toggleClass('active', $(this).is(':checked') )
         
         $(this).prev('span').toggleClass('icon-eye-open', $(this).is(':checked') )
+        
+      @list_points()
                
-    $('#review_options_trigger').click (event)=>
-      
-      event.stopPropagation()
-      
-      $('#review_form_container').show()
-      
-      $(document).on('click.enetwork', @document_clicked)
     
-                                  
   load_points: ->
      
     #load = ( if @points.length != 0 && !@already_reviewed_confirmation() then false else true )
@@ -136,12 +126,10 @@ class Reviewer
   
   maximize_review_form: ->    
     
-    $('#review_form_container').css('height', '145px')
+    $('#review_form_container').css('height', '132px')
     
     $('#number_of_points, #start_review').closest('.input-group').show()
-    
-    $('#review_options_trigger').hide()
-    
+        
     $('#review_form_container').data('maximized', true).show()
     
     @center_review_form()
@@ -151,9 +139,7 @@ class Reviewer
      
     $('#number_of_points, #start_review').closest('.input-group').hide()
     
-    $('#review_form_container').css('height', '52px').css( 'top', 0 ).css( 'right', 0 ).hide()
-    
-    $('#review_options_trigger').show()
+    $('#review_form_container').css('height', '47px').css( 'top', 0 ).css( 'right', 0 )      
        
     $('#review_form_container').data('maximized', false)
     

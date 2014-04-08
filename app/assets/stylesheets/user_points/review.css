@@ -35,13 +35,13 @@ header .navbar {margin: 0}
   position: absolute;
   right: 0;
   top: 0;
-  width: 150px;  
+  width: 132px;  
   padding: 0px 5px; 
 }
 
 #review_form_container .input-group{
   width: 100%;
-  margin-top: 8px;
+  margin-top: 5px;
   text-align: center;
 }
 

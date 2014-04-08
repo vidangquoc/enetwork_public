@@ -34,31 +34,24 @@
         = current_user.user_points.due.size             
   
   #current_point{'data-id' => 0}
-    
-  %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
+  
+  /  
+    %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
     
   #review_form_container.well            
       
     = form_tag points_review_path, :id => 'review_form' do
             
       .input-group
-      
-        .btn-group.btn-group-justified{style: 'margin-bottom:1px'}
-          %label.btn.btn-default.active
+              
+        .btn-group.btn-group-justified{style: 'margin-bottom:1px', "data-toggle" => "buttons"}
+          %label.btn.btn-default.active            
             %span.icon-eye-open
             %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} vi 
-          %label.btn.btn-default
+          %label.btn.btn-default            
             %span
             %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} en
-      
-      /      
-        .input-group
-        
-          .btn-group.btn-group-justified{"data-toggle" => "buttons"}
-            %label.btn.btn-default.active
-              %span.icon-ok-sign
-              %input#learn_by_example{type: "checkbox", checked: 'checked'} Ôn Bằng Ví Dụ       
-               
+            
       .input-group
         
         %span.input-group-addon Số từ
