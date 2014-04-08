@@ -54,7 +54,7 @@ class Reviewer
     
     $('.review_mode').change        => @list_points()
     
-    $('#learn_by_example').change   => @list_points()
+    #$('#learn_by_example').change   => @list_points()
     
     $('#number_of_points').keyup    -> $('#number_of_points').val $('#number_of_points').val().replace(/[^0-9]+/,'')
     
@@ -62,7 +62,7 @@ class Reviewer
     
     $(window).load                  => @organize_ui(); @maximize_review_form()
     
-    $('#learn_by_example').change   -> $(this).prev('span').toggleClass('icon-ok-sign', $(this).is(':checked') )
+    #$('#learn_by_example').change   -> $(this).prev('span').toggleClass('icon-ok-sign', $(this).is(':checked') )
     
     $('input[name=review_mode]').change ->
         
@@ -136,7 +136,7 @@ class Reviewer
   
   maximize_review_form: ->    
     
-    $('#review_form_container').css('height', '190px')
+    $('#review_form_container').css('height', '145px')
     
     $('#number_of_points, #start_review').closest('.input-group').show()
     
@@ -151,7 +151,7 @@ class Reviewer
      
     $('#number_of_points, #start_review').closest('.input-group').hide()
     
-    $('#review_form_container').css('height', '90px').css( 'top', 0 ).css( 'right', 0 ).hide()
+    $('#review_form_container').css('height', '52px').css( 'top', 0 ).css( 'right', 0 ).hide()
     
     $('#review_options_trigger').show()
        
@@ -175,8 +175,7 @@ class Reviewer
       
       $('#review_form_container').hide()
       
-    
-      
+          
   init_review: (points) ->
     
     @reset_display_creen()
@@ -378,8 +377,8 @@ class Reviewer
                                                
   en_to_vi: -> $('#review_mode_en_vi').is(':checked')
   
-  
-  learn_by_example: -> $('#learn_by_example').is(':checked')
+    
+  learn_by_example: -> true #$('#learn_by_example').is(':checked')
   
   
   points: -> @review_tracker.points

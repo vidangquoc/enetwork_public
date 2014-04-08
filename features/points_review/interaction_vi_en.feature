@@ -7,7 +7,6 @@ Feature: Points review
   
   Background:
     Given I am on point review page    
-    And I choose By Example as learning method
     And I choose Vietnamease to English as review mode
     And I get 5 points for review
   
@@ -52,9 +51,4 @@ Feature: Points review
   Scenario: switch review mode
     When I switch review mode to "English to Vietnamease"    
     Then Content of the main example of the curren point is shown on display screen
-  
- 
-  Scenario: switch learning method
-    Given I switch learning method to Normal   
-    Then Meaning of the current point is shown on display screen  
     

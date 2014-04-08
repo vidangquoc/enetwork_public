@@ -35,9 +35,7 @@ header .navbar {margin: 0}
   position: absolute;
   right: 0;
   top: 0;
-  /*display: none;*/
-  height: 190px;
-  width: 250px;  
+  width: 150px;  
   padding: 0px 5px; 
 }
 
