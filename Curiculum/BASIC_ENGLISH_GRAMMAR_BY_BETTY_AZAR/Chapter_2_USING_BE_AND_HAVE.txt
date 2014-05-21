@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-14T15:22:50+07:00
-
-====== Chapter 2 USING BE AND HAVE ======
-Created Thursday 14 November 2013
-

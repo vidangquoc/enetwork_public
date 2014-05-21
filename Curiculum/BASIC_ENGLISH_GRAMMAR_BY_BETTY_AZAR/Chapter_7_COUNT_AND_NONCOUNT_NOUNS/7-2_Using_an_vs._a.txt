@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-15T11:04:01+07:00
-
-====== 7-2 Using an vs. a ======
-Created Friday 15 November 2013
-

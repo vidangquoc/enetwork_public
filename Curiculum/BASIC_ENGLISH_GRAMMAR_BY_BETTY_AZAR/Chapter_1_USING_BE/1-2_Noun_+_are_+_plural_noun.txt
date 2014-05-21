@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-14T15:12:32+07:00
-
-====== 1-2 Noun + are + plural noun ======
-Created Thursday 14 November 2013
-

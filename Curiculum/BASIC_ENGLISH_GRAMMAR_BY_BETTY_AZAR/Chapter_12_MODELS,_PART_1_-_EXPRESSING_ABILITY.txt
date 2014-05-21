@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-15T15:48:44+07:00
-
-====== Chapter 12 MODELS, PART 1 - EXPRESSING ABILITY ======
-Created Friday 15 November 2013
-

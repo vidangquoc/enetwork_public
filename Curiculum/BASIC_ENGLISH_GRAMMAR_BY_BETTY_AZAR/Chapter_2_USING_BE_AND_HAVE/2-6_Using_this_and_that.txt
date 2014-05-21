@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-14T17:01:11+07:00
-
-====== 2-6 Using this and that ======
-Created Thursday 14 November 2013
-

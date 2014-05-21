@@ -1,7 +1,0 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2013-11-16T10:14:48+07:00
-
-====== 16-6 Using but ======
-Created Saturday 16 November 2013
-
