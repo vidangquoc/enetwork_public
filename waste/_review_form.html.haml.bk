@@ -1,0 +1,77 @@
+= content_for :extra_javascripts do
+
+  = include_javascript 'user_points/review'
+  
+  %script{type: 'text/javascript'}
+    var points_review_path = "#{points_review_path}"
+    var process_review_path = "#{process_review_path}"
+    var review_modes = #{UserPoint::REVIEW_MODES.to_json.html_safe}
+    var swf_files_path = "#{asset_path('soundmanager2.swf')}"
+    var sound_path = "#{sound_path("(sound_id)")}"
+    var point_example_path = "#{example_point_path("(point_id)")}"
+
+= content_for :extra_stylesheets do
+  = stylesheet_link_tag 'user_points/review'
+
+= render 'shared/message_modal'
+
+#progress_bar
+  .progress.progress-info
+    #progress_indicator.bar
+      
+#points{style: 'display:none'}
+
+#display_screen.well
+
+  #number_of_points_container
+    %h5
+      Tổng:     
+      %span#total_points.text-primary
+        = current_user.user_points.size
+      ,      
+      Cần ôn:     
+      %span#due_points.text-primary
+        = current_user.user_points.due.size             
+  
+  #current_point{'data-id' => 0}
+  
+  /  
+    %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
+    
+  #review_form_container.well            
+      
+    = form_tag points_review_path, :id => 'review_form' do
+            
+      .input-group
+      
+        .btn-group.btn-group-justified{style: 'margin-bottom:1px'}
+          %label.btn.btn-default.active
+            %span.icon-eye-open
+            %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} vi 
+          %label.btn.btn-default
+            %span
+            %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} en
+            
+      .input-group
+        
+        %span.input-group-addon Số từ
+        
+        = text_field_tag :number_of_points, 20, class: 'form-control'
+        
+      .input-group
+             
+        %button.btn.btn-lg.btn-default.icon-play{id: 'start_review', type: 'button'}            
+      
+= content_for :footer do
+
+  #bottom_navbar.navbar-inverse.navbar-fixed-bottom
+    
+    .container
+            
+      %form.navbar-form.navbar-left{role: "search"}
+        .form-group
+          %button.btn.btn-default.icon-backward{id: 'previous_point', type: 'button', disabled: true}         
+          %button.btn.btn-default.icon-forward{id: 'next_point', type: 'button', disabled: true}         
+          %button.btn.btn-default.icon-question-sign{id: 'remind', type: 'button', disabled: true}            
+          %button.btn.btn-default.icon-volume-up{id: 'listen_sound', type: 'button', disabled: true}          
+          %button.btn.btn-default{id: 'finish_review', type: 'button', disabled: true} Ôn Xong

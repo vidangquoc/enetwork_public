@@ -41,6 +41,31 @@ class Lesson < ActiveRecord::Base
     
     next_active_lesson
     
-  end  
+  end
+  
+  def highlight_new_words_in_content        
+    highlight_words_in_content find_new_words_in_content
+  end
+  
+  private
+  
+  def find_new_words_in_content
+    new_words = []
+    words = content.scan(/[A-Za-z]+/)
+    words.each do |word|
+      if Point.find_by_content(word).nil?
+        new_words.push(word)
+      end    
+    end
+    new_words.uniq
+  end
+  
+  def highlight_words_in_content(words)
+    highlighted_content = content
+    words.each do |word|
+      highlighted_content.sub!(/(^|[^A-Za-z])(#{word})([^A-Za-z]|$)/, '\1<b>\2</b>\3')
+    end
+    highlighted_content
+  end
   
 end

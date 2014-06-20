@@ -57,7 +57,36 @@ describe Lesson do
         
       end
       
-    end      
+    end
+    
+    describe 'highlight_new_words_in_content' do
+      
+      before :each do
+        Point.has([{content: 'existed'}]).belongs_to(1.Lesson)
+        @lesson = Lesson.one
+      end
+      
+      it 'highlights new words' do
+        @lesson.content= "existed new"
+        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b>"
+      end
+      
+      it 'does not highlight existing words' do
+        @lesson.content= "existed new"
+        @lesson.highlight_new_words_in_content.should_not be include("<b>existed</b>")
+      end
+      
+      it 'hightlight new words only once' do
+        @lesson.content= "existed new new"
+        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b> new"
+      end
+      
+      it 'does not highlight a new word within a word' do
+        @lesson.content= "existed exist"
+        @lesson.highlight_new_words_in_content.should_not eq "<b>exist</b>ed exist"
+      end
+      
+    end
     
   end
   
