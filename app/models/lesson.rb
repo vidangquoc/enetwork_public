@@ -50,20 +50,34 @@ class Lesson < ActiveRecord::Base
   private
   
   def find_new_words_in_content
+    
     new_words = []
-    words = content.scan(/[A-Za-z]+/)
+    
+    words = normalize_content
+            .split(/\s+/) # split content by space characters
+            .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
+            .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
+            .select {|item| item =~ /^[A-Za-z]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
+            .collect{|item| item.scan(/[A-Za-z]+/).first } # remove punctuation characters from words
+           
     words.each do |word|
       if Point.find_by_content(word).nil?
         new_words.push(word)
       end    
     end
-    new_words.uniq
+    
+    new_words.map(&:downcase).uniq
+    
   end
+  
+  def normalize_content    
+    content.gsub('&nbsp;',' ')
+  end  
   
   def highlight_words_in_content(words)
     highlighted_content = content
     words.each do |word|
-      highlighted_content.sub!(/(^|[^A-Za-z])(#{word})([^A-Za-z]|$)/, '\1<b>\2</b>\3')
+      highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/, '\1<b>\2</b>\3')
     end
     highlighted_content
   end

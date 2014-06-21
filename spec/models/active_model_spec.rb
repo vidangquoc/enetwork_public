@@ -1,4 +1,5 @@
 require 'spec_helper'
+require Rails.root.join 'lib', 'extensions', 'active_model.rb'
 
 describe ActiveModel::Errors do
   

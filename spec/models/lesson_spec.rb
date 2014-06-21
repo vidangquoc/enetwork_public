@@ -76,14 +76,39 @@ describe Lesson do
         @lesson.highlight_new_words_in_content.should_not be include("<b>existed</b>")
       end
       
-      it 'hightlight new words only once' do
+      it 'hightlights new words only once' do
         @lesson.content= "existed new new"
         @lesson.highlight_new_words_in_content.should eq "existed <b>new</b> new"
+      end
+      
+      it 'hightlights new words only once incasitively' do
+        @lesson.content= "existed new New"
+        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b> New"
       end
       
       it 'does not highlight a new word within a word' do
         @lesson.content= "existed exist"
         @lesson.highlight_new_words_in_content.should_not eq "<b>exist</b>ed exist"
+      end
+      
+      it 'keeps word with non-ascii characters unchanged' do
+        @lesson.content= "specialà"
+        @lesson.highlight_new_words_in_content.should eq @lesson.content
+      end
+      
+      it 'highlights word followed by html tags properly' do
+        @lesson.content= "new</strong>"
+        @lesson.highlight_new_words_in_content.should eq "<b>new</b></strong>"
+      end
+      
+      it 'highlights word preceded by html tags properly' do
+        @lesson.content= "<strong>new"
+        @lesson.highlight_new_words_in_content.should eq "<strong><b>new</b>"
+      end
+      
+      it 'does not highlight html tags' do
+        @lesson.content= "<strong> strong"
+        @lesson.highlight_new_words_in_content.should_not eq "<<b>strong</b>> strong"
       end
       
     end
