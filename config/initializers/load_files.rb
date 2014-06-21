@@ -1,4 +1,4 @@
-require Rails.root.join 'lib', 'active_model_extensions.rb'
-require Rails.root.join 'lib', 'active_record_extensions.rb'
-require Rails.root.join 'lib', 'array_extensions.rb'
-require Rails.root.join 'lib', 'string_extensions.rb'
+require Rails.root.join 'lib', 'extensions', 'active_model.rb'
+require Rails.root.join 'lib', 'extensions', 'active_record.rb'
+require Rails.root.join 'lib', 'extensions', 'array.rb'
+require Rails.root.join 'lib', 'extensions', 'string.rb'
