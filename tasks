@@ -21,13 +21,43 @@
   
   
 + for db_context:
-  Array.belongs_to associate_objects => truong hop so objects khong bang nhau
-  Array.has associate_objects
-  Array.serial_update
-  ActiveRecord.each_has_n_associates
-  ActiveRecord.build
-  ActiveRecord.all -> ActiveRecordRelation -> Need ActiveRecord.get_all?
+  Array.belongs_to associate_objects => truong hop so objects khong bang nhau ( ok )
+  Array.has associate_objects (ok)
+  Array.serial_update (ok)
+  ActiveRecord.each_has_n_associates (no)
+  ActiveRecord.build (no)
+  ActiveRecord.all -> ActiveRecordRelation -> Need ActiveRecord.get_all? (no)
+  
   Add :data options for methods
+    
+  Add relationship assertion for methods (ok: array)
+  Add block to methods (ok: array)
+  Make sure new objects are created by FactoryGirl.create excepts where :import is used (ok: array)
+  Change :next directive to :assoc directive (ok)
+  Allow digits in associate names in methods (ok)  
+  Skip validations when saving existing objects (ok: array)
+  Check that methods must returns either self or associate objects(ok: array)
+  Check associated object allocation in methods(ok: array)
+  Check calling methods on an emty array
+  Associated object allocation should be random
+  
+  Add methods(
+    Random_sellect_{association_name} ? (dangerous)
+  )
+    
+  Check arguments in methods(
+    + types(
+      arguments (ok: array)
+      options (ok: array[except: has_n_{association_name} options[:data] ])
+    )    
+    + empty array(
+      associated objects (ok)
+      data
+    )    
+    + valid directives (ok: array)
+    + conflict directives (ok: array)
+  )
+  
 
 + immediate:
     

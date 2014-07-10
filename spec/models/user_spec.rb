@@ -437,7 +437,7 @@ describe User do
       
       before :each do
         
-        @user.belongs_to (Lesson.one.has_3_points), associate: :current_lesson
+        @user.belongs_to((Lesson.one.has_3_points), associate: :current_lesson)
               
         @user.add_points_of_current_lesson
         
