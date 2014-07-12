@@ -264,7 +264,7 @@ class Reviewer
   
     return if @no_points()
     
-    @play_sound()
+    @play_sound()      
     
     @review_tracker.record_reminding() if @vi_to_en()
   
@@ -273,6 +273,9 @@ class Reviewer
   
   
   draw_point_on_screen: (point_content)->
+    
+    Enetwork.log @vi_to_en()
+    Enetwork.log @en_to_vi()
   
     $("#current_point").text(point_content)
     

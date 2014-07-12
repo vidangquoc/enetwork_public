@@ -14,7 +14,9 @@ Enetwork::Application.routes.draw do
   resources :points, only: [] do
     get :example, on: :member
   end
-  resources :sounds, only: [:show]  
+  resources :sounds, only: [:show]
+  
+  resources :logs, only: :create
     
   get 'about_us' => 'pages#about_us'
   match 'points_review' =>  'user_points#review', via: [:get, :post]

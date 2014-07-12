@@ -3,6 +3,20 @@
 $ = jQuery
 
 class @Enetwork
+
+  @log:(content) ->
+    
+    $.ajax
+      url: 'logs'
+      type: 'post'
+      dataType: "json"
+      data: {log_content: content}
+      async: false
+    .error (jqXHR, textStatus, errorThrown)->
+      alert 'aaaa'
+      console.log('Unable to log to server. The following is jqXHR object:')
+      console.log(jqXHR)
+    
     
 class @jQuery extends jQuery
 

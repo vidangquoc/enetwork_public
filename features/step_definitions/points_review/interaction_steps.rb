@@ -9,7 +9,7 @@ Given(/I am on point review page/) do
   
 end
 And(/^I choose English to Vietnamease as review mode$/) do  
-  choose_bootstrap_button 'review_mode_en_vi'
+  check_bootstrap_button 'review_mode_en_vi'
 end
 And(/^I get (\d+) points for review$/) do |number_of_points|  
   fillin 'number_of_points', number_of_points 
@@ -121,12 +121,12 @@ end
 
 
 When(/^I switch review mode to "Vietnamease to English"$/) do  
-  choose_bootstrap_button 'review_mode_vi_en'
+  check_bootstrap_button 'review_mode_vi_en'
 end
 
 
 And(/^I choose Vietnamease to English as review mode$/) do  
-  choose_bootstrap_button 'review_mode_vi_en'  
+  check_bootstrap_button 'review_mode_vi_en'  
 end
 
 
@@ -142,7 +142,7 @@ end
 
 
 When(/^I switch review mode to "English to Vietnamease"$/) do  
-  choose_bootstrap_button 'review_mode_en_vi'
+  check_bootstrap_button 'review_mode_en_vi'
 end
 
 

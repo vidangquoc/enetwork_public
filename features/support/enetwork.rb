@@ -10,21 +10,7 @@ module EnetworkActions
   
   def click(target)
     click_on target
-  end
-  
-  def choose_bootstrap_button(target)
-       
-    page.execute_script(%{
-                        
-      var target_elm = $('##{target}, [name=#{target}]');
-      
-      if( target_elm.length != 1 ) throw ('None or multi elements exist with id or name "#{target}"');
-                        
-      $('##{target}, [name=#{target}]').closest('label.btn').click()
-      
-    })
-    
-  end
+  end  
    
   def check_bootstrap_button(target)
    
@@ -67,7 +53,7 @@ module EnetworkActions
   
 end
 
-module EnetworkMatchers
+module EnetworkHelpers
   
   def has_error_on(field_name, error_type)
     page.should have_css("##{field_name}_#{error_type}_error")    
@@ -143,5 +129,5 @@ module EmailSpec::Helpers
 end
 
 World(EnetworkActions)
-World(EnetworkMatchers)
+World(EnetworkHelpers)
 World(EnetworkFunctions)
