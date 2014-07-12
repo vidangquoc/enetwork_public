@@ -1,8 +1,8 @@
 Given(/I am on point review page/) do
     
   @user = User.one
-  @user.has_10_user_points(:here).belongs_to(10.Points, :here).each_has_3_examples.belongs_to( 10.Sounds(:factory) )
-  @user.belongs_to(Level.one).belongs_to Lesson.one, associate: :current_lesson 
+  @user.has_10_user_points(:assoc).belongs_to(10.Points, :assoc).each_has_3_examples.belongs_to( 10.Sounds(:factory) )
+  @user.belongs_to(Level.one).belongs_to_current_lesson Lesson.one
   choose_main_example_for_points
   signin @user
   visit points_review_path
@@ -120,14 +120,13 @@ Then(/^I see that point screen is empty$/) do
 end
 
 
-When(/^I switch review mode to "Vietnamease to English"$/) do
-  click 'review_options_trigger' 
+When(/^I switch review mode to "Vietnamease to English"$/) do  
   choose_bootstrap_button 'review_mode_vi_en'
 end
 
 
 And(/^I choose Vietnamease to English as review mode$/) do  
-  choose_bootstrap_button 'review_mode_vi_en'
+  choose_bootstrap_button 'review_mode_vi_en'  
 end
 
 
@@ -136,14 +135,13 @@ When(/^I get reminding for the current point$/) do
 end
 
 
-Then(/^I am considered to get reminding on the current point$/) do
-  @user_point_refresh = UserPoint.find( @user_point.id )
+Then(/^I am considered to get reminding on the current point$/) do  
+  @user_point_refresh = UserPoint.find( @user_point.id )  
   ( @user_point_refresh.reminded_times  - @user_point.reminded_times ).should == 1
 end
 
 
-When(/^I switch review mode to "English to Vietnamease"$/) do
-  click 'review_options_trigger' 
+When(/^I switch review mode to "English to Vietnamease"$/) do  
   choose_bootstrap_button 'review_mode_en_vi'
 end
 

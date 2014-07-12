@@ -51,7 +51,7 @@ describe Example do
       
       before :each do
         @point = Point.one
-        @main_example, @none_main_example = @point.has_2_examples(:here)        
+        @main_example, @none_main_example = @point.has_2_examples(:assoc)        
         @point.main_example = @main_example
         @point.save
       end
@@ -191,7 +191,7 @@ describe Example do
       
       it "tells parent point to update it's validity" do
         point = Point.one
-        example1, example2 = point.has_2_examples(:here)
+        example1, example2 = point.has_2_examples(:assoc)
         Point.any_instance.should_receive(:update_validity)
         example1.destroy        
       end

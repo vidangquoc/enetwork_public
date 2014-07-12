@@ -21,7 +21,7 @@ describe Answer do
       
       before :each do
         @question = Question.one
-        @right_answer, @not_right_answer = @question.has_2_answers(:here)        
+        @right_answer, @not_right_answer = @question.has_2_answers(:assoc)        
         @question.right_answer = @right_answer
         @question.save
       end
@@ -85,7 +85,7 @@ describe Answer do
       
       it "tells parent question to update it's validity" do
         question = Question.one
-        answer1, answer2 = question.has_2_answers(:here)
+        answer1, answer2 = question.has_2_answers(:assoc)
         Question.any_instance.should_receive(:update_validity)
         answer1.destroy
       end

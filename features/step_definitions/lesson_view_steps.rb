@@ -2,9 +2,9 @@ Given(/^A lesson exists$/) do
   #context
   @lesson = Lesson.one
   @category1, @category2 = Category.create_2
-  @point1, @point2, @point3, @point4 = @lesson.has_4_points(:here)
-  @category1.has [@point1, @point3]
-  @category2.has [@point2, @point4]  
+  @point1, @point2, @point3, @point4 = @lesson.has_4_points(:assoc)
+  @category1.add_points [@point1, @point3]
+  @category2.add_points [@point2, @point4]  
 end
 And(/^I view the lesson$/) do
   visit lesson_path(@lesson)
@@ -50,7 +50,7 @@ end
 
 
 Given(/^I have already signed in$/) do
-  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson) 
+  @user = User.one.belongs_to(Level.one).belongs_to_current_lesson(Lesson.one) 
   signin @user
 end
 Given(/^The lesson is my current lesson$/) do

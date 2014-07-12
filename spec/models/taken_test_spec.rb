@@ -19,12 +19,12 @@ describe TakenTest do
     describe 'passed?' do
       
       before :each do        
-        1.Lesson.has_5_points(:here).each_has_2_questions(:here).each_has_2_answers       
+        1.Lesson.has_5_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers       
         Question.all.each {|question|
           question.right_answer = question.answers.sample
           question.save
         }
-        user = User.one.belongs_to Lesson.first, :associate => :current_lesson
+        user = User.one.belongs_to_current_lesson(Lesson.first)
         @test = TakenTest.create user_id: user.id
         @test.items_from_questions Question.for_lesson_test(user.current_lesson)
         @percent_to_pass = CONSTANTS['lesson_test_passing_percent']

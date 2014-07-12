@@ -1,6 +1,6 @@
 Given(/^I'm ready to take test/) do
   
-  5.Levels.has_5_lessons(:here).each_has_10_points(:here).each_has_6_questions(:here).each_has_3_answers  
+  5.Levels.has_5_lessons(:assoc).each_has_10_points(:assoc).each_has_6_questions(:assoc).each_has_3_answers  
   Question.all.each do |question|
     question.right_answer = question.answers.sample
     question.save

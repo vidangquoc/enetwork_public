@@ -9,7 +9,7 @@ Given(/^I visit lesson listing page$/) do
   Lesson.first.update_attribute :active, false
   Lesson.last.update_attribute :active, false
   
-  @user = User.one.belongs_to(Level.second.lessons.first, associate: :current_lesson)
+  @user = User.one.belongs_to_current_lesson(Level.second.lessons.first)
    
   signin @user
     

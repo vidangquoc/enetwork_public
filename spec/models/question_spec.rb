@@ -24,7 +24,7 @@ describe Question do
           
           CONSTANTS['max_questions_for_lesson_test'] = 20
           
-          2.Lessons.each_has_25_points(:here).each_has_2_questions(:here).each_has_2_answers         
+          2.Lessons.each_has_25_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers         
           Question.all.each do |question|
             question.right_answer = question.answers.sample
             question.save
@@ -50,7 +50,7 @@ describe Question do
           
           CONSTANTS['max_questions_for_lesson_test'] = 20
           
-          2.Lessons.each_has_15_points(:here).each_has_2_questions(:here).each_has_2_answers
+          2.Lessons.each_has_15_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers
           
           Question.all.each do |question|
             question.right_answer = question.answers.sample
@@ -77,7 +77,7 @@ describe Question do
       
       before :each do
         @question = Question.one
-        @right_answer, @wrong_answer = @question.has_2_answers(:here)        
+        @right_answer, @wrong_answer = @question.has_2_answers(:assoc)        
         @question.right_answer = @right_answer
         @question.save
       end
@@ -96,7 +96,7 @@ describe Question do
       
       before :each do
         @question = Question.one
-        @answer = @question.has_1_answers(:here).first
+        @answer = @question.has_1_answers(:assoc).first
         @answer.is_right = true
         @answer.save
       end
@@ -171,7 +171,7 @@ describe Question do
       
       it "tells parent point to update it's validity" do
         point = Point.one
-        question1, question2 = point.has_2_questions(:here)
+        question1, question2 = point.has_2_questions(:assoc)
         Point.any_instance.should_receive(:update_validity)
         question1.destroy
       end

@@ -1,4 +1,4 @@
 Given(/^I have signed in$/) do
-  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)  
+  @user = User.one.belongs_to(Level.one).belongs_to_current_lesson(Lesson.one)  
   signin @user  
 end

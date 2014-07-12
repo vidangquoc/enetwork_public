@@ -25,8 +25,8 @@ class Question < ActiveRecord::Base
     points = Point.select("id").includes(:questions).where(["lesson_id = ?", lesson.id]).sample(number_of_questions)
        
     question_ids = points.map do |point|
-      question = point.questions.select{|question| question.is_valid }.sample
-      question.nil? ? nil : question.id
+      valid_question = point.questions.select{|question| question.is_valid }.sample
+      valid_question.nil? ? nil : valid_question.id
     end
        
     where(['id IN (?)', question_ids.compact])

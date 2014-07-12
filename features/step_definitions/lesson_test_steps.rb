@@ -1,6 +1,6 @@
 Given(/^I am ready to take lesson test$/) do
   
-  6.Lessons.belongs_to(3.Levels).each_has_10_points(:here).each_has_2_questions(:here).each_has_2_answers  
+  6.Lessons.belongs_to(3.Levels).each_has_10_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers  
   Question.all.each do |question|
     question.right_answer = question.answers.sample
     question.save
@@ -9,7 +9,7 @@ Given(/^I am ready to take lesson test$/) do
   
   @user = User.one.belongs_to(Level.second)
   @lesson = @user.level.lessons.first
-  @user.belongs_to @lesson, :associate => :current_lesson
+  @user.belongs_to_current_lesson @lesson
   
   signin @user  
   
@@ -19,7 +19,7 @@ Given(/^My current lesson has "(.*?)" points$/) do |number_of_points|
   
   @user.current_lesson.points.destroy_all
   @user.current_lesson.send("has_#{number_of_points}_points")  
-  @user.current_lesson.points(true).to_a.each_has_2_questions(:here).each_has_2_answers
+  @user.current_lesson.points(true).to_a.each_has_2_questions(:assoc).each_has_2_answers
     
   @user.current_lesson.questions.each do |question|
     question.right_answer = question.answers.sample
@@ -80,7 +80,7 @@ end
 Given(/^My curren lesson is the last lesson of the last level$/) do
   @lesson = Level.last.lessons.last
   @lesson.move_to_bottom  
-  @user.belongs_to @lesson, :associate => :current_lesson
+  @user.belongs_to_current_lesson @lesson
 end
 Then(/^My current lesson remains intact$/) do
   @user.current_lesson.id.should be @lesson.id
@@ -95,9 +95,9 @@ Then(/^All added points are considered to be learnt$/) do
   @user.user_points.each do |user_point|
           
     user_point.effectively_reviewed_times.should be 1
-    user_point.review_due_date.should == Date.today + 4
+    user_point.review_due_date.should eq Date.today + 4
     user_point.reviewed_times.should be 1
-    user_point.last_reviewed_date.should == Date.today
+    user_point.last_reviewed_date.should eq Date.today
     user_point.reminded_times.should be 0
     
   end

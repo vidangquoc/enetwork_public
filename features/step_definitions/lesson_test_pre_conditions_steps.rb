@@ -1,6 +1,6 @@
 Given(/^I have decided to take lesson test$/) do    
   @lesson, @lesson2 = 2.Lessons
-  @user = User.one.belongs_to(@lesson, :associate => :current_lesson).belongs_to(Level.one)
+  @user = User.one.belongs_to_current_lesson(@lesson).belongs_to(Level.one)
   @test = TakenTest.one.belongs_to(@user).belongs_to(@user.current_lesson) 
   signin @user
 end

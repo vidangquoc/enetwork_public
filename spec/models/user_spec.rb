@@ -104,7 +104,7 @@ describe User do
     describe 'points_for_review' do
       
       it 'get the right number of points' do
-        @user.has_10_user_points(:here).belongs_to(10.Points)
+        @user.has_10_user_points(:assoc).belongs_to(10.Points)
         @user.points_for_review(5).count.should be_equal(5)
       end
       
@@ -116,7 +116,7 @@ describe User do
           {:effectively_reviewed_times => 1, :review_due_date => Date.yesterday}
         ]
         
-        @user.has_user_points( @data, :here ).belongs_to( @data.count.Points )
+        @user.has_user_points( @data, :assoc ).belongs_to( @data.count.Points )
         
         @user.points_for_review(2).map(&:id).sort.should == @user.user_points.where(['review_due_date in (?)', [Date.today, Date.yesterday] ]).map(&:id)
         
@@ -139,7 +139,7 @@ describe User do
       
       it 'advances user to the next active lesson' do
                 
-        @user.belongs_to @lesson1, :associate => :current_lesson     
+        @user.belongs_to_current_lesson @lesson1 
         @user.advance_to_next_active_lesson
                 
         @user.reload.current_lesson.id.should == @lesson1.next_active.id
@@ -152,7 +152,7 @@ describe User do
         
         @last_active_lesson_of_first_level = @level.lessons.active.last
         @first_active_lesson_of_the_second_level = @level2.first_active_lesson       
-        @user.belongs_to @last_active_lesson_of_first_level, :associate => :current_lesson
+        @user.belongs_to_current_lesson @last_active_lesson_of_first_level
         @user.advance_to_next_active_lesson
         
         @user.current_lesson.id.should be @first_active_lesson_of_the_second_level.id
@@ -165,7 +165,7 @@ describe User do
         
         @lesson = @level2.lessons.active.last
         @lesson.move_to_bottom
-        @user.belongs_to @lesson, :associate => :current_lesson        
+        @user.belongs_to_current_lesson @lesson    
         @user.advance_to_next_active_lesson
         
         @user.current_lesson.id.should be @lesson.id
@@ -174,7 +174,7 @@ describe User do
       
       it "updates the date user passes the test" do
         
-        @user.belongs_to @lesson1, :associate => :current_lesson
+        @user.belongs_to_current_lesson @lesson1
         @user.advance_to_next_active_lesson
         @user.test_passed_date.should == Date.today
         
@@ -205,9 +205,9 @@ describe User do
         @user.user_points.each do |user_point|
           
           user_point.effectively_reviewed_times.should be 1
-          user_point.review_due_date.should == Date.today + 4
+          user_point.review_due_date.should eq Date.today + 4
           user_point.reviewed_times.should be 1
-          user_point.last_reviewed_date.should == Date.today
+          user_point.last_reviewed_date.should eq Date.today
           user_point.reminded_times.should be 0
           
         end
@@ -226,7 +226,7 @@ describe User do
     describe 'previous_questions' do
       
       it 'should returns all questions of previous levels' do              
-        Level.create_3.has_3_lessons(:here).each_has_4_points(:here).each_has_3_questions
+        Level.create_3.has_3_lessons(:assoc).each_has_4_points(:assoc).each_has_3_questions
         @user.belongs_to Level.last        
         user_previous_question_ids = @user.previous_questions.map(&:id).sort
         real_previous_question_ids = Level.where(['id < ?',@user.level_id]).map{|level| level.questions.map(&:id) }.flatten.sort                
@@ -404,7 +404,7 @@ describe User do
       
       before :each do
         @test = TakenTest.one
-        @user.belongs_to(Lesson.one, :associate => :current_lesson)
+        @user.belongs_to_current_lesson Lesson.one
         @test.belongs_to(@user).belongs_to(@user.current_lesson)
       end
       
@@ -437,7 +437,7 @@ describe User do
       
       before :each do
         
-        @user.belongs_to((Lesson.one.has_3_points), associate: :current_lesson)
+        @user.belongs_to_current_lesson Lesson.one.has_3_points
               
         @user.add_points_of_current_lesson
         

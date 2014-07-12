@@ -77,7 +77,7 @@ Given(/^The following users exist$/) do |table|
       
     end
                   
-    user.belongs_to(level).belongs_to(lesson, associate: :current_lesson)
+    user.belongs_to(level).belongs_to_current_lesson(lesson)
       
   end
   

@@ -1,6 +1,6 @@
 Given(/^I have the following points$/) do |table|
   
-  @user = User.one.belongs_to(Level.one).belongs_to(Lesson.one, associate: :current_lesson)  
+  @user = User.one.belongs_to(Level.one).belongs_to_current_lesson(Lesson.one)  
   
   headers_keys  = {
                     'POINT'                       => :content,                    
@@ -20,7 +20,7 @@ Given(/^I have the following points$/) do |table|
   
   points        = raw_data.extract_hashes :content
   
-  @user.has_user_points( user_points, :here ).belongs_to( Point.has(points), :here ).each_has_3_examples.belongs_to( points.count.Sounds(:factory) )
+  @user.has_user_points( user_points, :assoc ).belongs_to( Point.has(points), :assoc ).each_has_3_examples.belongs_to( points.count.Sounds(:factory) )
   
   choose_main_example_for_points
   
