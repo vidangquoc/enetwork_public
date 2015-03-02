@@ -26,6 +26,12 @@ Then(/^Categories are sorted by their pre\-defined positions in accending order$
   get_ids('category').should == [@category1, @category2].sort_by(&:position).map(&:id)  
 end
 
+Given(/^Content of the lesson contains \{\{\{ and \}\}\} with text in them$/) do
+  @lesson.update_attribute :content, "The content contains {{{ some text }}} in it"
+end
+Then(/^I don't see the content between \{\{\{ and \}\}\} in lesson content$/) do
+  page.should_not have_text(/{{{.*}}}/)
+end
 
 Given(/^Some category has no points$/) do
   @category2.points.destroy_all
