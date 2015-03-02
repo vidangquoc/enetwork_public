@@ -32,7 +32,7 @@
     - if ! @lesson.video_url.nil?
       #lesson_video
   
-    = @lesson.content.sub(/{{{.*}}}/m,'').html_safe
+    = @lesson.content.sub(/\[{3}.*\]{3}/m,'').html_safe
   
   - @points.each do |category, points|     
     
