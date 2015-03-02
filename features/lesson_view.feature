@@ -15,7 +15,7 @@ Feature: view lesson content
     And Categories are sorted by their pre-defined positions in accending order
     #And I can open the associated video of the lesson
   
-  
+ 
   Scenario: hide content between {{{ and }}} in lesson content
     Given Content of the lesson contains {{{ and }}} with text in them
     When I view the lesson

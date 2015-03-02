@@ -27,10 +27,17 @@ Then(/^Categories are sorted by their pre\-defined positions in accending order$
 end
 
 Given(/^Content of the lesson contains \{\{\{ and \}\}\} with text in them$/) do
-  @lesson.update_attribute :content, "The content contains {{{ some text }}} in it"
+  content = <<-CONTENT
+    Content contains
+    {{{
+      First line
+      Second line
+    }}}
+  CONTENT
+  @lesson.update_attribute :content, content
 end
 Then(/^I don't see the content between \{\{\{ and \}\}\} in lesson content$/) do
-  page.should_not have_text(/{{{.*}}}/)
+  page.should_not have_text(/{{{.*}}}/m)
 end
 
 Given(/^Some category has no points$/) do
