@@ -68,27 +68,32 @@ describe Lesson do
       
       it 'highlights new words' do
         @lesson.content= "existed new"
-        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b>"
+        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i>"
+      end
+      
+      it 'highlights new words case-insensitively' do
+        @lesson.content= "existed NeW"
+        @lesson.highlight_new_words_in_content.should eq "existed <i><b>NeW</b></i>"
       end
       
       it 'does not highlight existing words' do
         @lesson.content= "existed new"
-        @lesson.highlight_new_words_in_content.should_not be include("<b>existed</b>")
+        @lesson.highlight_new_words_in_content.should_not be include("<i><b>existed</b></i>")
       end
       
       it 'hightlights new words only once' do
         @lesson.content= "existed new new"
-        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b> new"
+        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i> new"
       end
       
       it 'hightlights new words only once incasitively' do
         @lesson.content= "existed new New"
-        @lesson.highlight_new_words_in_content.should eq "existed <b>new</b> New"
+        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i> New"
       end
       
       it 'does not highlight a new word within a word' do
         @lesson.content= "existed exist"
-        @lesson.highlight_new_words_in_content.should_not eq "<b>exist</b>ed exist"
+        @lesson.highlight_new_words_in_content.should_not eq "<i><b>exist</b></i>ed exist"
       end
       
       it 'keeps word with non-ascii characters unchanged' do
@@ -98,17 +103,17 @@ describe Lesson do
       
       it 'highlights word followed by html tags properly' do
         @lesson.content= "new</strong>"
-        @lesson.highlight_new_words_in_content.should eq "<b>new</b></strong>"
+        @lesson.highlight_new_words_in_content.should eq "<i><b>new</b></i></strong>"
       end
       
       it 'highlights word preceded by html tags properly' do
         @lesson.content= "<strong>new"
-        @lesson.highlight_new_words_in_content.should eq "<strong><b>new</b>"
+        @lesson.highlight_new_words_in_content.should eq "<strong><i><b>new</b></i>"
       end
       
       it 'does not highlight html tags' do
         @lesson.content= "<strong> strong"
-        @lesson.highlight_new_words_in_content.should_not eq "<<b>strong</b>> strong"
+        @lesson.highlight_new_words_in_content.should_not eq "<<i><b>strong</b></i>> strong"
       end
       
     end
