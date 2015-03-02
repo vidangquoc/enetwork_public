@@ -7,6 +7,7 @@ class Point < ActiveRecord::Base
     n:      'Noun',
     pron:   'Pronoun',
     adj:    'Adjective',
+    art:    'Article',
     v:      'Verb',
     adv:    'Adverb',
     conj:   'Conjunction',
