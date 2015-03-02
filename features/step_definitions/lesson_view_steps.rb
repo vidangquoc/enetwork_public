@@ -26,18 +26,24 @@ Then(/^Categories are sorted by their pre\-defined positions in accending order$
   get_ids('category').should == [@category1, @category2].sort_by(&:position).map(&:id)  
 end
 
-Given(/^Content of the lesson contains \[\[\[ and \]\]\] with text in them$/) do
+Given(/^Content of the lesson contains several occurences of \[\[\[ and \]\]\] with text in them$/) do
   content = <<-CONTENT
     Content contains
     [[[
-      First line
-      Second line
+      First line of group 1
+      Second line of group 1
+    ]]]
+    This is a line between two groups
+    [[[
+      First line of group 2
+      Second line of group 2
     ]]]
   CONTENT
   @lesson.update_attribute :content, content
 end
-Then(/^I don't see the content between \[\[\[ and \]\]\] in lesson content$/) do
+Then(/^I don't see the content between the occurences of \[\[\[ and \]\]\] in lesson content$/) do
   page.should_not have_text(/\[{3}.*\]{3}/m)
+  page.should have_text('This is a line between two groups')
 end
 
 Given(/^Some category has no points$/) do

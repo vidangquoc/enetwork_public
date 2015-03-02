@@ -17,9 +17,9 @@ Feature: view lesson content
   
  
   Scenario: hide content between [[[ and ]]] in lesson content
-    Given Content of the lesson contains [[[ and ]]] with text in them
+    Given Content of the lesson contains several occurences of [[[ and ]]] with text in them
     When I view the lesson
-    Then I don't see the content between [[[ and ]]] in lesson content
+    Then I don't see the content between the occurences of [[[ and ]]] in lesson content
   
   
   Scenario: see video if one exists

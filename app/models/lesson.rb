@@ -47,6 +47,22 @@ class Lesson < ActiveRecord::Base
     highlight_words_in_content find_new_words_in_content
   end
   
+  def strip_excluded_content
+    
+    stripped_content = content
+    
+    open_index = close_index = 0
+    
+    while open_index and close_index
+      open_index = stripped_content.index('[[[')
+      close_index = stripped_content.index(']]]')
+      stripped_content[open_index, close_index + 3 - open_index] = '' if open_index and close_index
+    end
+    
+    stripped_content
+    
+  end
+  
   private
   
   def find_new_words_in_content
