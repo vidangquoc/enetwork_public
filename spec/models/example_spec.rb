@@ -18,6 +18,8 @@ describe Example do
     it { should validate_presence_of(:meaning) }
     
     it { should validate_presence_of(:point_id) }
+    
+    it { should validate_presence_of(:grammar_point_id) }
         
   end
   

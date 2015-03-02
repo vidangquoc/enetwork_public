@@ -21,6 +21,9 @@ class Example < ActiveRecord::Base
     :presence => true
   }
   
+  validates :grammar_point_id, {
+    :presence => true
+  }
   
   after_save :check_to_set_as_main_example
   after_update :check_if_content_changed

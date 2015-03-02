@@ -78,6 +78,8 @@ vi:
               blank: Hãy nhập nghĩa
             point_id:
               blank: Hãy chọn điểm nhớ
+            grammar_point_id:
+              blank: Hãy chọn điểm ngữ pháp
               
         lesson:
           attributes:
