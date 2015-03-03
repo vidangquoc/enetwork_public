@@ -94,7 +94,7 @@ Then(/^On the next turn, when I click to see previous point, only reminded point
   end
   @reminded_point_ids.count.times do
     click 'previous_point'
-    @reminded_point_ids.include?(get_id "current_point" ).should be_true
+    @reminded_point_ids.include?(get_id "current_point" ).should be true
   end
 end
 

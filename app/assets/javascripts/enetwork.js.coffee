@@ -12,8 +12,7 @@ class @Enetwork
       dataType: "json"
       data: {log_content: content}
       async: false
-    .error (jqXHR, textStatus, errorThrown)->
-      alert 'aaaa'
+    .error (jqXHR, textStatus, errorThrown)->      
       console.log('Unable to log to server. The following is jqXHR object:')
       console.log(jqXHR)
     

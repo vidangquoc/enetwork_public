@@ -273,10 +273,7 @@ class Reviewer
   
   
   draw_point_on_screen: (point_content)->
-    
-    Enetwork.log @vi_to_en()
-    Enetwork.log @en_to_vi()
-  
+        
     $("#current_point").text(point_content)
     
     @align_text_on_screen()

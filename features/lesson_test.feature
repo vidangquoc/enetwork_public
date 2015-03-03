@@ -6,7 +6,7 @@ Feature: user takes test
   Background:
     Given I am ready to take lesson test
   
-  @dev  
+    
   Scenario Outline: the number of questions is presented correctly
     Given My current lesson has "<number of points>" points
     When I access the lesson test page
@@ -70,6 +70,12 @@ Feature: user takes test
     And I answer 79 percent of the questions in the lesson test corectly
     And I submit the lesson test
     Then I'm told that I has failed the lesson test
+  
+  
+  #Scenario: notify user if there is no questions available
+  #  Given No questions are available for the lesson
+  #  When I access the lesson test page
+  #  Then I see a message notifying me that no test are availabe for the lesson
     
     
     

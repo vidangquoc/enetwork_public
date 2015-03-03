@@ -1,6 +1,6 @@
 module FormBase
   
-  def signin(user)
+  def signin(user)    
     visit signin_path
     fillin 'signin_username', user.email
     fillin 'signin_password', user.password

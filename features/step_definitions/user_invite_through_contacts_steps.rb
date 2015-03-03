@@ -67,7 +67,7 @@ Given(/^He opens his confirmation email and clicks on confirmation link$/) do
 end
 Then(/^His account is activated$/) do
   @friend_saved = User.find_by_email(@friend.email)
-  @friend_saved.is_status_active?.should be_true  
+  @friend_saved.is_status_active?.should be true  
 end
 Then(/^We become friends on enetwork$/) do    
   @friend_saved.should be_friend_with(@user)

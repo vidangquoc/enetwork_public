@@ -17,7 +17,7 @@ Feature: invite friends
     And an invitation email is sent to the email address I chose
     And the email contains link to enetwork
     
-  @dev
+  
   Scenario: when an invited friend signs up he is added as my friend on enetwork
     Given I invited a friend through and invitation email    
     And My friend opens the email and clicks the link to enetwork    

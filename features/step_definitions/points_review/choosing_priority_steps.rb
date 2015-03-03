@@ -2,7 +2,7 @@ Given(/^My account exists$/) do
   @user = User.one.belongs_to(Level.one).belongs_to_current_lesson(Lesson.one) 
 end
 Given(/^I visit review page$/) do
-  signin @user
+  signin @user  
   visit points_review_path
 end
 Given(/^I have 20 points in my learning bag$/) do    

@@ -110,6 +110,12 @@ When(/^I answer (\d+) percent of the questions in the lesson test corectly$/) do
 end
 
 
+Given(/^No questions are available for the lesson$/) do
+  Question.delete_all
+end
+Then(/^I see a message notifying me that no test are availabe for the lesson$/) do
+  page.should have_css('#no_question_notification')
+end
 
 
 def answer_questions_correclty(percent, leave_the_rest_unanswered = false)

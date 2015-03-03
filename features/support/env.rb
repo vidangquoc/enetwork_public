@@ -17,18 +17,20 @@ Spork.prefork do
   # prefer to use XPath just remove this line and adjust any selectors in your
   # steps to use the XPath syntax.
   Capybara.default_selector = :css
-  #Capybara.run_server = true #Whether start server when testing
-  Capybara.server_port = Rails.application.routes.default_url_options[:port]
+  Capybara.run_server = true #Whether start server when testing
+  #Capybara.server_port = Rails.application.routes.default_url_options[:port]
   #Capybara.default_wait_time = 5 #When we testing AJAX, we can set a default wait time
   Capybara.ignore_hidden_elements = false #Ignore hidden elements when testing, make helpful when you hide or show elements using javascript
-  Capybara.javascript_driver = :selenium #default driver when you using @javascript tag
-  Capybara.run_server = false
+  Capybara.javascript_driver = :selenium #default driver when you using @javascript tag  
   
   Capybara.register_driver :selenium do |app|
     Capybara::Selenium::Driver.new(app, :browser => :chrome)
   end
-  
-  
+    
+  Capybara.register_driver :firefox do |app|
+    Capybara::Selenium::Driver.new(app, :browser => :firefox)
+  end
+    
   # Remove/comment out the lines below if your app doesn't have a database.
   # For some databases (like MongoDB and CouchDB) you may need to use :truncation instead.
   begin

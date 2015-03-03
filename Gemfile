@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails'
+gem 'rails', '4.0.3'
 
 gem 'rubyzip', '0.9.9'
 gem 'mysql2'
@@ -41,7 +41,7 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 # gem 'debugger'
 
 group :test, :development do
-  gem 'cucumber', '1.2.5'
+  gem 'cucumber'
   gem 'cucumber-rails', :require => false  
   gem 'parallel_tests' # run cucumber features accross multi cpu cores
   gem 'rspec-rails'

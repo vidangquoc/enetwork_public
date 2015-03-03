@@ -15,7 +15,7 @@ class TakenTestsController < ApplicationController
         if user_can_take_test_today?
         
           @test = TakenTest.create( user_id: current_user.id, lesson_id: current_user.current_lesson.id )
-          @test.items_from_questions Question.for_lesson_test(current_user.current_lesson)      
+          @test.items_from_questions Question.for_lesson_test(current_user.current_lesson)
           store_test_id(@test.id)
         
         else
