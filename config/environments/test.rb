@@ -31,9 +31,7 @@ Enetwork::Application.configure do
   
   # eager loading libraries
   config.eager_load = false  
-  
-  config.i18n.enforce_available_locales = true
-  #
+    
   Rails.application.routes.default_url_options[:host] = '127.0.0.1'
   #Rails.application.routes.default_url_options[:port] = '3001'
   
