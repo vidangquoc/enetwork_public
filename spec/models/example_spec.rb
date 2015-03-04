@@ -35,13 +35,13 @@ describe Example do
         
         @example.find_sound
         @example.sound.should_not be nil
-        @example.sound.for_content.should eq(example.content)
+        @example.sound.for_content.should eq(@example.content)
         
       end
       
       it 'connects to corresponding sound if one exists' do
                        
-        sound = Sound.create!(:for_content => example.content)
+        sound = Sound.create!(:for_content => @example.content)
         @example.find_sound
         @example.sound.id.should be sound.id
                 
@@ -125,7 +125,7 @@ describe Example do
           @example = FactoryGirl.build :example                   
           @example.point = @point                
           @example.save                   
-          @point.reload.main_example.id.should be example.id
+          @point.reload.main_example.id.should be @example.id
                     
         end
         

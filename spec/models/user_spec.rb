@@ -39,7 +39,7 @@ describe User do
       
       it { should validate_presence_of :password }
       
-      it { should ensure_length_of(:password).is_at_least(5).is_at_most(100) }
+      it { should validate_length_of(:password).is_at_least(5).is_at_most(100) }
       
       it 'should accept ascii characters' do
         should allow_value('ABCDEFGHIJKLMNOPKRSTUVWXYZabcdefghijklmnopkrstuvwxyz0123456789!@#$%^&*()-_=+\\|[{]};:\'",<.>/?' ).for :password
@@ -52,19 +52,19 @@ describe User do
       it 'does not require password confirmation on create' do
         user = FactoryGirl.build :user
         user.password_confirmation = 'wrong'
-        user.should be_valid
+        expect(user).to be_valid
       end
       
       it 'requires password confirmaton on update' do       
         user = FactoryGirl.create :user
         user.password_confirmation = 'wrong'
-        user.should_not be_valid
+        expect(user).not_to be_valid
       end
             
       it 'should not require password on update' do
         user = FactoryGirl.create :user
         user.password = nil
-        user.should be_valid
+        expect(user).to be_valid
       end
       
     end
@@ -73,7 +73,7 @@ describe User do
       
       it {  should validate_presence_of :gender }
       
-      it {  should ensure_inclusion_of(:gender).in_array User::GENDERS  }
+      it {  should validate_inclusion_of(:gender).in_array User::GENDERS  }
       
     end
     
@@ -105,7 +105,7 @@ describe User do
       
       it 'get the right number of points' do
         @user.has_10_user_points(:assoc).belongs_to(10.Points)
-        @user.points_for_review(5).count.should be_equal(5)
+        expect(@user.points_for_review(5).count).to be 5
       end
       
       it 'gives points that need to be reviewed higher priority than new points' do
@@ -301,11 +301,11 @@ describe User do
     describe 'has_password? method' do
       
       it 'should return true with correct password' do
-        @user.has_password?(@user.password).should be_true
+        @user.has_password?(@user.password).should be true
       end
       
       it 'should return false with wrong password' do
-        @user.has_password?('wrong_password').should be_false
+        @user.has_password?('wrong_password').should be false
       end
       
     end   
@@ -364,7 +364,7 @@ describe User do
         statuses = [:active, :not_confirmed]
         statuses.each do |status|
           @user.status = User::STATUSES[status]
-          @user.send("is_status_#{status}?").should be_true
+          @user.send("is_status_#{status}?").should be true
         end
       end
       
@@ -372,7 +372,7 @@ describe User do
         statuses = [:active, :not_confirmed]
         statuses.each do |status|
           @user.status = 1000
-          @user.send("is_status_#{status}?").should be_false
+          @user.send("is_status_#{status}?").should be false
         end
       end
       
@@ -389,7 +389,7 @@ describe User do
       end
       
       it 'should return false if two users are not friends' do
-        @user.friend_with?(@another_user).should be_false
+        @user.friend_with?(@another_user).should be false
       end
       
       it 'should return true if passed-in user is a friend' do
@@ -410,12 +410,12 @@ describe User do
       
       it 'return true if user has not taken the test for current lesson' do
         @user.taken_tests.delete_all
-        @user.can_take_test?.should be_true
+        @user.can_take_test?.should be true
       end
       
       it 'return true if last failed test for current level is long enough' do        
         @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-        @user.can_take_test?.should be_true
+        @user.can_take_test?.should be true
       end
       
       it 'return :wait if last failed test for current level is not long enough' do
@@ -425,7 +425,7 @@ describe User do
       
       it 'return :review_needed if user has points needed to be reviewed' do
                 
-        @user.should_receive(:has_due_points?).and_return(true)
+        expect(@user).to receive(:has_due_points?).and_return(true)
         
         @user.can_take_test?.should be :review_needed
         

@@ -9,6 +9,7 @@ gem 'haml-rails'
 #gem 'simple_form', :git => 'git://github.com/plataformatec/simple_form.git'
 gem 'mail'
 gem "omnicontacts"
+gem 'delayed_job', '4.0.0'
 gem 'delayed_job_active_record'
 gem "daemons"
 gem 'activerecord-import' # for bulk database insertion
@@ -63,6 +64,8 @@ group :test, :development do
   gem 'better_errors'
   gem 'binding_of_caller'
   gem 'bullet'
+  gem 'spring'
+  gem 'spring-commands-rspec'
   #gem 'rack-mini-profiler'
   gem 'brakeman' #check for security holes  
   gem 'capistrano', '~> 3.1.0'

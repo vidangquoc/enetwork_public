@@ -68,15 +68,7 @@ describe Point do
     end
     
     describe 'is_phase?' do
-      
-      it 'calls to Point.is_word? under the hood' do
-        
-        Point.should_receive(:is_word?).with('word')
-        
-        Point.is_phase?('word')
-        
-      end
-      
+            
       it 'returns false if string is a word' do
         
         Point.is_phase?('word').should be false

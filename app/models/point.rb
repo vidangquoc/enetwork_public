@@ -91,19 +91,6 @@ class Point < ActiveRecord::Base
     
   end
     
-  ### For Typus Admin
-  def to_label
-    content
-  end
-  
-  def sound_verifieds
-    [['Sound Verified',true]['Sound Un-verified',false]]
-  end
-  
-  def main_example?
-    self.main_example ? 'true' : 'false'
-  end
-  ### End For Typus Admin
   
   private
   

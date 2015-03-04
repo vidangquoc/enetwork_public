@@ -75,14 +75,15 @@ class Lesson < ActiveRecord::Base
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
             .select {|item| item =~ /^[A-Za-z]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
             .collect{|item| item.scan(/[A-Za-z]+/).first } # remove punctuation characters from words
+            .compact
            
     words.each do |word|
-      if Point.find_by_content(word).nil?
+      if Point.find_by_content(word.singularize).nil?
         new_words.push(word)
       end    
     end
     
-    new_words.map(&:downcase).uniq
+    new_words.map(&:downcase).uniq{|word| word.singularize}
     
   end
   

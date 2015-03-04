@@ -80,8 +80,8 @@ describe Sound do
               
               3.Points.each do |point|
                 point.update_attributes :content => sound.for_content                
-              end  
-                         
+              end
+              
               sound.fetch_data
               
               created_sounds = Sound.where( ['for_content IN (?)', ["#{sound.for_content}@1", "#{sound.for_content}@2"]] ).to_a                          

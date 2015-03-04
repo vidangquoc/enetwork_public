@@ -113,7 +113,18 @@ describe Lesson do
       
       it 'does not highlight html tags' do
         @lesson.content= "<strong> strong"
-        @lesson.highlight_new_words_in_content.should_not eq "<<i><b>strong</b></i>> strong"
+        @lesson.highlight_new_words_in_content.should eq "<strong> <i><b>strong</b></i>"
+      end
+      
+      it 'does not highlight the plural form of a noun if the noun has already existed in the database' do
+        FactoryGirl.create :point, content: 'cat'
+        @lesson.content='cats'
+        expect(@lesson.highlight_new_words_in_content).to eq "cats"
+      end
+      
+      it 'hightlights only the first occurrence of a noun despite its singular/plural form' do
+        @lesson.content = "cat cats"
+        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>cat</b></i> cats"
       end
       
     end

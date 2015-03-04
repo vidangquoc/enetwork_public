@@ -123,7 +123,7 @@ describe Question do
       it 'returns a wrong answer' do       
         @question.right_answer = @question.answers.sample
         wrong_answer = @question.random_wrong_answer
-        wrong_answer.is_right.should be_false
+        wrong_answer.is_right.should be false
       end
       
       it 'returns a wrong answer randomly' do
