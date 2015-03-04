@@ -118,7 +118,7 @@ describe User do
         
         @user.has_user_points( @data, :assoc ).belongs_to( @data.count.Points )
         
-        @user.points_for_review(2).map(&:id).sort.should == @user.user_points.where(['review_due_date in (?)', [Date.today, Date.yesterday] ]).map(&:id)
+        expect(@user.points_for_review(2).map(&:id).sort).to eq @user.user_points.where(['review_due_date in (?)', [Date.today, Date.yesterday] ]).map(&:id)
         
       end
       
@@ -142,7 +142,7 @@ describe User do
         @user.belongs_to_current_lesson @lesson1 
         @user.advance_to_next_active_lesson
                 
-        @user.reload.current_lesson.id.should == @lesson1.next_active.id
+        expect(@user.reload.current_lesson.id).to eq @lesson1.next_active.id
         
       end
       
@@ -155,9 +155,9 @@ describe User do
         @user.belongs_to_current_lesson @last_active_lesson_of_first_level
         @user.advance_to_next_active_lesson
         
-        @user.current_lesson.id.should be @first_active_lesson_of_the_second_level.id
+        expect(@user.current_lesson.id).to be @first_active_lesson_of_the_second_level.id
         
-        @user.level.id.should be @level2.id              
+        expect(@user.level.id).to be @level2.id              
         
       end
       
@@ -168,7 +168,7 @@ describe User do
         @user.belongs_to_current_lesson @lesson    
         @user.advance_to_next_active_lesson
         
-        @user.current_lesson.id.should be @lesson.id
+        expect(@user.current_lesson.id).to be @lesson.id
         
       end
       
@@ -176,7 +176,7 @@ describe User do
         
         @user.belongs_to_current_lesson @lesson1
         @user.advance_to_next_active_lesson
-        @user.test_passed_date.should == Date.today
+        expect(@user.test_passed_date).to eq Date.today
         
       end
       
@@ -196,7 +196,7 @@ describe User do
       
       it "adds all points of current lesson to user's point bag" do
                       
-        ( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count.should be @lesson.points.size
+        expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
         
       end
       
@@ -204,11 +204,11 @@ describe User do
         
         @user.user_points.each do |user_point|
           
-          user_point.effectively_reviewed_times.should be 1
-          user_point.review_due_date.should eq Date.today + 4
-          user_point.reviewed_times.should be 1
-          user_point.last_reviewed_date.should eq Date.today
-          user_point.reminded_times.should be 0
+          expect(user_point.effectively_reviewed_times).to be 1
+          expect(user_point.review_due_date).to eq Date.today + 4
+          expect(user_point.reviewed_times).to be 1
+          expect(user_point.last_reviewed_date).to eq Date.today
+          expect(user_point.reminded_times).to be 0
           
         end
         
@@ -217,7 +217,7 @@ describe User do
       it 'does not add points of the same lesson twice' do
         
         @user.add_points_of_current_lesson
-        @user.user_points.size.should be @lesson.points.size
+        expect(@user.user_points.size).to be @lesson.points.size
         
       end
       
@@ -243,11 +243,11 @@ describe User do
         end
         
         it 'should create salt' do        
-          @new_user.salt.should_not be_blank
+          expect(@new_user.salt).not_to be_blank
         end
         
         it 'should create hashed_password' do
-          @new_user.hashed_password.should_not be_blank
+          expect(@new_user.hashed_password).not_to be_blank
         end
         
       end
@@ -273,15 +273,15 @@ describe User do
     describe 'authenticate method' do
         
       it 'should return user object with correct email and password' do      
-        User.authenticate(@user.email, @user.password).should == @user
+        expect(User.authenticate(@user.email, @user.password)).to eq @user
       end      
       
       it 'should return nil with wrong email' do
-        User.authenticate("wrongemail@mail.com", @user.password).should be_nil  
+        expect(User.authenticate("wrongemail@mail.com", @user.password)).to be_nil  
       end
             
       it 'should return nil with wrong password' do
-        User.authenticate(@user.email, "wrongpassword").should be_nil        
+        expect(User.authenticate(@user.email, "wrongpassword")).to be_nil        
       end
       
     end
@@ -289,11 +289,11 @@ describe User do
     describe 'authenticate_with_salt method' do     
         
       it 'should return user object with correct salt' do
-        User.authenticate_with_salt(@user.id,@user.salt).should == @user
+        expect(User.authenticate_with_salt(@user.id,@user.salt)).to eq @user
       end
       
       it 'should return nil with wrong salt' do
-        User.authenticate_with_salt(@user.id,"not_a_correct_sault").should be_nil
+        expect(User.authenticate_with_salt(@user.id,"not_a_correct_sault")).to be_nil
       end
       
     end
@@ -301,11 +301,11 @@ describe User do
     describe 'has_password? method' do
       
       it 'should return true with correct password' do
-        @user.has_password?(@user.password).should be true
+        expect(@user.has_password?(@user.password)).to be true
       end
       
       it 'should return false with wrong password' do
-        @user.has_password?('wrong_password').should be false
+        expect(@user.has_password?('wrong_password')).to be false
       end
       
     end   
@@ -328,7 +328,7 @@ describe User do
         
         it 'should add current user as friend of inviter' do          
           @user.confirm_registration(@user.confirmation_hash)           
-          @inviter.friends.map(&:id).should include(@user.id)  
+          expect(@inviter.friends.map(&:id)).to include(@user.id)  
         end
         
       end
@@ -343,7 +343,7 @@ describe User do
         
         it 'should not add current user as friend of inviter' do          
           @user.confirm_registration(@user.confirmation_hash)          
-          @inviter.friends.map(&:id).should include(@user.id)  
+          expect(@inviter.friends.map(&:id)).to include(@user.id)  
         end
       
       end
@@ -364,7 +364,7 @@ describe User do
         statuses = [:active, :not_confirmed]
         statuses.each do |status|
           @user.status = User::STATUSES[status]
-          @user.send("is_status_#{status}?").should be true
+          expect(@user.send("is_status_#{status}?")).to be true
         end
       end
       
@@ -372,7 +372,7 @@ describe User do
         statuses = [:active, :not_confirmed]
         statuses.each do |status|
           @user.status = 1000
-          @user.send("is_status_#{status}?").should be false
+          expect(@user.send("is_status_#{status}?")).to be false
         end
       end
       
@@ -389,13 +389,13 @@ describe User do
       end
       
       it 'should return false if two users are not friends' do
-        @user.friend_with?(@another_user).should be false
+        expect(@user.friend_with?(@another_user)).to be false
       end
       
       it 'should return true if passed-in user is a friend' do
         @user.friends << @another_user        
-        @user.friend_with?(@another_user).should be true
-        @another_user.friend_with?(@user).should be false
+        expect(@user.friend_with?(@another_user)).to be true
+        expect(@another_user.friend_with?(@user)).to be false
       end
       
     end
@@ -410,24 +410,24 @@ describe User do
       
       it 'return true if user has not taken the test for current lesson' do
         @user.taken_tests.delete_all
-        @user.can_take_test?.should be true
+        expect(@user.can_take_test?).to be true
       end
       
       it 'return true if last failed test for current level is long enough' do        
         @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-        @user.can_take_test?.should be true
+        expect(@user.can_take_test?).to be true
       end
       
       it 'return :wait if last failed test for current level is not long enough' do
         @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
-        @user.can_take_test?.should be :wait
+        expect(@user.can_take_test?).to be :wait
       end
       
       it 'return :review_needed if user has points needed to be reviewed' do
                 
         expect(@user).to receive(:has_due_points?).and_return(true)
         
-        @user.can_take_test?.should be :review_needed
+        expect(@user.can_take_test?).to be :review_needed
         
       end
             
@@ -447,13 +447,13 @@ describe User do
                           
         @user.user_points.first.update_attribute :review_due_date, Date.today
         
-        @user.has_due_points?.should be true
+        expect(@user.has_due_points?).to be true
         
       end
       
       it 'returns false if user has at least one due points' do              
         
-        @user.has_due_points?.should be false
+        expect(@user.has_due_points?).to be false
         
       end
       
@@ -478,7 +478,7 @@ describe User do
       
       it 'orders user and friends according to highest level' do
         
-        @user.top_friends.map(&:id).should == [@user, @friend1, @friend2, @friend3].map(&:id)
+        expect(@user.top_friends.map(&:id)).to eq [@user, @friend1, @friend2, @friend3].map(&:id)
         
       end
       
@@ -486,14 +486,14 @@ describe User do
         
         @not_a_friend = User.one.belongs_to Level.fourth
         
-        @user.top_friends.map(&:id).include?(@not_a_friend.id).should be false
+        expect(@user.top_friends.map(&:id).include?(@not_a_friend.id)).to be false
         
       end
       
       it 'returns the right number of users according passed-in max parameter' do
         maxs = [2,3]
         maxs.each do |max|
-          @user.top_friends(max).map(&:id).count.should be max
+          expect(@user.top_friends(max).map(&:id).count).to be max
         end
       end
       
@@ -514,13 +514,13 @@ describe User do
       
       it 'only sends invitation to unregistered emails' do
                 
-        @user.invitations.map(&:receiver_email).should == @unregistered_emails
+        expect(@user.invitations.map(&:receiver_email)).to eq @unregistered_emails
           
       end          
       
       it 'makes members with registered emails become friends' do
         
-        @user.friends.map(&:email).should == @registered_emails
+        expect(@user.friends.map(&:email)).to eq @registered_emails
         
       end
       
@@ -544,13 +544,13 @@ describe User do
       
       it "picks out friends' emails from a list of email" do
                       
-        @user.pick_out_emails_of_friends( @friend_emails + @stranger_emails ).sort.should == @friend_emails.sort
+        expect(@user.pick_out_emails_of_friends( @friend_emails + @stranger_emails ).sort).to eq @friend_emails.sort
         
       end
       
       it "returns an empty array if there are no friends's mails" do
         
-        @user.pick_out_emails_of_friends( @stranger_emails ).should == []
+        expect(@user.pick_out_emails_of_friends( @stranger_emails )).to eq []
         
       end
       
@@ -586,7 +586,7 @@ describe User do
         
         previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
         
-        ( previous_active_lessons & active_lessons_from_previous_levels ).should == active_lessons_from_previous_levels
+        expect(( previous_active_lessons & active_lessons_from_previous_levels )).to eq active_lessons_from_previous_levels
         
       end
       
@@ -596,7 +596,7 @@ describe User do
         
         previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
         
-        ( previous_active_lessons & previous_active_lessons_from_current_level ).should == previous_active_lessons_from_current_level
+        expect(( previous_active_lessons & previous_active_lessons_from_current_level )).to eq previous_active_lessons_from_current_level
         
       end
       
@@ -615,13 +615,13 @@ describe User do
       it 'set level to the first level' do
         1.Level       
         @user.save!
-        @user.level.id.should be Level.order('number ASC').first.id
+        expect(@user.level.id).to be Level.order('number ASC').first.id
       end
       
       it 'set current lesson to the first lesson' do
         1.Lesson       
         @user.save!
-        @user.current_lesson.id.should be Lesson.first.id
+        expect(@user.current_lesson.id).to be Lesson.first.id
       end
       
     end

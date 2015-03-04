@@ -3,8 +3,8 @@ require 'spec_helper'
 describe Sound do
   
   before :each do
-    TTS::Engine.stub(:word_to_speech).and_return(nil)
-    TTS::Engine.stub(:phase_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:word_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:phase_to_speech).and_return(nil)
   end
   
   describe 'validations' do      
@@ -21,8 +21,6 @@ describe Sound do
       
       it 'updates fetched times' do
                                       
-        TTS::Engine.stub(:word_to_speech).and_return(nil)
-        
         sound = Sound.create(:for_content => 'word')
         expect{sound.fetch_data}.to change(sound, :fetched_times).by(1)
                         
@@ -40,11 +38,11 @@ describe Sound do
           
             it 'updates sound data and set fetched flag to true' do
               
-              TTS::Engine.stub(:word_to_speech).and_return('an audio string') # mimic a susscessful conversion of word to speech
+              allow(TTS::Engine).to receive(:word_to_speech).and_return('an audio string') # mimic a susscessful conversion of word to speech
                          
               sound.fetch_data
-              sound.mp3.should_not be_nil
-              sound.fetched?.should be true
+              expect(sound.mp3).not_to be_nil
+              expect(sound.fetched?).to be true
               
             end
           
@@ -54,7 +52,7 @@ describe Sound do
             
             before :each do
               
-              TTS::Engine.stub(:word_to_speech).and_return(['sound 1','sound 2']) # mimic a susscessful conversion of word to speech                           
+              allow(TTS::Engine).to receive(:word_to_speech).and_return(['sound 1','sound 2']) # mimic a susscessful conversion of word to speech                           
               
             end
             
@@ -64,12 +62,12 @@ describe Sound do
               
               created_sounds = Sound.where( ['for_content IN (?)', ["#{sound.for_content}@1", "#{sound.for_content}@2"]] ).to_a
                                                                    
-              created_sounds.count.should be 2
+              expect(created_sounds.count).to be 2
               
               created_sounds.each do |created_sound|
-                created_sound.should_not be_nil
-                created_sound.mp3.should_not be nil
-                created_sound.fetched?.should be true
+                expect(created_sound).not_to be_nil
+                expect(created_sound.mp3).not_to be nil
+                expect(created_sound.fetched?).to be true
               end
               
               expect {sound.reload}.to raise_exception(ActiveRecord::RecordNotFound)
@@ -88,10 +86,10 @@ describe Sound do
               
               Point.where(['content=?', sound.for_content]).each do |point|                               
                                 
-                created_sounds.map(&:id).should be_include(point.sound_id)
-                created_sounds.map(&:id).should be_include(point.sound2_id)
-                point.sound_id.should_not be point.sound2_id
-                point.sound_verified.should be false
+                expect(created_sounds.map(&:id)).to be_include(point.sound_id)
+                expect(created_sounds.map(&:id)).to be_include(point.sound2_id)
+                expect(point.sound_id).not_to be point.sound2_id
+                expect(point.sound_verified).to be false
                                 
               end
                                          
@@ -105,12 +103,10 @@ describe Sound do
           
           it 'does not update sound data and does not set fetched flag to true' do
             
-            TTS::Engine.stub(:word_to_speech).and_return(nil) # mimic a failed conversion of word to speech
-            
             sound = Sound.create(:for_content => 'love')
             sound.fetch_data
-            sound.mp3.should be_nil
-            sound.fetched?.should be false
+            expect(sound.mp3).to be_nil
+            expect(sound.fetched?).to be false
             
           end
           
@@ -126,11 +122,11 @@ describe Sound do
         
           it 'updates sound data and set fetched flag to true' do
             
-            TTS::Engine.stub(:phase_to_speech).and_return('an audio string') # mimic a susscessful conversion of phase to speech
+            allow(TTS::Engine).to receive(:phase_to_speech).and_return('an audio string') # mimic a susscessful conversion of phase to speech
                        
             sound.fetch_data
-            sound.mp3.should_not be_nil
-            sound.fetched?.should be true
+            expect(sound.mp3).not_to be_nil
+            expect(sound.fetched?).to be true
             
           end
         
@@ -140,11 +136,9 @@ describe Sound do
           
           it 'does not update sound data and does not set fetched flag to true' do
             
-            TTS::Engine.stub(:phase_to_speech).and_return(nil) # mimic a failed conversion of phase to speech
-                       
             sound.fetch_data
-            sound.mp3.should be_nil
-            sound.fetched?.should be false
+            expect(sound.mp3).to be_nil
+            expect(sound.fetched?).to be false
             
           end
           
@@ -162,9 +156,7 @@ describe Sound do
       
       it 'fetchs sound data' do
         
-        TTS::Engine.stub(:word_to_speech).and_return(nil)
-        
-        Sound.any_instance.should_receive(:fetch_data)
+        expect_any_instance_of(Sound).to receive(:fetch_data)
           
         Sound.one
         

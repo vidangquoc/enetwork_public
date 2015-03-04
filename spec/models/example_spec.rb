@@ -3,8 +3,8 @@ require 'spec_helper'
 describe Example do
   
   before :each do
-    TTS::Engine.stub(:word_to_speech).and_return(nil)
-    TTS::Engine.stub(:phase_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:word_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:phase_to_speech).and_return(nil)
   end
   
   describe 'validations' do
@@ -34,8 +34,8 @@ describe Example do
       it 'creates corresponding sound if none exists' do
         
         @example.find_sound
-        @example.sound.should_not be nil
-        @example.sound.for_content.should eq(@example.content)
+        expect(@example.sound).not_to be nil
+        expect(@example.sound.for_content).to eq(@example.content)
         
       end
       
@@ -43,7 +43,7 @@ describe Example do
                        
         sound = Sound.create!(:for_content => @example.content)
         @example.find_sound
-        @example.sound.id.should be sound.id
+        expect(@example.sound.id).to be sound.id
                 
       end
       
@@ -59,11 +59,11 @@ describe Example do
       end
       
       it 'returns true if the answer is the right answer of the parent point' do       
-        @main_example.is_main.should be true
+        expect(@main_example.is_main).to be true
       end
       
       it 'returns false if the answer is not the right answer of the parent point' do        
-        @none_main_example.is_main.should be false
+        expect(@none_main_example.is_main).to be false
       end
       
     end        
@@ -81,7 +81,7 @@ describe Example do
         @example.is_main = true
         @example.save
         
-        @point.reload.main_example_id.should be @example.id
+        expect(@point.reload.main_example_id).to be @example.id
         
       end
       
@@ -90,7 +90,7 @@ describe Example do
         @example.is_main = false
         @example.save
         
-        @point.reload.main_example_id.should_not be @example.id
+        expect(@point.reload.main_example_id).not_to be @example.id
         
       end
       
@@ -98,11 +98,11 @@ describe Example do
         
         @example.is_main = true
         @example.save
-        @point.reload.main_example_id.should be @example.id
+        expect(@point.reload.main_example_id).to be @example.id
         
         @example.is_main = false
         @example.save
-        @point.reload.main_example_id.should be @example.id
+        expect(@point.reload.main_example_id).to be @example.id
         
       end
   
@@ -125,7 +125,7 @@ describe Example do
           @example = FactoryGirl.build :example                   
           @example.point = @point                
           @example.save                   
-          @point.reload.main_example.id.should be @example.id
+          expect(@point.reload.main_example.id).to be @example.id
                     
         end
         
@@ -149,7 +149,7 @@ describe Example do
             @example.is_main = true
             @example.save
             
-            Example.any_instance.should_receive(:find_sound)
+            expect_any_instance_of(Example).to receive(:find_sound)
             @example.content = 'new content'
             @example.save
             
@@ -161,7 +161,7 @@ describe Example do
                    
           it 'does not trigger the example to find sound' do
             
-            Example.any_instance.should_not_receive(:find_sound)
+            expect_any_instance_of(Example).not_to receive(:find_sound)
             @example.content = 'new content'
             @example.save
             
@@ -179,7 +179,7 @@ describe Example do
           @example.is_main = true
           @example.save
           
-          Example.any_instance.should_not_receive(:find_sound)
+          expect_any_instance_of(Example).not_to receive(:find_sound)
           @example.meaning = 'new meaning'
           @example.save
           
@@ -194,7 +194,7 @@ describe Example do
       it "tells parent point to update it's validity" do
         point = Point.one
         example1, example2 = point.has_2_examples(:assoc)
-        Point.any_instance.should_receive(:update_validity)
+        expect_any_instance_of(Point).to receive(:update_validity)
         example1.destroy        
       end
       

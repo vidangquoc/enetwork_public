@@ -12,7 +12,7 @@ describe TakenTest do
         test = TakenTest.create
         test.items_from_questions(passed_questions)
         #assertion
-        test.items.map(&:question_id).sort.should == passed_questions.map(&:id).sort
+        expect(test.items.map(&:question_id).sort).to eq passed_questions.map(&:id).sort
       end
     end      
     
@@ -44,7 +44,7 @@ describe TakenTest do
           item.update_attribute('chosen_answer_id', item.question.random_wrong_answer.id)
         end
         
-        @test.passed?.should be true
+        expect(@test.passed?).to be true
         
       end
       
@@ -62,7 +62,7 @@ describe TakenTest do
           item.update_attribute('chosen_answer_id', item.question.right_answer.id)          
         end
                 
-        @test.passed?.should be false
+        expect(@test.passed?).to be false
         
       end
       
@@ -76,7 +76,7 @@ describe TakenTest do
         
         @test = TakenTest.one.has_3_items :factory => :taken_test_item
               
-        @test.allowed_time.should be 3*45
+        expect(@test.allowed_time).to be 3*45
                       
       end
       

@@ -32,7 +32,7 @@ describe Lesson do
       
       it 'returns the next active lesson of the same level' do
                              
-        @lesson1.next_active.id.should be @lesson3.id
+        expect(@lesson1.next_active.id).to be @lesson3.id
         
       end
       
@@ -47,13 +47,13 @@ describe Lesson do
         @first_active_lesson_of_the_second_level = @level2.lessons.active.last
         @first_active_lesson_of_the_second_level.move_to_top
         
-        @lesson1.next_active.id.should be @first_active_lesson_of_the_second_level.id
+        expect(@lesson1.next_active.id).to be @first_active_lesson_of_the_second_level.id
         
       end
       
       it "returns nil if the lesson is the last active lesson of the last level" do
         
-        @lesson3.next_active.should be nil
+        expect(@lesson3.next_active).to be nil
         
       end
       
@@ -68,52 +68,52 @@ describe Lesson do
       
       it 'highlights new words' do
         @lesson.content= "existed new"
-        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i>"
       end
       
       it 'highlights new words case-insensitively' do
         @lesson.content= "existed NeW"
-        @lesson.highlight_new_words_in_content.should eq "existed <i><b>NeW</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>NeW</b></i>"
       end
       
       it 'does not highlight existing words' do
         @lesson.content= "existed new"
-        @lesson.highlight_new_words_in_content.should_not be include("<i><b>existed</b></i>")
+        expect(@lesson.highlight_new_words_in_content).not_to be include("<i><b>existed</b></i>")
       end
       
       it 'hightlights new words only once' do
         @lesson.content= "existed new new"
-        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i> new"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i> new"
       end
       
       it 'hightlights new words only once incasitively' do
         @lesson.content= "existed new New"
-        @lesson.highlight_new_words_in_content.should eq "existed <i><b>new</b></i> New"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i> New"
       end
       
       it 'does not highlight a new word within a word' do
         @lesson.content= "existed exist"
-        @lesson.highlight_new_words_in_content.should_not eq "<i><b>exist</b></i>ed exist"
+        expect(@lesson.highlight_new_words_in_content).not_to eq "<i><b>exist</b></i>ed exist"
       end
       
       it 'keeps word with non-ascii characters unchanged' do
         @lesson.content= "specialà"
-        @lesson.highlight_new_words_in_content.should eq @lesson.content
+        expect(@lesson.highlight_new_words_in_content).to eq @lesson.content
       end
       
       it 'highlights word followed by html tags properly' do
         @lesson.content= "new</strong>"
-        @lesson.highlight_new_words_in_content.should eq "<i><b>new</b></i></strong>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>new</b></i></strong>"
       end
       
       it 'highlights word preceded by html tags properly' do
         @lesson.content= "<strong>new"
-        @lesson.highlight_new_words_in_content.should eq "<strong><i><b>new</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<strong><i><b>new</b></i>"
       end
       
       it 'does not highlight html tags' do
         @lesson.content= "<strong> strong"
-        @lesson.highlight_new_words_in_content.should eq "<strong> <i><b>strong</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<strong> <i><b>strong</b></i>"
       end
       
       it 'does not highlight the plural form of a noun if the noun has already existed in the database' do

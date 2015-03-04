@@ -10,7 +10,7 @@
 #              end
 #end
 #Then(/^I'm redirected to my email service provider's login page$/) do   
-#  current_url.should include( @provider == 'gmail' ? 'google' : 'yahoo' )  
+#expect(#  current_url).to include( @provider == 'gmail' ? 'google' : 'yahoo' )  
 #end
 #Given(/^I fill in login form with my email and "(.*?)"$/) do |password|
 #  
@@ -36,5 +36,5 @@
 #  end
 #end
 #Then(/^I'm redirected back to enetwork$/) do   
-#  current_path.should == contacts_callback_path(:importer => @provider)  
+#expect(#  current_path).to eq contacts_callback_path(:importer => @provider)  
 #end

@@ -16,7 +16,7 @@ When(/^I sign in with correct email and password$/) do
   submit_signin(@user, :signin_username => @user.email)
 end
 Then(/^I get signed in$/) do
-  page.should have_css('.signout')
+  expect(page).to have_css('.signout')
 end
 
 When(/^I sign in with incorrect email$/) do

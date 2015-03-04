@@ -22,12 +22,12 @@ Given(/^I confirm the invitations$/) do
   click "send_invitations"
 end
 Then(/^an invitation email is sent to the email address I chose$/) do
-  ActionMailer::Base.deliveries.count.should be 1
+  expect(ActionMailer::Base.deliveries.count).to be 1
   open_last_email  
-  current_email.should deliver_to(@choosen_email)
+  expect(current_email).to deliver_to(@choosen_email)
 end
 Then(/^the email contains link to enetwork$/) do
-  current_email.should have_body_text(root_path)
+  expect(current_email).to have_body_text(root_path)
 end
 
 
@@ -35,7 +35,7 @@ Given(/^I have no emails in my contact list$/) do
   OmniContacts.integration_test.mock(:gmail, [])
 end
 Then(/^I'm redirected back to direct inviting page$/) do
-  current_path.should == direct_invite_path
+  expect(current_path).to eq direct_invite_path
 end
 
 
@@ -50,7 +50,7 @@ Given(/^My friend opens the email and clicks the link to enetwork$/) do
   click_email_link_matching(/#{root_path}/)
 end
 Then(/^He is lead to enetwork home page$/) do
-  current_path.should == new_user_path
+  expect(current_path).to eq new_user_path
 end
 Given(/^He visit the registration page$/) do
   visit signup_path
@@ -59,7 +59,7 @@ Given(/^He registers with all valid information$/) do
   submit_signup @friend
 end
 Then(/^His account is created$/) do
-  User.last.email.should == @friend.email
+  expect(User.last.email).to eq @friend.email
 end
 Given(/^He opens his confirmation email and clicks on confirmation link$/) do
   open_last_email
@@ -67,11 +67,11 @@ Given(/^He opens his confirmation email and clicks on confirmation link$/) do
 end
 Then(/^His account is activated$/) do
   @friend_saved = User.find_by_email(@friend.email)
-  @friend_saved.is_status_active?.should be true  
+  expect(@friend_saved.is_status_active?).to be true  
 end
 Then(/^We become friends on enetwork$/) do    
-  @friend_saved.should be_friend_with(@user)
-  @user.should be_friend_with(@friend_saved)
+  expect(@friend_saved).to be_friend_with(@user)
+  expect(@user).to be_friend_with(@friend_saved)
 end
 
 Given(/^Some of the emails belong to my friends$/) do  
@@ -82,7 +82,7 @@ end
 
 Then(/^I don't see emails of my friends on available email list$/) do
   available_emails = get_texts('email')
-  (available_emails & @friend_emails).should be_empty
+  expect((available_emails & @friend_emails)).to be_empty
 end
 
 Given(/^I choose some emails to invite$/) do
@@ -95,12 +95,12 @@ Given(/^Some of the emails have already registered$/) do
 end
 Then(/^Those people who have the registered emails become my friends$/) do
   @registered_emails.each do |email|
-    @user.friends.map(&:email).include?(email).should be true
+    expect(@user.friends.map(&:email).include?(email)).to be true
   end
 end
 Then(/^Invitation emails are only sent to unregisted emails$/) do  
   to_emails = ActionMailer::Base.deliveries.map{ |to_mail| to_mail.to.first } 
-  to_emails.sort.should == (@choosen_emails - @registered_emails).sort
+  expect(to_emails.sort).to eq (@choosen_emails - @registered_emails).sort
 end
 
 Given(/^My email is not from a supported email service provider$/) do
@@ -114,7 +114,7 @@ Given(/^My contact list contains some invalid emails$/) do
 end
 Then(/^I don't see invalid emails on available email list$/) do
   available_emails = get_texts('email')
-  (available_emails & @invalid_emails).should be_empty
+  expect((available_emails & @invalid_emails)).to be_empty
 end
 
 

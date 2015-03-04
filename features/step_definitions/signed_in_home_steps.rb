@@ -1,5 +1,5 @@
 Then(/^I see my current level$/) do
-  page.should have_css("#current_level")
+  expect(page).to have_css("#current_level")
 end
 
 Then(/^I see a link to view my current lesson$/) do
@@ -29,7 +29,7 @@ Given(/^I have no due points$/) do
 end
 
 Then(/^I do not see any link to point review page$/) do
-  page.should_not have_css("#current_lesson a[href='#{points_review_path}']")
+  expect(page).not_to have_css("#current_lesson a[href='#{points_review_path}']")
 end
 
 Given(/^I have (\d+) friends$/) do |number|
@@ -38,7 +38,7 @@ Given(/^I have (\d+) friends$/) do |number|
 end
 
 Then(/^I see (\d+) best studying people$/) do |number|
-  get_ids('top_person').count.should be number.to_i
+  expect(get_ids('top_person').count).to be number.to_i
 end
 
 Given(/^The following users exist$/) do |table|
@@ -91,7 +91,7 @@ Then(/^I see best studying people sorted as following$/) do |table|
   user_names  =  table.raw.to_hashes('FIRST NAME' => :first_name ).map{|item| item[:first_name] }  
   user_ids.zip(user_names).each do |id, name|        
     user = User.find(id)  
-    user.first_name.should == name if user.id != @user.id
+    expect(user.first_name).to eq name if user.id != @user.id
   end  
   
 end

@@ -23,7 +23,7 @@ Then(/^I see lessons are grouped into their corresponding levels$/) do
     
   lessons.each do |lesson|
     
-    page.should have_css("#level_#{lesson.level.id} #lesson_#{lesson.id}")
+    expect(page).to have_css("#level_#{lesson.level.id} #lesson_#{lesson.id}")
     
   end
   
@@ -39,18 +39,18 @@ Then(/^The lessons are sorted ascendingly according to their positions$/) do
       
     lesson_ids_on_page = page.all("#level_#{level.id} .lesson").map{|element| element['data-id'] }.map(&:to_i)
         
-    lesson_ids_on_page.should == expected_lesson_ids
+    expect(lesson_ids_on_page).to eq expected_lesson_ids
     
   end
     
 end
 
 Then(/^The levels are also sorted ascendingly according to their positions$/) do
-  get_ids('level').should == Level.where(['number <= ?', @user.current_lesson.level.number]).order('number asc').map(&:id)
+  expect(get_ids('level')).to eq Level.where(['number <= ?', @user.current_lesson.level.number]).order('number asc').map(&:id)
 end
 
 Then(/^I see a list of all active lessions that less than my current lesson$/) do
-  get_ids('lesson').sort.should == get_previous_active_lessons.map(&:id).sort
+  expect(get_ids('lesson').sort).to eq get_previous_active_lessons.map(&:id).sort
 end
 
 def get_previous_active_lessons

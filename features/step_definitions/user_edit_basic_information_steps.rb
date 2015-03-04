@@ -49,7 +49,7 @@ Given(/^I update basic information with a new email$/) do
 end
 
 Then(/^My email still keeps unchanged$/) do
-  @user.reload.email.should == @email_before
+  expect(@user.reload.email).to eq @email_before
 end
 
 Given(/^I update basic information with a blank password$/) do
@@ -58,7 +58,7 @@ Given(/^I update basic information with a blank password$/) do
 end
 
 Then(/^My password is unchanged$/) do
-  @user.reload.hashed_password.should == @hashed_password_before
+  expect(@user.reload.hashed_password).to eq @hashed_password_before
 end
 
 When(/^I update basic information without first name$/) do

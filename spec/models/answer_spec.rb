@@ -27,11 +27,11 @@ describe Answer do
       end
       
       it 'returns true if the answer is the right answer of the parent point' do       
-        @right_answer.is_right.should be true
+        expect(@right_answer.is_right).to be true
       end
       
       it 'returns false if the answer is not the right answer of the parent point' do        
-        @not_right_answer.is_right.should be false
+        expect(@not_right_answer.is_right).to be false
       end
       
     end
@@ -49,7 +49,7 @@ describe Answer do
         @answer.is_right = true
         @answer.save
         
-        @question.reload.right_answer_id.should be @answer.id
+        expect(@question.reload.right_answer_id).to be @answer.id
         
       end
       
@@ -58,7 +58,7 @@ describe Answer do
         @answer.is_right = false
         @answer.save
         
-        @question.reload.right_answer_id.should_not be @answer.id
+        expect(@question.reload.right_answer_id).not_to be @answer.id
         
       end
       
@@ -66,11 +66,11 @@ describe Answer do
         
         @answer.is_right = true
         @answer.save
-        @question.reload.right_answer_id.should be @answer.id
+        expect(@question.reload.right_answer_id).to be @answer.id
         
         @answer.is_right = false
         @answer.save
-        @question.reload.right_answer_id.should be @answer.id
+        expect(@question.reload.right_answer_id).to be @answer.id
         
       end
   
@@ -86,7 +86,7 @@ describe Answer do
       it "tells parent question to update it's validity" do
         question = Question.one
         answer1, answer2 = question.has_2_answers(:assoc)
-        Question.any_instance.should_receive(:update_validity)
+        expect_any_instance_of(Question).to receive(:update_validity)
         answer1.destroy
       end
       

@@ -11,17 +11,17 @@ Given(/^I click the button to invite friends$/) do
   click 'invite_friends'
 end
 Then(/^I'm redirected to home page$/) do
-  current_path.should == root_path
+  expect(current_path).to eq root_path
 end
 Then(/^I see a message telling me that invitations has been sent$/) do
   has_tag_with_id("span", "invitations_sent")
 end
 Then(/^invitation emails is sent to the email addresses I entered$/) do
-  ActionMailer::Base.deliveries.count.should be_equal(2)
+  expect(ActionMailer::Base.deliveries.count).to be_equal(2)
 end
 Then(/^the emails contain link to enetwork$/) do
   open_last_email
-  current_email.should have_body_text(/users\/new/)
+  expect(current_email).to have_body_text(/users\/new/)
 end
 
 Given(/^I let the textbox for entering email addresses empty$/) do
@@ -37,16 +37,16 @@ Given(/^I enter some valid email addresses and some invalid email addresses$/) d
   fillin_emails [@valid_email1, @valid_email2, @invalid_email1, @invalid_email2]
 end
 Then(/^only valid email addresses receive invitation emails$/) do
-  ActionMailer::Base.deliveries.count.should be 2
-  find_email(@valid_email1).should_not be_nil
-  find_email(@valid_email2).should_not be_nil
+  expect(ActionMailer::Base.deliveries.count).to be 2
+  expect(find_email(@valid_email1)).not_to be_nil
+  expect(find_email(@valid_email2)).not_to be_nil
 end
 Then(/^I see a message telling me that some email addresses are invalid$/) do
   has_tag_with_id("span", "invalid_email_addresses")
 end
 Then(/^invalid email addresses are presented in the textbox$/) do
   
-  page.evaluate_script(" $('#invited_emails').val() ").should == [@invalid_email1, @invalid_email2].join(",")
+  expect(page.evaluate_script(" $('#invited_emails').val() ")).to eq [@invalid_email1, @invalid_email2].join(",")
 
 end
 

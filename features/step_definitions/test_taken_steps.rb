@@ -38,7 +38,7 @@ end
 Then(/^I'm advanced to the next level$/) do
   
   has_tag_with_id('span','test_passed_notice')
-  @user.reload.level.id.should == Level.fourth.id
+  expect(@user.reload.level.id).to eq Level.fourth.id
   
 end
 
@@ -63,8 +63,8 @@ Then(/^I see my test with (\d+) questions, all from current level$/) do |number_
   total_number_of_questions = question_ids_on_page.count
   number_of_questions_from_current_level = (question_ids_on_page & @user.current_questions.map(&:id)).count
   #assertions
-  total_number_of_questions.should == number_of_questions.to_i
-  number_of_questions_from_current_level.should == total_number_of_questions
+  expect(total_number_of_questions).to eq number_of_questions.to_i
+  expect(number_of_questions_from_current_level).to eq total_number_of_questions
   
 end
 
@@ -81,9 +81,9 @@ Then(/^I see my test with (\d+) questions, (\d+)% from current level, the others
   number_of_questions_from_current_level = (question_ids_on_page & @user.current_questions.map(&:id)).count   
   number_of_questions_from_previous_levels = (question_ids_on_page & @user.previous_questions.map(&:id)).count  
   #assertions
-  question_ids_on_page.count.should == number_of_questions.to_i
-  number_of_questions_from_current_level.should == (number_of_questions.to_i*percent_from_current.to_i/100)
-  number_of_questions_from_previous_levels.should == (number_of_questions.to_i*(100 - percent_from_current.to_i)/100)
+  expect(question_ids_on_page.count).to eq number_of_questions.to_i
+  expect(number_of_questions_from_current_level).to eq (number_of_questions.to_i*percent_from_current.to_i/100)
+  expect(number_of_questions_from_previous_levels).to eq (number_of_questions.to_i*(100 - percent_from_current.to_i)/100)
   
 end
 
@@ -97,9 +97,9 @@ Then(/^I see my test with (\d+) questions, (\d+)% from current level, the others
   number_of_questions_from_current_level = (question_ids_on_page & @user.current_questions.map(&:id)).count   
   number_of_questions_from_previous_levels = (question_ids_on_page & @user.previous_questions.map(&:id)).count  
   #assertions
-  question_ids_on_page.count.should == number_of_questions.to_i
-  number_of_questions_from_current_level.should == (number_of_questions.to_i*percent_from_current.to_i/100)
-  number_of_questions_from_previous_levels.should == (number_of_questions.to_i*(100 - percent_from_current.to_i)/100)
+  expect(question_ids_on_page.count).to eq number_of_questions.to_i
+  expect(number_of_questions_from_current_level).to eq (number_of_questions.to_i*percent_from_current.to_i/100)
+  expect(number_of_questions_from_previous_levels).to eq (number_of_questions.to_i*(100 - percent_from_current.to_i)/100)
   
 end
 
@@ -108,5 +108,5 @@ When(/^I submit the test$/) do
   click 'test_submit'
 end
 Then(/^The test is marked as finished$/) do
-  @user.taken_tests.last.finished.should be true
+  expect(@user.taken_tests.last.finished).to be true
 end

@@ -34,11 +34,11 @@ describe Question do
           
           @questions = Question.for_lesson_test(@lesson)
                                  
-          @questions.count.should be CONSTANTS['max_questions_for_lesson_test']
+          expect(@questions.count).to be CONSTANTS['max_questions_for_lesson_test']
           
-          ( @questions.map(&:id) & @lesson.questions.map(&:id) ).count.should be CONSTANTS['max_questions_for_lesson_test']
+          expect(( @questions.map(&:id) & @lesson.questions.map(&:id) ).count).to be CONSTANTS['max_questions_for_lesson_test']
           
-          @questions.select {|question| question.is_valid }.count.should be CONSTANTS['max_questions_for_lesson_test']
+          expect(@questions.select {|question| question.is_valid }.count).to be CONSTANTS['max_questions_for_lesson_test']
           
         end            
         
@@ -61,11 +61,11 @@ describe Question do
           
           @questions = Question.for_lesson_test(@lesson)
                                
-          @questions.count.should be @lesson.points.size
+          expect(@questions.count).to be @lesson.points.size
           
-          ( @questions.map(&:id) & @lesson.questions.map(&:id) ).count.should be @lesson.points.size
+          expect(( @questions.map(&:id) & @lesson.questions.map(&:id) ).count).to be @lesson.points.size
           
-          @questions.select {|question| question.is_valid }.count.should be @lesson.points.size
+          expect(@questions.select {|question| question.is_valid }.count).to be @lesson.points.size
           
         end
         
@@ -83,11 +83,11 @@ describe Question do
       end
       
       it 'returns true if the answer is the right answer of the parent point' do       
-        @right_answer.is_right.should be true
+        expect(@right_answer.is_right).to be true
       end
       
       it 'returns false if the answer is not the right answer of the parent point' do        
-        @wrong_answer.is_right.should be false
+        expect(@wrong_answer.is_right).to be false
       end
       
     end
@@ -102,13 +102,13 @@ describe Question do
       end
       
       it 'makes the answer to be the right answer of parent question if the passed-in argument is true' do      
-        @question.reload.right_answer_id.should be @answer.id
+        expect(@question.reload.right_answer_id).to be @answer.id
       end
       
       it 'does not turn the right answer to become a wrong answer if the passed-in argument is false' do        
         @answer.is_right = false
         @answer.save
-        @question.reload.right_answer_id.should be @answer.id
+        expect(@question.reload.right_answer_id).to be @answer.id
       end
       
     end
@@ -123,7 +123,7 @@ describe Question do
       it 'returns a wrong answer' do       
         @question.right_answer = @question.answers.sample
         wrong_answer = @question.random_wrong_answer
-        wrong_answer.is_right.should be false
+        expect(wrong_answer.is_right).to be false
       end
       
       it 'returns a wrong answer randomly' do
@@ -136,7 +136,7 @@ describe Question do
           end
         end
         
-        indexes.uniq.sort.should == [0,1,2,3]
+        expect(indexes.uniq.sort).to eq [0,1,2,3]
       end
       
     end
@@ -157,7 +157,7 @@ describe Question do
       it "triggers parent point to update it's validity" do
         point = Point.one
         question = Question.one(:factory => :valid_question).belongs_to(point)
-        Point.any_instance.should_receive(:update_validity)
+        expect_any_instance_of(Point).to receive(:update_validity)
         question.update_validity
       end
       
@@ -172,7 +172,7 @@ describe Question do
       it "tells parent point to update it's validity" do
         point = Point.one
         question1, question2 = point.has_2_questions(:assoc)
-        Point.any_instance.should_receive(:update_validity)
+        expect_any_instance_of(Point).to receive(:update_validity)
         question1.destroy
       end
       
@@ -184,7 +184,7 @@ describe Question do
         question = Question.one
         answer = Answer.one
         question.right_answer = answer
-        Question.any_instance.should_receive(:update_validity)
+        expect_any_instance_of(Question).to receive(:update_validity)
         question.save
       end
       

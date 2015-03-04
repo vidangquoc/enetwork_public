@@ -22,8 +22,8 @@ describe Level do
       
       (0..-10).each do |number|
         level.number = number
-        level.should_not be_valid
-        level.errors.error_types[:number].should include?(:greater_than)
+        expect(level).not_to be_valid
+        expect(level.errors.error_types[:number]).to include?(:greater_than)
       end
       
     end        
@@ -40,12 +40,12 @@ describe Level do
       
       it 'returns the next level' do
         level = Level.first
-        level.next.should == Level.second
+        expect(level.next).to eq Level.second
       end
       
       it 'returns new if there is no next level' do
         level = Level.last
-        level.next.should be_nil
+        expect(level.next).to be_nil
       end
       
     end
@@ -62,7 +62,7 @@ describe Level do
         
         @lesson2.move_to_bottom
         
-        level.first_active_lesson.id.should be @lesson3.id
+        expect(level.first_active_lesson.id).to be @lesson3.id
         
       end
       

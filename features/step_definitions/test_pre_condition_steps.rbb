@@ -18,8 +18,8 @@ Then(/^I see a message telling me that if I failed the test I would not be able 
   has_tag_with_id("span", "retake_test_after")
 end
 Then(/^I have chance to proceed to the next step$/) do
-  page.should have_xpath("//form[@id = 'create_test_form' and @action = '#{taken_tests_path}' and @method = 'POST']")
-  page.should have_xpath("//form[@id = 'create_test_form']/input[@id='create_test_btn' and @type = 'submit']")
+  expect(page).to have_xpath("//form[@id = 'create_test_form' and @action = '#{taken_tests_path}' and @method = 'POST']")
+  expect(page).to have_xpath("//form[@id = 'create_test_form']/input[@id='create_test_btn' and @type = 'submit']")
 end
 Then(/^I have chance to cancel the process$/) do
   has_link href: root_path

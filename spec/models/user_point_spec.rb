@@ -116,11 +116,11 @@ describe UserPoint do
     describe 'process_review:' do
       
       it 'calls the right methods' do
-        @user_point.should_receive(:update_effectively_reviewed_times).with(0)
-        @user_point.should_receive :update_review_due_date
-        @user_point.should_receive :increase_reviewed_times
-        @user_point.should_receive :update_last_reviewed_date
-        @user_point.should_receive(:update_reminded_times).with(0)
+        allow(@user_point).to receive(:update_effectively_reviewed_times).with(0)
+        allow(@user_point).to receive :update_review_due_date
+        allow(@user_point).to receive :increase_reviewed_times
+        allow(@user_point).to receive :update_last_reviewed_date
+        allow(@user_point).to receive(:update_reminded_times).with(0)
         @user_point.process_review(0)
       end
       

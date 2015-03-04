@@ -34,13 +34,13 @@ When(/^I access the lesson test page$/) do
 end
 
 Then(/^I see "(.*?)" questions presented$/) do |number_of_questions|
-  get_ids('question').count.should be number_of_questions.to_i
+  expect(get_ids('question').count).to be number_of_questions.to_i
 end
 
 Then(/^All questions are chosen randomly from my current lesson$/) do
   question_ids = get_ids('question')
-  ( question_ids & @user.current_lesson.questions.map(&:id) ).count.should be question_ids.count
-  question_ids.sort.should_not == @user.current_lesson.questions.map(&:id).sort.first(question_ids.count)
+  expect(( question_ids & @user.current_lesson.questions.map(&:id) ).count).to be question_ids.count
+  expect(question_ids.sort).not_to eq @user.current_lesson.questions.map(&:id).sort.first(question_ids.count)
 end
 
 
@@ -54,7 +54,7 @@ When(/^I submit the lesson test$/) do
 end
 Then(/^My current lesson is updated to the next active lesson$/) do
   has_tag_with_id('span','test_passed_notice')  
-  @user.reload.current_lesson.id.should == @lesson.next_active.id
+  expect(@user.reload.current_lesson.id).to eq @lesson.next_active.id
 end
 
 
@@ -73,7 +73,7 @@ When(/^I pass my current lesson test$/) do
   click 'test_submit'
 end
 Then(/^My level is updated to the next level$/) do
-  @user.reload.level.id.should be Level.third.id
+  expect(@user.reload.level.id).to be Level.third.id
 end
 
 
@@ -83,22 +83,22 @@ Given(/^My curren lesson is the last lesson of the last level$/) do
   @user.belongs_to_current_lesson @lesson
 end
 Then(/^My current lesson remains intact$/) do
-  @user.current_lesson.id.should be @lesson.id
+  expect(@user.current_lesson.id).to be @lesson.id
 end
 
 
 Then(/^All points of the lesson are added to my point bags for reviewing later$/) do  
-  ( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count.should be @lesson.points.size
+  expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
 end
 Then(/^All added points are considered to be learnt$/) do
   
   @user.user_points.each do |user_point|
           
-    user_point.effectively_reviewed_times.should be 1
-    user_point.review_due_date.should eq Date.today + 4
-    user_point.reviewed_times.should be 1
-    user_point.last_reviewed_date.should eq Date.today
-    user_point.reminded_times.should be 0
+    expect(user_point.effectively_reviewed_times).to be 1
+    expect(user_point.review_due_date).to eq Date.today + 4
+    expect(user_point.reviewed_times).to be 1
+    expect(user_point.last_reviewed_date).to eq Date.today
+    expect(user_point.reminded_times).to be 0
     
   end
   
@@ -114,7 +114,7 @@ Given(/^No questions are available for the lesson$/) do
   Question.delete_all
 end
 Then(/^I see a message notifying me that no test are availabe for the lesson$/) do
-  page.should have_css('#no_question_notification')
+  expect(page).to have_css('#no_question_notification')
 end
 
 

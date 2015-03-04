@@ -10,35 +10,35 @@ When(/^I signup with all valid details$/) do
   submit_signup @details
 end
 Then(/^My account is created$/) do
-  User.count.should be_equal(1)
+  expect(User.count).to be_equal(1)
 end
 And(/^My level is the first level$/) do
-  User.last.level.id.should == Level.where(:number=>1).first.id
+  expect(User.last.level.id).to eq Level.where(:number=>1).first.id
 end
 And(/^My lesson is the first lesson of the first level$/) do
-  User.last.current_lesson.id.should == Level.where(:number=>1).first.lessons.where(:position => 1).first.id
+  expect(User.last.current_lesson.id).to eq Level.where(:number=>1).first.lessons.where(:position => 1).first.id
 end
 But(/^My account is not activated$/) do
   User.last.status == User::STATUSES[:not_confirmed]
 end
 Then(/^I'm reminded to open my email to confirm my account$/) do
-  current_path.should == remind_confirmation_path
+  expect(current_path).to eq remind_confirmation_path
 end
 And(/^I receives a confirmation email$/) do
   open_last_email  
-  current_email.should deliver_to(@details.email)
+  expect(current_email).to deliver_to(@details.email)
 end
 Then(/^The email contains confirmation link$/) do
-  current_email.should have_body_text(/#{confirm_registration_path}/)
+  expect(current_email).to have_body_text(/#{confirm_registration_path}/)
 end
 Given(/^I follow confirmation link$/) do
    click_email_link_matching(/#{confirm_registration_path}/)
 end
 Then(/^My account is activated$/) do
-  User.find_by_email(@details.email).status.should be_equal User::STATUSES[:active]
+  expect(User.find_by_email(@details.email).status).to be_equal User::STATUSES[:active]
 end
 And(/^I'm signed in$/) do  
-  page.should have_css('.signout')
+  expect(page).to have_css('.signout')
 end
 #
 Given(/^I sign up with a nickname containing uppercase letters$/) do
@@ -46,7 +46,7 @@ Given(/^I sign up with a nickname containing uppercase letters$/) do
   submit_signup @details
 end
 Then(/^The nickname becomes all\-lowercase$/) do
-  User.last.nickname.should == @details.nickname.downcase
+  expect(User.last.nickname).to eq @details.nickname.downcase
 end
 #
 When(/^I sign up without an email$/) do  

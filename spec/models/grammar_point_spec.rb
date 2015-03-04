@@ -29,16 +29,16 @@ describe GrammarPoint do
       end
            
       it 'gets the grammar point which has the less examples' do                   
-        GrammarPoint.the_grammar_point_with_the_less_examples.id.should be @grammar_point_with_1_examples.id
+        expect(GrammarPoint.the_grammar_point_with_the_less_examples.id).to be @grammar_point_with_1_examples.id
       end
       
       it 'excludes the passed-in grammar point ids' do        
-        GrammarPoint.the_grammar_point_with_the_less_examples([@grammar_point_with_1_examples.id, @grammar_point_with_5_examples]).id.should be @grammar_point_with_10_examples.id
+        expect(GrammarPoint.the_grammar_point_with_the_less_examples([@grammar_point_with_1_examples.id, @grammar_point_with_5_examples]).id).to be @grammar_point_with_10_examples.id
       end
            
       it 'returns nil if no grammar point is found' do
         GrammarPoint.destroy_all
-        GrammarPoint.the_grammar_point_with_the_less_examples.should be nil
+        expect(GrammarPoint.the_grammar_point_with_the_less_examples).to be nil
       end
       
     end

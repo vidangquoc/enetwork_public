@@ -3,8 +3,8 @@ require 'spec_helper'
 describe Point do
   
   before :each do
-    TTS::Engine.stub(:word_to_speech).and_return(nil)
-    TTS::Engine.stub(:phase_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:word_to_speech).and_return(nil)
+    allow(TTS::Engine).to receive(:phase_to_speech).and_return(nil)
   end
   
   describe 'validations' do
@@ -41,7 +41,7 @@ describe Point do
           ids << point.random_example.id
         end
         
-        ids.uniq.sort.should == point.examples.map(&:id).sort
+        expect(ids.uniq.sort).to eq point.examples.map(&:id).sort
         
       end
       
@@ -52,7 +52,7 @@ describe Point do
       it "returns true if string contains only [a-z] characters, dashes or underscores" do
         
         ['a', 'word', 'a-word', 'a_word'].each do |string|
-          Point.is_word?(string).should be true
+          expect(Point.is_word?(string)).to be true
         end
         
       end
@@ -60,7 +60,7 @@ describe Point do
       it 'returns false if string starts or ends with a dash or an underscore' do
         
         ['_word', '-word', 'word_', 'word-'].each do |string|
-          Point.is_word?(string).should be false
+          expect(Point.is_word?(string)).to be false
         end  
         
       end
@@ -71,7 +71,7 @@ describe Point do
             
       it 'returns false if string is a word' do
         
-        Point.is_phase?('word').should be false
+        expect(Point.is_phase?('word')).to be false
         
       end
             
@@ -93,7 +93,7 @@ describe Point do
         @question.update_attribute :is_valid, true
         @question.belongs_to @point
         
-        @point.is_valid.should be false
+        expect(@point.is_valid).to be false
         
       end
       
@@ -132,8 +132,8 @@ describe Point do
       it 'creates corresponding sound if none exists' do
         
         point.save
-        point.sound.should_not be_nil
-        point.sound.for_content.should eq(point.content)
+        expect(point.sound).not_to be_nil
+        expect(point.sound.for_content).to eq(point.content)
         
       end
       
@@ -141,7 +141,7 @@ describe Point do
                        
         sound = Sound.create(:for_content => point.content)
         point.save
-        point.sound.id.should be sound.id
+        expect(point.sound.id).to be sound.id
                 
       end
       
@@ -150,9 +150,9 @@ describe Point do
         sounds = [ Sound.create(:for_content => "#{point.content}@1"), Sound.create(:for_content => "#{point.content}@2") ]
         point.save
         
-        sounds.map(&:id).should be_include(point.sound.id)
-        sounds.map(&:id).should be_include(point.sound2.id)
-        point.sound_verified.should be false
+        expect(sounds.map(&:id)).to be_include(point.sound.id)
+        expect(sounds.map(&:id)).to be_include(point.sound2.id)
+        expect(point.sound_verified).to be false
         
       end
       
@@ -168,8 +168,8 @@ describe Point do
           
           point.content = 'new content'
           point.save
-          point.sound.should_not be_nil
-          point.sound.for_content.should eq(point.content)
+          expect(point.sound).not_to be_nil
+          expect(point.sound.for_content).to eq(point.content)
           
         end
         
@@ -178,7 +178,7 @@ describe Point do
           sound = Sound.create(:for_content => 'new content')
           point.content = 'new content'
           point.save
-          point.sound.id.should be sound.id
+          expect(point.sound.id).to be sound.id
                   
         end
         
@@ -217,7 +217,7 @@ describe Point do
           point.save
           
           expect{ Sound.find(current_sound.id) }.not_to raise_exception()          
-          point.sound.id.should be current_sound.id
+          expect(point.sound.id).to be current_sound.id
           
         end
         
@@ -232,14 +232,14 @@ describe Point do
                           
         it "triggers new main example to find its' sound" do
                                           
-          Example.any_instance.should_receive(:find_sound)
+          expect_any_instance_of(Example).to receive(:find_sound)
           @point.save
           
         end
         
         it "tells the point to update it's validity" do
                                          
-          Point.any_instance.should_receive(:update_validity)
+          expect_any_instance_of(Point).to receive(:update_validity)
           @point.save
           
         end
@@ -256,7 +256,7 @@ describe Point do
         
         it "does not trigger existing main example to find its' sound" do
                    
-          Example.any_instance.should_not_receive(:find_sound)
+          expect_any_instance_of(Example).not_to receive(:find_sound)
           @point.content = 'new_content'
           @point.save
           
@@ -264,7 +264,7 @@ describe Point do
         
         it "does not tell the point to update it's validity" do
                                          
-          Point.any_instance.should_not_receive(:update_validity)
+          expect_any_instance_of(Point).not_to receive(:update_validity)
           @point.content = 'new_content'
           @point.save
           
