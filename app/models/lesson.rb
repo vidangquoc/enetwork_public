@@ -63,6 +63,16 @@ class Lesson < ActiveRecord::Base
     
   end
   
+  def extract_new_words_and_examples_from_content
+    result = []
+    new_words = find_new_words_in_content
+    new_words.each do |word|
+      example = content.match(/^.*#{word}.*$/)[0].strip.chomp('.')
+      result.push({word: word, example: example})
+    end
+    result
+  end
+  
   private
   
   def find_new_words_in_content
@@ -78,7 +88,7 @@ class Lesson < ActiveRecord::Base
             .compact
            
     words.each do |word|
-      if Point.find_by_content(word.singularize).nil?
+      if Point.find_by_content(word).nil?
         new_words.push(word)
       end    
     end

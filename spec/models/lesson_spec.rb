@@ -116,15 +116,51 @@ describe Lesson do
         expect(@lesson.highlight_new_words_in_content).to eq "<strong> <i><b>strong</b></i>"
       end
       
-      it 'does not highlight the plural form of a noun if the noun has already existed in the database' do
-        FactoryGirl.create :point, content: 'cat'
-        @lesson.content='cats'
-        expect(@lesson.highlight_new_words_in_content).to eq "cats"
-      end
+      #it 'does not highlight the plural form of a noun if the noun has already existed in the database' do
+      #  FactoryGirl.create :point, content: 'cat'
+      #  @lesson.content='cats'
+      #  expect(@lesson.highlight_new_words_in_content).to eq "cats"
+      #end
       
       it 'hightlights only the first occurrence of a noun despite its singular/plural form' do
-        @lesson.content = "cat cats"
-        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>cat</b></i> cats"
+        @lesson.content = "mango mangoes"
+        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>mango</b></i> mangoes"
+      end
+      
+    end
+    
+    describe 'extract_new_words_and_examples_from_content' do
+      
+      before :each do
+        %w{this is a and some}.map{ |existed_word| FactoryGirl.create :point, content: existed_word }.belongs_to(1.Lesson)
+        @lesson = Lesson.one
+      end
+      
+      it 'extracts new words with examples' do
+        
+        @lesson.content = <<-CONTENT
+        
+          This is a sentence.
+          
+          This is another sentence.
+          
+          And some sentences.
+          
+        CONTENT
+        
+        expected_result = [
+          {
+            word: 'sentence',
+            example: 'This is a sentence'
+          },
+          {
+            word: 'another',
+            example: 'This is another sentence'
+          }
+        ]
+        
+        expect(@lesson.extract_new_words_and_examples_from_content).to eq(expected_result)
+        
       end
       
     end
