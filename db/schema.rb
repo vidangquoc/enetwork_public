@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20140403054836) do
+ActiveRecord::Schema.define(version: 20150305172845) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -217,5 +217,12 @@ ActiveRecord::Schema.define(version: 20140403054836) do
   end
 
   add_index "users", ["email"], name: "index_users_on_email", using: :btree
+
+  create_table "word_variations", force: true do |t|
+    t.integer  "point_id"
+    t.string   "content"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
 end

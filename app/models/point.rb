@@ -25,9 +25,9 @@ class Point < ActiveRecord::Base
     :presence => true
   }
   
-  validates :meaning_in_english, {
-    :presence => true
-  }
+  #validates :meaning_in_english, {
+  #  :presence => true
+  #}
   
   validates :meaning, {
     :presence => true
@@ -52,6 +52,7 @@ class Point < ActiveRecord::Base
   has_many :examples
   has_many :user_points
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
+  has_many :variations, class_name: 'WordVariation'
     
   after_save :update_sound
   

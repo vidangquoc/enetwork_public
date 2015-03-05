@@ -66,11 +66,40 @@ class Lesson < ActiveRecord::Base
   def extract_new_words_and_examples_from_content
     result = []
     new_words = find_new_words_in_content
+    normalized_content = ActionView::Base.full_sanitizer.sanitize(content).gsub('&nbsp;', ' ')
     new_words.each do |word|
-      example = content.match(/^.*#{word}.*$/)[0].strip.chomp('.')
+      example = normalized_content.match(/^.*#{word}.*$/i)[0].strip.chomp('.') rescue nil
       result.push({word: word, example: example})
     end
     result
+  end
+  
+  def imports_new_words(file_path)
+    
+    words = YAML.load(File.read file_path)
+    
+    transaction do
+    
+      words.each do |key, word_data|
+        
+        point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
+        point.save(validate: false)
+        
+        example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
+        example.save(validate: false)
+        
+        question = point.questions.build(content: word_data['question']['content'])
+        question.save(validate: false)
+        
+        word_data['question']['answers'].split(',').map(&:strip).each do |answer_content|
+          answer = question.answers.create content: answer_content
+          question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
+        end
+        
+      end
+      
+    end
+    
   end
   
   private
@@ -88,7 +117,7 @@ class Lesson < ActiveRecord::Base
             .compact
            
     words.each do |word|
-      if Point.find_by_content(word).nil?
+      if Point.find_by(content:word).nil? and WordVariation.find_by(content:word).nil?
         new_words.push(word)
       end    
     end

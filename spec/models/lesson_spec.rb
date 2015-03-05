@@ -81,6 +81,12 @@ describe Lesson do
         expect(@lesson.highlight_new_words_in_content).not_to be include("<i><b>existed</b></i>")
       end
       
+      it 'does not highlight words that exist in list of word variations' do
+        FactoryGirl.create :word_variation, content: 'a'
+        @lesson.content = 'a cat'
+        expect(@lesson.highlight_new_words_in_content).to eq "a <i><b>cat</b></i>"
+      end
+      
       it 'hightlights new words only once' do
         @lesson.content= "existed new new"
         expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i> new"
@@ -160,6 +166,67 @@ describe Lesson do
         ]
         
         expect(@lesson.extract_new_words_and_examples_from_content).to eq(expected_result)
+        
+      end
+      
+    end
+    
+    describe 'imports_new_words' do
+      
+      it 'imports new words correctly' do
+        
+        @lesson = Lesson.one
+        
+        yaml_content = <<-YAML_CONTENT
+  
+          love:
+            word:
+              content: love
+              meaning: yêu
+              type: n
+            example:
+              content: I love you
+              meaning: Tôi yêu em
+            question:
+              content: I __ you
+              answers: love, loves, loved
+              right_answer: love
+              
+          hate:      
+            word:
+              content: hate
+              meaning: ghét
+              type: v
+            example:
+              content: I hate you
+              meaning: Tôi ghét bạn
+            question:
+              content: I __ you
+              answers: hate, hates, hated
+              right_answer: hate
+              
+        YAML_CONTENT
+        
+        file_path = 'tmp/words_for_import.yaml'
+        File.write(file_path, yaml_content)
+        
+        @lesson.imports_new_words(file_path)
+        
+        word1         = @lesson.points.find_by content: 'love'
+        expect(word1.content).to eq('love')
+        expect(word1.meaning).to eq('yêu')
+        expect(word1.point_type).to eq('n')
+                
+        example1      = word1.main_example
+        expect(example1.content).to eq('I love you')
+        expect(example1.meaning).to eq('Tôi yêu em')
+        
+        question1     = word1.questions.first
+        expect(question1.content).to eq('I __ you')
+        expect(question1.answers.map(&:content).join(',')).to eq('love,loves,loved')
+        
+        right_answer1 = question1.right_answer                            
+        expect(right_answer1.content).to eq('love')
         
       end
       
