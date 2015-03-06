@@ -173,9 +173,11 @@ describe Lesson do
     
     describe 'imports_new_words' do
       
-      it 'imports new words correctly' do
-        
+      before :each do
         @lesson = Lesson.one
+      end
+      
+      it 'imports new words correctly' do
         
         yaml_content = <<-YAML_CONTENT
   
@@ -183,7 +185,7 @@ describe Lesson do
             word:
               content: love
               meaning: yêu
-              type: n
+              type: v
             example:
               content: I love you
               meaning: Tôi yêu em
@@ -191,6 +193,7 @@ describe Lesson do
               content: I __ you
               answers: love, loves, loved
               right_answer: love
+            variations: loving, loved
               
           hate:      
             word:
@@ -204,18 +207,21 @@ describe Lesson do
               content: I __ you
               answers: hate, hates, hated
               right_answer: hate
-              
+            variations: hating, hated
+            
         YAML_CONTENT
         
         file_path = 'tmp/words_for_import.yaml'
         File.write(file_path, yaml_content)
         
-        @lesson.imports_new_words(file_path)
+        result = @lesson.import_new_words(file_path)
+        
+        expect(result[:status]).to be :ok
         
         word1         = @lesson.points.find_by content: 'love'
         expect(word1.content).to eq('love')
         expect(word1.meaning).to eq('yêu')
-        expect(word1.point_type).to eq('n')
+        expect(word1.point_type).to eq('v')
                 
         example1      = word1.main_example
         expect(example1.content).to eq('I love you')
@@ -228,8 +234,24 @@ describe Lesson do
         right_answer1 = question1.right_answer                            
         expect(right_answer1.content).to eq('love')
         
+        expect(word1.variations.map(&:content)).to eq(['loving', 'loved'])
+        
       end
       
+      it 'complains if file extension is not .yaml' do
+        
+        result = @lesson.import_new_words('file.not_yaml')
+        expect(result[:status]).to be :nook
+        expect(result[:message]).to match(/yaml/)
+        
+      end
+      
+      it 'requires that a file is provided' do
+        result = @lesson.import_new_words(nil)
+        expect(result[:status]).to be :nook
+        expect(result[:message]).to match(/a file/)
+      end
+            
     end
     
   end

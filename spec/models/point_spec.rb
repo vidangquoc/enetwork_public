@@ -17,8 +17,6 @@ describe Point do
     
     it { should validate_presence_of(:lesson_id) }
     
-    it { should validate_presence_of(:meaning_in_english) }
-    
     it { should validate_presence_of(:meaning) }
     
     it { should validate_presence_of(:category_id) }

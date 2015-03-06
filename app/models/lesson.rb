@@ -74,31 +74,50 @@ class Lesson < ActiveRecord::Base
     result
   end
   
-  def imports_new_words(file_path)
+  def import_new_words(file)
     
-    words = YAML.load(File.read file_path)
+    return {status: :nook, message: 'Please upload a file.'} if file.nil?
     
-    transaction do
+    file_path = file.respond_to?(:path) ? file.path : file   
+    extension = File.extname(file.respond_to?(:path) ? file.original_filename : file_path )
+       
+    return {status: :nook, message: 'Please upload a yaml file.'} if extension != '.yaml'
     
-      words.each do |key, word_data|
-        
-        point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
-        point.save(validate: false)
-        
-        example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
-        example.save(validate: false)
-        
-        question = point.questions.build(content: word_data['question']['content'])
-        question.save(validate: false)
-        
-        word_data['question']['answers'].split(',').map(&:strip).each do |answer_content|
-          answer = question.answers.create content: answer_content
-          question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
-        end
-        
-      end
+    begin 
+    
+      words = YAML.load(File.read file_path)
       
+      transaction do
+      
+        words.each do |key, word_data|
+          
+          point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
+          point.save(validate: false)
+          
+          example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
+          example.save(validate: false)
+          
+          question = point.questions.build(content: word_data['question']['content'])
+          question.save(validate: false)
+          
+          word_data['question']['answers'].split(',').map(&:strip).each do |answer_content|
+            answer = question.answers.create content: answer_content
+            question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
+          end
+          
+          word_data['variations'].split(',').map(&:strip).each do |variation|
+            point.variations.create content: variation
+          end
+          
+        end
+                
+      end
+    
+    rescue Exception => e
+      return {status: :nook, message: e.message }
     end
+    
+    return {status: :ok}
     
   end
   
