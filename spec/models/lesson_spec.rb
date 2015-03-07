@@ -173,56 +173,17 @@ describe Lesson do
     
     describe 'imports_new_words' do
       
-      before :each do
-        
-        @lesson = Lesson.one
-        @file_path = 'tmp/words_for_import.yaml'
-        @yaml_content = <<-YAML_CONTENT  
-love:
-  word:
-    content: love
-    meaning: yêu
-    type: v
-  example:
-    content: I love you
-    meaning: Tôi yêu em
-  {question}  
-  variations: loving, loved
-    
-hate:      
-  word:
-    content: hate
-    meaning: ghét
-    type: v
-  example:
-    content: I hate you
-    meaning: Tôi ghét bạn
-  question:
-    content: I __ you
-    answers: hate, hates, hated
-    right_answer: hate
-  variations: hating, hated
-            
-YAML_CONTENT
-        
+      before :each do        
+        @lesson = Lesson.one        
+      end
+      
+      def imported_file_path(filename)
+        Rails.root.join('spec','factories','sample_files',filename)
       end
       
       it 'imports new words correctly' do
-        
-        
-        yaml_content = @yaml_content.sub(/\{question\}/, <<-QUESTION
-                                         
-  question:
-    content: I __ you
-    answers: love, loves, loved
-    right_answer: love
-  
-  QUESTION
-
-)  
-        File.write(@file_path, yaml_content)
-        
-        result = @lesson.import_new_words(@file_path)
+                
+        result = @lesson.import_new_words(imported_file_path 'new_words_import_valid_all.yaml')
         
         expect(result[:status]).to be :ok
         
@@ -246,12 +207,17 @@ YAML_CONTENT
         
       end
       
-      it 'does not raise exception if a question is not provided' do
+      it 'imports words without a question' do
         
-        yaml_content = @yaml_content.sub(/\{question\}/, '')  
-        File.write(@file_path, yaml_content)
+        result = @lesson.import_new_words(imported_file_path 'new_words_import_no_question.yaml')
+        expect(result[:status]).to be :ok
         
-        expect{@lesson.import_new_words(@file_path)}.not_to raise_exception
+      end
+      
+      it 'imports words without variations' do
+        
+        result = @lesson.import_new_words(imported_file_path 'new_words_import_no_variations.yaml')
+        expect(result[:status]).to be :ok
         
       end
       

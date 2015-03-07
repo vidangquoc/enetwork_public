@@ -96,16 +96,20 @@ class Lesson < ActiveRecord::Base
           example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
           example.save(validate: false)
           
-          question = point.questions.build(content: word_data['question']['content'])
-          question.save(validate: false)
-          
-          word_data['question']['answers'].split(',').map(&:strip).each do |answer_content|
-            answer = question.answers.create content: answer_content
-            question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
+          if !word_data['question'].nil?
+            question = point.questions.build(content: word_data['question']['content'])
+            question.save(validate: false)
+            
+            word_data['question']['answers'].split(',').map(&:strip).each do |answer_content|
+              answer = question.answers.create content: answer_content
+              question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
+            end
           end
           
-          word_data['variations'].split(',').map(&:strip).each do |variation|
-            point.variations.create content: variation
+          if !word_data['variations'].nil?
+            word_data['variations'].to_s.split(',').map(&:strip).each do |variation|
+              point.variations.create content: variation
+            end
           end
           
         end

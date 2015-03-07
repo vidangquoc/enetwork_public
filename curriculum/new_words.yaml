@@ -47,53 +47,45 @@ machines:
     type: n
   example:
     content: Computers are machines.
-    meaning: Những chiếc máy tính là những chiếc máy.
-  question:
-    content: Computers are machines
-    answers: 
-    right_answer:
+    meaning: Những chiếc máy tính là những chiếc máy.  
   variations: machines
     
-chickens:
+duck:
   word:
-    content: chickens
-    meaning: 
-    type: 
+    content: duck
+    meaning: con vịt
+    type: n
   example:
-    content: Chickens and eagles are birds
-    meaning: 
+    content: Ducks and eagles are birds.
+    meaning: Những con vịt và những con đại bàng là những con chim.
   question:
-    content: Chickens and eagles are birds
-    answers: 
-    right_answer:
-  variations:
+    content: ___ and eagles ___ birds.
+    answers: Ants/is, Ants/are, Ducks/is, Ducks/are
+    right_answer: Ants/are
+  variations: ducks
     
 and:
   word:
     content: and
-    meaning: 
-    type: 
+    meaning: và
+    type: conj
   example:
-    content: Chickens and eagles are birds
-    meaning: 
-  question:
-    content: Chickens and eagles are birds
-    answers: 
-    right_answer:
-  variations:
+    content: Ducks and eagles
+    meaning: Những con vịt và những con chim đại bàng
+  variations: 
     
 vietnam:
   word:
-    content: vietnam
-    meaning: 
+    content: Vietnam
+    meaning: nước Việt Nam
     type: 
   example:
-    content: Vietnam and Australia are countries
-    meaning: 
+    content: Vietnam and Australia are countries.
+    meaning: Việt Nam và Úc là những quốc gia.
   question:
-    content: Vietnam and Australia are countries
-    answers: 
-    right_answer:
+    content: Vietnam and Australia ___ countries.
+    answers: is, are
+    right_answer: are
   variations:
     
 winter:
