@@ -66,9 +66,8 @@ class Lesson < ActiveRecord::Base
   def extract_new_words_and_examples_from_content
     result = []
     new_words = find_new_words_in_content
-    normalized_content = ActionView::Base.full_sanitizer.sanitize(content).gsub('&nbsp;', ' ')
     new_words.each do |word|
-      example = normalized_content.match(/^.*#{word}.*$/i)[0].strip.chomp('.') rescue nil
+      example = normalize_content.match(/^.*#{word}.*$/i)[0].strip.chomp('.') rescue nil
       result.push({word: word, example: example})
     end
     result
@@ -146,7 +145,7 @@ class Lesson < ActiveRecord::Base
   end
   
   def normalize_content    
-    content.gsub('&nbsp;',' ')
+    ActionView::Base.full_sanitizer.sanitize(content).gsub('&nbsp;',' ')
   end  
   
   def highlight_words_in_content(words)
