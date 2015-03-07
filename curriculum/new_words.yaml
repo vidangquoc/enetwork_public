@@ -1,0 +1,211 @@
+cat:
+  word:
+    content: cat
+    meaning: con mèo
+    type: n
+  example:
+    content: Cats are animals.
+    meaning: Những con mèo là những con vật.
+  question:
+    content: ___ animals.
+    answers: Cats is, Cats are, Colors is, Colors are
+    right_answer: Cats are
+  variations: cats
+    
+fly:
+  word:
+    content: fly
+    meaning: con ruồi
+    type: n
+  example:
+    content: Flies are insects.
+    meaning: Những con ruồi là những con côn trùng.
+  question:
+    content: ___ insects.
+    answers: Cats is, Cats are, Flies is, Flies are
+    right_answer: Flies are
+  variations: flies
+    
+computers:
+  word:
+    content: computers
+    meaning: máy tính
+    type: n
+  example:
+    content: Computers are machines.
+    meaning: Những chiếc máy tính là những chiếc máy.
+  question:
+    content: ___ machines.
+    answers: Colors is, Colors are, Computers is, Computers are
+    right_answer:
+  variations:
+    
+machines:
+  word:
+    content: machine
+    meaning: máy
+    type: n
+  example:
+    content: Computers are machines.
+    meaning: Những chiếc máy tính là những chiếc máy.
+  question:
+    content: Computers are machines
+    answers: 
+    right_answer:
+  variations: machines
+    
+chickens:
+  word:
+    content: chickens
+    meaning: 
+    type: 
+  example:
+    content: Chickens and eagles are birds
+    meaning: 
+  question:
+    content: Chickens and eagles are birds
+    answers: 
+    right_answer:
+  variations:
+    
+and:
+  word:
+    content: and
+    meaning: 
+    type: 
+  example:
+    content: Chickens and eagles are birds
+    meaning: 
+  question:
+    content: Chickens and eagles are birds
+    answers: 
+    right_answer:
+  variations:
+    
+vietnam:
+  word:
+    content: vietnam
+    meaning: 
+    type: 
+  example:
+    content: Vietnam and Australia are countries
+    meaning: 
+  question:
+    content: Vietnam and Australia are countries
+    answers: 
+    right_answer:
+  variations:
+    
+winter:
+  word:
+    content: winter
+    meaning: 
+    type: 
+  example:
+    content: Winter and Summer are seasons
+    meaning: 
+  question:
+    content: Winter and Summer are seasons
+    answers: 
+    right_answer:
+  variations:
+    
+summer:
+  word:
+    content: summer
+    meaning: 
+    type: 
+  example:
+    content: Winter and Summer are seasons
+    meaning: 
+  question:
+    content: Winter and Summer are seasons
+    answers: 
+    right_answer:
+  variations:
+    
+seasons:
+  word:
+    content: seasons
+    meaning: 
+    type: 
+  example:
+    content: Winter and Summer are seasons
+    meaning: 
+  question:
+    content: Winter and Summer are seasons
+    answers: 
+    right_answer:
+  variations:
+    
+roses:
+  word:
+    content: roses
+    meaning: 
+    type: 
+  example:
+    content: Roses are flowers
+    meaning: 
+  question:
+    content: Roses are flowers
+    answers: 
+    right_answer:
+  variations:
+    
+flowers:
+  word:
+    content: flowers
+    meaning: 
+    type: 
+  example:
+    content: Roses are flowers
+    meaning: 
+  question:
+    content: Roses are flowers
+    answers: 
+    right_answer:
+  variations:
+    
+rabbits:
+  word:
+    content: rabbits
+    meaning: 
+    type: 
+  example:
+    content: Rabbits are animals
+    meaning: 
+  question:
+    content: Rabbits are animals
+    answers: 
+    right_answer:
+  variations:
+    
+green:
+  word:
+    content: green
+    meaning: 
+    type: 
+  example:
+    content: Blue and Green are colors
+    meaning: 
+  question:
+    content: Blue and Green are colors
+    answers: 
+    right_answer:
+  variations:
+    
+arabic:
+  word:
+    content: arabic
+    meaning: 
+    type: 
+  example:
+    content: Arabic and Vietnamese are languages
+    meaning: 
+  question:
+    content: Arabic and Vietnamese are languages
+    answers: 
+    right_answer:
+  variations:
+    
+    
