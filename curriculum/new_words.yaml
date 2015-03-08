@@ -28,17 +28,17 @@ fly:
     
 computers:
   word:
-    content: computers
-    meaning: máy tính
+    content: computer
+    meaning: máy vi tính
     type: n
   example:
     content: Computers are machines.
-    meaning: Những chiếc máy tính là những chiếc máy.
+    meaning: Những chiếc máy vi tính là những chiếc máy.
   question:
     content: ___ machines.
     answers: Colors is, Colors are, Computers is, Computers are
-    right_answer:
-  variations:
+    right_answer: Computers are
+  variations: computers
     
 machines:
   word:
@@ -61,7 +61,7 @@ duck:
   question:
     content: ___ and eagles ___ birds.
     answers: Ants/is, Ants/are, Ducks/is, Ducks/are
-    right_answer: Ants/are
+    right_answer: Ducks/are
   variations: ducks
     
 and:
@@ -71,14 +71,14 @@ and:
     type: conj
   example:
     content: Ducks and eagles
-    meaning: Những con vịt và những con chim đại bàng
+    meaning: Những con vịt và những con đại bàng
   variations: 
     
 vietnam:
   word:
     content: Vietnam
     meaning: nước Việt Nam
-    type: 
+    type: n
   example:
     content: Vietnam and Australia are countries.
     meaning: Việt Nam và Úc là những quốc gia.
@@ -86,118 +86,103 @@ vietnam:
     content: Vietnam and Australia ___ countries.
     answers: is, are
     right_answer: are
-  variations:
     
 winter:
   word:
     content: winter
-    meaning: 
-    type: 
+    meaning: mùa đông 
+    type: n
   example:
-    content: Winter and Summer are seasons
-    meaning: 
+    content: Winter and Summer are seasons.
+    meaning: Mùa đông và mùa hè là các mùa.
   question:
-    content: Winter and Summer are seasons
-    answers: 
-    right_answer:
-  variations:
+    content: ___ and Summer ___ seasons.
+    answers: Duck/is, Duck/are, Winter/is, Winter/are
+    right_answer: Winter/are
+  variations: winters
     
 summer:
   word:
     content: summer
-    meaning: 
-    type: 
+    meaning: mùa hè
+    type: n
   example:
-    content: Winter and Summer are seasons
-    meaning: 
-  question:
-    content: Winter and Summer are seasons
-    answers: 
-    right_answer:
-  variations:
+    content: Winter and Summer are seasons.
+    meaning: Mùa đông và mùa hè là các mùa.
+  variations: summers
     
 seasons:
   word:
-    content: seasons
-    meaning: 
-    type: 
+    content: season
+    meaning: mùa
+    type: n
   example:
-    content: Winter and Summer are seasons
-    meaning: 
-  question:
-    content: Winter and Summer are seasons
-    answers: 
-    right_answer:
-  variations:
+    content: Winter and Summer are seasons.
+    meaning: Mùa đông và mùa hè là các mùa.
+  variations: seasons
     
 roses:
   word:
-    content: roses
-    meaning: 
-    type: 
+    content: rose
+    meaning: bông hồng
+    type: n
   example:
-    content: Roses are flowers
-    meaning: 
+    content: Roses are flowers.
+    meaning: Các bông hồng là các bông hoa.
   question:
-    content: Roses are flowers
-    answers: 
-    right_answer:
-  variations:
+    content: ___ flowers.
+    answers: Ducks is, Ducks are, Roses is, Roses are
+    right_answer: Roses are
+  variations: roses
     
 flowers:
   word:
-    content: flowers
-    meaning: 
-    type: 
+    content: flower
+    meaning: bông hoa
+    type: n
   example:
-    content: Roses are flowers
-    meaning: 
-  question:
-    content: Roses are flowers
-    answers: 
-    right_answer:
-  variations:
+    content: Roses are flowers.
+    meaning: Các bông hồng là các bông hoa.
+  variations: flowers
     
 rabbits:
   word:
-    content: rabbits
-    meaning: 
-    type: 
+    content: rabbit
+    meaning: con thỏ
+    type: n
   example:
-    content: Rabbits are animals
-    meaning: 
+    content: Rabbits are animals.
+    meaning: Những con thỏ là những con vật.
   question:
-    content: Rabbits are animals
-    answers: 
-    right_answer:
-  variations:
+    content: ___ animals.
+    answers: Flowers is, Flowers are, Rabbits is, Rabbits are
+    right_answer: Rabbits are
+  variations: rabbits
     
 green:
   word:
     content: green
-    meaning: 
-    type: 
+    meaning: màu xanh lá cây
+    type: n
   example:
-    content: Blue and Green are colors
-    meaning: 
+    content: Blue and green are colors.
+    meaning: Xanh lục và xanh lá cây là các màu sắc.
   question:
-    content: Blue and Green are colors
-    answers: 
-    right_answer:
-  variations:
+    content: ___ and blue ___ colors.
+    answers: Vietnam/is, Vietnam/are, Green/is, Green/are
+    right_answer: Green/are
     
 arabic:
   word:
     content: arabic
-    meaning: 
-    type: 
+    meaning: tiếng Ả-Rập
+    type: n
   example:
-    content: Arabic and Vietnamese are languages
-    meaning: 
+    content: Arabic and Vietnamese are languages.
+    meaning: Tiếng Việt và tiếng Ả Rập là các ngôn ngữ.
   question:
-    content: Arabic and Vietnamese are languages
-    answers: 
-    right_answer:
-  variations:
+    content: ___ and Vietnamese ___ languages
+    answers: Arabic/is, Arabic/are, Australia/is, Australia/are
+    right_answer: Arabic/are
     
     

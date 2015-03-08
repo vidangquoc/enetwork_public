@@ -90,7 +90,7 @@ class Lesson < ActiveRecord::Base
       
         words.each do |key, word_data|
           
-          point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
+          point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'], category_id: word_data['word']['category_id'])
           point.save(validate: false)
           
           example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
@@ -106,10 +106,8 @@ class Lesson < ActiveRecord::Base
             end
           end
           
-          if !word_data['variations'].nil?
-            word_data['variations'].to_s.split(',').map(&:strip).each do |variation|
-              point.variations.create content: variation
-            end
+          word_data['variations'].to_s.split(',').map(&:strip).each do |variation|
+            point.variations.create content: variation
           end
           
         end
