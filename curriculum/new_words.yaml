@@ -1,188 +1,144 @@
-cat:
+i:
   word:
-    content: cat
-    meaning: con mèo
-    type: n
+    content: I
+    meaning: tôi
+    type: pron
+    category_id: 1
   example:
-    content: Cats are animals.
-    meaning: Những con mèo là những con vật.
+    content: I am a doctor.
+    meaning: Tôi là bác sĩ.
   question:
-    content: ___ animals.
-    answers: Cats is, Cats are, Colors is, Colors are
-    right_answer: Cats are
-  variations: cats
+    content: __ a doctor.
+    answers: I are, I is, I am, You is
+    right_answer: I am
     
-fly:
+doctor:
   word:
-    content: fly
-    meaning: con ruồi
+    content: doctor
+    meaning: bác sĩ
     type: n
+    category_id: 1
   example:
-    content: Flies are insects.
-    meaning: Những con ruồi là những con côn trùng.
+    content: Tom is a doctor.
+    meaning: Tom là bác sĩ.
+  variations: doctors
+    
+you:
+  word:
+    content: you
+    meaning: bạn, các bạn
+    type: pron
+    category_id: 1
+  example:
+    content: You are a doctor.
+    meaning: Bạn là một bác sĩ.
   question:
-    content: ___ insects.
-    answers: Cats is, Cats are, Flies is, Flies are
-    right_answer: Flies are
-  variations: flies
+    content: ___ a doctor.
+    answers: You is, You are, You am, I is
+    right_answer: You are
     
-computers:
+she:
   word:
-    content: computer
-    meaning: máy vi tính
-    type: n
+    content: she
+    meaning: nó, cô ấy, bà ấy ... (chỉ người và động vật giống cái)
+    type: pron
+    category_id: 1
   example:
-    content: Computers are machines.
-    meaning: Những chiếc máy vi tính là những chiếc máy.
+    content: She is a doctor.
+    meaning: Cô ấy là một bác sĩ.
   question:
-    content: ___ machines.
-    answers: Colors is, Colors are, Computers is, Computers are
-    right_answer: Computers are
-  variations: computers
+    content: ___ a doctor.
+    answers: You is, I are, She is, She are
+    right_answer: She is
     
-machines:
+he:
   word:
-    content: machine
-    meaning: máy
-    type: n
+    content: he
+    meaning: nó, anh ấy, ông ấy ... (chỉ người và động vật giống đực)
+    type: pron
+    category_id: 1
   example:
-    content: Computers are machines.
-    meaning: Những chiếc máy tính là những chiếc máy.  
-  variations: machines
-    
-duck:
-  word:
-    content: duck
-    meaning: con vịt
-    type: n
-  example:
-    content: Ducks and eagles are birds.
-    meaning: Những con vịt và những con đại bàng là những con chim.
+    content: He is a doctor.
+    meaning: Anh ấy là một bác sĩ.
   question:
-    content: ___ and eagles ___ birds.
-    answers: Ants/is, Ants/are, Ducks/is, Ducks/are
-    right_answer: Ducks/are
-  variations: ducks
+    content: ___ a doctor.
+    answers: I are, It am, He is, She are
+    right_answer: He is
     
-and:
+it:
   word:
-    content: and
-    meaning: và
-    type: conj
+    content: it
+    meaning: nó (chỉ vật)
+    type: pron
+    category_id: 1
   example:
-    content: Ducks and eagles
-    meaning: Những con vịt và những con đại bàng
-  variations: 
-    
-vietnam:
-  word:
-    content: Vietnam
-    meaning: nước Việt Nam
-    type: n
-  example:
-    content: Vietnam and Australia are countries.
-    meaning: Việt Nam và Úc là những quốc gia.
+    content: It is a dog.
+    meaning: Nó là một con chó.
   question:
-    content: Vietnam and Australia ___ countries.
-    answers: is, are
-    right_answer: are
+    content: ___ a dog.
+    answers: It are, It is, She are, I are
+    right_answer: It is
     
-winter:
+we:
   word:
-    content: winter
-    meaning: mùa đông 
-    type: n
+    content: we
+    meaning: chúng tôi, chúng ta
+    type: pron
+    category_id: 1 
   example:
-    content: Winter and Summer are seasons.
-    meaning: Mùa đông và mùa hè là các mùa.
+    content: We are students.
+    meaning: Chúng tôi là sinh viên.
   question:
-    content: ___ and Summer ___ seasons.
-    answers: Duck/is, Duck/are, Winter/is, Winter/are
-    right_answer: Winter/are
-  variations: winters
+    content: ___ students
+    answers: We are, We is, I am, She is
+    right_answer: We are
     
-summer:
+students:
   word:
-    content: summer
-    meaning: mùa hè
+    content: student
+    meaning: sinh viên
     type: n
+    category_id: 1
   example:
-    content: Winter and Summer are seasons.
-    meaning: Mùa đông và mùa hè là các mùa.
-  variations: summers
-    
-seasons:
-  word:
-    content: season
-    meaning: mùa
-    type: n
-  example:
-    content: Winter and Summer are seasons.
-    meaning: Mùa đông và mùa hè là các mùa.
-  variations: seasons
-    
-roses:
-  word:
-    content: rose
-    meaning: bông hồng
-    type: n
-  example:
-    content: Roses are flowers.
-    meaning: Các bông hồng là các bông hoa.
+    content: You are students.
+    meaning: Các bạn là sinh viên.
   question:
-    content: ___ flowers.
-    answers: Ducks is, Ducks are, Roses is, Roses are
-    right_answer: Roses are
-  variations: roses
+    content: ___ students.
+    answers: You are, You is, She are, He are
+    right_answer: You are
+  variations: students
     
-flowers:
+they:
   word:
-    content: flower
-    meaning: bông hoa
-    type: n
+    content: they
+    meaning: họ, chúng
+    type: pron
+    category_id: 1
   example:
-    content: Roses are flowers.
-    meaning: Các bông hồng là các bông hoa.
-  variations: flowers
-    
-rabbits:
-  word:
-    content: rabbit
-    meaning: con thỏ
-    type: n
-  example:
-    content: Rabbits are animals.
-    meaning: Những con thỏ là những con vật.
+    content: They are students.
+    meaning: Họ là sinh viên.
   question:
-    content: ___ animals.
-    answers: Flowers is, Flowers are, Rabbits is, Rabbits are
-    right_answer: Rabbits are
-  variations: rabbits
+    content: ___ students.
+    answers: They is, They are, She are, I is
+    right_answer: They are
     
-green:
+rita:
   word:
-    content: green
-    meaning: màu xanh lá cây
+    content: Rita
+    meaning: (tên riêng) Ri-ta
     type: n
+    category_id: 1 
   example:
-    content: Blue and green are colors.
-    meaning: Xanh lục và xanh lá cây là các màu sắc.
-  question:
-    content: ___ and blue ___ colors.
-    answers: Vietnam/is, Vietnam/are, Green/is, Green/are
-    right_answer: Green/are
+    content: Rita is a student.
+    meaning: Rita là sinh viên.
     
-arabic:
+tom:
   word:
-    content: arabic
-    meaning: tiếng Ả-Rập
+    content: Tom
+    meaning: (tên riêng) Tom
     type: n
+    category_id: 1
   example:
-    content: Arabic and Vietnamese are languages.
-    meaning: Tiếng Việt và tiếng Ả Rập là các ngôn ngữ.
-  question:
-    content: ___ and Vietnamese ___ languages
-    answers: Arabic/is, Arabic/are, Australia/is, Australia/are
-    right_answer: Arabic/are
-    
+    content: Tom is a student.
+    meaning: Tom là sinh viên.
     
