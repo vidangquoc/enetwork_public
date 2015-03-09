@@ -33,13 +33,6 @@ jane:
     meaning: (tên riêng) Jane
     type: n
     category_id: 1
-  example:
-    content: Jane is a student. She's in my class.
-    meaning: 
-  question:
-    content: Jane is a student. ___ in my class
-    answers: I're, He're, She's, She're
-    right_answer: She's
 
 my:
   word:
@@ -86,7 +79,7 @@ sister:
     content: My sister is beautiful. She's engaged.
     meaning: Chị (em) gái của tôi thì đẹp. Cô ấy đã đính hôn.
   question:
-    content: My sister is beautiful. She's engaged.
+    content: My sister is beautiful. ___ engaged.
     answers: She's, She're, He're, We's
     right_answer: She's
   variations: sisters
@@ -100,7 +93,8 @@ beautiful:
   example:
     content: My sister is beautiful.
     meaning: Chị (em) gái của tôi thì đẹp. 
-    
+  variations: beautifully
+   
 engaged:
   word:
     content: engaged.
@@ -108,8 +102,12 @@ engaged:
     type: adj
     category_id: 1
   example:
-    content: My sister is engaged.
-    meaning: Chị (em) gái tôi thì đã đính hôn. 
+    content: My sister is beautiful. She's engaged.
+    meaning: Chị (em) gái tôi thì đẹp. Cô ấy đã đính hôn. 
+  question:
+    content: My sister is beautiful. ___ engaged.
+    answers: She're, She's, I're, He're
+    right_answer: She's
     
 cute:
   word:
@@ -136,6 +134,24 @@ nephew:
     right_answer: He's
   variations: nephews
     
+jack:
+  word:
+    content: Jack
+    meaning: (tên riêng) Jack
+    type: n
+    category_id: 1
+    
+interesting:
+  word:
+    content: interesting
+    meaning: thú vị
+    type: adj
+    category_id: 1
+  example:
+    content: an interesting book
+    meaning: một cuốn sách thú vị
+  variations: interestingly
+  
 like:
   word:
     content: like
@@ -149,28 +165,7 @@ like:
     content: I like Jack. ___ interesting.
     answers: We's, She're, He'am, He's
     right_answer: He's
-  variations: likes
-    
-jack:
-  word:
-    content: Jack
-    meaning: (tên riêng) Jack
-    type: n
-    category_id: 1
-  example:
-    content: I like Jack.
-    meaning: Tôi thích Jack.
-    
-interesting:
-  word:
-    content: interesting
-    meaning: thú vị
-    type: adj
-    category_id: 1
-  example:
-    content: an interesting book
-    meaning: một cuốn sách thú vị
-  variations: interestingly
+  variations: likes, liked
 
 three:
   word:
@@ -214,141 +209,129 @@ jerry:
     meaning: (tên riêng) Jerry
     type: n
     category_id: 1
-  example:
-    content: Jerry is a student.
-    meaning: Jerry la
     
 good:
   word:
     content: good
-    meaning: 
-    type:
-    category_id: 
+    meaning: tốt
+    type: adj
+    category_id: 1
   example:
-    content: Tom and Jerry are good students. They&amp;#39;re in my class
-    meaning: 
+    content: Tom and Jerry are good students. They're in my class.
+    meaning: Tom and Jerry là những sinh viên tốt. Họ ở trong lớp tôi.
   question:
-    content: Tom and Jerry are good students. They&amp;#39;re in my class
-    answers: 
-    right_answer:
-  variations:
+    content: Tom and Jerry are good students. ___ in my class.
+    answers: They's, They'm, They're, We's
+    right_answer: They're
     
 pen:
   word:
     content: pen
-    meaning: 
-    type:
-    category_id: 
+    meaning: cây viết
+    type: n
+    category_id: 1
   example:
-    content: I have a pen. It&amp;#39;s in my room
-    meaning: 
+    content: I have a pen. It's in my room.
+    meaning: Tôi có một cây viết. Nó ở trong phòng tôi.
   question:
-    content: I have a pen. It&amp;#39;s in my room
-    answers: 
-    right_answer:
-  variations:
+    content: I have a pen. ___ in my room.
+    answers: It's, It're, It'm, He're
+    right_answer: It's
+  variations: pens
+
+very:
+  word:
+    content: very
+    meaning: rất
+    type: adv
+    category_id: 1
+  example:
+    content: very interesting
+    meaning: rất thú vị
     
 book:
   word:
     content: book
-    meaning: 
-    type:
-    category_id: 
+    meaning: cuốn sách
+    type: n
+    category_id: 1
   example:
-    content: I like my book. It&amp;#39;s very interesting
-    meaning: 
+    content: I like my book. It's very interesting.
+    meaning: Tôi thích cuốn sách của tôi. Nó rất thú vị.
   question:
-    content: I like my book. It&amp;#39;s very interesting
-    answers: 
-    right_answer:
-  variations:
+    content: I like my book. ___ very interesting.
+    answers: It're, It'm, It's, He're
+    right_answer: It's
+  variations: books
     
-very:
-  word:
-    content: very
-    meaning: 
-    type:
-    category_id: 
-  example:
-    content: I like my book. It&amp;#39;s very interesting
-    meaning: 
-  question:
-    content: I like my book. It&amp;#39;s very interesting
-    answers: 
-    right_answer:
-  variations:
-    
+
 live:
   word:
     content: live
-    meaning: 
-    type:
-    category_id: 
+    meaning: sống
+    type: v
+    category_id: 1
   example:
-    content: Tom and I live in a room. We&amp;#39;re roommates
-    meaning: 
+    content: Tom and I live in a room. We're roommates.
+    meaning: Tom và tôi sống trong một căn phòng. Chúng tôi là bạn cùng phòng.
   question:
-    content: Tom and I live in a room. We&amp;#39;re roommates
-    answers: 
-    right_answer:
-  variations:
+    content: Tom and I live in a room. ___ roommates.
+    answers: We're, We's, They's, He're
+    right_answer: We're
+  variations: lives, lived, living
     
 roommates:
   word:
-    content: roommates
-    meaning: 
-    type:
-    category_id: 
+    content: roommate
+    meaning: bạn cùng phòng
+    type: n
+    category_id: 1
   example:
-    content: Tom and I live in a room. We&amp;#39;re roommates
-    meaning: 
-  question:
-    content: Tom and I live in a room. We&amp;#39;re roommates
-    answers: 
-    right_answer:
-  variations:
+    content: Tom and I are roommates.
+    meaning: Tom và tôi là bạn cùng phòng.
+  variations: roommates
     
 tired:
   word:
     content: tired
-    meaning: 
-    type:
-    category_id: 
+    meaning: mệt
+    type: adj
+    category_id: 1
   example:
-    content: We&amp;#39;re tired
-    meaning: 
+    content: We're tired.
+    meaning: Chúng tôi mệt.
   question:
-    content: We&amp;#39;re tired
-    answers: 
-    right_answer:
-  variations:
+    content: __ tired.
+    answers: We's, We're, He're, She're
+    right_answer: We're
+  variation: tiredly
     
 know:
   word:
     content: know
-    meaning: 
-    type:
-    category_id: 
+    meaning: biết
+    type: v
+    category_id: 1
   example:
-    content: I know you. You&amp;#39;re in my class
-    meaning: 
+    content: I know you. You're in my class.
+    meaning: Tôi biết bạn. Bạn ở trong lớp tôi.
   question:
-    content: I know you. You&amp;#39;re in my class
-    answers: 
-    right_answer:
-  variations:
+    content: I know you. ___ in my class.
+    answers: You's, You're, He're, We'm
+    right_answer: You're
+  variations: knows
     
 kind:
   word:
     content: kind
-    meaning: 
-    type:
-    category_id: 
+    meaning: tử tế
+    type: adj
+    category_id: 1
   example:
-    content: I like you. You&amp;#39;re kind
-    meaning: 
+    content: I like you. You're kind.
+    meaning: Tôi thích bạn. Bạn thì tử tế.
   question:
-    content: I like you. You&amp;#39;re kind
-    answers: 
-    right_answer:
-  variations:      
+    content: I like you. ___ kind.
+    answers: He're, They's, You's, You're
+    right_answer: You're
+  variations: kindly   
