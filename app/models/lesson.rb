@@ -93,8 +93,10 @@ class Lesson < ActiveRecord::Base
           point = points.build(content: word_data['word']['content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'], category_id: word_data['word']['category_id'])
           point.save(validate: false)
           
-          example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
-          example.save(validate: false)
+          if !word_data['example'].nil?
+            example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
+            example.save(validate: false)
+          end 
           
           if !word_data['question'].nil?
             question = point.questions.build(content: word_data['question']['content'])
@@ -115,6 +117,7 @@ class Lesson < ActiveRecord::Base
       end
     
     rescue Exception => e
+      throw e
       return {status: :nook, message: e.message }
     end
     

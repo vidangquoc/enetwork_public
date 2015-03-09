@@ -222,6 +222,13 @@ describe Lesson do
         
       end
       
+      it 'imports works without an example' do
+        
+        result = @lesson.import_new_words(imported_file_path 'new_words_import_no_examples.yaml')
+        expect(result[:status]).to be :ok
+        
+      end
+      
       it 'complains if file extension is not .yaml' do
         
         result = @lesson.import_new_words('file.not_yaml')

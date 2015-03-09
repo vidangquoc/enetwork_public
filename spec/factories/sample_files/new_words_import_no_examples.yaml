@@ -1,0 +1,30 @@
+love:
+  word:
+    content: love
+    meaning: yêu
+    type: v
+    category_id: 1
+  #example:
+  #  content: I love you
+  #  meaning: Tôi yêu em
+  question:
+    content: I __ you
+    answers: love, loves, loved
+    right_answer: love
+  variations: loving, loved
+    
+hate:      
+  word:
+    content: hate
+    meaning: ghét
+    type: v
+    category_id: 2
+  example:
+    content: I hate you
+    meaning: Tôi ghét bạn
+  question:
+    content: I __ you
+    answers: hate, hates, hated
+    right_answer: hate
+  variations: hating, hated
+     

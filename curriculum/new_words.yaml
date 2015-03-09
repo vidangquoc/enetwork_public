@@ -1,144 +1,354 @@
-i:
+dentist:
   word:
-    content: I
-    meaning: tôi
-    type: pron
-    category_id: 1
-  example:
-    content: I am a doctor.
-    meaning: Tôi là bác sĩ.
-  question:
-    content: __ a doctor.
-    answers: I are, I is, I am, You is
-    right_answer: I am
-    
-doctor:
-  word:
-    content: doctor
-    meaning: bác sĩ
+    content: dentist
+    meaning: nha sĩ
     type: n
     category_id: 1
   example:
-    content: Tom is a doctor.
-    meaning: Tom là bác sĩ.
-  variations: doctors
+    content: I'm a dentist.
+    meaning: Tôi là nha sĩ.
+  question:
+    content: ___ a dentist
+    answers: I'm, I're, You'm, She're
+    right_answer: I'm
+  variations: dentists
     
-you:
+handsome:
   word:
-    content: you
-    meaning: bạn, các bạn
-    type: pron
+    content: handsome
+    meaning: đẹp trai
+    type: adj
     category_id: 1
   example:
-    content: You are a doctor.
-    meaning: Bạn là một bác sĩ.
+    content: I'm handsome.
+    meaning: Tôi đẹp trai.
   question:
-    content: ___ a doctor.
-    answers: You is, You are, You am, I is
-    right_answer: You are
+    content: ___ handsome.
+    answers: I're, I'm, She're, He're
+    right_answer: I'm
     
-she:
+jane:
   word:
-    content: she
-    meaning: nó, cô ấy, bà ấy ... (chỉ người và động vật giống cái)
-    type: pron
-    category_id: 1
-  example:
-    content: She is a doctor.
-    meaning: Cô ấy là một bác sĩ.
-  question:
-    content: ___ a doctor.
-    answers: You is, I are, She is, She are
-    right_answer: She is
-    
-he:
-  word:
-    content: he
-    meaning: nó, anh ấy, ông ấy ... (chỉ người và động vật giống đực)
-    type: pron
-    category_id: 1
-  example:
-    content: He is a doctor.
-    meaning: Anh ấy là một bác sĩ.
-  question:
-    content: ___ a doctor.
-    answers: I are, It am, He is, She are
-    right_answer: He is
-    
-it:
-  word:
-    content: it
-    meaning: nó (chỉ vật)
-    type: pron
-    category_id: 1
-  example:
-    content: It is a dog.
-    meaning: Nó là một con chó.
-  question:
-    content: ___ a dog.
-    answers: It are, It is, She are, I are
-    right_answer: It is
-    
-we:
-  word:
-    content: we
-    meaning: chúng tôi, chúng ta
-    type: pron
-    category_id: 1 
-  example:
-    content: We are students.
-    meaning: Chúng tôi là sinh viên.
-  question:
-    content: ___ students
-    answers: We are, We is, I am, She is
-    right_answer: We are
-    
-students:
-  word:
-    content: student
-    meaning: sinh viên
+    content: Jane
+    meaning: (tên riêng) Jane
     type: n
     category_id: 1
   example:
-    content: You are students.
-    meaning: Các bạn là sinh viên.
+    content: Jane is a student. She's in my class.
+    meaning: 
   question:
-    content: ___ students.
-    answers: You are, You is, She are, He are
-    right_answer: You are
-  variations: students
-    
-they:
+    content: Jane is a student. ___ in my class
+    answers: I're, He're, She's, She're
+    right_answer: She's
+
+my:
   word:
-    content: they
-    meaning: họ, chúng
-    type: pron
+    content: my
+    meaning: của tôi
+    type: adj
     category_id: 1
   example:
-    content: They are students.
-    meaning: Họ là sinh viên.
-  question:
-    content: ___ students.
-    answers: They is, They are, She are, I is
-    right_answer: They are
+    content: my class
+    meaning: lớp (của) tôi
     
-rita:
+in:
   word:
-    content: Rita
-    meaning: (tên riêng) Ri-ta
-    type: n
-    category_id: 1 
+    content: in
+    meaning: trong
+    type: prep
+    category_id: 1
   example:
-    content: Rita is a student.
-    meaning: Rita là sinh viên.
+    content: in my class
+    meaning: trong lớp tôi
     
-tom:
+class:
   word:
-    content: Tom
-    meaning: (tên riêng) Tom
+    content: class
+    meaning: lớp
     type: n
     category_id: 1
   example:
-    content: Tom is a student.
-    meaning: Tom là sinh viên.
+    content: Jane is a student. She's in my class.
+    meaning: Jane là sinh viên. Cô ấy trong lớp tôi.
+  question:
+    content: Jane is a student. ___ in my class.
+    answers: She's, She're, I're, We's 
+    right_answer: She's
+  variations: classes
     
+sister:
+  word:
+    content: sister
+    meaning: chị gái, em gái
+    type: n
+    category_id: 1
+  example:
+    content: My sister is beautiful. She's engaged.
+    meaning: Chị (em) gái của tôi thì đẹp. Cô ấy đã đính hôn.
+  question:
+    content: My sister is beautiful. She's engaged.
+    answers: She's, She're, He're, We's
+    right_answer: She's
+  variations: sisters
+    
+beautiful:
+  word:
+    content: beautiful
+    meaning: đẹp
+    type: adj
+    category_id: 1
+  example:
+    content: My sister is beautiful.
+    meaning: Chị (em) gái của tôi thì đẹp. 
+    
+engaged:
+  word:
+    content: engaged.
+    meaning: đã đính hôn.
+    type: adj
+    category_id: 1
+  example:
+    content: My sister is engaged.
+    meaning: Chị (em) gái tôi thì đã đính hôn. 
+    
+cute:
+  word:
+    content: cute
+    meaning: dễ thương, đáng yêu
+    type: n
+    category_id: 1
+  example:
+    content: a cute cat
+    meaning: một con mèo dễ thương
+    
+nephew:
+  word:
+    content: nephew
+    meaning: cháu trai (con của anh, chị, em)
+    type: n
+    category_id: 1
+  example:
+    content: Tom is my nephew. He's cute.
+    meaning: Tom là cháu trai tôi. Nó thì đáng yêu.
+  question:
+    content: Tom is my nephew. ___ cute.
+    answers: She're, I're, He's, He're
+    right_answer: He's
+  variations: nephews
+    
+like:
+  word:
+    content: like
+    meaning: thích
+    type: v
+    category_id: 1
+  example:
+    content: I like Jack. He's interesting.
+    meaning: Tôi thích Jack. Anh ấy thú vị.
+  question:
+    content: I like Jack. ___ interesting.
+    answers: We's, She're, He'am, He's
+    right_answer: He's
+  variations: likes
+    
+jack:
+  word:
+    content: Jack
+    meaning: (tên riêng) Jack
+    type: n
+    category_id: 1
+  example:
+    content: I like Jack.
+    meaning: Tôi thích Jack.
+    
+interesting:
+  word:
+    content: interesting
+    meaning: thú vị
+    type: adj
+    category_id: 1
+  example:
+    content: an interesting book
+    meaning: một cuốn sách thú vị
+  variations: interestingly
+
+three:
+  word:
+    content: three
+    meaning: ba
+    type: adj
+    category_id: 1
+  example:
+    content: three cats
+    meaning: ba con mèo
+    
+room:
+  word:
+    content: room
+    meaning: phòng
+    type: n
+    category_id: 1
+  example:
+    content: my room
+    meaning: phòng của tôi  
+  variations: rooms
+  
+have:
+  word:
+    content: have
+    meaning: có
+    type: v
+    category_id: 1
+  example:
+    content: I have three cats. They're in my room.
+    meaning: Tôi có ba con mèo. Chúng ở trong phòng tôi.
+  question:
+    content: I have three cats. ___ in my room.
+    answers: They's, They're, They'm, We's
+    right_answer: They're
+  variations: has, having
+    
+jerry:
+  word:
+    content: Jerry
+    meaning: (tên riêng) Jerry
+    type: n
+    category_id: 1
+  example:
+    content: Jerry is a student.
+    meaning: Jerry la
+    
+good:
+  word:
+    content: good
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: Tom and Jerry are good students. They&amp;#39;re in my class
+    meaning: 
+  question:
+    content: Tom and Jerry are good students. They&amp;#39;re in my class
+    answers: 
+    right_answer:
+  variations:
+    
+pen:
+  word:
+    content: pen
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: I have a pen. It&amp;#39;s in my room
+    meaning: 
+  question:
+    content: I have a pen. It&amp;#39;s in my room
+    answers: 
+    right_answer:
+  variations:
+    
+book:
+  word:
+    content: book
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: I like my book. It&amp;#39;s very interesting
+    meaning: 
+  question:
+    content: I like my book. It&amp;#39;s very interesting
+    answers: 
+    right_answer:
+  variations:
+    
+very:
+  word:
+    content: very
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: I like my book. It&amp;#39;s very interesting
+    meaning: 
+  question:
+    content: I like my book. It&amp;#39;s very interesting
+    answers: 
+    right_answer:
+  variations:
+    
+live:
+  word:
+    content: live
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: Tom and I live in a room. We&amp;#39;re roommates
+    meaning: 
+  question:
+    content: Tom and I live in a room. We&amp;#39;re roommates
+    answers: 
+    right_answer:
+  variations:
+    
+roommates:
+  word:
+    content: roommates
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: Tom and I live in a room. We&amp;#39;re roommates
+    meaning: 
+  question:
+    content: Tom and I live in a room. We&amp;#39;re roommates
+    answers: 
+    right_answer:
+  variations:
+    
+tired:
+  word:
+    content: tired
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: We&amp;#39;re tired
+    meaning: 
+  question:
+    content: We&amp;#39;re tired
+    answers: 
+    right_answer:
+  variations:
+    
+know:
+  word:
+    content: know
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: I know you. You&amp;#39;re in my class
+    meaning: 
+  question:
+    content: I know you. You&amp;#39;re in my class
+    answers: 
+    right_answer:
+  variations:
+    
+kind:
+  word:
+    content: kind
+    meaning: 
+    type:
+    category_id: 
+  example:
+    content: I like you. You&amp;#39;re kind
+    meaning: 
+  question:
+    content: I like you. You&amp;#39;re kind
+    answers: 
+    right_answer:
+  variations:      
