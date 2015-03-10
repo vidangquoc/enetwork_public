@@ -1,165 +1,245 @@
-not:
+london:
   word:
-    content: not
-    meaning: không
-    type: adv
+    content: London
+    meaning: Luân Đôn (thủ đô nước Anh)
+    type: n
+    category_id: 1
+  
+hanoi:
+  word:
+    content: Hanoi
+    meaning: Hà Nội
+    type: n
     category_id: 1
   example:
-    content: She is not a singer.
-    meaning: Cô ấy không phải là một ca sĩ.
+    content: I love Hanoi.
+    meaning: Tôi yêu Hà Nội. 
     
-contractions:
+cities:
   word:
-    content: contraction
-    meaning: dạng rút gọn
+    content: city
+    meaning: thành phố
+    type: n
+    category_id: 1
+  example:
+    content: London and Hanoi are cities. They aren't countries.
+    meaning: Luân Đôn và Hà Nội là thành phố. Chúng không phải là các quốc gia.
+  question:
+    content: London and Hanoi are cities. ___ countries.
+    answers: They aren't, They's not, They isn't
+    right_answer: They aren't
+  variations: cities
+    
+asia:
+  word:
+    content: Asia
+    meaning: châu Á
     type: n
     category_id: 1 
-  variations: contractions
     
-gardener:
+africa:
   word:
-    content: gardener
-    meaning: người làm vườn
+    content: Africa
+    meaning: châu Phi
     type: n
     category_id: 1 
-  example:
-    content: I'm not a student. I'm a gardener.
-    meaning: Tôi không phải là sinh viên. Tôi là người làm vườn.
-  question:
-    content: ___ a student. I'm a gardener.
-    answers: I amn't, I'm not, I's not, I isn't
-    right_answer: I'm not
-  variations: gardeners
     
-carpenter:
+continents:
   word:
-    content: carpenter
-    meaning: thợ mộc
+    content: continent
+    meaning: lục địa
     type: n
     category_id: 1
   example:
-    content: I'm not a gardener. I'm a carpenter.
-    meaning: Tôi không phải là người làm vườn. Tôi là thợ mộc.
+    content: Asia and Africa are continents. They're not countries.
+    meaning: châu Á và châu Phi là các lục địa. Chúng không phải là các quốc gia.
   question:
-    content: I'm not a gardener. I'm a carpenter.
-    answers: I'm not, I amn't, I's not, I isn't
-    right_answer: I'm not
-  variations: carpenters
+    content: Asia and Africa are continents. ___ countries.
+    answers: They's not, They isn't, They're not
+    right_answer: They're not
+  variations: continents
+
     
-artist:
+horses:
   word:
-    content: artist
-    meaning: nghệ sĩ; họa sĩ
+    content: horse
+    meaning: con ngựa
+    type: n
+    category_id: 1
+  variations: horses
+  
+camels:
+  word:
+    content: camel
+    meaning: con lạc đà
     type: n
     category_id: 1
   example:
-    content: I'm not a carpenter. I am an artist.
-    meaning: Tôi không phải là thợ mộc. Tôi là họa sĩ.
+    content: They are camels. They aren't horses.
+    meaning: Chúng là lạc đà. Chúng không phải là ngựa.
   question:
-    content: ___ a carpenter. I am an artist.
-    answers: I amn't, I's not, I isn't, I'm not
-    right_answer: I'm not
-  variations: artists
+    content: They are camels. ___ horses.
+    answers: They aren't, They's not, They isn't
+    right_answer: They aren't
+  variations: camels
     
-architecture:
+police:
   word:
-    content: architect
-    meaning: kiến trúc sư
+    content: police
+    meaning: cảnh sát
+    type: n
+    category_id: 1  
+  variations: polices
+    
+officer:
+  word:
+    content: officer
+    meaning: nhân viên, viên chức
     type: n
     category_id: 1
   example:
-    content: You're an artist. You're not an architect.
-    meaning: Bạn là một nghệ sĩ. Bạn không phải là kiến trúc sư.
+    content: He's not a police officer. He's a taxi driver.
+    meaning: Anh ấy không phải là một nhân viên cảnh sát. Anh ấy là một tài xế taxi.
   question:
-    content: You're an artist. ___ an architect.
-    answers: You're not, You's not, You isn't
-    right_answer: You're not
-  variations: architects
-    
-photographer:
+    content: ___ a police officer. He's a taxi driver.
+    answers: He's not, He're not, He aren't
+    right_answer: He's not
+  variations: officers
+
+
+ben:
   word:
-    content: photographer
-    meaning: nhiếp ảnh gia, thợ chụp ảnh
+    content: Smith
+    meaning: (tên riêng) Smith
+    type: n
+    category_id: 1
+    
+mr:
+  word:
+    content: mr.
+    meaning: ông, ngài (đặt trước họ hoặc tên đầy đủ của một người nam)
     type: n
     category_id: 1
   example:
-    content: You are an architect. You're not a photographer.
-    meaning: Bạn là kiến trúc sư. Bạn không phải là thợ chụp ảnh.
+    content: Mr. Smith is a doctor. He isn't a taxi driver.
+    meaning: Ông Smith là bác sĩ. Ông ấy không phải là tài xế taxi.
   question:
-    content: You are an architect. ___ a photographer.
-    answers: You's not, You isn't, You aren't
-    right_answer: You aren't
-  variations: photographers
+    content: Mr. Smith is a doctor. ___ a taxi driver.
+    answers: He isn't, He're not, He aren't
+    right_answer: He isn't
     
-singer:
+director:
   word:
-    content: singer
-    meaning: ca sĩ
+    content: director
+    meaning: giám đốc
     type: n
     category_id: 1
   example:
-    content: You aren't a photographer. You're a singer.
-    meaning: Bạn không phải là nhiếp ảnh gia. Bạn là ca sĩ.
+    content: Tom is a police officer. He's not a director.
+    meaning: Tom là một nhân viên cảnh sát. Nó không phải là một giám đốc.
   question:
-    content: ___ a photographer. You're a singer.
-    answers: You isn't, You's not, You're not
-    right_answer: You're not
-  variations: singers
+    content: Tom is a police officer. ___ a director.
+    answers: He're not, He aren't, He's not
+    right_answer: He's not
+  variations: directors
     
-taxi:
+waitress:
   word:
-    content: taxi
-    meaning: xe taxi
+    content: waitress
+    meaning: nữ bồi bàn, nữ phục vụ bàn
     type: n
     category_id: 1
   example:
-    content: taxi driver
-    meaning: tài xế taxi
-  variations: taxis
+    content: She is a police officer. She's not a waitress.
+    meaning: Cô ấy là nhân viên cảnh sát. Cô ấy không phải là phục vụ bàn.
+  question:
+    content: She is a police officer. ___ a waitress.
+    answers: She aren't, She's not, She're not
+    right_answer: She's not
+  variations: waitresses
     
-drivers:
+ann:
   word:
-    content: driver
-    meaning: tài xế, người lái xe
+    content: Ann
+    meaning: (tên riêng) Ann
+    type: n
+    category_id: 1
+ 
+dancer:
+  word:
+    content: dancer
+    meaning: vũ công
     type: n
     category_id: 1
   example:
-    content: We're not singers. We're taxi drivers.
-    meaning: Chúng tôi không phải là ca sĩ. Chúng tôi là tài xế taxi.
+    content: Ann is a secretary. She isn't a dancer.
+    meaning: Ann là thư kí. Cô ấy không phải là vũ công.
   question:
-    content: ___ singers. We're taxi drivers.
-    answers: We're not, We's not, We isn't
-    right_answer: We're not
-  variations: drivers
-    
-secretaries:
+    content: Ann is a secretary. ___ a dancer.
+    answers: She isn't
+    right_answer: She isn't, She're not, She aren't
+  variations: dancers
+
+marry:
   word:
-    content: secretary
-    meaning:  thư kí
+    content: Marry
+    meaning: (tên riêng) Marry
+    type: n
+    category_id: 1
+    
+ms:
+  word:
+    content: ms
+    meaning: cô, bà (dùng trước họ hoặc tên đầy đủ của một người nữ khi không biết rõ tình trạng hôn nhân)
     type: n
     category_id: 1
   example:
-    content: We aren't taxi drivers. We're secretaries.
-    meaning: Chúng tôi không phải là tài xế taxi. Chúng tôi là thư kí.
+    content: Ms. Marry is a nurse. She's not a secretary.
+    meaning: Cô Marry là một y tá. Cô ấy không phải là thư kí.
   question:
-    content: ___ taxi drivers. We're secretaries.
-    answers: We aren't, We isn't, We's not
-    right_answer: We aren't
-  variations: secretaries
+    content: Ms. Marry is a nurse. ___ a secretary.
+    answers: She're not, She aren't, She's not
+    right_answer: She's not
     
-nurses:
+indonesia:
   word:
-    content: nurse
-    meaning: y tá
+    content: Indonesia
+    meaning: nước In-đô-nê-xi-a
     type: n
     category_id: 1
   example:
-    content: We're not secretaries. We're nurses.
-    meaning: Chúng tôi không phải là thư kí. Chúng tôi là y tá.
+    content: Indonesia is a country. It isn't a city.
+    meaning: In-đô-nê-xi-a là một quốc gia. Nó không phải là một thành phố.
   question:
-    content: ___ secretaries. We're nurses.
-    answers: We's not, We isn't, We're not
-    right_answer: We're not
-  variations: nurses
+    content: Indonesia is a country. ___ a city.
+    answers: It isn't, It're not, It aren't
+    right_answer: It isn't
     
+district:
+  word:
+    content: district
+    meaning: quận, huyện
+    type: n
+    category_id: 1
+  example:
+    content: Hanoi is a city. It's not a district.
+    meaning: Hà Nội là một thành phố. Nó không phải là một quận.
+  question:
+    content: Hanoi is a city. ___ a district.
+    answers: It're not, It aren't, It's not
+    right_answer: It's not
+  variations: districts
     
+europe:
+  word:
+    content: Europe
+    meaning: châu Âu
+    type: n
+    category_id: 1
+  example:
+    content: Europe is a continent. It isn't a country.
+    meaning: châu Âu là một lục địa. Nó không phải là một nước.
+  question:
+    content: Europe is a continent. It isn't a country.
+    answers: It isn't, It're not, It aren't
+    right_answer:It isn't
