@@ -1,337 +1,165 @@
-dentist:
+not:
   word:
-    content: dentist
-    meaning: nha sĩ
-    type: n
-    category_id: 1
-  example:
-    content: I'm a dentist.
-    meaning: Tôi là nha sĩ.
-  question:
-    content: ___ a dentist
-    answers: I'm, I're, You'm, She're
-    right_answer: I'm
-  variations: dentists
-    
-handsome:
-  word:
-    content: handsome
-    meaning: đẹp trai
-    type: adj
-    category_id: 1
-  example:
-    content: I'm handsome.
-    meaning: Tôi đẹp trai.
-  question:
-    content: ___ handsome.
-    answers: I're, I'm, She're, He're
-    right_answer: I'm
-    
-jane:
-  word:
-    content: Jane
-    meaning: (tên riêng) Jane
-    type: n
-    category_id: 1
-
-my:
-  word:
-    content: my
-    meaning: của tôi
-    type: adj
-    category_id: 1
-  example:
-    content: my class
-    meaning: lớp (của) tôi
-    
-in:
-  word:
-    content: in
-    meaning: trong
-    type: prep
-    category_id: 1
-  example:
-    content: in my class
-    meaning: trong lớp tôi
-    
-class:
-  word:
-    content: class
-    meaning: lớp
-    type: n
-    category_id: 1
-  example:
-    content: Jane is a student. She's in my class.
-    meaning: Jane là sinh viên. Cô ấy trong lớp tôi.
-  question:
-    content: Jane is a student. ___ in my class.
-    answers: She's, She're, I're, We's 
-    right_answer: She's
-  variations: classes
-    
-sister:
-  word:
-    content: sister
-    meaning: chị gái, em gái
-    type: n
-    category_id: 1
-  example:
-    content: My sister is beautiful. She's engaged.
-    meaning: Chị (em) gái của tôi thì đẹp. Cô ấy đã đính hôn.
-  question:
-    content: My sister is beautiful. ___ engaged.
-    answers: She's, She're, He're, We's
-    right_answer: She's
-  variations: sisters
-    
-beautiful:
-  word:
-    content: beautiful
-    meaning: đẹp
-    type: adj
-    category_id: 1
-  example:
-    content: My sister is beautiful.
-    meaning: Chị (em) gái của tôi thì đẹp. 
-  variations: beautifully
-   
-engaged:
-  word:
-    content: engaged.
-    meaning: đã đính hôn.
-    type: adj
-    category_id: 1
-  example:
-    content: My sister is beautiful. She's engaged.
-    meaning: Chị (em) gái tôi thì đẹp. Cô ấy đã đính hôn. 
-  question:
-    content: My sister is beautiful. ___ engaged.
-    answers: She're, She's, I're, He're
-    right_answer: She's
-    
-cute:
-  word:
-    content: cute
-    meaning: dễ thương, đáng yêu
-    type: n
-    category_id: 1
-  example:
-    content: a cute cat
-    meaning: một con mèo dễ thương
-    
-nephew:
-  word:
-    content: nephew
-    meaning: cháu trai (con của anh, chị, em)
-    type: n
-    category_id: 1
-  example:
-    content: Tom is my nephew. He's cute.
-    meaning: Tom là cháu trai tôi. Nó thì đáng yêu.
-  question:
-    content: Tom is my nephew. ___ cute.
-    answers: She're, I're, He's, He're
-    right_answer: He's
-  variations: nephews
-    
-jack:
-  word:
-    content: Jack
-    meaning: (tên riêng) Jack
-    type: n
-    category_id: 1
-    
-interesting:
-  word:
-    content: interesting
-    meaning: thú vị
-    type: adj
-    category_id: 1
-  example:
-    content: an interesting book
-    meaning: một cuốn sách thú vị
-  variations: interestingly
-  
-like:
-  word:
-    content: like
-    meaning: thích
-    type: v
-    category_id: 1
-  example:
-    content: I like Jack. He's interesting.
-    meaning: Tôi thích Jack. Anh ấy thú vị.
-  question:
-    content: I like Jack. ___ interesting.
-    answers: We's, She're, He'am, He's
-    right_answer: He's
-  variations: likes, liked
-
-three:
-  word:
-    content: three
-    meaning: ba
-    type: adj
-    category_id: 1
-  example:
-    content: three cats
-    meaning: ba con mèo
-    
-room:
-  word:
-    content: room
-    meaning: phòng
-    type: n
-    category_id: 1
-  example:
-    content: my room
-    meaning: phòng của tôi  
-  variations: rooms
-  
-have:
-  word:
-    content: have
-    meaning: có
-    type: v
-    category_id: 1
-  example:
-    content: I have three cats. They're in my room.
-    meaning: Tôi có ba con mèo. Chúng ở trong phòng tôi.
-  question:
-    content: I have three cats. ___ in my room.
-    answers: They's, They're, They'm, We's
-    right_answer: They're
-  variations: has, having
-    
-jerry:
-  word:
-    content: Jerry
-    meaning: (tên riêng) Jerry
-    type: n
-    category_id: 1
-    
-good:
-  word:
-    content: good
-    meaning: tốt
-    type: adj
-    category_id: 1
-  example:
-    content: Tom and Jerry are good students. They're in my class.
-    meaning: Tom and Jerry là những sinh viên tốt. Họ ở trong lớp tôi.
-  question:
-    content: Tom and Jerry are good students. ___ in my class.
-    answers: They's, They'm, They're, We's
-    right_answer: They're
-    
-pen:
-  word:
-    content: pen
-    meaning: cây viết
-    type: n
-    category_id: 1
-  example:
-    content: I have a pen. It's in my room.
-    meaning: Tôi có một cây viết. Nó ở trong phòng tôi.
-  question:
-    content: I have a pen. ___ in my room.
-    answers: It's, It're, It'm, He're
-    right_answer: It's
-  variations: pens
-
-very:
-  word:
-    content: very
-    meaning: rất
+    content: not
+    meaning: không
     type: adv
     category_id: 1
   example:
-    content: very interesting
-    meaning: rất thú vị
+    content: She is not a singer.
+    meaning: Cô ấy không phải là một ca sĩ.
     
-book:
+contractions:
   word:
-    content: book
-    meaning: cuốn sách
+    content: contraction
+    meaning: dạng rút gọn
+    type: n
+    category_id: 1 
+  variations: contractions
+    
+gardener:
+  word:
+    content: gardener
+    meaning: người làm vườn
+    type: n
+    category_id: 1 
+  example:
+    content: I'm not a student. I'm a gardener.
+    meaning: Tôi không phải là sinh viên. Tôi là người làm vườn.
+  question:
+    content: ___ a student. I'm a gardener.
+    answers: I amn't, I'm not, I's not, I isn't
+    right_answer: I'm not
+  variations: gardeners
+    
+carpenter:
+  word:
+    content: carpenter
+    meaning: thợ mộc
     type: n
     category_id: 1
   example:
-    content: I like my book. It's very interesting.
-    meaning: Tôi thích cuốn sách của tôi. Nó rất thú vị.
+    content: I'm not a gardener. I'm a carpenter.
+    meaning: Tôi không phải là người làm vườn. Tôi là thợ mộc.
   question:
-    content: I like my book. ___ very interesting.
-    answers: It're, It'm, It's, He're
-    right_answer: It's
-  variations: books
+    content: I'm not a gardener. I'm a carpenter.
+    answers: I'm not, I amn't, I's not, I isn't
+    right_answer: I'm not
+  variations: carpenters
     
-
-live:
+artist:
   word:
-    content: live
-    meaning: sống
-    type: v
-    category_id: 1
-  example:
-    content: Tom and I live in a room. We're roommates.
-    meaning: Tom và tôi sống trong một căn phòng. Chúng tôi là bạn cùng phòng.
-  question:
-    content: Tom and I live in a room. ___ roommates.
-    answers: We're, We's, They's, He're
-    right_answer: We're
-  variations: lives, lived, living
-    
-roommates:
-  word:
-    content: roommate
-    meaning: bạn cùng phòng
+    content: artist
+    meaning: nghệ sĩ; họa sĩ
     type: n
     category_id: 1
   example:
-    content: Tom and I are roommates.
-    meaning: Tom và tôi là bạn cùng phòng.
-  variations: roommates
+    content: I'm not a carpenter. I am an artist.
+    meaning: Tôi không phải là thợ mộc. Tôi là họa sĩ.
+  question:
+    content: ___ a carpenter. I am an artist.
+    answers: I amn't, I's not, I isn't, I'm not
+    right_answer: I'm not
+  variations: artists
     
-tired:
+architecture:
   word:
-    content: tired
-    meaning: mệt
-    type: adj
+    content: architect
+    meaning: kiến trúc sư
+    type: n
     category_id: 1
   example:
-    content: We're tired.
-    meaning: Chúng tôi mệt.
+    content: You're an artist. You're not an architect.
+    meaning: Bạn là một nghệ sĩ. Bạn không phải là kiến trúc sư.
   question:
-    content: __ tired.
-    answers: We's, We're, He're, She're
-    right_answer: We're
-  variation: tiredly
+    content: You're an artist. ___ an architect.
+    answers: You're not, You's not, You isn't
+    right_answer: You're not
+  variations: architects
     
-know:
+photographer:
   word:
-    content: know
-    meaning: biết
-    type: v
+    content: photographer
+    meaning: nhiếp ảnh gia, thợ chụp ảnh
+    type: n
     category_id: 1
   example:
-    content: I know you. You're in my class.
-    meaning: Tôi biết bạn. Bạn ở trong lớp tôi.
+    content: You are an architect. You're not a photographer.
+    meaning: Bạn là kiến trúc sư. Bạn không phải là thợ chụp ảnh.
   question:
-    content: I know you. ___ in my class.
-    answers: You's, You're, He're, We'm
-    right_answer: You're
-  variations: knows
+    content: You are an architect. ___ a photographer.
+    answers: You's not, You isn't, You aren't
+    right_answer: You aren't
+  variations: photographers
     
-kind:
+singer:
   word:
-    content: kind
-    meaning: tử tế
-    type: adj
+    content: singer
+    meaning: ca sĩ
+    type: n
     category_id: 1
   example:
-    content: I like you. You're kind.
-    meaning: Tôi thích bạn. Bạn thì tử tế.
+    content: You aren't a photographer. You're a singer.
+    meaning: Bạn không phải là nhiếp ảnh gia. Bạn là ca sĩ.
   question:
-    content: I like you. ___ kind.
-    answers: He're, They's, You's, You're
-    right_answer: You're
-  variations: kindly   
+    content: ___ a photographer. You're a singer.
+    answers: You isn't, You's not, You're not
+    right_answer: You're not
+  variations: singers
+    
+taxi:
+  word:
+    content: taxi
+    meaning: xe taxi
+    type: n
+    category_id: 1
+  example:
+    content: taxi driver
+    meaning: tài xế taxi
+  variations: taxis
+    
+drivers:
+  word:
+    content: driver
+    meaning: tài xế, người lái xe
+    type: n
+    category_id: 1
+  example:
+    content: We're not singers. We're taxi drivers.
+    meaning: Chúng tôi không phải là ca sĩ. Chúng tôi là tài xế taxi.
+  question:
+    content: ___ singers. We're taxi drivers.
+    answers: We're not, We's not, We isn't
+    right_answer: We're not
+  variations: drivers
+    
+secretaries:
+  word:
+    content: secretary
+    meaning:  thư kí
+    type: n
+    category_id: 1
+  example:
+    content: We aren't taxi drivers. We're secretaries.
+    meaning: Chúng tôi không phải là tài xế taxi. Chúng tôi là thư kí.
+  question:
+    content: ___ taxi drivers. We're secretaries.
+    answers: We aren't, We isn't, We's not
+    right_answer: We aren't
+  variations: secretaries
+    
+nurses:
+  word:
+    content: nurse
+    meaning: y tá
+    type: n
+    category_id: 1
+  example:
+    content: We're not secretaries. We're nurses.
+    meaning: Chúng tôi không phải là thư kí. Chúng tôi là y tá.
+  question:
+    content: ___ secretaries. We're nurses.
+    answers: We's not, We isn't, We're not
+    right_answer: We're not
+  variations: nurses
+    
+    
