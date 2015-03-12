@@ -1,245 +1,249 @@
-london:
+round:
   word:
-    content: London
-    meaning: Luân Đôn (thủ đô nước Anh)
-    type: n
-    category_id: 1
-  
-hanoi:
-  word:
-    content: Hanoi
-    meaning: Hà Nội
-    type: n
+    content: round
+    meaning: tròn
+    type: adj
     category_id: 1
   example:
-    content: I love Hanoi.
-    meaning: Tôi yêu Hà Nội. 
-    
-cities:
-  word:
-    content: city
-    meaning: thành phố
-    type: n
-    category_id: 1
-  example:
-    content: London and Hanoi are cities. They aren't countries.
-    meaning: Luân Đôn và Hà Nội là thành phố. Chúng không phải là các quốc gia.
+    content: A balloon is round.
+    meaning: Bong bóng thì tròn.
   question:
-    content: London and Hanoi are cities. ___ countries.
-    answers: They aren't, They's not, They isn't
-    right_answer: They aren't
-  variations: cities
-    
-asia:
+    content: A balloon ___ round.
+    answers: is, are, be
+    right_answer: is
+      
+balloon:
   word:
-    content: Asia
-    meaning: châu Á
+    content: balloon
+    meaning: quả bong bóng
     type: n
+    category_id: 1
+  variations: ballons
+    
+balls:
+  word:
+    content: ball
+    meaning: quả bóng
+    type: n
+    category_id: 1
+  example:
+    content: Balls are round
+    meaning: Những quả bóng thì tròn
+  question:
+    content: Balls ___ round.
+    answers: are, is, be
+    right_answer: are
+  variations: balls
+    
+pretty:
+  word:
+    content: pretty
+    meaning: xinh, xinh xắn
+    type: adj
+    category_id: 1
+  example:
+    content: Jane is pretty.
+    meaning: Jane thì xinh xắn.
+  question:
+    content: Jane ___ pretty.
+    answers: are, is, be
+    right_answer: is
+    
+hungry:
+  word:
+    content: hungry
+    meaning: đói
+    type: adj
+    category_id: 1
+  example:
+    content: I'm hungry.
+    meaning: Tôi đói
+    
+thirsty:
+  word:
+    content: thirsty
+    meaning: khát
+    type: adj
+    category_id: 1
+  example:
+    content: I'm not hungry. I am thirsty.
+    meaning: Tôi không đói. Tôi khát.
+  question:
+    content: I'm not hungry. I ___ thirsty.
+    answers: is, am, are
+    right_answer: am
+    
+stupid:
+  word:
+    content: stupid
+    meaning: ngu
+    type: adj
+    category_id: 1
+  example:
+    content: You are stupid.
+    meaning: Mày ngu.
+    
+intelligent:
+  word:
+    content: intelligent
+    meaning: thông minh
+    type: adj
+    category_id: 1
+  example:
+    content: You're not stupid. You are intelligent.
+    meaning: Bạn không ngu. Bạn thông minh.
+  question:
+    content: You're not stupid. You ___ intelligent.
+    answers: is, be, are
+    right_answer: are
+  variations: intelligently
+    
+skimpy:
+  word:
+    content: skimpy
+    meaning: keo kiệt, bủn xỉn
+    type: adj
     category_id: 1 
+  example:
+    content: a skimpy person
+    meaning: một người keo kiệt
+  variations: skimpily
     
-africa:
+generous:
   word:
-    content: Africa
-    meaning: châu Phi
-    type: n
-    category_id: 1 
-    
-continents:
-  word:
-    content: continent
-    meaning: lục địa
-    type: n
+    content: generous
+    meaning: rộng lượng
+    type: adj
     category_id: 1
   example:
-    content: Asia and Africa are continents. They're not countries.
-    meaning: châu Á và châu Phi là các lục địa. Chúng không phải là các quốc gia.
+    content: We aren't skimpy. We are generous.
+    meaning: Chúng tôi không keo kiệt. Chúng tôi rộng lượng.
   question:
-    content: Asia and Africa are continents. ___ countries.
-    answers: They's not, They isn't, They're not
-    right_answer: They're not
-  variations: continents
-
+    content: We aren't skimpy. We ___ generous.
+    answers: be, are, is
+    right_answer: are
+  variations: generously
     
-horses:
+sad:
   word:
-    content: horse
-    meaning: con ngựa
-    type: n
-    category_id: 1
-  variations: horses
-  
-camels:
-  word:
-    content: camel
-    meaning: con lạc đà
-    type: n
+    content: sad
+    meaning: buồn
+    type: adj
     category_id: 1
   example:
-    content: They are camels. They aren't horses.
-    meaning: Chúng là lạc đà. Chúng không phải là ngựa.
-  question:
-    content: They are camels. ___ horses.
-    answers: They aren't, They's not, They isn't
-    right_answer: They aren't
-  variations: camels
+    content: She is sad.
+    meaning: Cô ấy buồn.
+  variations: sadly
     
-police:
+happy:
   word:
-    content: police
-    meaning: cảnh sát
-    type: n
-    category_id: 1  
-  variations: polices
-    
-officer:
-  word:
-    content: officer
-    meaning: nhân viên, viên chức
-    type: n
+    content: happy
+    meaning: vui, hạnh phúc
+    type: adj
     category_id: 1
   example:
-    content: He's not a police officer. He's a taxi driver.
-    meaning: Anh ấy không phải là một nhân viên cảnh sát. Anh ấy là một tài xế taxi.
+    content: They aren't sad. They are happy.
+    meaning: Họ không buồn. Họ vui.
   question:
-    content: ___ a police officer. He's a taxi driver.
-    answers: He's not, He're not, He aren't
-    right_answer: He's not
-  variations: officers
-
-
+    content: They aren't sad. They ___ happy.
+    answers: are, is, be
+    right_answer: are
+  variations: happily
+    
+short:
+  word:
+    content: short
+    meaning: ngắn, thấp
+    type: adj
+    category_id: 1
+  example:
+    content: He is short.
+    meaning: Anh ta lùn.
+  variations: shortly
+    
+tall:
+  word:
+    content: tall
+    meaning: cao
+    type: adj
+    category_id: 1
+  example:
+    content: He's not short. He is tall.
+    meaning: Anh ấy không thấp. Anh ấy cao.
+  question:
+    content: He's not short. He ___ tall.
+    answers: is, are, be
+    right_answer: is
+    
+mild:
+  word:
+    content: mild
+    meaning: dịu dàng, hòa nhã
+    type: adj
+    category_id: 1
+  example:
+    content: She is mild.
+    meaning: Cô ấy dịu dàng.
+  variations: mildly
+    
+rude:
+  word:
+    content: rude
+    meaning: thô lỗ
+    type: adj
+    category_id: 1
+  example:
+    content: She isn't mild. She is rude.
+    meaning: Cô ấy không dịu dàng. Cô ấy thô lỗ.
+  question:
+    content: She isn't mild. She ___ rude.
+    answers: be, are, is
+    right_answer: is
+  variations: rudely
+    
+lovely:
+  word:
+    content: lovely
+    meaning: dễ thương, đáng yêu
+    type: adj
+    category_id: 1
+  example:
+    content: It's lovely.
+    meaning: Nó dễ thương.
+    
+ugly:
+  word:
+    content: ugly
+    meaning: xấu, xấu xí
+    type: adj
+    category_id: 1
+  example:
+    content: It's not lovely. It is ugly.
+    meaning: Nó không dễ thương. Nó xấu xí.
+  question:
+    content: It's not lovely. It ___ ugly.
+    answers: are, be, is
+    right_answer: is
+    
 ben:
   word:
-    content: Smith
-    meaning: (tên riêng) Smith
+    content: Ben
+    meaning: (tên riêng) Ben
     type: n
     category_id: 1
     
-mr:
+good-looking:
   word:
-    content: mr.
-    meaning: ông, ngài (đặt trước họ hoặc tên đầy đủ của một người nam)
-    type: n
+    content: good-looking
+    meaning: đẹp, đẹp trai
+    type: adj
     category_id: 1
   example:
-    content: Mr. Smith is a doctor. He isn't a taxi driver.
-    meaning: Ông Smith là bác sĩ. Ông ấy không phải là tài xế taxi.
+    content: Ben and Jack are good-looking.
+    meaning: Ben và Jack thì đẹp trai.
   question:
-    content: Mr. Smith is a doctor. ___ a taxi driver.
-    answers: He isn't, He're not, He aren't
-    right_answer: He isn't
+    content: Ben and Jack ___ good-looking.
+    answers: is, are, be
+    right_answer: are
     
-director:
-  word:
-    content: director
-    meaning: giám đốc
-    type: n
-    category_id: 1
-  example:
-    content: Tom is a police officer. He's not a director.
-    meaning: Tom là một nhân viên cảnh sát. Nó không phải là một giám đốc.
-  question:
-    content: Tom is a police officer. ___ a director.
-    answers: He're not, He aren't, He's not
-    right_answer: He's not
-  variations: directors
     
-waitress:
-  word:
-    content: waitress
-    meaning: nữ bồi bàn, nữ phục vụ bàn
-    type: n
-    category_id: 1
-  example:
-    content: She is a police officer. She's not a waitress.
-    meaning: Cô ấy là nhân viên cảnh sát. Cô ấy không phải là phục vụ bàn.
-  question:
-    content: She is a police officer. ___ a waitress.
-    answers: She aren't, She's not, She're not
-    right_answer: She's not
-  variations: waitresses
-    
-ann:
-  word:
-    content: Ann
-    meaning: (tên riêng) Ann
-    type: n
-    category_id: 1
- 
-dancer:
-  word:
-    content: dancer
-    meaning: vũ công
-    type: n
-    category_id: 1
-  example:
-    content: Ann is a secretary. She isn't a dancer.
-    meaning: Ann là thư kí. Cô ấy không phải là vũ công.
-  question:
-    content: Ann is a secretary. ___ a dancer.
-    answers: She isn't
-    right_answer: She isn't, She're not, She aren't
-  variations: dancers
-
-marry:
-  word:
-    content: Marry
-    meaning: (tên riêng) Marry
-    type: n
-    category_id: 1
-    
-ms:
-  word:
-    content: ms
-    meaning: cô, bà (dùng trước họ hoặc tên đầy đủ của một người nữ khi không biết rõ tình trạng hôn nhân)
-    type: n
-    category_id: 1
-  example:
-    content: Ms. Marry is a nurse. She's not a secretary.
-    meaning: Cô Marry là một y tá. Cô ấy không phải là thư kí.
-  question:
-    content: Ms. Marry is a nurse. ___ a secretary.
-    answers: She're not, She aren't, She's not
-    right_answer: She's not
-    
-indonesia:
-  word:
-    content: Indonesia
-    meaning: nước In-đô-nê-xi-a
-    type: n
-    category_id: 1
-  example:
-    content: Indonesia is a country. It isn't a city.
-    meaning: In-đô-nê-xi-a là một quốc gia. Nó không phải là một thành phố.
-  question:
-    content: Indonesia is a country. ___ a city.
-    answers: It isn't, It're not, It aren't
-    right_answer: It isn't
-    
-district:
-  word:
-    content: district
-    meaning: quận, huyện
-    type: n
-    category_id: 1
-  example:
-    content: Hanoi is a city. It's not a district.
-    meaning: Hà Nội là một thành phố. Nó không phải là một quận.
-  question:
-    content: Hanoi is a city. ___ a district.
-    answers: It're not, It aren't, It's not
-    right_answer: It's not
-  variations: districts
-    
-europe:
-  word:
-    content: Europe
-    meaning: châu Âu
-    type: n
-    category_id: 1
-  example:
-    content: Europe is a continent. It isn't a country.
-    meaning: châu Âu là một lục địa. Nó không phải là một nước.
-  question:
-    content: Europe is a continent. It isn't a country.
-    answers: It isn't, It're not, It aren't
-    right_answer: It isn't
