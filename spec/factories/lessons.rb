@@ -9,5 +9,6 @@ FactoryGirl.define do
              CONTENT
     level_id 0
     active true
+    master_lesson_id nil
   end
 end

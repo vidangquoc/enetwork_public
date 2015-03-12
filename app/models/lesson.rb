@@ -16,6 +16,7 @@ class Lesson < ActiveRecord::Base
   }
   
   belongs_to :level
+  belongs_to :master_lesson, class_name: 'Lesson', foreign_key: 'master_lesson_id'
   has_many :grammar_points
   has_many :points
   has_many :questions, :through => :points
@@ -117,7 +118,6 @@ class Lesson < ActiveRecord::Base
       end
     
     rescue Exception => e
-      throw e
       return {status: :nook, message: e.message }
     end
     

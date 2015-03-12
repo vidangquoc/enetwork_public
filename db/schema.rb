@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150305172845) do
+ActiveRecord::Schema.define(version: 20150312024435) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -119,8 +119,9 @@ ActiveRecord::Schema.define(version: 20150305172845) do
     t.string   "video_url"
     t.text     "content"
     t.integer  "position"
-    t.boolean  "active",     default: false
+    t.boolean  "active",           default: false
     t.datetime "deleted_at"
+    t.integer  "master_lesson_id"
   end
 
   add_index "lessons", ["deleted_at"], name: "index_lessons_on_deleted_at", using: :btree

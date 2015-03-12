@@ -242,4 +242,4 @@ europe:
   question:
     content: Europe is a continent. It isn't a country.
     answers: It isn't, It're not, It aren't
-    right_answer:It isn't
+    right_answer: It isn't
