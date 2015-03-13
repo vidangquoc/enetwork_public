@@ -1,249 +1,171 @@
-round:
+maria:
   word:
-    content: round
-    meaning: tròn
-    type: adj
-    category_id: 1
-  example:
-    content: A balloon is round.
-    meaning: Bong bóng thì tròn.
-  question:
-    content: A balloon ___ round.
-    answers: is, are, be
-    right_answer: is
-      
-balloon:
-  word:
-    content: balloon
-    meaning: quả bong bóng
+    content: Maria
+    meaning: (tên riêng) Maria
     type: n
     category_id: 1
-  variations: ballons
     
-balls:
+here:
   word:
-    content: ball
-    meaning: quả bóng
+    content: here
+    meaning: đây, ở đây
+    type: adv
+    category_id: 1
+  example:
+    content: Maria is here.
+    meaning: Maria ở đây.
+  question:
+    content: Maria ___ here.
+    answers: am, is, are
+    right_answer: is
+    
+bob:
+  word:
+    content: Bob
+    meaning: (tên riêng) Bob
+    type: n
+    category_id: 1 
+    
+at:
+  word:
+    content: at
+    meaning: ở tại (vị trí), lúc(thời điểm)
+    type: prep
+    category_id: 1
+  example:
+    content: at home
+    meaning: ở nhà
+    
+home:
+  word:
+    content: home
+    meaning: nhà
     type: n
     category_id: 1
   example:
-    content: Balls are round
-    meaning: Những quả bóng thì tròn
+    content: Bob is at home.
+    meaning: Bob ở nhà.
   question:
-    content: Balls ___ round.
-    answers: are, is, be
-    right_answer: are
-  variations: balls
-    
-pretty:
-  word:
-    content: pretty
-    meaning: xinh, xinh xắn
-    type: adj
-    category_id: 1
-  example:
-    content: Jane is pretty.
-    meaning: Jane thì xinh xắn.
-  question:
-    content: Jane ___ pretty.
-    answers: are, is, be
+    content: Bob ___ at home.
+    answers: am, is, are
     right_answer: is
     
-hungry:
+downstairs:
   word:
-    content: hungry
-    meaning: đói
-    type: adj
+    content: downstairs
+    meaning: ở dưới lầu
+    type: adv
     category_id: 1
   example:
-    content: I'm hungry.
-    meaning: Tôi đói
-    
-thirsty:
-  word:
-    content: thirsty
-    meaning: khát
-    type: adj
-    category_id: 1
-  example:
-    content: I'm not hungry. I am thirsty.
-    meaning: Tôi không đói. Tôi khát.
+    content: I am downstairs.
+    meaning: Tôi ở dưới lầu.
   question:
-    content: I'm not hungry. I ___ thirsty.
-    answers: is, am, are
+    content: I ___ downstairs.
+    answers: am, is, are
     right_answer: am
     
-stupid:
+upstairs:
   word:
-    content: stupid
-    meaning: ngu
-    type: adj
+    content: upstairs
+    meaning: ở trên lầu
+    type: adv
     category_id: 1
   example:
-    content: You are stupid.
-    meaning: Mày ngu.
-    
-intelligent:
-  word:
-    content: intelligent
-    meaning: thông minh
-    type: adj
-    category_id: 1
-  example:
-    content: You're not stupid. You are intelligent.
-    meaning: Bạn không ngu. Bạn thông minh.
+    content: We are upstairs.
+    meaning: Chúng tôi ở trên lầu.
   question:
-    content: You're not stupid. You ___ intelligent.
-    answers: is, be, are
+    content: We ___ upstairs.
+    answers: am, is, are
     right_answer: are
-  variations: intelligently
     
-skimpy:
+there:
   word:
-    content: skimpy
-    meaning: keo kiệt, bủn xỉn
-    type: adj
-    category_id: 1 
-  example:
-    content: a skimpy person
-    meaning: một người keo kiệt
-  variations: skimpily
-    
-generous:
-  word:
-    content: generous
-    meaning: rộng lượng
-    type: adj
+    content: there
+    meaning: đó, ở đó
+    type: adv
     category_id: 1
   example:
-    content: We aren't skimpy. We are generous.
-    meaning: Chúng tôi không keo kiệt. Chúng tôi rộng lượng.
+    content: You are there.
+    meaning: Bạn ở đó.
   question:
-    content: We aren't skimpy. We ___ generous.
-    answers: be, are, is
+    content: You ___ there.
+    answers: am, is, are
     right_answer: are
-  variations: generously
+
     
-sad:
+inside:
   word:
-    content: sad
-    meaning: buồn
-    type: adj
+    content: inside
+    meaning: ở bên trong
+    type: adv
     category_id: 1
   example:
-    content: She is sad.
-    meaning: Cô ấy buồn.
-  variations: sadly
-    
-happy:
-  word:
-    content: happy
-    meaning: vui, hạnh phúc
-    type: adj
-    category_id: 1
-  example:
-    content: They aren't sad. They are happy.
-    meaning: Họ không buồn. Họ vui.
+    content: They are inside.
+    meaning: Chúng nó ở bên trong.
   question:
-    content: They aren't sad. They ___ happy.
-    answers: are, is, be
+    content: They ___ inside.
+    answers: am, is, are
     right_answer: are
-  variations: happily
     
-short:
+outside:
   word:
-    content: short
-    meaning: ngắn, thấp
-    type: adj
+    content: outside
+    meaning: ở bên ngoài
+    type: adv
     category_id: 1
   example:
-    content: He is short.
-    meaning: Anh ta lùn.
-  variations: shortly
-    
-tall:
-  word:
-    content: tall
-    meaning: cao
-    type: adj
-    category_id: 1
-  example:
-    content: He's not short. He is tall.
-    meaning: Anh ấy không thấp. Anh ấy cao.
+    content: He is outside.
+    meaning: Anh ấy ở bên ngoài.
   question:
-    content: He's not short. He ___ tall.
-    answers: is, are, be
+    content: He __ outside.
+    answers: am, is, are
     right_answer: is
     
-mild:
+downtown:
   word:
-    content: mild
-    meaning: dịu dàng, hòa nhã
-    type: adj
+    content: downtown
+    meaning: ở khu trung tâm (của một thị trân, thành phố ...)
+    type: adv
     category_id: 1
   example:
-    content: She is mild.
-    meaning: Cô ấy dịu dàng.
-  variations: mildly
-    
-rude:
-  word:
-    content: rude
-    meaning: thô lỗ
-    type: adj
-    category_id: 1
-  example:
-    content: She isn't mild. She is rude.
-    meaning: Cô ấy không dịu dàng. Cô ấy thô lỗ.
+    content: She is downtown.
+    meaning: Cô ấy đang ở khu trung tâm.
   question:
-    content: She isn't mild. She ___ rude.
-    answers: be, are, is
-    right_answer: is
-  variations: rudely
-    
-lovely:
-  word:
-    content: lovely
-    meaning: dễ thương, đáng yêu
-    type: adj
-    category_id: 1
-  example:
-    content: It's lovely.
-    meaning: Nó dễ thương.
-    
-ugly:
-  word:
-    content: ugly
-    meaning: xấu, xấu xí
-    type: adj
-    category_id: 1
-  example:
-    content: It's not lovely. It is ugly.
-    meaning: Nó không dễ thương. Nó xấu xí.
-  question:
-    content: It's not lovely. It ___ ugly.
-    answers: are, be, is
+    content: She ___ downtown.
+    answers: am, is, are
     right_answer: is
     
-ben:
+on:
   word:
-    content: Ben
-    meaning: (tên riêng) Ben
+    content: on
+    meaning: trên
+    type: prep
+    category_id: 1
+  example:
+    content: on the table.
+    meaning: trên bàn. 
+    
+the:
+  word:
+    content: the
+    meaning: (chỉ người hoặc vật xác định)
+    type: art
+    category_id: 1
+  example:
+    content: I have a cat. The cat is lovely.
+    meaning: Tôi có một con mèo. Con mèo thì dễ thương.  
+    
+table:
+  word:
+    content: table
+    meaning: cái bàn
     type: n
     category_id: 1
-    
-good-looking:
-  word:
-    content: good-looking
-    meaning: đẹp, đẹp trai
-    type: adj
-    category_id: 1
   example:
-    content: Ben and Jack are good-looking.
-    meaning: Ben và Jack thì đẹp trai.
+    content: It is on the table.
+    meaning: Nó ở trên bàn.
   question:
-    content: Ben and Jack ___ good-looking.
-    answers: is, are, be
-    right_answer: are
-    
+    content: It ___ on the table
+    answers: am, is, are
+    right_answer: is
     
