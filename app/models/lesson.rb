@@ -135,7 +135,7 @@ class Lesson < ActiveRecord::Base
             .split(/\s+/) # split content by space characters
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
-            .select {|item| item =~ /^[A-Za-z]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
+            .select {|item| item =~ /^[A-Za-z\-]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
             .collect{|item| item.scan(/[A-Za-z]+/).first } # remove punctuation characters from words
             .compact
            
@@ -150,7 +150,7 @@ class Lesson < ActiveRecord::Base
   end
   
   def normalize_content    
-    ActionView::Base.full_sanitizer.sanitize(content).gsub('&nbsp;',' ')
+    ActionView::Base.full_sanitizer.sanitize(content).gsub('&nbsp;',' ').gsub('&#39;','\'').gsub('&amp;#39;','\'')
   end  
   
   def highlight_words_in_content(words)
