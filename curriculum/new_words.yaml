@@ -1,171 +1,189 @@
-maria:
+library:
   word:
-    content: Maria
-    meaning: (tên riêng) Maria
-    type: n
-    category_id: 1
-    
-here:
-  word:
-    content: here
-    meaning: đây, ở đây
-    type: adv
-    category_id: 1
-  example:
-    content: Maria is here.
-    meaning: Maria ở đây.
-  question:
-    content: Maria ___ here.
-    answers: am, is, are
-    right_answer: is
-    
-bob:
-  word:
-    content: Bob
-    meaning: (tên riêng) Bob
-    type: n
-    category_id: 1 
-    
-at:
-  word:
-    content: at
-    meaning: ở tại (vị trí), lúc(thời điểm)
-    type: prep
-    category_id: 1
-  example:
-    content: at home
-    meaning: ở nhà
-    
-home:
-  word:
-    content: home
-    meaning: nhà
+    content: library
+    meaning: thư viện
     type: n
     category_id: 1
   example:
-    content: Bob is at home.
-    meaning: Bob ở nhà.
+    content: I am at the library.
+    meaning: Tôi ở thư viện.
   question:
-    content: Bob ___ at home.
-    answers: am, is, are
-    right_answer: is
-    
-downstairs:
-  word:
-    content: downstairs
-    meaning: ở dưới lầu
-    type: adv
-    category_id: 1
-  example:
-    content: I am downstairs.
-    meaning: Tôi ở dưới lầu.
-  question:
-    content: I ___ downstairs.
+    content: I ___ at the library.
     answers: am, is, are
     right_answer: am
+  variations: libraries
     
-upstairs:
+your:
   word:
-    content: upstairs
-    meaning: ở trên lầu
-    type: adv
+    content: your
+    meaning: của bạn
+    type: adj
     category_id: 1
   example:
-    content: We are upstairs.
-    meaning: Chúng tôi ở trên lầu.
+    content: You are in your room.
+    meaning: Bạn ở trong phòng của bạn.
   question:
-    content: We ___ upstairs.
-    answers: am, is, are
-    right_answer: are
-    
-there:
-  word:
-    content: there
-    meaning: đó, ở đó
-    type: adv
-    category_id: 1
-  example:
-    content: You are there.
-    meaning: Bạn ở đó.
-  question:
-    content: You ___ there.
+    content: You ___ in your room.
     answers: am, is, are
     right_answer: are
 
-    
-inside:
+work:
   word:
-    content: inside
-    meaning: ở bên trong
-    type: adv
-    category_id: 1
-  example:
-    content: They are inside.
-    meaning: Chúng nó ở bên trong.
-  question:
-    content: They ___ inside.
-    answers: am, is, are
-    right_answer: are
-    
-outside:
-  word:
-    content: outside
-    meaning: ở bên ngoài
-    type: adv
-    category_id: 1
-  example:
-    content: He is outside.
-    meaning: Anh ấy ở bên ngoài.
-  question:
-    content: He __ outside.
-    answers: am, is, are
-    right_answer: is
-    
-downtown:
-  word:
-    content: downtown
-    meaning: ở khu trung tâm (của một thị trân, thành phố ...)
-    type: adv
-    category_id: 1
-  example:
-    content: She is downtown.
-    meaning: Cô ấy đang ở khu trung tâm.
-  question:
-    content: She ___ downtown.
-    answers: am, is, are
-    right_answer: is
-    
-on:
-  word:
-    content: on
-    meaning: trên
-    type: prep
-    category_id: 1
-  example:
-    content: on the table.
-    meaning: trên bàn. 
-    
-the:
-  word:
-    content: the
-    meaning: (chỉ người hoặc vật xác định)
-    type: art
-    category_id: 1
-  example:
-    content: I have a cat. The cat is lovely.
-    meaning: Tôi có một con mèo. Con mèo thì dễ thương.  
-    
-table:
-  word:
-    content: table
-    meaning: cái bàn
+    content: work
+    meaning: công việc
     type: n
     category_id: 1
   example:
-    content: It is on the table.
-    meaning: Nó ở trên bàn.
+    content: at work
+    meaning: đang làm việc
+    
+at_work:
+  word:
+    content: at work
+    meaning: đang làm việc
+    type: exp
+    category_id: 2
+  example:
+    content: We are at work.
+    meaning: Chúng ta đang làm việc.
   question:
-    content: It ___ on the table
+    content: We ___ at work.
+    answers: am, is, are
+    right_answer: are
+    
+next:
+  word:
+    content: next
+    meaning: kế tiếp
+    type: adj
+    category_id: 1
+  example: 
+    content: next year
+    meaning: năm sau
+
+next_to:
+  word:
+    content: next to
+    meaning: kế bên, bên cạnh
+    type: exp
+    category_id: 1
+  example:
+    content: They are next to Tom.
+    meaning: Họ ở cạnh Tom.
+  question:
+    content: They ___ next to Tom.
+    answers: am, is, are
+    right_answer: are
+    
+under:
+  word:
+    content: under
+    meaning: dưới, bên dưới
+    type: prep
+    category_id: 1
+  example:
+    content: He is under the table.
+    meaning: Anh ta ở dưới bàn.
+  question:
+    content: He ___ under the table.
     answers: am, is, are
     right_answer: is
+
+her:
+  word:
+    content: her
+    meaning: của cô ấy
+    type: adj
+    category_id: 1
+  example:
+    content: her sister
+    meaning: chị của cô ấy
+          
+behind:
+  word:
+    content: behind
+    meaning: phía sau
+    type: prep
+    category_id: 1
+  example:
+    content: She is behind her sister
+    meaning: Cô ấy ở phía sau chị của cô ấy.
+  question:
+    content: She ___ behind her sister.
+    answers: am, is, are
+    right_answer: is
+
+box:
+  word:
+    content: box
+    meaning: cái hộp
+    type: n
+    category_id: 1
+  example:
+    content: above the box
+    meaning: trên cái hộp
+  variations: boxes
+          
+above:
+  word:
+    content: above
+    meaning: bên trên
+    type: prep
+    category_id: 1
+  example:
+    content: It is above the box.
+    meaning: Nó ở bên trên cái hộp.
+  question:
+    content: It ___ above the box.
+    answers: am, is, are
+    right_answer: is    
+
+between:
+  word:
+    content: between
+    meaning: giữa
+    type: prep
+    category_id: 1
+  example:
+    content: I am between Tom and Jerry.
+    meaning: Tôi ở giữa Tom và Jerry. 
+  question:
+    content: I ___ between Tom and Jerry.
+    answers: am, is, are
+    right_answer: am
+
+england:
+  word:
+    content: England
+    meaning: nước Anh
+    type: n
+    category_id: 1
     
+john:
+  word:
+    content: John
+    meaning: (tên riêng) John
+    type: n
+    category_id: 1
+  example:
+    
+too:
+  word:
+    content: too
+    meaning: cũng
+    type: adv
+    category_id: 1
+    
+from:
+  word:
+    content: from
+    meaning: từ
+    type: prep
+    category_id: 1
+  example:
+    content: Bob is from England. John is from England, too
+    meaning: Bob (đến) từ Anh. John cũng (đến) từ Anh.
+  question:
+    content: Bob ___ from England. John ___ from England, too
+    answers: am/am, is/is, are/are
+    right_answer: is/is    
