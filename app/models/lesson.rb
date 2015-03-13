@@ -136,7 +136,7 @@ class Lesson < ActiveRecord::Base
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
             .select {|item| item =~ /^[A-Za-z\-]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
-            .collect{|item| item.scan(/[A-Za-z]+/).first } # remove punctuation characters from words
+            .collect{|item| item.scan(/[A-Za-z\-]+/).first } # remove punctuation characters from words
             .compact
            
     words.each do |word|
