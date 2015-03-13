@@ -1,189 +1,213 @@
-library:
+smart:
   word:
-    content: library
-    meaning: thư viện
-    type: n
-    category_id: 1
-  example:
-    content: I am at the library.
-    meaning: Tôi ở thư viện.
-  question:
-    content: I ___ at the library.
-    answers: am, is, are
-    right_answer: am
-  variations: libraries
-    
-your:
-  word:
-    content: your
-    meaning: của bạn
+    content: smart
+    meaning: thông minh
     type: adj
     category_id: 1
   example:
-    content: You are in your room.
-    meaning: Bạn ở trong phòng của bạn.
+    content: Am I smart?
+    meaning: Tôi có thông minh không?
   question:
-    content: You ___ in your room.
-    answers: am, is, are
-    right_answer: are
-
-work:
+    content: ___ I smart?
+    answers: Im, Is, Are
+    right_answer: Am
+  variations: smartly
+    
+laos:
   word:
-    content: work
-    meaning: công việc
+    content: Laos
+    meaning: nước Lào
     type: n
     category_id: 1
   example:
-    content: at work
-    meaning: đang làm việc
-    
-at_work:
-  word:
-    content: at work
-    meaning: đang làm việc
-    type: exp
-    category_id: 2
-  example:
-    content: We are at work.
-    meaning: Chúng ta đang làm việc.
+    content: Are you from Laos?
+    meaning: Có phải bạn đến từ Lào không?
   question:
-    content: We ___ at work.
-    answers: am, is, are
-    right_answer: are
+    content: ___ you from Laos?
+    answers: Im, Is, Are
+    right_answer: Are
     
-next:
+teachers:
   word:
-    content: next
-    meaning: kế tiếp
-    type: adj
-    category_id: 1
-  example: 
-    content: next year
-    meaning: năm sau
-
-next_to:
-  word:
-    content: next to
-    meaning: kế bên, bên cạnh
-    type: exp
+    content: teacher
+    meaning: giáo viên
+    type: n
     category_id: 1
   example:
-    content: They are next to Tom.
-    meaning: Họ ở cạnh Tom.
+    content: Are we teachers?
+    meaning: Có phải chúng ta là giáo viên không?
   question:
-    content: They ___ next to Tom.
-    answers: am, is, are
-    right_answer: are
+    content: ___ we teachers?
+    answers: Im, Is, Are
+    right_answer: Are
     
-under:
+strong:
   word:
-    content: under
-    meaning: dưới, bên dưới
-    type: prep
-    category_id: 1
-  example:
-    content: He is under the table.
-    meaning: Anh ta ở dưới bàn.
-  question:
-    content: He ___ under the table.
-    answers: am, is, are
-    right_answer: is
-
-her:
-  word:
-    content: her
-    meaning: của cô ấy
+    content: strong
+    meaning: khỏe, mạnh
     type: adj
     category_id: 1
   example:
-    content: her sister
-    meaning: chị của cô ấy
-          
-behind:
-  word:
-    content: behind
-    meaning: phía sau
-    type: prep
-    category_id: 1
-  example:
-    content: She is behind her sister
-    meaning: Cô ấy ở phía sau chị của cô ấy.
-  question:
-    content: She ___ behind her sister.
-    answers: am, is, are
-    right_answer: is
-
-box:
-  word:
-    content: box
-    meaning: cái hộp
-    type: n
-    category_id: 1
-  example:
-    content: above the box
-    meaning: trên cái hộp
-  variations: boxes
-          
-above:
-  word:
-    content: above
-    meaning: bên trên
-    type: prep
-    category_id: 1
-  example:
-    content: It is above the box.
-    meaning: Nó ở bên trên cái hộp.
-  question:
-    content: It ___ above the box.
-    answers: am, is, are
-    right_answer: is    
-
-between:
-  word:
-    content: between
-    meaning: giữa
-    type: prep
-    category_id: 1
-  example:
-    content: I am between Tom and Jerry.
-    meaning: Tôi ở giữa Tom và Jerry. 
-  question:
-    content: I ___ between Tom and Jerry.
-    answers: am, is, are
-    right_answer: am
-
-england:
-  word:
-    content: England
-    meaning: nước Anh
-    type: n
-    category_id: 1
+    content: Are they strong?
+    meaning: Họ có mạnh không?
+  question: 
+    content: ___ they strong?
+    answers: Am, Is, Are
+    right_answer: Are
     
-john:
+hard:
   word:
-    content: John
-    meaning: (tên riêng) John
+    content: hard-working
+    meaning: siêng làm việc
+    type: adj
+    category_id: 1
+  example:
+    content: Is he  hard-working?
+    meaning: Anh ấy có siêng làm việc không?
+  question:
+    content: ___ he  hard-working?
+    answers: Am, Is, Are
+    right_answer: Is
+    
+excellent:
+  word:
+    content: excellent
+    meaning: xuất sắc
+    type: adj
+    category_id: 1
+  example:
+    content: Is she an excellent student?
+    meaning: Cô ấy có phải là một sinh viên xuất sắc không?
+  question:
+    content: ___ she an excellent student?
+    answers: Am, Is, Are
+    right_answer: Is
+  variations: excellently
+    
+bad:
+  word:
+    content: bad
+    meaning: xấu, dở, tồi
+    type:
+    category_id: 
+  example:
+    content: Is it bad?
+    meaning: Nó có tồi không?
+  question:
+    content: ___ it  bad?
+    answers: Am, Is, Are
+    right_answer: Is
+  variations: badly
+
+boy:
+  word:
+    content: boy
+    meaning: cậu bé
     type: n
     category_id: 1
   example:
+    content: a good boy.
+    meaning: một cậu bé tốt.
+  variations: boys
     
-too:
+yes:
   word:
-    content: too
-    meaning: cũng
+    content: yes
+    meaning: phải, có (sử dụng khi xác nhận một câu hỏi)
+    type: adv
+    category_id: 1
+  example:
+    content: Is Jack a good boy? Yes, he is a good boy.
+    meaning: Jack có phải là một cậu bé tốt không? Phải, nó là một cậu bé tốt.
+  question:
+    content: ___ Jack a good boy? Yes, he is a good boy.
+    answers: Am, Is, Are
+    right_answer: Is
+  variations: yeses
+    
+today:
+  word:
+    content: today
+    meaning: hôm nay
     type: adv
     category_id: 1
     
-from:
+no:
   word:
-    content: from
-    meaning: từ
-    type: prep
+    content: no
+    meaning: không (sử dụng khi phủ định câu hỏi)
+    type: adv
     category_id: 1
   example:
-    content: Bob is from England. John is from England, too
-    meaning: Bob (đến) từ Anh. John cũng (đến) từ Anh.
+    content: Are Tom and Ben here today? No, they aren't here today.
+    meaning: Hôm nay, Tom và Ben có ở đây không?
   question:
-    content: Bob ___ from England. John ___ from England, too
-    answers: am/am, is/is, are/are
-    right_answer: is/is    
+    content: ___ Tom and Ben here today? No, they aren't here today.
+    answers: Im, Is, Are
+    right_answer: Are
+
+brown:
+  word:
+    content: Brown
+    meaning: (tên riêng) Brown
+    type: n
+    category_id: 1
+  
+mrs:
+  word:
+    content: Mrs.
+    meaning: bà (dùng trước họ hoặc tên đầy đủ của một người nữ đã có gia đình)
+    type: n
+    category_id: 1
+  example:
+    content: Is Mrs. Brown a secretary? Yes, Mrs. Brown is a secretary.
+    meaning: Bà Brown có phải là thư kí không? Phải, bà Brown là thư kí.
+  question:
+    content: ___ Mrs. Brown a secretary? Yes, Mrs. Brown is a secretary
+    answers: Am, Is, Are
+    right_answer: Is
+    
+chickens:
+  word:
+    content: chicken
+    meaning: con gà
+    type: n
+    category_id: 1
+  example:
+    content: Are chickens birds? Yes, chickens are birds.
+    meaning: Những con gà có phải là chim không? Phải, những con gà là chim.
+  question:
+    content: ___ chickens birds? Yes, chickens are birds.
+    answers: Am, Is, Are
+    right_answer: Are
+  variations: chickens
+    
+ready:
+  word:
+    content: ready
+    meaning: sẵn sàng
+    type: adj
+    category_id: 1
+    
+for:
+  word:
+    content: for
+    meaning: cho
+    type: adv
+    category_id: 1
+    
+lesson:
+  word:
+    content: lesson
+    meaning: bài học
+    type: n
+    category_id: 1
+  example:
+    content: Are you ready for the next lesson? No, I'm not ready for the next lesson.
+    meaning: Bạn có sẵn sàng cho bài học kế tiếp không? Không, tôi không sẵn sàng cho bài học kế tiếp.
+  question:
+    content: ___ you ready for the next lesson? No, I'm not ready for the next lesson.
+    answers: Am, Is, Are
+    right_answer: Are
+  variations: lessons
+  

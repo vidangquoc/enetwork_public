@@ -133,6 +133,11 @@ describe Lesson do
         expect(@lesson.highlight_new_words_in_content).to eq "<i><b>mango</b></i> mangoes"
       end
       
+      it 'highlight words with dashes correctly' do
+        @lesson.content = "hard-working"
+        expect(@lesson.highlight_new_words_in_content).to eq "I am <i><b>hard-working</b></i>"
+      end
+      
     end
     
     describe 'extract_new_words_and_examples_from_content' do
