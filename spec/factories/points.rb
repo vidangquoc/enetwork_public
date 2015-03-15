@@ -5,6 +5,7 @@ FactoryGirl.define do
     lesson_id 0
     category_id 0
     is_standard false
+    is_valid true
     sequence(:content) {|n| "Point #{n}"}
     point_type 'n'
     meaning_in_english "Meaning in english"

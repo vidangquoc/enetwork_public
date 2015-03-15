@@ -10,7 +10,7 @@ smart:
   question:
     content: ___ I smart?
     answers: Im, Is, Are
-    right_answer: Am
+    right_answer: Im
   variations: smartly
     
 laos:

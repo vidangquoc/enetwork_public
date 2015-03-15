@@ -190,17 +190,19 @@ describe User do
         @user.current_lesson = @lesson
         @user.save
         
-        @user.add_points_of_current_lesson
-        
       end
       
-      it "adds all points of current lesson to user's point bag" do
-                      
+      it "adds all valid points of current lesson to user's point bag" do
+        
+        @user.add_points_of_current_lesson
+        
         expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
         
       end
       
       it 'considers added points to be learnt' do
+        
+        @user.add_points_of_current_lesson
         
         @user.user_points.each do |user_point|
           
@@ -217,7 +219,19 @@ describe User do
       it 'does not add points of the same lesson twice' do
         
         @user.add_points_of_current_lesson
+        @user.add_points_of_current_lesson
+        
         expect(@user.user_points.size).to be @lesson.points.size
+        
+      end
+      
+      it 'does not add invalid points' do
+        
+        invalid_point = @lesson.points.first
+        invalid_point.update_attribute :is_valid, false
+               
+        @user.add_points_of_current_lesson
+        expect(@user.user_points.map(&:point_id)).not_to include(invalid_point.id)
         
       end
       

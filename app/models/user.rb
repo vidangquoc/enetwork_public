@@ -165,10 +165,13 @@ class User < ActiveRecord::Base
     if ! points_of_current_lesson_added?
       
       built_items = []
-      self.current_lesson.points.each do |point|
-        user_point = UserPoint.new user_id: self.id, point_id: point.id
-        user_point.process_review(0)
-        built_items.push( user_point )
+     
+      current_lesson.points.each do |point|
+        if point.is_valid?
+          user_point = UserPoint.new user_id: self.id, point_id: point.id
+          user_point.process_review(0)
+          built_items.push( user_point )
+        end
       end
       UserPoint.import built_items
       
