@@ -49,6 +49,8 @@ $ ->
     
     $("#" + $(event.target).data('content-id')).show()
     
+  $('[data-toggle="tooltip"]').tooltip()
+    
    
     
     

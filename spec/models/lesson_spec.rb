@@ -135,7 +135,7 @@ describe Lesson do
       
       it 'highlight words with dashes correctly' do
         @lesson.content = "hard-working"
-        expect(@lesson.highlight_new_words_in_content).to eq "I am <i><b>hard-working</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>hard-working</b></i>"
       end
       
     end

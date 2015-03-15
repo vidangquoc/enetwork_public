@@ -44,4 +44,24 @@ module ApplicationHelper
     .join('').html_safe
   end
   
+  def tooltipize_lesson_content(content)
+    
+    tooltipized_content = content
+    
+    open_index = close_index = 0
+    
+    while open_index and close_index
+      open_index = tooltipized_content.index('[[')
+      close_index = tooltipized_content.index(']]')
+      if open_index and close_index
+        tooltip_title = ActionView::Base.full_sanitizer.sanitize(tooltipized_content[open_index + 2, close_index - open_index- 2])
+        tooltip = "<a class='btn btn-xs btn-info vi-tip' data-toggle='tooltip' data-placement='top' data-trigger='click hover' title='#{tooltip_title}'>vi</a>"
+        tooltipized_content[open_index, close_index - open_index + 2] = tooltip
+      end
+    end
+    
+    tooltipized_content
+    
+  end
+  
 end

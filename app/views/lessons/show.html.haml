@@ -1,14 +1,13 @@
+= include_javascript 'lessons/show'
+
 = content_for :extra_javascripts do
 
-  = javascript_include_tag 'lessons/show'
-  
   %script{type: 'text/javascript'}  
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
     var sound_path = "#{sound_path("(sound_id)")}"
     var points = #{@lesson.points.to_json(:include => [:category, :main_example]).html_safe}
 
-= content_for :extra_stylesheets do
-  = stylesheet_link_tag 'lessons/view'
+= include_stylesheet 'lessons/view'
 
 .well
 
@@ -32,7 +31,7 @@
     - if ! @lesson.video_url.nil?
       #lesson_video
   
-    = @lesson.strip_excluded_content.html_safe
+    = tooltipize_lesson_content(@lesson.strip_excluded_content.html_safe)
   
   - @points.each do |category, points|     
     
@@ -67,12 +66,9 @@
                   &nbsp;
                 
                   = point.main_example.content
-                  
-                  %br                
-                  &raquo;
-                  
-                  = point.main_example.meaning
-                  
+                                  
+                  %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
+                    
                 - else
                 
                   - example = point.first_example
