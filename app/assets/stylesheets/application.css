@@ -40,7 +40,9 @@ span.required {
 .name_part{padding:0px 1px 0px 0px !important}
 .name_part:last-child{padding:0px !important}
 .vi-tip{
-  -webkit-border-radius: 13px !important ;
-  -moz-border-radius: 13px !important;
-  border-radius: 13px !important;
+  -webkit-border-radius: 10px !important ;
+  -moz-border-radius: 10px !important;
+  border-radius: 10px !important;
+  width: 20px;
+  height: 20px;
 }

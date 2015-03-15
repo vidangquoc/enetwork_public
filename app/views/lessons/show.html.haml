@@ -63,12 +63,10 @@
                 
                   %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
                    
-                  &nbsp;
-                
-                  = point.main_example.content
-                                  
                   %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
-                    
+                  
+                  = point.main_example.content
+                  
                 - else
                 
                   - example = point.first_example
