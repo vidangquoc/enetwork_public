@@ -1,6 +1,7 @@
 class Point < ActiveRecord::Base
   
   acts_as_paranoid
+  acts_as_list scope: :lesson
   auditable
     
   POINT_TYPES = {

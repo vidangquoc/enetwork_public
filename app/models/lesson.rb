@@ -1,6 +1,7 @@
 class Lesson < ActiveRecord::Base
   
   acts_as_paranoid
+  acts_as_list scope: :level
   auditable
     
   validates :name, {
@@ -24,9 +25,7 @@ class Lesson < ActiveRecord::Base
   scope :active, -> { where ["active = ?", true] }
   scope :within_level, ->(level_id) { where ["level_id = ?", level_id] }
   scope :position_ascending, -> { order('position ASC') }
-  scope :position_greater_than, ->(position) { where ["position > ?", position] }
-  
-  acts_as_list scope: :level
+  scope :position_greater_than, ->(position) { where ["position > ?", position] }  
     
   def next_active
     

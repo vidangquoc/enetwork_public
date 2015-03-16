@@ -22,7 +22,7 @@ class LessonsController < ApplicationController
     
     points = []
     
-    lesson.points.includes(:category, :main_example).each do |point|
+    lesson.points.order('position ASC').includes(:category, :main_example).each do |point|
       
       group = points.detect {|g| g[0].id == point.category_id }
       
