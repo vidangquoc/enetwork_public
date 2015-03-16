@@ -5,7 +5,7 @@
   %script{type: 'text/javascript'}  
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
     var sound_path = "#{sound_path("(sound_id)")}"
-    var points = #{@lesson.points.to_json(:include => [:category, :main_example]).html_safe}
+    var points = #{@lesson.points.to_json(:include => [:main_example]).html_safe}
 
 = include_stylesheet 'lessons/view'
 
@@ -19,12 +19,10 @@
   %ul#tabs.nav.nav-tabs
     %li.active
       %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Nội dung
-      
-    - @points.each do |category, points|
-      %li
-        %a.tab_item{href: "#", 'data-content-id' => "category_container_#{category.id}"} 
-          = category.name
           
+    %li
+      %a.tab_item{href: "#", 'data-content-id' => "vocabulary"} Từ vựng
+        
   
   #lesson_content{class: "tab_content"}
   
@@ -33,52 +31,50 @@
   
     = tooltipize_lesson_content(@lesson.strip_excluded_content.html_safe)
   
-  - @points.each do |category, points|     
-    
-    .tab_content{id: "category_container_#{category.id}"}
-    
-      %table.table
+  #vocabulary.tab_content
+  
+    %table.table
              
-        %tbody{id: "category_#{category.id}", class: "category", 'data-id' => category.id}
+      %tbody
+      
+        - @points.each do |point|
         
-          - points.each do |point|
+          %tr{id: "point_#{point.id}"}
           
-            %tr{id: "point_#{point.id}"}
-            
-              %td
-                                                           
-                %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
-                
-                &nbsp;
-                
-                = point.content
-                
-              %td
-                = ['exp','gp'].include?(point.point_type) ? '' : "#{point.point_type}."
-                = point.meaning
+            %td
+                                                         
+              %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
               
-              %td
-                            
-                - if point.main_example
+              &nbsp;
+              
+              = point.content
+              
+            %td
+              = raw "#{"#{point.point_type}.".ljust(6, ' ').gsub(' ', '&nbsp;')}#{point.meaning}"
+            
+            %td
+                          
+              - if point.main_example
+              
+                %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
+                 
+                %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
                 
-                  %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
-                   
-                  %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
-                  
-                  = point.main_example.content
-                  
-                - else
+                = point.main_example.content
                 
-                  - example = point.first_example
+              - else
+              
+                - example = point.first_example
+                
+                - if example
                   
-                  - if example
-                    
-                    = example.content                                   
-                    
-                    %br                
-                    &raquo;
-                    
-                    = example.meaning
+                  = example.content                                   
+                  
+                  %br                
+                  &raquo;
+                  
+                  = example.meaning  
+  
 
 - if ! current_user.nil? && @lesson.id == current_user.current_lesson_id
    

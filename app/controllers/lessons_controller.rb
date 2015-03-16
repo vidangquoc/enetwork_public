@@ -12,7 +12,7 @@ class LessonsController < ApplicationController
     
     @lesson = Lesson.find params[:id]    
     
-    @points = group_lesson_points_in_categories(@lesson)
+    @points = @lesson.points.order('position ASC')
     
   end
     
