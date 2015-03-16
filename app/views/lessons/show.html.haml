@@ -49,9 +49,10 @@
               
               = point.content
               
-            %td
-              = raw "#{"#{point.point_type}.".ljust(6, ' ').gsub(' ', '&nbsp;')}#{point.meaning}"
-            
+            %td{style:'width:10px; padding-right:3px'}="#{point.point_type}."
+              
+            %td{style:'padding-left:0px'}=point.meaning
+           
             %td
                           
               - if point.main_example
