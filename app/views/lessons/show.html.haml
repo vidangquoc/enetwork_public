@@ -49,7 +49,11 @@
               
               = point.content
               
-            %td{style:'padding-left:0px'}= "#{point.point_type}. #{point.meaning}"
+            %td{style:'padding-left:0px'}
+              %small
+                %i="#{point.point_type}."
+                
+              = point.meaning
            
             %td
                           
