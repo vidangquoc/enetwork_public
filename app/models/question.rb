@@ -15,6 +15,8 @@ class Question < ActiveRecord::Base
   has_many :answers
   belongs_to :right_answer, :class_name=>'Answer', :foreign_key=>'right_answer_id'
   
+  accepts_nested_attributes_for :answers
+  
   after_update :right_answer_changed
   after_destroy :tell_parent_point_to_update_validity
   
