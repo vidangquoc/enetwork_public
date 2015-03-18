@@ -103,7 +103,7 @@ vi:
         point:
           attributes:
             content:
-              blank: Hãy nhập nội dung điểm nh
+              blank: Hãy nhập nội dung
             lesson_id:
               blank: Hãy chọn bài học
             meaning_in_english:

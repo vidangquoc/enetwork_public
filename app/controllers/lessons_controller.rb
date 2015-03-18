@@ -14,6 +14,8 @@ class LessonsController < ApplicationController
     
     @points = @lesson.points.order('position ASC')
     
+    @questions = Question.for_lesson_test(@lesson).includes(:answers).to_a
+    
   end
     
   private

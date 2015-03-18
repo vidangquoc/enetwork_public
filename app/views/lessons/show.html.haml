@@ -6,6 +6,10 @@
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
     var sound_path = "#{sound_path("(sound_id)")}"
     var points = #{@lesson.points.to_json(:include => [:main_example]).html_safe}
+    
+    /* for exercise */
+    var questions = #{@questions.to_json.html_safe}
+    var number_of_questions = questions.length
 
 = include_stylesheet 'lessons/view'
 
@@ -18,13 +22,63 @@
     
   %ul#tabs.nav.nav-tabs
     %li.active
-      %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Nội dung
+      %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Bài học
           
     %li
       %a.tab_item{href: "#", 'data-content-id' => "vocabulary"} Từ vựng
-        
+    
+    %li
+      %a.tab_item{href: "#", 'data-content-id' => "exercise" } Bài tập
+      
+    - if ! current_user.nil? && @lesson.id == current_user.current_lesson_id  
+      %li
+        %a{href: pre_test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
+      
+  #exercise.tab_content
   
-  #lesson_content{class: "tab_content"}
+    .well
+    
+      %h3#result_notice{style:'display:none'}
+        Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.
+          
+      - @questions.each do |question|
+      
+        .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
+        
+          %h4= question.content
+          
+          %ul.list-group
+          
+            - question.answers.each do |answer|
+            
+              %li.list-group-item
+                
+                %div{id: "answer_#{answer.id}_container"}
+              
+                  %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
+                  
+                  %label{for: "answer_#{answer.id}"}= answer.content
+      %br
+    
+      .row#control_buttons
+      
+        %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
+        
+          %button.btn.btn-primary.btn-lg.pull-left.icon-backward{id: 'previous_btn', type: 'button'}
+          
+          %span.badge#question_number{style: 'margin-top: 12px'}                
+          
+          %button.btn.btn-primary.btn-lg.pull-right.icon-forward{id: 'next_btn', type: 'button'}
+          
+          %button.btn.btn-primary.btn-lg.pull-right{id: 'view_exercise_result_btn', type: 'button', style: 'display:none'} Xem kết quả
+          
+      .row#retake_exercise_buttons{style: 'display:none'}
+      
+        %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
+        
+          %button.btn.btn-primary.pull-left{id: 'retake_btn'} Làm lại bài tập       
+      
+  #lesson_content.tab_content
   
     - if ! @lesson.video_url.nil?
       #lesson_video
@@ -76,17 +130,6 @@
                   %br                
                   &raquo;
                   
-                  = example.meaning  
-  
-
-- if ! current_user.nil? && @lesson.id == current_user.current_lesson_id
-   
-  .col-sm-3
-       
-    %a{href: test_path, class: 'btn btn-primary btn-lg btn-block', id: 'ready_for_test_lnk'} Làm bài kiểm
-    
-  .clearfx    
-      
-  %br
+                  = example.meaning                  
                          
   
