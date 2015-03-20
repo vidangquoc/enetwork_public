@@ -4,5 +4,6 @@
 .point_example_sound {cursor:pointer}
 .tab_content{display:none}
 #lesson_title h3{margin: 0px}
-#lesson_content{display: block;}
+/*#lesson_content{display: block;}*/
 #tabs{margin-bottom: 20px; border: 0}
+#learn_vocabulary{display: block}

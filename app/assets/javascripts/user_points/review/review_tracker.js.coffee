@@ -22,7 +22,9 @@ class @ReviewTracker
   next_point: -> this._next(); this.current_point()
   
   
-  previous_point: -> this._previous(); this.current_point()  
+  previous_point: -> this._previous(); this.current_point()
+  
+  current_index: -> @_current_index()
     
   
   record_reminding: ->

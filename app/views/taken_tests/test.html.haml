@@ -14,7 +14,7 @@
     
 .well
 
-  = form_for @test, :url => submit_test_path do |f|
+  = form_for @test, :url => submit_test_path, html: {autocomplete: 'off'} do |f|
   
     = f.fields_for :items do |builder|
       
