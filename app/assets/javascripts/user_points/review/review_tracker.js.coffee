@@ -4,23 +4,23 @@ class @ReviewTracker
   
   turn: 1
   
+  big_turn: 1
+  
   point_id: 0
   
   reminded_points: {}
   
-  points:[]  
+  points:[]
+    
   
-  
-  constructor: (@points) ->
+  constructor: (@points,@end_turn) ->
   
     @point_id = if @points[0]? then @points[0].id else null
     
-  
+    
   current_point: -> (point for point in @points when point.id is @point_id)[0]
     
-  
   next_point: -> this._next(); this.current_point()
-  
   
   previous_point: -> this._previous(); this.current_point()
   
@@ -31,7 +31,7 @@ class @ReviewTracker
     
     point_id = this._current()
                    
-    @reminded_points[@turn] = [] if @turn not of @reminded_points    
+    @reminded_points[@turn.toString()] = [] if @turn.toString() not of @reminded_points    
         
     @reminded_points[@turn.toString()].push(point_id) if point_id not in @reminded_points[@turn.toString()]
   
@@ -67,23 +67,23 @@ class @ReviewTracker
    
   _next: ->
                            
-    index = (index for point, index in @points when point.id is @point_id)[0] + 1
+    index = @_current_index() + 1
     
-    ( index = 0; @turn += 1 ) if index == @points.length
-       
     while true
                                   
       for i in [index...@points.length]
       
         ( index = i; break ) if @points[i].id in this.active_ids()
                 
-      if  @points[index].id in this.active_ids()
+      if  index < @points.length && @points[index].id in this.active_ids()
       
         break
         
       else
+        
+        (@end_turn @big_turn if @end_turn?; @big_turn += 1) if !@reminded_points[@turn.toString()]? || @reminded_points[@turn.toString()].length == 0
       
-        @turn += 1; index = 0
+        @turn += 1; index = 0;
     
     @point_id = @points[index].id       
     
@@ -110,4 +110,5 @@ class @ReviewTracker
   _current: -> @point_id
   
   
-  _current_index: -> (index for point, index in @points when point.id is @point_id)[0]  
+  _current_index: -> (index for point, index in @points when point.id is @point_id)[0]
+    

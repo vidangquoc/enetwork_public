@@ -1,0 +1,18 @@
+.well      
+  .row
+    .col-md-8.col-lg-6
+      %form#learn_vocabulary_form
+        .form-group
+          %label#word_in_vietnamese
+          %input.form-control{type: 'text', id: 'provided_word_in_english', placeholder: 'Từ tiếng Anh tương ứng', title: 'Không chính xác', autocomplete: 'off'}
+        .form-group
+          %a.btn.btn-primary{id: 'next_point_btn'} OK
+          %a.btn.btn-primary.btn-warning{id: 'remind_btn'} ?
+          %span.badge#point_number{style: 'margin-top: 12px'}
+        .form-group
+          .alert.alert-info{style:'display:none'}
+            Bạn đã học xong
+            %span.badge#turn_indicator 1
+            lượt.
+            %span#exceed_limit_waring{style: 'display:none'} Bạn nên dừng lại, học đi học lại quá nhiều lần sẽ không giúp ích nhiều cho việc ghi nhớ.
+    

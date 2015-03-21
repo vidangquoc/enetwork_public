@@ -21,13 +21,13 @@
     %br
     
   %ul#tabs.nav.nav-tabs
-    %li
+    %li.active
       %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Bài học
           
     %li
       %a.tab_item{href: "#", 'data-content-id' => "vocabulary"} Từ vựng
       
-    %li.active
+    %li
       %a.tab_item{href: "#", 'data-content-id' => "learn_vocabulary"} Học từ vựng
     
     %li
@@ -38,114 +38,18 @@
         %a{href: pre_test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
       
   #learn_vocabulary.tab_content  
-    .well      
-      .row
-        .col-md-8.col-lg-6
-          %form#learn_vocabulary_form
-            .form-group
-              %label#word_in_vietnamese
-              %input.form-control{type: 'text', id: 'provided_word_in_english', placeholder: 'Từ tiếng Anh tương ứng', title: 'Không chính xác', autocomplete: 'off'}
-            .form-group
-              %a.btn.btn-primary{id: 'next_point_btn'} OK
-              %a.btn.btn-primary.btn-warning{id: 'remind_btn'} ?
-              %span.badge#point_number{style: 'margin-top: 12px'}
-            
+    
+    = render 'learn_vocabulary'
       
   #lesson_content.tab_content
   
-    - if ! @lesson.video_url.nil?
-      #lesson_video
-  
-    = tooltipize_lesson_content(@lesson.strip_excluded_content.html_safe)
+    = render 'content'
   
   #vocabulary.tab_content
   
-    %table.table
-             
-      %tbody
-      
-        - @points.each do |point|
-        
-          %tr{id: "point_#{point.id}"}
-          
-            %td
-                                                         
-              %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
-              
-              &nbsp;
-              
-              = point.content
-              
-            %td{style:'padding-left:0px'}
-              %small
-                %i="#{point.point_type}."
-                
-              = point.meaning
-           
-            %td
-                          
-              - if point.main_example
-              
-                %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
-                 
-                %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
-                
-                = point.main_example.content
-                
-              - else
-              
-                - example = point.first_example
-                
-                - if example
-                  
-                  = example.content                                   
-                  
-                  %br                
-                  &raquo;
-                  
-                  = example.meaning                  
+    = render 'vocabulary'                 
     
   #exercise.tab_content
   
-    .well
-    
-      %h3#result_notice{style:'display:none'}
-        Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.
-          
-      - @questions.each do |question|
-      
-        .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
-        
-          %h4= question.content
-          
-          %ul.list-group
-          
-            - question.answers.each do |answer|
-            
-              %li.list-group-item
-                
-                %div{id: "answer_#{answer.id}_container"}
-              
-                  %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
-                  
-                  %label{for: "answer_#{answer.id}"}= answer.content
-      %br
-    
-      .row#control_buttons
-      
-        %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
-        
-          %button.btn.btn-primary.btn-lg.pull-left.icon-backward{id: 'previous_btn', type: 'button'}
-          
-          %span.badge#question_number{style: 'margin-top: 12px'}                
-          
-          %button.btn.btn-primary.btn-lg.pull-right.icon-forward{id: 'next_btn', type: 'button'}
-          
-          %button.btn.btn-primary.btn-lg.pull-right{id: 'view_exercise_result_btn', type: 'button', style: 'display:none'} Xem kết quả
-          
-      .row#retake_exercise_buttons{style: 'display:none'}
-      
-        %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
-        
-          %button.btn.btn-primary.pull-left{id: 'retake_btn'} Làm lại bài tập                         
+    = render 'exercise'                         
   
