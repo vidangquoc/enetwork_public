@@ -37,19 +37,20 @@
       %li
         %a{href: pre_test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
       
-  #learn_vocabulary.tab_content  
-    
-    = render 'learn_vocabulary'
-      
+  
   #lesson_content.tab_content
   
     = render 'content'
   
   #vocabulary.tab_content
-  
-    = render 'vocabulary'                 
     
-  #exercise.tab_content
-  
+    = render 'vocabulary'
+    
+  #learn_vocabulary.tab_content    
+    
+    = render 'learn_vocabulary'      
+    
+  #exercise.tab_content    
+      
     = render 'exercise'                         
   

@@ -4,8 +4,8 @@ $ = jQuery
 
 $ ->
   
-  $('body').data('exercise_content', $('#exercise').html() )
-  
+  $('body').data('exercise_content', $('#exercise').html() )  
+   
   prepare_exercise()
     
   
@@ -18,6 +18,8 @@ prepare_exercise = ->
   $('.question:first').show()
   
   $('body').data('question_index', 0)
+  
+  $('.answer_explanation').tooltip trigger: 'hover click'
   
   $('#next_btn').click -> move_question(+1)
   
@@ -54,7 +56,7 @@ move_question = (direction) ->
 view_exercise_result = ->
   
   $('.question').hide()
-   
+    
   correct_number_of_answers = 0
   
   for question in questions
@@ -68,11 +70,14 @@ view_exercise_result = ->
     else
       
       $('#question_' + question.id).show()
-      $('#answer_' + question.right_answer_id + '_container').css({border: 'solid green 1px'})
-      $('#answer_' + chosen_answer_id + '_container').css({border: 'solid red 1px'}) if chosen_answer_id?
+      #$('#answer_' + question.right_answer_id + '_container').css({border: 'solid green 1px'})
+      $('label[for=answer_' + question.right_answer_id + ']').css({color: 'green'})
+      #$('#answer_' + chosen_answer_id + '_container').css({textDecoration: 'line-through'}) if chosen_answer_id?
+      $('label[for=answer_' + chosen_answer_id + ']').css({color:'red', textDecoration: 'line-through'}) if chosen_answer_id?
   
   $('#result_notice').show()
   $('#number_of_correct_answers').html(correct_number_of_answers + '/' + questions.length)
   $('input[name^=chosen_answer_id_for_question]').prop('disabled', true)
   $('#retake_exercise_buttons').show()
-  $('#control_buttons').hide()  
+  $('#control_buttons').hide()
+  $('.answer_explanation').show()   

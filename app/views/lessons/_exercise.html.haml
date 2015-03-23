@@ -1,7 +1,7 @@
 .well
     
   %h3#result_notice{style:'display:none'}
-    Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.
+    Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.            
       
   - @questions.each do |question|
   
@@ -20,6 +20,12 @@
               %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
               
               %label{for: "answer_#{answer.id}"}= answer.content
+              
+              - if question.right_answer_id == answer.id && !question.right_answer_explanation.nil?
+                
+                %span.answer_explanation.icon-question-sign{title: question.right_answer_explanation, style: 'display:none'}
+                
+                
   %br
 
   .row#control_buttons
