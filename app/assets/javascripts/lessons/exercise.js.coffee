@@ -73,7 +73,11 @@ view_exercise_result = ->
       $('label[for=answer_' + question.right_answer_id + ']').css({color: 'green'})
       $('label[for=answer_' + chosen_answer_id + ']').css({color:'red', textDecoration: 'line-through'}) if chosen_answer_id?
   
-  $('#result_notice').show()
+  if correct_number_of_answers == questions.length
+    $('#result_notice_100_percent').show();
+  else
+    $('#result_notice').show()
+    
   $('#number_of_correct_answers').html(correct_number_of_answers + '/' + questions.length)
   $('input[name^=chosen_answer_id_for_question]').prop('disabled', true)
   $('#retake_exercise_buttons').show()

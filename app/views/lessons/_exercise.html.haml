@@ -1,7 +1,10 @@
 .well
     
   %h3#result_notice{style:'display:none'}
-    Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.            
+    Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.
+  
+  %h3#result_notice_100_percent{style:'display:none'}
+    Tuyệt vời, bạn đúng 100%.
       
   - @questions.each do |question|
   
