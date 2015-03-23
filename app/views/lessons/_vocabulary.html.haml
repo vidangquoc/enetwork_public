@@ -12,13 +12,15 @@
           
           &nbsp;
           
-          = point.content
+          %span.content{title: point.content}        
+            
+            = point.split_content.nil? ? point.content : point.split_content
           
         %td{style:'padding-left:0px'}
           %small
             %i="#{point.point_type}."
-            
-          = point.meaning
+                    
+          =point.meaning
        
         %td
                       

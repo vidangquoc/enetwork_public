@@ -32,4 +32,6 @@ $ ->
     
     sound_handler.play(point, true)
     
+  $('.content').tooltip trigger: 'hover click'
+    
   $('[data-toggle="tooltip"]').tooltip()

@@ -11,9 +11,14 @@ $ ->
   $('#learn_vocabulary_form').submit (event)-> event.preventDefault()
   
   $('#remind_btn').tooltip
+  
     trigger: 'click manual',
+    
     title: ->
-      index_tracker.current_point().content
+      
+      current_point = index_tracker.current_point()
+      
+      if current_point.split_content? then current_point.split_content else current_point.content
       
   .click -> index_tracker.record_reminding()
   
