@@ -9,7 +9,7 @@ $ ->
   show_point(index_tracker.current_point())
   
   $('#learn_vocabulary_form').submit (event)-> event.preventDefault()
-  
+   
   $('#remind_btn').tooltip
   
     trigger: 'click manual',
@@ -24,13 +24,15 @@ $ ->
   
   .mouseout -> $('#remind_btn').tooltip('hide')
   
-  $('#provided_word_in_english').tooltip
+  $('#wrong_answer_tooltip').tooltip
   
     trigger: 'manual'
         
-  .focus -> $('#provided_word_in_english').tooltip('hide')
+  $('#provided_word_in_english')
   
   .keyup (event)-> check_correctness() if event.which == 13
+  
+  .focus -> $('#wrong_answer_tooltip').tooltip('hide')
   
   .focus()
 
@@ -61,13 +63,13 @@ check_correctness = ->
     
   else
     
-    clearTimeout($('#provided_word_in_english').data('timeout_id')) if $('#provided_word_in_english').data('timeout_id')?
+    clearTimeout($('#wrong_answer_tooltip').data('timeout_id')) if $('#wrong_answer_tooltip').data('timeout_id')?
     
-    $('#provided_word_in_english').tooltip('show')
+    $('#wrong_answer_tooltip').tooltip('show')
     
-    $('#provided_word_in_english').data 'timeout_id', setTimeout ->
-      $('#provided_word_in_english').tooltip('hide')
-    , 3000
+    $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
+      $('#wrong_answer_tooltip').tooltip('hide')
+    , 2500
   
   $('#provided_word_in_english').val('')
 

@@ -4,7 +4,9 @@
       %form#learn_vocabulary_form
         .form-group
           %label#word_in_vietnamese
-          %input.form-control{type: 'text', id: 'provided_word_in_english', placeholder: 'Từ tiếng Anh tương ứng', title: 'Không chính xác', autocomplete: 'off'}
+          %div{style: 'position: relative'}
+            %a{style: 'position:absolute; width: 145px; height: 1px; display:block; top: 5px', title: 'Không đúng, hãy thử lại', id: 'wrong_answer_tooltip'}
+            %input.form-control{type: 'text', id: 'provided_word_in_english', placeholder: 'Từ tiếng Anh tương ứng', autocomplete: 'off'}
         .form-group
           %a.btn.btn-primary{id: 'next_point_btn'} OK
           %a.btn.btn-primary.btn-warning{id: 'remind_btn'} ?

@@ -70,9 +70,7 @@ view_exercise_result = ->
     else
       
       $('#question_' + question.id).show()
-      #$('#answer_' + question.right_answer_id + '_container').css({border: 'solid green 1px'})
       $('label[for=answer_' + question.right_answer_id + ']').css({color: 'green'})
-      #$('#answer_' + chosen_answer_id + '_container').css({textDecoration: 'line-through'}) if chosen_answer_id?
       $('label[for=answer_' + chosen_answer_id + ']').css({color:'red', textDecoration: 'line-through'}) if chosen_answer_id?
   
   $('#result_notice').show()
