@@ -10,25 +10,19 @@
                                                      
           %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
           
-          &nbsp;
+          %a.btn.btn-info.btn-xs.vi-tip{title: "<small><i>#{point.point_type == 'prn' ? 'n' : point.point_type}. </i></small>#{point.meaning}", 'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'data-html' => "true"} vi
           
           %span.content{title: point.content}        
             
             = point.split_content.nil? ? point.content : point.split_content
-          
-        %td{style:'padding-left:0px'}
-          %small
-            %i="#{point.point_type}."
-                    
-          =point.meaning
-       
+                  
         %td
                       
           - if point.main_example
           
             %img{src: asset_path('admin/speaker.png'), class: 'point_example_sound', 'data-point-id' => point.id}
              
-            %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-placement' => 'top', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
+            %a.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
             
             = point.main_example.content
             
