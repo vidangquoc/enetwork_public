@@ -1,10 +1,13 @@
 #= require howler-1.1.7
 #= require soundmanager2-jsmin
 #= require ../user_points/review/sound_handler
-#= require ../user_points/review/review_tracker
+#= require ./content
 
 #= require ./vocabulary
+
+#= require ../user_points/review/review_tracker
 #= require ./learn_vocabulary
+
 #= require ./exercise
 
 
@@ -26,7 +29,8 @@ $ ->
     
     $("#" + $(event.target).data('content-id')).show()
   
-    
+  
+  grammar_point_id = window.location.hash.substr(1) 
   
     
     

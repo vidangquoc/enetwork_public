@@ -1,4 +1,4 @@
 - if ! @lesson.video_url.nil?
   #lesson_video
 
-= tooltipize_lesson_content(@lesson.strip_excluded_content.html_safe)
+= markup_for_grammar_points_in_lesson_content( tooltipize_lesson_content(@lesson.strip_excluded_content.html_safe) )

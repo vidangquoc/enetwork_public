@@ -14,7 +14,7 @@ class LessonsController < ApplicationController
     
     @points = @lesson.points.order('position ASC')
     
-    @questions = Question.for_lesson_test(@lesson).includes(:answers).to_a
+    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:point => :main_example).to_a
     
   end
     

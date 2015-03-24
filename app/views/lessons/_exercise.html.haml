@@ -24,9 +24,17 @@
               
               %label{for: "answer_#{answer.id}"}= answer.content
               
-              - if question.right_answer_id == answer.id && !question.right_answer_explanation.nil?
+              - if question.right_answer_id == answer.id && question.right_answer_explanation
                 
                 %span.answer_explanation.icon-question-sign{title: question.right_answer_explanation, style: 'display:none'}
+                
+                - if !question.point.main_example.grammar_point_id.nil?
+                
+                - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                  
+                  %small
+                  
+                    %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem thêm
                 
                 
   %br

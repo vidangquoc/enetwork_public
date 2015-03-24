@@ -82,4 +82,4 @@ view_exercise_result = ->
   $('input[name^=chosen_answer_id_for_question]').prop('disabled', true)
   $('#retake_exercise_buttons').show()
   $('#control_buttons').hide()
-  $('.answer_explanation').show()   
+  $('.answer_explanation, .to_grammar_point').show()   

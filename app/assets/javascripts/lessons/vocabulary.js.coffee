@@ -33,7 +33,5 @@ $ ->
     sound_handler.play(point, true)
     
   $('.content').tooltip trigger: 'hover click'
-  
-  $('.google_image').click (event)-> window.open $(event.target).data('href')
     
   $('[data-toggle="tooltip"]').tooltip()

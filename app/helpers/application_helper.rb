@@ -64,4 +64,28 @@ module ApplicationHelper
     
   end
   
+  def markup_for_grammar_points_in_lesson_content(content)
+    
+    markupized_content = content
+    
+    open_index = close_index = 0
+    
+    while open_index and close_index
+      open_index = markupized_content.index('{gp:')
+      close_index = markupized_content.index('}')
+      if open_index and close_index
+        grammar_point_content = markupized_content[open_index + 4, close_index - open_index- 4].strip
+        grammer_point_id = if grammar_point_content =~ /^\d+/
+          grammar_point_content.match(/^\d+/)[0]       
+        end
+        grammar_point_content = grammar_point_content.sub(/^\d+/, '').strip
+        grammar_point_content = "<div id = 'grammar_point_#{grammer_point_id}'>#{grammar_point_content}</div>"
+        markupized_content[open_index, close_index - open_index + 1] = grammar_point_content
+      end
+    end
+    
+    markupized_content
+    
+  end
+  
 end
