@@ -36,4 +36,6 @@ Enetwork::Application.routes.draw do
   get 'test' => 'taken_tests#test'
   patch 'submit_test' => 'taken_tests#submit'
   
+  get 'clear_session_data' => 'sessions#clear_data'
+  
 end

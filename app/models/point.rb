@@ -6,6 +6,7 @@ class Point < ActiveRecord::Base
     
   POINT_TYPES = {
     n:      'Noun',
+    prn:      'Proper Name',
     pron:   'Pronoun',
     adj:    'Adjective',
     art:    'Article',
@@ -14,8 +15,7 @@ class Point < ActiveRecord::Base
     conj:   'Conjunction',
     interj: 'Interjection',
     prep:   'Preposition',
-    exp:    'Expression',
-    gp:     'Grammar Point'
+    exp:    'Expression'
   }
   
   validates :content, {

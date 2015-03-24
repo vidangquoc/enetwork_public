@@ -40,5 +40,11 @@ class SessionsController < ApplicationController
     sign_out
     redirect_to root_path
   end
+  
+  def clear_data
+    session[params[:key]] = nil
+    session[params[:key].to_sym] = nil
+    render text: 'Cleared!'
+  end
 
 end

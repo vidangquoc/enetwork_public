@@ -4,7 +4,9 @@ $ = jQuery
 
 $ ->
   
-  window.index_tracker = new ReviewTracker(points, show_turn_finish_alert)
+  selected_points = (point for point in points when point.point_type != 'prn')
+  
+  window.index_tracker = new ReviewTracker(selected_points, show_turn_finish_alert)
   
   show_point(index_tracker.current_point())
   

@@ -4,7 +4,7 @@ $ = jQuery
 
 $ ->
   
-  $('.question:not(:first)').hide()
+  $('.question:first').show()
   
   $('#question_number').html( '1/' + number_of_questions )
    
@@ -13,6 +13,8 @@ $ ->
   $('#next_btn').click -> move_question(+1)
   
   $('#previous_btn').click -> move_question(-1)
+  
+  $('#test_submit').submit -> clear_stored_answers()
     
   $('.answer').click (event) ->
     
@@ -79,14 +81,14 @@ store_answer = (question_id, answer_id) ->
 get_stored_answers = -> $.localStorage.get("lesson_test_answers") || {}
   
     
-@clear_stored_answers = -> $.localStorage.set("lesson_test_answers", {})
+clear_stored_answers = -> $.localStorage.set("lesson_test_answers", {})
   
   
 restore_answers = ->
    
   for question_id, answer_id of get_stored_answers()
     
-    $("#question_" + question_id + " input[data-id=" + answer_id + "]").attr('checked', true)
+    $("#question_" + question_id + " input[data-id=" + answer_id + "]").prop('checked', true)
     
     
 

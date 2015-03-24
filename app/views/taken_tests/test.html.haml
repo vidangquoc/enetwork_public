@@ -14,13 +14,13 @@
     
 .well
 
-  = form_for @test, :url => submit_test_path, html: {autocomplete: 'off'} do |f|
+  = form_for @test, :url => submit_test_path do |f|
   
     = f.fields_for :items do |builder|
       
       - question = @questions.detect {|q| q.id == builder.object.question_id}
         
-      .question{id: "question_#{question.id}", 'data-id' => question.id}
+      .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
       
         = builder.hidden_field :id, value: builder.object.id
       
