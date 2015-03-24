@@ -12,6 +12,8 @@
           
           %a.btn.btn-info.btn-xs.vi-tip{title: "<small><i>#{point.point_type == 'prn' ? 'n' : point.point_type}. </i></small>#{point.meaning}", 'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'data-html' => "true"} vi
           
+          %img.google_image{"data-href" => "https://www.google.com/search?tbm=isch&q=#{point.content}", src: image_path('various/google-icon.png'), style: 'cursor: pointer', width: '20px', height: '20px' }
+          
           %span.content{title: point.content}        
             
             = point.split_content.nil? ? point.content : point.split_content
