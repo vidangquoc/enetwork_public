@@ -38,7 +38,7 @@
           
           %span.content{title: point.content}        
             
-            = point.split_content.nil? ? point.content : point.split_content
+            = point.split_content.blank? ? point.content : point.split_content
                   
         %td
                       
