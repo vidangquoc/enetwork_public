@@ -1,3 +1,7 @@
+:css
+  .popover-title{padding: 3px 3px 3px 5px; border: 0}
+  .popover-content{padding: 0}
+
 %table.table
              
   %tbody
@@ -7,10 +11,26 @@
       %tr{id: "point_#{point.id}"}
       
         %td
-                                                     
+                    
           %img{src: asset_path('admin/speaker.png'), class: 'point_sound', 'data-point-id' => point.id }
           
-          %a.btn.btn-info.btn-xs.vi-tip{title: "<small><i>#{point.point_type == 'prn' ? 'n' : point.point_type}. </i></small>#{point.meaning}", 'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'data-html' => "true"} vi
+          - meaning_image = capture_haml do
+            - if point.image.file
+              %div
+                %img{src: point.image.url}           
+          
+          - meaning_html = capture_haml do
+            %smal
+              %i
+                = "#{point.point_type == 'prn' ? 'n' : point.point_type}."
+                
+            = point.meaning
+                                                                                                          
+          %a.btn.btn-info.btn-xs.vi-tip{'data-content' => meaning_image,
+                                        title: meaning_html,
+                                        'data-trigger' => 'hover click',
+                                        'data-html' => "true",
+                                        'data-placement' => 'right'} vi
           
           %a{href:"https://www.google.com/search?tbm=isch&q=#{point.content}", target: 'blank', style: 'display:inline-block'}
           

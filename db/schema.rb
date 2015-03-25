@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150323042935) do
+ActiveRecord::Schema.define(version: 20150324152254) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -152,6 +152,7 @@ ActiveRecord::Schema.define(version: 20150323042935) do
     t.datetime "deleted_at"
     t.integer  "position"
     t.string   "split_content"
+    t.string   "image"
   end
 
   add_index "points", ["deleted_at"], name: "index_points_on_deleted_at", using: :btree

@@ -77,6 +77,14 @@ check_correctness = ->
 
 show_point = (point) ->
   
+  $('#image').empty()
+  
+  if point.image.url?
+    
+    $('#image').append( $('<img/>').attr('src', point.image.url).css({position: 'absolute', top: '0', right: '0'}) ) 
+  
   $('#word_in_vietnamese').html(point.meaning)
   
   $('#point_number').html( index_tracker.current_index() + 1 + '/' + index_tracker.point_count() )
+  
+  

@@ -28,6 +28,8 @@ Enetwork::Application.configure do
   
   # eager loading libraries
   config.eager_load = false
+  
+  config.serve_static_assets = true
      
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {

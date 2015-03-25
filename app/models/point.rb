@@ -54,10 +54,12 @@ class Point < ActiveRecord::Base
   has_many :user_points
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
   has_many :variations, class_name: 'WordVariation'
+  
+  mount_uploader :image, PointImageUploader
     
   after_save :update_sound
   
-  after_update :main_example_changed
+  after_update :main_example_changed  
   
   class << self
     

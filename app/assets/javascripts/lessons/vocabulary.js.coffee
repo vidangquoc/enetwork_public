@@ -34,4 +34,4 @@ $ ->
     
   $('.content').tooltip trigger: 'hover click'
     
-  $('[data-toggle="tooltip"]').tooltip()
+  $('.vi-tip').popover()
