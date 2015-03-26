@@ -24,18 +24,20 @@
               
               %label{for: "answer_#{answer.id}"}= answer.content
               
-              - if question.right_answer_id == answer.id && !question.explain_right_answer.blank?
+              - if question.right_answer_id == answer.id
                 
-                %span.answer_explanation.icon-question-sign{title: question.explain_right_answer, style: 'display:none'}
+                - if !question.explain_right_answer.blank?
                 
-              - if !question.point.main_example.grammar_point_id.nil?
+                  %span.answer_explanation.icon-question-sign{title: question.explain_right_answer, style: 'display:none'}
                 
-                - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
-                
-                %small
-                
-                  %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
-                
+                - if !question.point.main_example.grammar_point_id.nil?
+                  
+                  - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                  
+                  %small
+                  
+                    %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
+                  
                 
   %br
 
