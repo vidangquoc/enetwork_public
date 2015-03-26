@@ -14,6 +14,7 @@ class Question < ActiveRecord::Base
   belongs_to :point
   has_many :answers
   belongs_to :right_answer, :class_name=>'Answer', :foreign_key=>'right_answer_id'
+  belongs_to :right_answer_explanation
   
   accepts_nested_attributes_for :answers
   
@@ -53,9 +54,21 @@ class Question < ActiveRecord::Base
     
     point.update_validity if point
     
-  end  
+  end
+  
+  def explain_right_answer
+    right_answer_explanation.nil? ? right_answer_explanation_parts : compose_right_answer_explanation
+  end
   
   private
+  
+  def compose_right_answer_explanation
+    explanation = right_answer_explanation.explanation
+    right_answer_explanation_parts.split(';').each_with_index do |part, index|
+      explanation.sub!("{#{index + 1}}", part)
+    end
+    explanation
+  end
   
   def self.percent_of_test_questions_from_current_level(user)       
     

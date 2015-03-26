@@ -24,17 +24,17 @@
               
               %label{for: "answer_#{answer.id}"}= answer.content
               
-              - if question.right_answer_id == answer.id && question.right_answer_explanation
+              - if question.right_answer_id == answer.id && !question.explain_right_answer.blank?
                 
-                %span.answer_explanation.icon-question-sign{title: question.right_answer_explanation, style: 'display:none'}
+                %span.answer_explanation.icon-question-sign{title: question.explain_right_answer, style: 'display:none'}
                 
                 - if !question.point.main_example.grammar_point_id.nil?
                 
-                - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
-                  
-                  %small
-                  
-                    %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem thêm
+              - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                
+                %small
+                
+                  %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
                 
                 
   %br
@@ -56,3 +56,4 @@
     %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
     
       %button.btn.btn-primary.pull-left{id: 'retake_btn'} Làm lại bài tập
+      

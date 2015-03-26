@@ -24,6 +24,10 @@ class Answer < ActiveRecord::Base
     
   end
   
+  def mark_for_destruction=(value)    
+    mark_for_destruction() if value.to_i == 1
+  end
+  
   def is_right
     question && question.right_answer_id == id
   end  

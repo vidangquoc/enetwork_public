@@ -19,6 +19,7 @@ class Lesson < ActiveRecord::Base
   belongs_to :level
   belongs_to :master_lesson, class_name: 'Lesson', foreign_key: 'master_lesson_id'
   has_many :grammar_points
+  has_many :right_answer_explanations
   has_many :points
   has_many :questions, :through => :points
   

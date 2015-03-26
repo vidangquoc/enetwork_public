@@ -48,12 +48,12 @@ class Point < ActiveRecord::Base
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
   belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'
   
-  has_many :questions
+  has_many :questions, dependent: :destroy  
+  has_many :examples, dependent: :destroy
+  has_many :user_points, dependent: :destroy  
+  has_many :variations, class_name: 'WordVariation', dependent: :destroy
   has_many :valid_questions, -> {where :is_valid => true}, :class_name => 'Question'
-  has_many :examples
-  has_many :user_points
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
-  has_many :variations, class_name: 'WordVariation'
   
   mount_uploader :image, PointImageUploader
     

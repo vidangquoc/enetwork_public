@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150324152254) do
+ActiveRecord::Schema.define(version: 20150326110912) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -162,13 +162,19 @@ ActiveRecord::Schema.define(version: 20150324152254) do
     t.string   "content"
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.boolean  "is_valid",                 default: false
+    t.boolean  "is_valid",                       default: false
     t.integer  "right_answer_id"
     t.datetime "deleted_at"
-    t.string   "right_answer_explanation"
+    t.integer  "right_answer_explanation_id"
+    t.string   "right_answer_explanation_parts"
   end
 
   add_index "questions", ["deleted_at"], name: "index_questions_on_deleted_at", using: :btree
+
+  create_table "right_answer_explanations", force: true do |t|
+    t.integer "lesson_id"
+    t.string  "explanation"
+  end
 
   create_table "sounds", force: true do |t|
     t.string  "for_content"
