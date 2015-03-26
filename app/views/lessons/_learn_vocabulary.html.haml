@@ -1,6 +1,49 @@
+:css
+  #poin_choosing_notice{padding-top: 6px; padding-bottom: 8px}
+  #choose_points{margin-bottom: 0px}
+  #choose_points .list-group-item{padding-top: 3px; padding-bottom: 3px; margin: 0px; border-top-width: 0px}
+  #point_chosing_canvas .list-group-item{padding-top: 5px; padding-bottom: 5px}
+  
 .well
 
-  .row
+  .row#point_chosing_canvas
+  
+    .col-lg-5.col-md-6.col-sm-8
+      
+      %h4{style: 'margin-top: 0px; margin-bottom: 8px'} Hãy chọn từ bạn muốn học
+    
+      %ul.list-group{style: 'margin-bottom: 0px;'}
+      
+        %li.list-group-item.active
+        
+          %input#choose_all_points{type: 'checkbox', autocomplete: 'off'}
+          
+          %label{for: 'choose_all_points'} Tất cả
+          
+      %div{style: 'max-height: 200px; overflow-x: hidden; overflow-y: auto'}
+      
+        %ul#choose_points.list-group
+        
+          %li.list-group-item#sample_choosing_point{style: 'display:none'}
+          
+            %input.choosing_point{type:'checkbox'}
+            
+            %label
+            
+      .row{style: 'margin-top: 10px'}
+      
+        .col-lg-12
+        
+          %a.btn.btn-primary#point_choosing_confirm_btn Tiếp tục
+          
+          %span#poin_choosing_notice.alert.alert-error.alert-dismissible{style: 'display: none'}
+          
+            %span.icon-exclamation-sign
+            
+              Hãy chọn ít nhất một từ.
+          
+   
+  .row#learning_canvas{style: 'display:none'}
   
     #image.col-lg-1.col-md-1.col-sm-1{style: 'width: 215px; height: 200px; padding-right: 0; margin-bottom: 10px; position: relative'}
           

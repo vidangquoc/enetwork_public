@@ -2,13 +2,38 @@
 
 $ = jQuery 
 
-$ ->
+$ ->  
+      
+  initialize_point_choosing show_points_for_choosing()
+      
+      
+initialize_point_choosing = (valid_points)->
   
-  selected_points = (point for point in points when point.point_type != 'prn')
+  $('#choose_all_points').on 'change', -> $('.choosing_point').prop 'checked', $(this).prop('checked')
+    
+  $('.choosing_point').on 'change', -> $('#choose_all_points').prop('checked', $('.choosing_point:checked').length == $('.choosing_point').length)
+    
+    
+  $('#point_choosing_confirm_btn').on 'click', ->
+    
+    chosen_ids = $('.choosing_point:checked').map -> $(this).data('id')
+    
+    if chosen_ids.length > 0
+      
+      $('#point_chosing_canvas, #learning_canvas').toggle()
+      
+      initialize_learning(point for point in valid_points when point.id in chosen_ids)
+      
+    else
+      
+      $('#poin_choosing_notice').show()
   
-  window.index_tracker = new ReviewTracker(selected_points, show_turn_finish_alert)
+    
+initialize_learning = (chosen_points)->
   
-  show_point(index_tracker.current_point())
+  window.index_tracker = new ReviewTracker(chosen_points, show_turn_finish_alert)
+  
+  show_point index_tracker.current_point()
   
   $('#learn_vocabulary_form').submit (event)-> event.preventDefault()
    
@@ -40,6 +65,23 @@ $ ->
 
   $('#next_point_btn').click -> check_correctness()
   
+show_points_for_choosing = ->
+  
+  valid_points = (point for point in points when point.point_type != 'prn')
+    
+  for point in valid_points
+    
+    $point = $('#sample_choosing_point').clone().attr('id', '').show()
+    
+    $('input', $point).data('id', point.id).prop('checked', false).attr('id', 'choosing_point_' + point.id)
+    
+    $('label', $point).html(point.content).attr('for', 'choosing_point_' + point.id)
+    
+    $('#choose_points').append($point)
+    
+  $('#sample_choosing_point').remove()
+  
+  valid_points
   
 show_turn_finish_alert = (turn)->
   
