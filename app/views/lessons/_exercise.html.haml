@@ -28,9 +28,9 @@
                 
                 %span.answer_explanation.icon-question-sign{title: question.explain_right_answer, style: 'display:none'}
                 
-                - if !question.point.main_example.grammar_point_id.nil?
+              - if !question.point.main_example.grammar_point_id.nil?
                 
-              - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
                 
                 %small
                 
