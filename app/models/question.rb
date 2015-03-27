@@ -15,6 +15,7 @@ class Question < ActiveRecord::Base
   has_many :answers
   belongs_to :right_answer, :class_name=>'Answer', :foreign_key=>'right_answer_id'
   belongs_to :right_answer_explanation
+  belongs_to :grammar_point
   
   accepts_nested_attributes_for :answers
   
