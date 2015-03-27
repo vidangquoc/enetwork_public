@@ -63,7 +63,7 @@ class Question < ActiveRecord::Base
   private
   
   def compose_right_answer_explanation
-    explanation = right_answer_explanation.explanation
+    explanation = right_answer_explanation.explanation.dup
     right_answer_explanation_parts.split(';').each_with_index do |part, index|
       explanation.sub!("{#{index + 1}}", part.strip)
     end

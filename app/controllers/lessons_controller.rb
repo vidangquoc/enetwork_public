@@ -12,9 +12,9 @@ class LessonsController < ApplicationController
     
     @lesson = Lesson.find params[:id]    
     
-    @points = @lesson.points.order('position ASC')
+    @points = @lesson.points.includes(:main_example).order('position ASC')
     
-    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:point => :main_example).to_a
+    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:point => :main_example).includes(:right_answer_explanation).to_a
     
   end
     
