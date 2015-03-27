@@ -35,9 +35,9 @@
                                                                 'data-placement' => 'top',
                                                                 style: 'display:none'}
                   
-                  - if !question.point.main_example.grammar_point_id.nil?
+                  - if !question.grammar_point.nil?
                     
-                    - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                    - url = "#{lesson_path(question.grammar_point.lesson)}\##{question.grammar_point.id}"
                     
                     %small
                     
