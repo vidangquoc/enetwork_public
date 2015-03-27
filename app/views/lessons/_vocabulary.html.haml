@@ -1,6 +1,6 @@
 :css
-  .popover-title{padding: 3px 3px 3px 5px; border: 0}
-  .popover-content{padding: 0}
+  #vocabulary .popover-title{padding: 3px 3px 3px 5px; border: 0}
+  #vocabulary .popover-content{padding: 0}
 
 %table.table
              
@@ -29,8 +29,7 @@
           %a.btn.btn-info.btn-xs.vi-tip{'data-content' => meaning_image,
                                         title: meaning_html,
                                         'data-trigger' => 'hover click',
-                                        'data-html' => "true",
-                                        'data-placement' => 'right'} vi
+                                        'data-html' => "true"} vi
           
           %a{href:"https://www.google.com/search?tbm=isch&q=#{point.content}", target: 'blank', style: 'display:inline-block'}
           

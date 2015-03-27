@@ -65,7 +65,7 @@ class Question < ActiveRecord::Base
   def compose_right_answer_explanation
     explanation = right_answer_explanation.explanation
     right_answer_explanation_parts.split(';').each_with_index do |part, index|
-      explanation.sub!("{#{index + 1}}", part)
+      explanation.sub!("{#{index + 1}}", part.strip)
     end
     explanation
   end

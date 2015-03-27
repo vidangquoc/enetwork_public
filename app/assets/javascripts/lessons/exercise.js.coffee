@@ -19,7 +19,7 @@ prepare_exercise = ->
   
   $('body').data('question_index', 0)
   
-  $('.answer_explanation').tooltip trigger: 'hover click'
+  $('.answer_explanation').popover trigger: 'hover click'
   
   $('#next_btn').click -> move_question(+1)
   

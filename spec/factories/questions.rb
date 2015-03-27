@@ -6,6 +6,8 @@ FactoryGirl.define do
     
     sequence(:content) {|n| "Question #{n}" }
     point_id 0
+    right_answer_explanation_id 0
+    right_answer_explanation_parts "Bob; Tom; Jerry"
     
     factory :valid_question do
       is_valid true

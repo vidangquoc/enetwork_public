@@ -19,7 +19,7 @@ namespace :db do
         
         puts 'Finish creating levels and lessons'
         
-        Lesson.a.each_has_12_points.each_has_3_grammar_points
+        Lesson.a.each_has_12_points.each_has_3_grammar_points.each_has_3_right_answer_explanations
         
         puts 'Finish creating points and grammar points'
         
@@ -30,6 +30,10 @@ namespace :db do
         puts 'Finish creating sounds for points'
         
         Point.a.each_has_3_examples.each_has_4_questions
+        
+        Question.all.includes(:point => {:lesson => :right_answer_explanations}).each do |question|
+          question.update_attribute :right_answer_explanation, question.point.lesson.right_answer_explanations.sample
+        end
         
         puts 'Finish creating examples and questions'
                 
@@ -47,7 +51,9 @@ namespace :db do
         
         puts 'Finish updating examples'
         
-        Question.a.each_has_4_answers
+        Question.all.each do |question|
+          question.send "has_#{rand(1..3)}_answers"
+        end
                
         Question.a.make_right_answer(factory: :answer) do |question, answer_attributes|
           answer_attributes[:question_id] = question.id

@@ -5,42 +5,45 @@
   
   %h3#result_notice_100_percent{style:'display:none'}
     Tuyệt vời, bạn đúng 100%.
-      
-  - @questions.each do |question|
   
-    .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
+  #questions_canvas{style: 'min-height: 250px'}
+  
+    - @questions.each do |question|
     
-      %h4= question.content
+      .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
       
-      %ul.list-group
-      
-        - question.answers.each do |answer|
+        %h4= question.content
         
-          %li.list-group-item
-            
-            %div{id: "answer_#{answer.id}_container"}
+        %ul.list-group
+        
+          - question.answers.each do |answer|
           
-              %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
+            %li.list-group-item
               
-              %label{for: "answer_#{answer.id}"}= answer.content
-              
-              - if question.right_answer_id == answer.id
+              %div{id: "answer_#{answer.id}_container"}
+            
+                %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
                 
-                - if !question.explain_right_answer.blank?
+                %label{for: "answer_#{answer.id}"}= answer.content
                 
-                  %span.answer_explanation.icon-question-sign{title: question.explain_right_answer, style: 'display:none'}
-                
-                - if !question.point.main_example.grammar_point_id.nil?
+                - if question.right_answer_id == answer.id
                   
-                  - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                  - if !question.explain_right_answer.blank?
                   
-                  %small
+                    %span.answer_explanation.icon-question-sign{'data-content' => question.explain_right_answer,
+                                                                'data-html' => 'true',
+                                                                'data-placement' => 'top',
+                                                                style: 'display:none'}
                   
-                    %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
+                  - if !question.point.main_example.grammar_point_id.nil?
+                    
+                    - url = "#{lesson_path(@lesson.master_lesson_id.nil? ? @lesson.id : @lesson.master_lesson_id)}\##{question.point.main_example.grammar_point_id}"
+                    
+                    %small
+                    
+                      %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
                   
-                
-  %br
-
+                  
   .row#control_buttons
   
     %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
