@@ -24,25 +24,7 @@
             
                 %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
                 
-                %label{for: "answer_#{answer.id}"}= answer.content
-                
-                - if question.right_answer_id == answer.id
-                  
-                  - if !question.explain_right_answer.blank?
-                  
-                    %span.answer_explanation.icon-question-sign{'data-content' => question.explain_right_answer,
-                                                                'data-html' => 'true',
-                                                                'data-placement' => 'top',
-                                                                style: 'display:none'}
-                  
-                  - if !question.grammar_point.nil?
-                    
-                    - url = "#{lesson_path(question.grammar_point.lesson)}\##{question.grammar_point.id}"
-                    
-                    %small
-                    
-                      %a.to_grammar_point{href: url, target: 'blank', style: 'display:none'} Xem ngữ pháp
-                  
+                %label{for: "answer_#{answer.id}"}= answer.content                
                   
   .row#control_buttons
   
