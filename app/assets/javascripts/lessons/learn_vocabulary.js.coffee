@@ -65,6 +65,10 @@ initialize_learning = (chosen_points)->
 
   $('#next_point_btn').click -> check_correctness()
   
+  $('#continue_learning_btn').click ->
+    
+    $('#learn_vocabulary_form, #turn_alert').toggle()
+  
 show_points_for_choosing = ->
   
   valid_points = (point for point in points when point.point_type != 'prn')
@@ -85,17 +89,23 @@ show_points_for_choosing = ->
   
 show_turn_finish_alert = (turn)->
   
-  $('#turn_indicator').html(turn).closest('.alert').each ()->
+  if turn == 3
     
-    $(this).show().fadeOut('fast').fadeIn('fast')
+    $('#turn_alert').removeClass('alert-info').addClass('alert-warning')
     
-    if turn == 3
-      
-      $(this).removeClass('alert-info').addClass('alert-warning')
-      
-      $('#exceed_limit_waring').show()
+    $('#exceed_limit_warning').show()
     
-    $(this).removeClass('alert-warning').addClass('alert-error') if turn == 5
+    $('#continue_learning_btn').removeClass('btn-primary').addClass('btn-warning')
+  
+  if turn == 5
+    
+    $('#turn_alert').removeClass('alert-warning').addClass('alert-error')
+    
+    $('#continue_learning_btn').removeClass('btn-warning').addClass('btn-danger')
+  
+  $('#turn_indicator').html(turn)
+    
+  $('#learn_vocabulary_form, #turn_alert').toggle()
 
 check_correctness = ->
   

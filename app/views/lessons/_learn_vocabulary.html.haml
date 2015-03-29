@@ -70,12 +70,10 @@
           %a.btn.btn-primary.btn-warning{id: 'remind_btn'} ?
           
           %span.badge#point_number{style: 'margin-top: 12px'}
-          
-        .form-group
-        
-          .alert.alert-info{style:'display:none'}          
-            Bạn đã học xong            
-            %span.badge#turn_indicator 1            
-            lượt.
-            %span#exceed_limit_waring{style: 'display:none'} Bạn nên dừng lại, học đi học lại quá nhiều lần sẽ không giúp ích nhiều cho việc ghi nhớ.
-    
+               
+      .alert.alert-info#turn_alert{style:'display:none'}          
+        Bạn đã học xong            
+        %span.badge#turn_indicator 1            
+        lượt.
+        %span#exceed_limit_warning{style: 'display:none'} Bạn nên dừng lại, học đi học lại quá nhiều lần sẽ không giúp ích nhiều cho việc ghi nhớ.
+        %a.btn.btn-primary#continue_learning_btn Học tiếp
