@@ -1,5 +1,5 @@
 Enetwork::Application.routes.draw do
-              
+                
   root :to => 'pages#home'      
   resources :friend_ships, only: [:create, :destroy]
   resources :users
@@ -14,9 +14,9 @@ Enetwork::Application.routes.draw do
   resources :points, only: [] do
     get :example, on: :member
   end
-  resources :sounds, only: [:show]
-  
+  resources :sounds, only: [:show]  
   resources :logs, only: :create
+  resources :articles
     
   get 'about_us' => 'pages#about_us'
   match 'points_review' =>  'user_points#review', via: [:get, :post]
