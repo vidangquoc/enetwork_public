@@ -1,7 +1,6 @@
 class Level < ActiveRecord::Base
   
-  acts_as_paranoid
-  auditable
+  acts_as_paranoid  
   
   has_many :lessons  
   has_many :questions, :through => :lessons

@@ -1,8 +1,7 @@
 class Lesson < ActiveRecord::Base
   
   acts_as_paranoid
-  acts_as_list scope: :level
-  auditable
+  acts_as_list scope: :level  
     
   validates :name, {
     :presence => true    

@@ -1,7 +1,6 @@
 class Answer < ActiveRecord::Base
   
   acts_as_paranoid
-  auditable
    
   attr_accessor :set_as_right_answer
     

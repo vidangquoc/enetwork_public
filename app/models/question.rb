@@ -1,7 +1,6 @@
 class Question < ActiveRecord::Base 
   
-  acts_as_paranoid
-  auditable
+  acts_as_paranoid  
     
   validates :content, {
     :presence => true    
