@@ -3,7 +3,6 @@ love:
     content: love
     meaning: yêu
     type: v
-    category_id: 1
   #example:
   #  content: I love you
   #  meaning: Tôi yêu em

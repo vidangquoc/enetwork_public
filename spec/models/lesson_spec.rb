@@ -196,7 +196,6 @@ describe Lesson do
         expect(word1.content).to eq('love')
         expect(word1.meaning).to eq('yêu')
         expect(word1.point_type).to eq('v')
-        expect(word1.category_id).to be 1
                 
         example1      = word1.main_example
         expect(example1.content).to eq('I love you')

@@ -25,15 +25,7 @@ class Point < ActiveRecord::Base
     :presence => true
   }
   
-  #validates :meaning_in_english, {
-  #  :presence => true
-  #}
-  
   validates :meaning, {
-    :presence => true
-  }
-  
-  validates :category_id, {
     :presence => true
   }
   
@@ -42,7 +34,6 @@ class Point < ActiveRecord::Base
   } 
     
   belongs_to :lesson
-  belongs_to :category
   belongs_to :sound
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
   belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'

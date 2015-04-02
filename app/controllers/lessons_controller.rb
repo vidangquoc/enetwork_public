@@ -19,29 +19,7 @@ class LessonsController < ApplicationController
   end
     
   private
-  
-  def group_lesson_points_in_categories(lesson)
     
-    points = []
-    
-    lesson.points.order('position ASC').includes(:category, :main_example).each do |point|
-      
-      group = points.detect {|g| g[0].id == point.category_id }
-      
-      if group
-        group[1] << point
-      else
-        points << [point.category, [point] ]
-      end
-      
-    end
-    
-    points.group_by{ |category, pts| category.position }
-    
-    points
-    
-  end
-  
   def group_lessons_in_levels(lessons)      
     
     levels = []

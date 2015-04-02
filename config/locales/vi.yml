@@ -109,9 +109,7 @@ vi:
             meaning_in_english:
               blank: Hãy nhập nghĩa tiếng anh
             meaning:
-              blank: Hãy nhập nghĩa tiếng việt
-            category_id:
-              blank: Hãy chọn loại
+              blank: Hãy nhập nghĩa tiếng việt            
             point_type:
               blank: Hãy chọn từ loại
         

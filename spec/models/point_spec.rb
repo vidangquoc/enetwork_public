@@ -19,8 +19,6 @@ describe Point do
     
     it { should validate_presence_of(:meaning) }
     
-    it { should validate_presence_of(:category_id) }
-    
     it { should validate_presence_of(:point_type) }
       
   end 

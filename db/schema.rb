@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150331034308) do
+ActiveRecord::Schema.define(version: 20150402062649) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -34,16 +34,6 @@ ActiveRecord::Schema.define(version: 20150331034308) do
     t.string "title"
     t.text   "content"
   end
-
-  create_table "categories", force: true do |t|
-    t.string   "name"
-    t.integer  "position"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.datetime "deleted_at"
-  end
-
-  add_index "categories", ["deleted_at"], name: "index_categories_on_deleted_at", using: :btree
 
   create_table "delayed_jobs", force: true do |t|
     t.integer  "priority",   default: 0
@@ -145,7 +135,6 @@ ActiveRecord::Schema.define(version: 20150331034308) do
     t.integer  "lesson_id"
     t.boolean  "is_standard",        default: true
     t.string   "content"
-    t.integer  "category_id"
     t.string   "point_type"
     t.string   "meaning_in_english"
     t.string   "meaning"
