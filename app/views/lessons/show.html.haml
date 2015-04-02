@@ -21,10 +21,10 @@
     %br
     
   %ul#tabs.nav.nav-tabs
-    %li.active
+    %li{class: ('active' if @lesson.master_lesson.nil? )}
       %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Bài học
           
-    %li
+    %li{class: ('active' if ! @lesson.master_lesson.nil? )}
       %a.tab_item{href: "#", 'data-content-id' => "vocabulary"} Từ vựng
       
     %li
@@ -38,11 +38,11 @@
         %a{href: pre_test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
       
   
-  #lesson_content.tab_content
+  #lesson_content.tab_content{class: ('shown' if @lesson.master_lesson.nil? )}
   
     = render 'content'
   
-  #vocabulary.tab_content
+  #vocabulary.tab_content{class: ('shown' if ! @lesson.master_lesson.nil? )}
     
     = render 'vocabulary'
     

@@ -10,7 +10,7 @@ class LessonsController < ApplicationController
 
   def show
     
-    @lesson = Lesson.find params[:id]    
+    @lesson = Lesson.find params[:id]
     
     @points = @lesson.points.includes(:main_example).order('position ASC')
     
