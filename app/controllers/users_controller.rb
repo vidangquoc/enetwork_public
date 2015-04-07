@@ -50,6 +50,24 @@ class UsersController < ApplicationController
     end
     
   end
+  
+  def upload_image_of_beloved
+    if request.patch? or request.put?
+      current_user.image_of_beloved_cropping_data = image_of_beloved_params[:image_of_beloved_cropping_data]
+      if current_user.update_attributes(image_of_beloved_params)
+        render json: {status: 'ok', image_url: current_user.image_of_beloved.url}
+      else     
+        render json: {status: 'error', errors: current_user.errors}
+      end
+    end
+  end
+  
+  def crop_image_of_beloved
+    current_user.image_of_beloved_cropping_data = image_of_beloved_cropping_params[:image_of_beloved_cropping_data]
+    current_user.image_of_beloved.recreate_versions!
+    current_user.save!
+    render json: {image_url: current_user.image_of_beloved.url}
+  end
 
   private
   
@@ -68,6 +86,14 @@ class UsersController < ApplicationController
   def flash_error(error)
     elem_id = error.on_attribute == :avatar ? "avatar_error" : "#{error.on_attribute}_#{error.type}_error"
     flash.now[:error] = wrap_message_with_tag(error.message, 'span', elem_id )
+  end
+  
+  def image_of_beloved_params
+    params.require(:user).permit(:image_of_beloved, :image_of_beloved_cropping_data => [:x, :y, :width, :height])
+  end
+  
+  def image_of_beloved_cropping_params
+    params.require(:user).permit(:image_of_beloved_cropping_data => [:x, :y, :width, :height])
   end
   
 end

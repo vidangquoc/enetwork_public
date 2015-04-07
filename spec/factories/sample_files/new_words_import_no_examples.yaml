@@ -17,7 +17,6 @@ hate:
     content: hate
     meaning: ghét
     type: v
-    category_id: 2
   example:
     content: I hate you
     meaning: Tôi ghét bạn

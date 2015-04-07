@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base  
   
-  attr_accessor :birthday_day, :birthday_month, :birthday_year, :password
+  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password
       
   MONTHS = (1..12).collect {|month| [month, month]}  
   DAYS = (1..31).collect {|day| [day, day] }
@@ -46,9 +46,9 @@ class User < ActiveRecord::Base
   belongs_to :level
   has_many :current_questions, :through => :level, :source => :questions
   #
-  has_many :taken_tests
+  has_many :taken_tests, :dependent => :destroy
   #
-  has_many :user_points, :autosave => true
+  has_many :user_points, :autosave => true, :dependent => :destroy
   has_many :points, :through => :user_points
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
@@ -61,6 +61,7 @@ class User < ActiveRecord::Base
   before_create :create_confirmation_hash, :set_level, :set_current_lesson
   
   mount_uploader :avatar, AvatarUploader
+  mount_uploader :image_of_beloved, ImageOfBelovedUploader
   
   def points_for_review(number_of_points)    
     user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)
@@ -204,7 +205,7 @@ class User < ActiveRecord::Base
   
   def previous_active_lessons   
     Lesson.joins(:level).where(['levels.number < ? OR (levels.number=? AND lessons.position <= ? )', current_level_number, current_level_number, current_lesson.position])
-  end
+  end  
   
   private
   

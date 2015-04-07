@@ -2,7 +2,7 @@ Enetwork::Application.routes.draw do
                 
   root :to => 'pages#home'      
   resources :friend_ships, only: [:create, :destroy]
-  resources :users
+  resources :users, only: [:create]
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]
   end
@@ -31,6 +31,8 @@ Enetwork::Application.routes.draw do
   get 'signup' => 'users#new'
   get 'basic_information' => 'users#basic_information'
   match 'update_basic_information' => 'users#update_basic_information', via: [:put, :patch]
+  match 'upload_image_of_beloved' => 'users#upload_image_of_beloved', via: [:get, :put, :patch]
+  match 'crop_image_of_beloved' => 'users#crop_image_of_beloved', via: [:put, :patch]
   
   get 'pre_test' => 'taken_tests#pre_test'
   get 'test' => 'taken_tests#test'

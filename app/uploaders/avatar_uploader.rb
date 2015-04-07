@@ -20,7 +20,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
   
   process :resize_to_limit => [600,600]
  
-  version :tiny do    
+  version :tiny do
     process :resize_to_fill => [50,50]
   end
   

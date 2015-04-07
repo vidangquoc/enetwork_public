@@ -6,3 +6,4 @@
 #lesson_title h3{margin: 0px}
 #tabs{margin-bottom: 20px; border: 0}
 .shown{display: block;}
+#beloved{min-height: 400px; overflow:hidden; display:none}
