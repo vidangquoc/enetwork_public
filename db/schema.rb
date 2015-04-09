@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150405065135) do
+ActiveRecord::Schema.define(version: 20150409070630) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -33,6 +33,14 @@ ActiveRecord::Schema.define(version: 20150405065135) do
   create_table "articles", force: true do |t|
     t.string "title"
     t.text   "content"
+  end
+
+  create_table "compliments", force: true do |t|
+    t.string  "from"
+    t.string  "for_task"
+    t.string  "for_gender"
+    t.string  "content"
+    t.integer "for_correctness_level"
   end
 
   create_table "delayed_jobs", force: true do |t|

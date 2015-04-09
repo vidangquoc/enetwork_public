@@ -65,11 +65,17 @@ initialize_learning = (chosen_points)->
 
   $('#next_point_btn').click -> check_correctness()
   
-  $('#continue_learning_btn').click ->
+  $('#continue_learning_btn').on 'click', -> $('#learn_vocabulary_form, #turn_alert').toggle()
     
-    $('#learn_vocabulary_form, #turn_alert').toggle()
+  $('#stop_learning_btn').on 'click', ->
+    
+    $('#point_chosing_canvas, #learning_canvas').toggle()
+    
+    showBeloved()
+       
+    getCompliment for_task: 'learn_vocabulary'
   
-show_points_for_choosing = ->
+show_points_for_choosing = -> 
   
   valid_points = (point for point in points when point.point_type != 'prn')
     

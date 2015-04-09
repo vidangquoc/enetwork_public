@@ -11,60 +11,63 @@
 
   = stylesheet_link_tag 'cropper/cropper.css'
   = stylesheet_link_tag 'shared/upload_image_of_beloved.css'
-  
-#image_of_beloved_canvas
-      
-  %span.current_image_container
-  
-    .beloved_quote
-      Tuyệt lắm anh yêu. Cố lên anh nhé sắp qua cấp 1 rồi.
-  
-    -if current_user.image_of_beloved? && current_user.image_of_beloved_ready?
     
-      %img#current_image_of_beloved{src: current_user.image_of_beloved.url}
-      
-    %a#image_of_beloved_change_btn.btn.btn-primary Đổi
+#image_of_beloved_canvas
+
+  %div#beloved_compliment_and_image
   
-  .image_cropping_cavas
+    %span#beloved_compliment
+      Bạn tuyệt lắm!
+     
+    %br 
+      
+    %span.current_image_container
+    
+      - if current_user.image_of_beloved? && current_user.image_of_beloved_ready?
+      
+        %img#current_image_of_beloved{src: current_user.image_of_beloved.url}
+        
+      %a#image_of_beloved_change_btn.btn.btn-primary Đổi
+      
+  
+  #image_cropping_canvas{style: 'display: none'}
            
     %span
-    
-      %span
-    
-        .col-sm-6.cropping_canvas_col
-        
-          %form#image_cropping_form.form-horizontal
+  
+      .col-sm-6.cropping_canvas_col
+      
+        %form#image_cropping_form.form-horizontal
 
-            %fieldset
-            
-              .form-group
+          %fieldset
+          
+            .form-group
+      
+              %div.btn.btn-default
         
-                %div.btn.btn-default
-          
-                  %input#user_image_of_beloved{type: 'file', name: 'user[image_of_beloved]'}
-              
-              .form-group
-                .cropping_outer_container
-                  
-                  %div#image_of_beloved_loader_container
-                    %span
-                      %img{src: asset_path('ajax-loader.gif')}
+                %input#user_image_of_beloved{type: 'file', name: 'user[image_of_beloved]'}
+            
+            .form-group
+              .cropping_outer_container
                 
-                  %div#image_of_beloved_zoom_control_buttons.btn-group
-                    %a#image_of_beloved_zoom_in_btn.btn.btn-small.btn-primary.icon-zoom-in
-                    %a#image_of_beloved_zoom_out_btn.btn.btn-small.btn-primary.icon-zoom-out
+                %div#image_of_beloved_loader_container
+                  %span
+                    %img{src: asset_path('ajax-loader.gif')}
               
-                  #image_of_beloved_cropping_container
+                %div#image_of_beloved_zoom_control_buttons.btn-group
+                  %a#image_of_beloved_zoom_in_btn.btn.btn-small.btn-primary.icon-zoom-in
+                  %a#image_of_beloved_zoom_out_btn.btn.btn-small.btn-primary.icon-zoom-out
+            
+                #image_of_beloved_cropping_container
+                
+                  -if current_user.image_of_beloved? && current_user.image_of_beloved_ready?
                   
-                    -if current_user.image_of_beloved? && current_user.image_of_beloved_ready?
+                    %img{src: current_user.image_of_beloved.url}
                     
-                      %img{src: current_user.image_of_beloved.url}
-                      
-              .form-group{style: 'text-align:center'}
+            .form-group{style: 'text-align:center'}
+            
+              %a#image_of_beloved_crop_btn.btn.btn-primary Xong
               
-                %a#image_of_beloved_crop_btn.btn.btn-primary Xong
-                
-        .col-sm-6.cropping_canvas_col.hidden-xs
-                
-          %div#image_of_beloved_preview
-          
+      .col-sm-6.cropping_canvas_col.hidden-xs
+              
+        %div#image_of_beloved_preview
+        

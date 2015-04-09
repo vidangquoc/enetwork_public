@@ -34,9 +34,10 @@ class TakenTest < ActiveRecord::Base
     number_of_right_answers = 0    
     items.includes(:chosen_answer).includes(:question => :answers).each do |item|      
       number_of_right_answers += 1 if item.right?
-    end      
+    end
+    
+    ((number_of_right_answers.fdiv items.size)*100).round >= percent_to_pass
       
-    number_of_right_answers >=  ( items.size*(percent_to_pass.fdiv 100) ).ceil
   end
   
 end

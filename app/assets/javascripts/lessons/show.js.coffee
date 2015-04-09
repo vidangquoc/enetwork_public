@@ -28,9 +28,20 @@ $ ->
     $(".tab_content").hide()
     
     $("#" + $(event.target).data('content-id')).show()
+    
+  $('#view_exercise_result_btn').click -> $('a[data-content-id=exercise]').click()
   
   
-  grammar_point_id = window.location.hash.substr(1) 
+window.showBeloved = ->
+  
+  $(".tab_content").hide()
+  
+  $('#beloved').show()
+  
+  $('#view_exercise_result_btn').hide()
+  
+  
+  
   
     
     

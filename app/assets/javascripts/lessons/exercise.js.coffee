@@ -25,7 +25,7 @@ prepare_exercise = ->
   
   $('#previous_btn').click -> move_question(-1)
   
-  $('#view_exercise_result_btn').click -> view_exercise_result()
+  $('#finish_exercise_btn').click -> prepare_exercise_result()
   
   $('#retake_btn').click -> prepare_exercise()
   
@@ -46,14 +46,14 @@ move_question = (direction) ->
     
   if index == number_of_questions - 1
     
-     $('#next_btn').hide(); $('#view_exercise_result_btn').show()
+     $('#next_btn').hide(); $('#finish_exercise_btn').show()
                               
   else
     
-    $('#next_btn').show(); $('#view_exercise_result_btn').hide()
+    $('#next_btn').show(); $('#finish_exercise_btn').hide()
       
       
-view_exercise_result = ->
+prepare_exercise_result = ->
   
   $('.question').hide()
     
@@ -82,4 +82,9 @@ view_exercise_result = ->
   $('input[name^=chosen_answer_id_for_question]').prop('disabled', true)
   $('#retake_exercise_buttons').show()
   $('#control_buttons').hide()
-  $('.answer_explanation, .to_grammar_point').show()   
+  $('.answer_explanation, .to_grammar_point').show()
+  
+  getCompliment(for_task: 'do_exercise', correctness_percentage: Math.round(correct_number_of_answers*100/questions.length))
+  showBeloved()
+  $('#view_exercise_result_btn').show()
+  

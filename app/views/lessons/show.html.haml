@@ -48,13 +48,17 @@
     
   #learn_vocabulary.tab_content    
     
-    = render 'learn_vocabulary'
-    
-    #beloved
-    
-      = render 'shared/beloved'
+    = render 'learn_vocabulary'      
     
   #exercise.tab_content    
       
-    = render 'exercise'                         
+    = render 'exercise'
+    
+  #beloved.tab_content
+  
+    = render 'shared/beloved'
+    
+    %div{style: 'text-align:center; margin-top: 20px'}
+    
+      %a.btn.btn-primary#view_exercise_result_btn{style: 'display:none'} Xem kết quả
   

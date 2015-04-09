@@ -8,7 +8,7 @@ $ ->
   
   $('#image_of_beloved_change_btn').on 'click', ->
     
-    $('.current_image_container, .image_cropping_cavas').toggle()
+    $('#beloved_compliment_and_image, #image_cropping_canvas').toggle()
   
   $('#user_image_of_beloved').on 'click', -> $(this).val('')
   
@@ -87,11 +87,13 @@ cropImage = ->
       
       cropping_end()
       
-      $('.current_image_container, .image_cropping_cavas').toggle()
+      $('#beloved_compliment_and_image, #image_cropping_canvas').toggle()
       
       $('#image_of_beloved').attr('src', response.image_url + '?' + Math.random())
       
-      $('#current_image_of_beloved').attr('src', response.image_url + '?' + Math.random()) 
+      $('#current_image_of_beloved').attr('src', response.image_url + '?' + Math.random())
+      
+      $('#beloved_compliment').hide()
       
     error: -> cropping_end()  
 
@@ -124,7 +126,7 @@ setupCropBox = (image_url)->
       $('#image_of_beloved').cropper('preview')
     built: ->
       
-      $('#image_of_beloved').cropper('setCropBoxData', {left: 40, top: 40, width: 200, height: 200})
+      $('#image_of_beloved').cropper('setCropBoxData', {left: 35, top: 35, width: 200, height: 200})
       
       imageData = $('#image_of_beloved').cropper('getImageData')
                      
@@ -164,6 +166,26 @@ constraintCanvasBorder =->
   $image.cropper('setCanvasData', top: dropBoxData.top) if canvaData.top > dropBoxData.top
   $image.cropper('setCanvasData', left: dropBoxData.left) if canvaData.left > dropBoxData.left 
 
+
+window.getCompliment = (options)->
+  
+  options = options || {}
+  
+  $('#image_of_beloved_canvas').hide()
+  
+  $.ajax
+    url: '/compliments/one'
+    data: {for_task: options.for_task, correctness_percentage: options.correctness_percentage}
+    success: (response)->
+      
+      compliment = if response? then response.content else ''
+            
+      $('#image_of_beloved_canvas').show()
+      
+      $('#beloved_compliment').html(compliment).show()
+      
+      options.callback() if options.callback?
+  
   
 supportDataUri = -> $('<input type="file">').prop('files')? && (window.URL? && URL.createObjectURL?)
 
@@ -183,9 +205,9 @@ hide_cut_button = -> $('#image_of_beloved_crop_btn').hide()
                                            
 show_cut_button = -> $('#image_of_beloved_crop_btn').show()
 
-enlarge_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 280, height: 280
+enlarge_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 260
 
-shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 200, height: 200
+shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 200
 
 replace_image = (image_url)->
   
