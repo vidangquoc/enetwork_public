@@ -7,15 +7,15 @@ end
 Given(/^I have not taken the lesson test before$/) do
   @user.taken_tests.delete_all
 end
-When(/^I access the lesson pre-condition test page$/) do
-  visit pre_test_path
+When(/^I access the lesson test page$/) do
+  visit test_path
 end
 Then(/^I see a message telling me that if I fail the lesson test I will not be able to re-take it til tomorrow$/) do 
   expect(page).to have_css("#pre_test_notice")
   expect(page).to have_css("#retake_test_tomorrow")
 end
 Then(/^I have chance to proceed to the lesson test$/) do  
-  has_link href: test_path
+  expect(page).to have_css("#ready_for_test_lnk")
 end
 Then(/^I also have chance cancel the lesson test process$/) do
   has_link href: lesson_path(@user.current_lesson)

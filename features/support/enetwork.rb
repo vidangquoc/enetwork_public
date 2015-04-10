@@ -10,7 +10,16 @@ module EnetworkActions
   
   def click(target)
     click_on target
-  end  
+  end
+  
+  def scroll_to_and_click(element)
+    page.execute_script("window.scrollTo(#{element.native.location.x}, #{element.native.location.y - 200})")
+    element.click
+  end
+  
+  def scroll_to_element(element, offset_top = 200)
+    page.execute_script("window.scrollTo(#{element.native.location.x}, #{element.native.location.y - offset_top})")
+  end
    
   def check_bootstrap_button(target)
    
@@ -44,31 +53,26 @@ module EnetworkActions
   
   def show_element(target)
     page.execute_script(" $('##{target}, [name=#{target}]').show() ")
-  end
-  
-  #def signin(user)
-  #  post '/foo', data: "here"
-  #  last_response.body.should contain("Hello World")
-  #end
+  end  
   
 end
 
 module EnetworkHelpers
   
   def has_error_on(field_name, error_type)
-    page.should have_css("##{field_name}_#{error_type}_error")    
+    expect(page).to have_css("##{field_name}_#{error_type}_error")    
   end
   
   def has_tag_with_text(tag,text)
-    page.should have_xpath("//#{tag}[text()='#{text}']")
+    expect(page).to have_xpath("//#{tag}[text()='#{text}']")
   end
   
   def has_tag_with_attributes(tag,attributes_hash)    
-    page.should have_xpath("//#{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
+    expect(page).to have_xpath("//#{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
   end
   
   def not_have_tag_with_attributes(tag,attributes_hash, container_selector = nil)
-    page.should_not have_xpath("//#{container_selector.nil? ? '' : container_selector } #{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
+    expect(page).not_to have_xpath("//#{container_selector.nil? ? '' : container_selector } #{tag}[#{ attributes_hash.map{|attr, value| "@#{attr}='#{value}'" }.join(" and ") }]")
   end
   
   def has_link(attributes_hash)
@@ -84,7 +88,7 @@ module EnetworkHelpers
   end
   
   def has_tag_with_id(tag, id)
-    page.should have_css "#{tag}##{id}"
+    expect(page).to have_css "#{tag}##{id}"
   end  
   
 end

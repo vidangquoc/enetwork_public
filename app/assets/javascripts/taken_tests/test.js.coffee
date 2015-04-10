@@ -5,7 +5,7 @@
 
 $ = jQuery 
 
-window.initialize_test = ->  
+window.initialize_test = ->
   
   $('.question:first').show()
   
@@ -17,8 +17,6 @@ window.initialize_test = ->
   
   $('#previous_btn').click -> move_question(-1)
   
-  $('#test_submit').submit -> clear_stored_answers()
-    
   $('.answer').click (event) ->
     
     answer_id = $(event.target).data('id')
@@ -31,15 +29,22 @@ window.initialize_test = ->
   
   count_down('count_down', minutes, seconds, -> $('#test_submit').click() )
   
-  $('#test_submit').on 'click', (event)->      
+  $('#test_submit').on 'click', (event)->          
     
     $.ajax
       method: 'put'
       data: $(this).closest('form').serialize()
-      success: (response) ->      
+      success: (response) ->
+        
+        clear_stored_answers()
+        
         $('#main_container .row').html(response)
-        $('#main_container .row').find("script").each (i) -> eval $(this).text()        
+        
+        $('#main_container .row').find("script").each -> eval $(this).text()
+        
         initializeBeloved()
+        
+        
       
 move_question = (direction) ->
   

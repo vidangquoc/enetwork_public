@@ -32,8 +32,6 @@ class ImageOfBelovedUploader < CarrierWave::Uploader::Base
       
       model.image_of_beloved_ready = false
       
-      Lg.debug.log model.image_of_beloved_cropping_data
-      
       if ! model.image_of_beloved_cropping_data.nil?
         
         width = model.image_of_beloved_cropping_data[:width].to_i

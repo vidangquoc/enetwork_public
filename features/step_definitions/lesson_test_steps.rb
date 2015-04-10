@@ -15,6 +15,10 @@ Given(/^I am ready to take lesson test$/) do
   @user = User.one.belongs_to(Level.second)
   @lesson = @user.level.lessons.first
   @user.belongs_to_current_lesson @lesson
+  
+  (1..4).each do |level|
+    FactoryGirl.create :compliment, from: 'system', for_task: 'take_test', for_gender: @user.gender, for_correctness_level: level
+  end
     
   signin @user  
   
@@ -33,9 +37,9 @@ Given(/^My current lesson has "(.*?)" points$/) do |number_of_points|
   
 end
 
-When(/^I access the lesson test page$/) do  
-  visit pre_test_path
-  click 'ready_for_test_lnk'
+When(/^I access the lesson test screen$/) do  
+  visit test_path
+  load_test_screen
 end
 
 Then(/^I see "(.*?)" questions presented$/) do |number_of_questions|
@@ -49,15 +53,13 @@ Then(/^All questions are chosen randomly from my current lesson$/) do
 end
 
 
-When(/^I answer "(.*?)" of the questions in the lesson test corectly$/) do |percent|
-  
-  answer_questions_correclty(percent.to_i)
-  
+When(/^I answer "(.*?)" of the questions in the lesson test corectly$/) do |percent|  
+  answer_questions_correctly(percent.to_i)  
 end
 When(/^I submit the lesson test$/) do
-  click 'test_submit'
+  submit_test
 end
-Then(/^My current lesson is updated to the next active lesson$/) do  
+Then(/^My current lesson is updated to the next active lesson$/) do
   expect(@user.reload.current_lesson.id).to eq @lesson.next_active.id
 end
 
@@ -71,10 +73,10 @@ Given(/^My curren lesson is the last lesson of my current level$/) do
   @lesson.move_to_bottom
 end
 When(/^I pass my current lesson test$/) do
-  visit pre_test_path
-  click 'ready_for_test_lnk'
-  answer_questions_correclty(100)
-  click 'test_submit'
+  visit test_path
+  load_test_screen
+  answer_questions_correctly(100)
+  submit_test
 end
 Then(/^My level is updated to the next level$/) do
   expect(@user.reload.level.id).to be Level.third.id
@@ -110,7 +112,7 @@ end
 
 
 When(/^I answer (\d+) percent of the questions in the lesson test corectly$/) do |number|
-  answer_questions_correclty(number.to_i, true)
+  answer_questions_correctly(number.to_i, true)
 end
 
 
@@ -123,12 +125,12 @@ end
 
 
 Given(/^I have just finised a test$/) do
-  visit pre_test_path
-  click 'ready_for_test_lnk'
-  click 'test_submit'
+  visit test_path
+  load_test_screen
+  submit_test
 end
 Then(/^I see a compliment from my beloved$/) do
-  expect(current_url).to match(/#{test_finished_path(@user.taken_tests.last)}/)
+  expect(page).to have_css('#compliment')
 end
 
 Given(/^My current lesson has some invalid points$/) do
@@ -139,8 +141,20 @@ Then(/^Invalid points are not added to my point bag$/) do
   expect(@user.user_points.map(&:point_id) & @invalid_points.map(&:id)).to eq []
 end
 
+def load_test_screen
+  find('#ready_for_test_lnk').click
+  find('#test_submit') #wait for the test screen to be loaded
+end
 
-def answer_questions_correclty(percent, leave_the_rest_unanswered = false)
+def submit_test
+  find('#test_submit').click
+  find('#test_submit').click
+  find('#compliment') #wait for the submitted data to be completely 
+end
+
+def answer_questions_correctly(percent, leave_the_rest_unanswered = false)
+  
+  page.execute_script("$('.question').show()")#show questions to select
   
   question_ids = get_ids('question')
   question_ids_with_right_answer = question_ids.sample( question_ids.count*(percent)/100 )
@@ -148,17 +162,22 @@ def answer_questions_correclty(percent, leave_the_rest_unanswered = false)
   
   question_ids_with_right_answer.each do |question_id|
     question = Question.find(question_id)
-    choose find(".answer_#{question.right_answer.id}")['id']
+    choose_element find(".answer_#{question.right_answer.id}")
   end
   
   if !leave_the_rest_unanswered
     
     question_ids_with_wrong_answer.each do |question_id|
       question = Question.find(question_id)
-      choose find(".answer_#{question.random_wrong_answer.id}")['id']
+      choose_element find(".answer_#{question.random_wrong_answer.id}")
     end
     
   end
     
+end
+
+def choose_element(element)
+  scroll_to_element(element)
+  choose element['id']
 end
 
