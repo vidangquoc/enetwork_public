@@ -1,10 +1,10 @@
-'use strict'
-
+#= require cropper/cropper
 $=jQuery
 
-$ ->
-    
-  setupCropBox(image_of_beloved_url) if setup_image_cropping_on_start
+#public functions  
+window.initializeBeloved = ->
+  
+  setupCropBox(image_of_beloved_url) if setup_image_cropping_on_start?
   
   $('#image_of_beloved_change_btn').on 'click', ->
     
@@ -36,6 +36,31 @@ $ ->
   .on 'mousedown', (event) -> start_zoom_out() if event.which == 1
   .on 'mouseup', (event)-> stop_zoom() if event.which == 1
 
+window.getCompliment = (options)->
+  
+  options = options || {}
+  
+  $('#image_of_beloved_canvas').hide()
+  
+  $.ajax
+    url: '/compliments/one'
+    data: {for_task: options.for_task, for_correctness_percentage: options.for_correctness_percentage}
+    success: (response)->
+      
+      compliment = if response? then response.content else ''
+            
+      $('#image_of_beloved_canvas').show()
+      
+      $('#beloved_compliment').html(compliment).show()
+      
+      options.callback() if options.callback?
+      
+window.setCompliment = (compliment)->
+  
+  $('#beloved_compliment').html(compliment)
+  
+  
+#private functions
 start_zoom_out  = -> $('#image_of_beloved_zoom_control_buttons').data 'zoom_interval', setInterval(zoom_out, 100)
 start_zoom_in   = -> $('#image_of_beloved_zoom_control_buttons').data 'zoom_interval', setInterval(zoom_in, 100)
 stop_zoom       = -> clearInterval $('#image_of_beloved_zoom_control_buttons').data('zoom_interval')
@@ -121,9 +146,7 @@ setupCropBox = (image_url)->
     strict: false
     autoCropArea: 1
     aspectRatio: 1/1
-    preview: '#image_of_beloved_preview'
-    crop: ->
-      $('#image_of_beloved').cropper('preview')
+    preview: '#image_of_beloved_preview'    
     built: ->
       
       $('#image_of_beloved').cropper('setCropBoxData', {left: 35, top: 35, width: 200, height: 200})
@@ -166,27 +189,6 @@ constraintCanvasBorder =->
   $image.cropper('setCanvasData', top: dropBoxData.top) if canvaData.top > dropBoxData.top
   $image.cropper('setCanvasData', left: dropBoxData.left) if canvaData.left > dropBoxData.left 
 
-
-window.getCompliment = (options)->
-  
-  options = options || {}
-  
-  $('#image_of_beloved_canvas').hide()
-  
-  $.ajax
-    url: '/compliments/one'
-    data: {for_task: options.for_task, correctness_percentage: options.correctness_percentage}
-    success: (response)->
-      
-      compliment = if response? then response.content else ''
-            
-      $('#image_of_beloved_canvas').show()
-      
-      $('#beloved_compliment').html(compliment).show()
-      
-      options.callback() if options.callback?
-  
-  
 supportDataUri = -> $('<input type="file">').prop('files')? && (window.URL? && URL.createObjectURL?)
 
 cropping_start = -> show_loader(); hide_zoom_control_buttons(); hide_cut_button();
@@ -220,6 +222,3 @@ replace_image = (image_url)->
   $('#image_of_beloved_cropping_container').append($image)
 
 destroy_existing_cropper = ->  $('#image_of_beloved').cropper('destroy')
-
-
-  

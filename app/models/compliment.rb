@@ -48,6 +48,32 @@ class Compliment < ActiveRecord::Base
     4 => (90..100)
   }
   
+  def self.find_compliment(options)
+    
+    query = where(
+                    for_task: options[:for_task],
+                    for_gender: options[:for_gender],
+                    from: options[:from]
+                  )
+    
+    if ! options[:for_correctness_percentage].blank?
+      
+      query = query.where for_correctness_level: Compliment.calculate_correctness_level(options[:for_correctness_percentage].to_i)
+      
+    end
+      
+    query = query.order('RAND()')
+    
+    compliment =  query.first
+    
+    if !compliment.nil? && !options[:for_correctness_percentage].blank?
+      compliment.content = compliment.content.gsub(/\{percent\}/, options[:for_correctness_percentage].to_s)
+    end
+    
+    compliment
+    
+  end
+  
   def self.calculate_correctness_level(correctness_percentage)    
     CORRECTNESS_LEVEL_VALUES.detect{|level, value_range| value_range.include?(correctness_percentage) }[0]
   end

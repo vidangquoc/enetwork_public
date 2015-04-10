@@ -1,6 +1,11 @@
 Given(/^I am ready to take lesson test$/) do
   
-  6.Lessons.belongs_to(3.Levels).each_has_10_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers  
+  6.Lessons.belongs_to(3.Levels).each_has_10_points(:assoc).each_has_2_questions(:assoc).each_has_2_answers
+  
+  Point.a.make_main_example(factory: :example)
+  
+  Question.a.make_right_answer(factory: :answer)
+   
   Question.all.each do |question|
     question.right_answer = question.answers.sample
     question.save
@@ -10,7 +15,7 @@ Given(/^I am ready to take lesson test$/) do
   @user = User.one.belongs_to(Level.second)
   @lesson = @user.level.lessons.first
   @user.belongs_to_current_lesson @lesson
-  
+    
   signin @user  
   
 end
@@ -52,14 +57,13 @@ end
 When(/^I submit the lesson test$/) do
   click 'test_submit'
 end
-Then(/^My current lesson is updated to the next active lesson$/) do
-  has_tag_with_id('span','test_passed_notice')  
+Then(/^My current lesson is updated to the next active lesson$/) do  
   expect(@user.reload.current_lesson.id).to eq @lesson.next_active.id
 end
 
 
-Then(/^I'm told that I has failed the lesson test$/) do
-  has_tag_with_id "span", "test_failed_notice"
+Then(/^I fail the lesson test$/) do
+  expect(@user.taken_tests.last.passed?).to be false
 end
 
 
@@ -87,8 +91,8 @@ Then(/^My current lesson remains intact$/) do
 end
 
 
-Then(/^All points of the lesson are added to my point bags for reviewing later$/) do  
-  expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
+Then(/^All points of the lesson are added to my point bags for reviewing later$/) do    
+  expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to eq @lesson.points.size
 end
 Then(/^All added points are considered to be learnt$/) do
   
@@ -115,6 +119,24 @@ Given(/^No questions are available for the lesson$/) do
 end
 Then(/^I see a message notifying me that no test are availabe for the lesson$/) do
   expect(page).to have_css('#no_question_notification')
+end
+
+
+Given(/^I have just finised a test$/) do
+  visit pre_test_path
+  click 'ready_for_test_lnk'
+  click 'test_submit'
+end
+Then(/^I see a compliment from my beloved$/) do
+  expect(current_url).to match(/#{test_finished_path(@user.taken_tests.last)}/)
+end
+
+Given(/^My current lesson has some invalid points$/) do
+  @invalid_points = @lesson.points.sample(3)
+  @invalid_points.each {|invalid_point|  invalid_point.update_attribute :is_valid, false }
+end
+Then(/^Invalid points are not added to my point bag$/) do
+  expect(@user.user_points.map(&:point_id) & @invalid_points.map(&:id)).to eq []
 end
 
 

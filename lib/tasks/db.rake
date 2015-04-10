@@ -82,6 +82,15 @@ namespace :db do
       end
       
     end
+    
+    desc 'Clean data for test user'
+    task :clean_test_user => :environment do
+      u = User.find_by email: 'dangquocvi@gmail.com'
+      u.taken_tests.destroy_all
+      u.user_points.destroy_all
+      u.update_attribute :current_lesson_id, 1
+    end
+    
   end
   
   namespace :test do

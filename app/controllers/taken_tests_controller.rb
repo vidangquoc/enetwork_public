@@ -1,69 +1,71 @@
 class TakenTestsController < ApplicationController
-
-  def pre_test
-    @allowed_to_take_test = current_user.can_take_test?
-  end
-   
-  def test
-          
-      if test_in_progress?
-                
-        @test = TakenTest.find(get_test_id)
-                
-      else
-        
-        if user_can_take_test_today?
-        
-          @test = TakenTest.create( user_id: current_user.id, lesson_id: current_user.current_lesson.id )
-          @test.items_from_questions Question.for_lesson_test(current_user.current_lesson)
-          store_test_id(@test.id)
-        
-        else
-      
-          redirect_to pre_test_path and return
-          
-        end
-                      
-      end
-      
-      @questions = @test.questions.includes(:answers).to_a
-      
-      @time_left = get_time_left(@test.allowed_time)
-              
-  end  
-     
-  def submit
+  
+  helper_method :test_in_progress?
+  
+  def wizard
     
-    if test_in_progress?
-       
-      @test = TakenTest.find(get_test_id)
-      @test.update_attributes( test_params.merge(:finished => true) )
-          
-      if @test.passed?
-        current_user.add_points_of_current_lesson
-        current_user.advance_to_next_active_lesson
-        flash_test_passed
-      else
-        flash_test_failed
+    if request.get?
+      
+      if !test_in_progress? 
+                  
+        @allowed_to_take_test = current_user.can_take_test?
+        @template = 'pre_test'
+        
+      else # if user has left the test haftway and gets back now
+        
+        @test = TakenTest.find(get_test_id)
+        @questions = @test.questions.includes(:answers).to_a      
+        @time_left = get_time_left(@test.allowed_time)
+        
+        @template = 'test'
+      
       end
       
-      cleanup_session
+    elsif request.post? # user confirms to take the test
+      
+      @test = TakenTest.create( user_id: current_user.id, lesson_id: current_user.current_lesson.id )
+      @test.items_from_questions Question.for_lesson_test(current_user.current_lesson)
+      store_test_id(@test.id)
+      
+      @questions = @test.questions.includes(:answers).to_a      
+      @time_left = get_time_left(@test.allowed_time)
+      
+      @template = 'test'
+      
+      render layout: false
+      
+    elsif request.put? or request.patch? # user posted the test
+      
+      if test_in_progress?
+       
+        @test = TakenTest.find(get_test_id)
+        @test.update_attributes( test_params.merge(:finished => true) )
+            
+        if @test.passed?
+          current_user.add_points_of_current_lesson
+          current_user.advance_to_next_active_lesson        
+        end
+        
+        cleanup_session
+        
+        @compliment = Compliment.find_compliment(
+                                for_task: 'take_test',
+                                for_gender: current_user.gender,
+                                for_correctness_percentage: @test.correctness_percentage,
+                                from: (current_user.relationship_to_beloved.blank? ? 'system' : current_user.relationship_to_beloved ),
+                              )
+      
+        @template = 'test_finished'
+        
+        render layout: false
+        
+      end
       
     end
     
-    redirect_to root_path
-    
-  end
+  end  
   
   private
-  
-  def flash_test_passed
-    flash[:info] = wrap_message_with_tag( t('test_passed_notice'), 'span', 'test_passed_notice' )
-  end
-  
-  def flash_test_failed
-    flash[:info] = wrap_message_with_tag( t('test_failed_notice'), 'span', 'test_failed_notice' )
-  end
   
   def test_params
     params.require(:taken_test).permit(:finished).tap do |whitelisted|
@@ -114,5 +116,5 @@ class TakenTestsController < ApplicationController
   def user_can_take_test_today?
     current_user.can_take_test? == true
   end
-  
+    
 end

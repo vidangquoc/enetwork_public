@@ -1,8 +1,11 @@
+#= require jquery.storageapi
+#= require shared/beloved
+
 'use strict'
 
 $ = jQuery 
 
-$ ->
+window.initialize_test = ->  
   
   $('.question:first').show()
   
@@ -26,8 +29,17 @@ $ ->
   
   restore_answers()
   
-  count_down('count_down', minutes, seconds, -> $('#test_submit').click() )  
+  count_down('count_down', minutes, seconds, -> $('#test_submit').click() )
   
+  $('#test_submit').on 'click', (event)->      
+    
+    $.ajax
+      method: 'put'
+      data: $(this).closest('form').serialize()
+      success: (response) ->      
+        $('#main_container .row').html(response)
+        $('#main_container .row').find("script").each (i) -> eval $(this).text()        
+        initializeBeloved()
       
 move_question = (direction) ->
   

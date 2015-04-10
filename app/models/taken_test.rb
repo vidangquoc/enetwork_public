@@ -27,17 +27,22 @@ class TakenTest < ActiveRecord::Base
     self.items.size * CONSTANTS['allowed_time_per_question'] 
   end
   
-  private  
+  def correctness_percentage
+    ((number_of_right_answers.fdiv items.size)*100).round
+  end
+  
+  private
+  
+  def number_of_right_answers    
+    num = 0
+    items.includes(:chosen_answer).includes(:question => :answers).each do |item|
+      num = num + 1 if item.right?
+    end
+    num
+  end
   
   def check_if_passed?
-    percent_to_pass = CONSTANTS['lesson_test_passing_percent']
-    number_of_right_answers = 0    
-    items.includes(:chosen_answer).includes(:question => :answers).each do |item|      
-      number_of_right_answers += 1 if item.right?
-    end
-    
-    ((number_of_right_answers.fdiv items.size)*100).round >= percent_to_pass
-      
+    correctness_percentage >= CONSTANTS['lesson_test_passing_percent']      
   end
   
 end

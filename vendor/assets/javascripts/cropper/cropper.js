@@ -538,8 +538,7 @@
         transform: getRotateValue(image.rotate)
       });
 
-      if (changed) {
-        console.log('preview')
+      if (changed) {        
         this.preview();
 
         if (options.crop) {
@@ -647,7 +646,7 @@
       });
 
       if (!this.disabled) {
-        console.log('preview')
+        
         this.preview();
 
         if (options.crop) {

@@ -1,16 +1,11 @@
 = content_for :extra_javascripts do
-  = javascript_include_tag 'cropper/cropper'
-  = javascript_include_tag 'users/upload_image_of_beloved'
-  
+
   :javascript
   
     var setup_image_cropping_on_start = #{current_user.image_of_beloved? && !current_user.image_of_beloved_ready? ? true : false}
     var image_of_beloved_url = "#{current_user.image_of_beloved.url}"
 
-= content_for :extra_stylesheets do
 
-  = stylesheet_link_tag 'cropper/cropper.css'
-  = stylesheet_link_tag 'shared/upload_image_of_beloved.css'
     
 #image_of_beloved_canvas
 

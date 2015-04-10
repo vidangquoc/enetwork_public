@@ -1,4 +1,5 @@
 = include_javascript 'lessons/show'
+= include_javascript 'shared/beloved'
 
 = content_for :extra_javascripts do
 
@@ -12,6 +13,7 @@
     var number_of_questions = questions.length      
 
 = include_stylesheet 'lessons/view'
+= include_stylesheet 'shared/beloved'
 
 .well
 
@@ -35,7 +37,7 @@
       
     - if ! current_user.nil? && @lesson.id == current_user.current_lesson_id  
       %li
-        %a{href: pre_test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
+        %a{href: test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
       
   
   #lesson_content.tab_content{class: ('shown' if @lesson.master_lesson.nil? )}

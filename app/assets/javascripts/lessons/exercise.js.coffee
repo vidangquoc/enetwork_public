@@ -84,7 +84,7 @@ prepare_exercise_result = ->
   $('#control_buttons').hide()
   $('.answer_explanation, .to_grammar_point').show()
   
-  getCompliment(for_task: 'do_exercise', correctness_percentage: Math.round(correct_number_of_answers*100/questions.length))
+  getCompliment(for_task: 'do_exercise', for_correctness_percentage: Math.round(correct_number_of_answers*100/questions.length))
   showBeloved()
   $('#view_exercise_result_btn').show()
   

@@ -1,20 +1,29 @@
-= content_for :extra_javascripts do
-
-  = javascript_include_tag 'jquery.storageapi'
-    
-  = javascript_include_tag 'taken_tests/create'
+%script{type: 'text/javascript'}
   
-  %script{type: 'text/javascript'}
+  window.minutes = #{@time_left[0]}
+  
+  window.seconds = #{@time_left[1]}
+  
+  window.number_of_questions = #{@test.items.size}
+  
+- if test_in_progress?
+
+  = content_for :extra_javascripts do
+    = javascript_include_tag 'taken_tests/test'
     
-    var minutes = #{@time_left[0]}
+    :javascript
     
-    var seconds = #{@time_left[1]}
+      $(function(){
+        initialize_test()
+      })
     
-    var number_of_questions = #{@test.items.size}
+  = content_for :extra_stylesheets do
+  
+    = stylesheet_link_tag 'shared/beloved'
     
 .well
-
-  = form_for @test, :url => submit_test_path do |f|
+  
+  = form_for @test, :url => test_path, html:{id: 'test_form'} do |f|
   
     = f.fields_for :items do |builder|
       
@@ -58,5 +67,5 @@
     
       %div.col-sm-6.col-md-4{style: 'margin-top: 15px; text-align:center'}
               
-        = f.submit "Hoàn Tất", id: 'test_submit', class: 'btn btn-primary btn-lg'
+        %a#test_submit.btn.btn-primary.btn-lg Hoàn Tất
    

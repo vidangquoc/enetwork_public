@@ -1,3 +1,4 @@
+@javascript
 Feature: test pre-condition
   In order to encorage learners to study more careffuly before taking tests
   As the product ower

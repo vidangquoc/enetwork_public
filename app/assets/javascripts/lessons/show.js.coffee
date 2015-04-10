@@ -31,6 +31,7 @@ $ ->
     
   $('#view_exercise_result_btn').click -> $('a[data-content-id=exercise]').click()
   
+  initializeBeloved()
   
 window.showBeloved = ->
   

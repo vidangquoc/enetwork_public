@@ -38,7 +38,7 @@ Feature: user takes test
     When I access the lesson test page
     And I answer "<less than 80%>" of the questions in the lesson test corectly
     And I submit the lesson test
-    Then I'm told that I has failed the lesson test
+    Then I fail the lesson test
     
     Examples:
       |less than 80%|
@@ -52,6 +52,10 @@ Feature: user takes test
     When I pass my current lesson test
     Then My level is updated to the next level
   
+    
+  Scenario: show compliment from beloved when user finished the test.
+    Given I have just finised a test
+    Then I see a compliment from my beloved
    
   Scenario: don't update user's curren lesson if user's current lesson is the last lesson of the last level
     Given My curren lesson is the last lesson of the last level
@@ -63,13 +67,18 @@ Feature: user takes test
     Given I pass my current lesson test
     Then All points of the lesson are added to my point bags for reviewing later
     And All added points are considered to be learnt
-    
+  
+  @dev
+  Scenario: invalid points are not added to user's point bag
+    Given My current lesson has some invalid points
+    When I pass my current lesson test
+    Then Invalid points are not added to my point bag
  
   Scenario: un-answered questions are considered to be false
     When I access the lesson test page
     And I answer 79 percent of the questions in the lesson test corectly
     And I submit the lesson test
-    Then I'm told that I has failed the lesson test
+    Then I fail the lesson test
   
   
   #Scenario: notify user if there is no questions available
