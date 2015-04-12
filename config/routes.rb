@@ -11,7 +11,13 @@ Enetwork::Application.routes.draw do
   resources :invitations, only: [:new, :create] do
     get :test_layout_for_new, on: :collection
   end
-  resources :lessons, only:[:index, :show]  
+  resources :lessons, only:[:index, :show]  do
+    member do
+      get :vocabulary
+      get :learn_vocabulary
+      get :exercise
+    end
+  end
   resources :points, only: [] do
     get :example, on: :member
   end

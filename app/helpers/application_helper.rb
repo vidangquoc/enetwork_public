@@ -20,21 +20,20 @@ module ApplicationHelper
     "<span id='#{error.on_attribute}_#{error.type}_error' >#{error.message}</span>".html_safe
   end
   
-  #def point_categories
-  #  [
-  #    Point::CATEGORIES[:word][:value]        => t('point.category.word'),
-  #    Point::CATEGORIES[:expression][:value]  => t('point.category.expression'),
-  #    Point::CATEGORIES[:grammar][:value]     => t('point.category.grammar'),
-  #    Point::CATEGORIES[:idiom][:value]       => t('point.category.idiom')
-  #  ]
-  #end
+  def inline_javascript(&block)
+    content_for :extra_javascripts do
+      "<script>
+        #{capture(&block)}
+      </script>".html_safe
+    end
+  end
   
   def yield_or(name, content = nil, &block)
     if content_for?(name)
       content_for(name)
     else
       block_given? ? capture(&block) : content
-     end
+    end
   end
   
   def readable_domain_name

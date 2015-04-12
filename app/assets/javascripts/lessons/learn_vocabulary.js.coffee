@@ -1,3 +1,6 @@
+#= require user_points/review/review_tracker
+#= require shared/beloved
+
 'use strict'
 
 $ = jQuery 
@@ -5,6 +8,8 @@ $ = jQuery
 $ ->  
       
   initialize_point_choosing show_points_for_choosing()
+  
+  initializeBeloved()
       
       
 initialize_point_choosing = (valid_points)->
@@ -45,7 +50,7 @@ initialize_learning = (chosen_points)->
       
       current_point = index_tracker.current_point()
       
-      if current_point.split_content? then current_point.split_content else current_point.content
+      if current_point.split_content? && current_point.split_content != '' then current_point.split_content else current_point.content
       
   .click -> index_tracker.record_reminding()
   
@@ -65,13 +70,13 @@ initialize_learning = (chosen_points)->
 
   $('#next_point_btn').click -> check_correctness()
   
-  $('#continue_learning_btn').on 'click', -> $('#learn_vocabulary_form, #turn_alert').toggle()
+  $('#continue_learning_btn').on 'click', -> $('#learn_vocabulary_form, #turn_alert').toggle()  
     
   $('#stop_learning_btn').on 'click', ->
     
-    $('#point_chosing_canvas, #learning_canvas').toggle()
+    $('#learning_canvas').hide()
     
-    showBeloved()
+    $('#beloved').show()
        
     getCompliment for_task: 'learn_vocabulary'
   
@@ -144,5 +149,6 @@ show_point = (point) ->
   $('#word_in_vietnamese').html(point.meaning)
   
   $('#point_number').html( index_tracker.current_index() + 1 + '/' + index_tracker.point_count() )
+
   
-  
+    

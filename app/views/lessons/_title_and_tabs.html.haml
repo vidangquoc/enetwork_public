@@ -1,0 +1,26 @@
+:css
+
+  #tabs {border: 0 none;margin-bottom: 20px;}
+
+
+#lesson_title
+  %h3
+    = @lesson.name
+  %br
+  
+%ul#tabs.nav.nav-tabs
+  %li{class: ('active' if current_page?(lesson_path))}
+    %a.tab_item{href: lesson_path(@lesson)} Bài học
+        
+  %li{class: ('active' if current_page?(vocabulary_lesson_path))}
+    %a.tab_item{href: vocabulary_lesson_path(@lesson)} Từ vựng
+    
+  %li{class: ('active' if current_page?(learn_vocabulary_lesson_path))}
+    %a.tab_item{href: learn_vocabulary_lesson_path(@lesson)} Học từ vựng
+  
+  %li{class: ('active' if current_page?(exercise_lesson_path))}
+    %a.tab_item{href: exercise_lesson_path(@lesson)} Bài tập
+    
+  - if ! current_user.nil? && @lesson.id == current_user.current_lesson_id  
+    %li
+      %a{href: test_path} Làm bài kiểm

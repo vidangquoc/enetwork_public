@@ -17,8 +17,39 @@ class LessonsController < ApplicationController
     @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
     
   end
+  
+  def vocabulary
+    
+    @lesson = Lesson.find params[:id]
+    
+    @points = @lesson.points.includes(:main_example).order('position ASC')
+    
+    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
+    
+  end
+  
+  def learn_vocabulary
+    
+    @lesson = Lesson.find params[:id]
+    
+    @points = @lesson.points.includes(:main_example).order('position ASC')    
+    
+  end
+  
+  def exercise
+    
+    @lesson = Lesson.find params[:id]      
+    
+    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
+    
+  end
     
   private
+  
+  def load_lesson
+    
+    
+  end
     
   def group_lessons_in_levels(lessons)      
     

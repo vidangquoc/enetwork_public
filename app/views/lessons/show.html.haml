@@ -1,66 +1,18 @@
-= include_javascript 'lessons/show'
-= include_javascript 'shared/beloved'
+= include_javascript 'lessons/content'
 
-= content_for :extra_javascripts do
-
-  %script{type: 'text/javascript'}  
-    var swf_files_path = "#{asset_path('soundmanager2.swf')}"
-    var sound_path = "#{sound_path("(sound_id)")}"
-    var points = #{@lesson.points.to_json(:include => [:main_example]).html_safe}
-    
-    /* for exercise */
-    var questions = #{@questions.to_json.html_safe}
-    var number_of_questions = questions.length      
-
-= include_stylesheet 'lessons/view'
-= include_stylesheet 'shared/beloved'
+:css
+  .popover-title{padding: 3px 3px 3px 5px; border: 0}
+  .popover-content{padding: 0}
+  table{border-collapse: collapse; border: none}
+  td, th{height: 38px; padding: 4px; border: none; border-bottom: solid lightgray 1px}
 
 .well
 
-  #lesson_title
-    %h3
-      = @lesson.name
-    %br
+  = render 'title_and_tabs'
+
+  - if ! @lesson.video_url.nil?
+    #lesson_video
     
-  %ul#tabs.nav.nav-tabs
-    %li{class: ('active' if @lesson.master_lesson.nil? )}
-      %a.tab_item{href: "#", 'data-content-id' => "lesson_content" } Bài học
-          
-    %li{class: ('active' if ! @lesson.master_lesson.nil? )}
-      %a.tab_item{href: "#", 'data-content-id' => "vocabulary"} Từ vựng
-      
-    %li
-      %a.tab_item{href: "#", 'data-content-id' => "learn_vocabulary"} Học từ vựng
-    
-    %li
-      %a.tab_item{href: "#", 'data-content-id' => "exercise" } Bài tập
-      
-    - if ! current_user.nil? && @lesson.id == current_user.current_lesson_id  
-      %li
-        %a{href: test_path, id: 'ready_for_test_lnk'} Làm bài kiểm
-      
+  - content_lesson = @lesson.master_lesson.nil? ? @lesson : @lesson.master_lesson
   
-  #lesson_content.tab_content{class: ('shown' if @lesson.master_lesson.nil? )}
-  
-    = render 'content'
-  
-  #vocabulary.tab_content{class: ('shown' if ! @lesson.master_lesson.nil? )}
-    
-    = render 'vocabulary'
-    
-  #learn_vocabulary.tab_content    
-    
-    = render 'learn_vocabulary'      
-    
-  #exercise.tab_content    
-      
-    = render 'exercise'
-    
-  #beloved.tab_content
-  
-    = render 'shared/beloved'
-    
-    %div{style: 'text-align:center; margin-top: 20px'}
-    
-      %a.btn.btn-primary#view_exercise_result_btn{style: 'display:none'} Xem kết quả
-  
+  = markup_for_grammar_points_in_lesson_content(tooltipize_lesson_content(content_lesson.strip_excluded_content.html_safe) )

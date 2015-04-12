@@ -5,29 +5,17 @@
 
 $ = jQuery 
 
-window.initialize_test = ->
-  
-  $('.question:first').show()
-  
-  $('#question_number').html( '1/' + number_of_questions )
+window.initialize_test = ->    
    
-  $('body').data('question_index', 0)
-  
   $('#next_btn').click -> move_question(+1)
   
   $('#previous_btn').click -> move_question(-1)
   
-  $('.answer').click (event) ->
-    
-    answer_id = $(event.target).data('id')
-    
-    question_id = $(this).closest('.question').data('id')
-    
-    store_answer(question_id, answer_id)
+  $('.answer').click (event) -> store_answers()
   
   restore_answers()
   
-  count_down('count_down', minutes, seconds, -> $('#test_submit').click() )
+  #count_down('count_down', minutes, seconds, -> $('#test_submit').click() )
   
   $('#test_submit').on 'click', (event)->          
     
@@ -44,11 +32,9 @@ window.initialize_test = ->
         
         initializeBeloved()
         
-        
-      
 move_question = (direction) ->
   
-  index = $('body').data('question_index') + direction
+  index = get_question_index() + direction
   
   if index >= 0 && $('.question').get(index)?
     
@@ -56,11 +42,12 @@ move_question = (direction) ->
        
     $( $('.question').get(index) ).show()
       
-    $('body').data('question_index', index )
+    set_question_index(index)
     
     $('#question_number').html( (index+1) + '/' + number_of_questions )
     
-
+  store_answers()
+    
 count_down = (container_id, min, sec, timeout_action) ->
 
   sec--
@@ -85,7 +72,6 @@ count_down = (container_id, min, sec, timeout_action) ->
     
     timeout_action()
   
-
 store_answer = (question_id, answer_id) ->
    
   answers = get_stored_answers()
@@ -94,21 +80,46 @@ store_answer = (question_id, answer_id) ->
   
   $.localStorage.set("lesson_test_answers", answers)
   
+store_answers = ->
+  
+  answers = {}
+  
+  answers['question_index'] = get_question_index()
+  
+  $('.question').each ->
+    
+    question_id = $(this).data('id')
+    
+    chosen_anser_id = $('.answer:checked', $(this)).data('id')
+    
+    answers[question_id] = chosen_anser_id  
+  
+  $.localStorage.set("lesson_test_answers", answers)
 
 get_stored_answers = -> $.localStorage.get("lesson_test_answers") || {}
   
-    
 clear_stored_answers = -> $.localStorage.set("lesson_test_answers", {})
   
-  
 restore_answers = ->
+  
+  stored_answers = get_stored_answers()
+    
+  question_index = stored_answers['question_index'] || 0
+  
+  set_question_index(question_index)
+  
+  $('#question_number').html( (question_index + 1) + '/' + number_of_questions )
+  
+  $('.question:eq(' + question_index + ')').show()
    
-  for question_id, answer_id of get_stored_answers()
+  for question_id, answer_id of stored_answers
     
     $("#question_" + question_id + " input[data-id=" + answer_id + "]").prop('checked', true)
     
-    
-
+    $("#question_" + question_id + " input[data-id=" + answer_id + "]").css(border: 'solid red 1px')      
   
+get_question_index = -> $('body').data('question_index') || 0
+
+set_question_index = (index)-> $('body').data('question_index', index)
   
   

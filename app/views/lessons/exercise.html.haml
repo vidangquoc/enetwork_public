@@ -1,0 +1,68 @@
+= include_javascript 'lessons/exercise'
+= include_stylesheet 'shared/beloved'
+
+:javascript
+
+  var questions = #{@questions.to_json.html_safe}
+  var number_of_questions = questions.length
+
+:css
+
+  #beloved{min-height: 400px; max-width: 580px; margin-left: -10px; overflow:hidden; display:none}
+
+.well
+
+  = render 'title_and_tabs'
+  
+  #exercise
+  
+    %h3#result_notice{style:'display:none'}
+      Bạn đúng <span id='number_of_correct_answers'></span> câu. Những câu sau đây không chính xác.
+    
+    %h3#result_notice_100_percent{style:'display:none'}
+      Bạn đúng 100%.
+    
+    #questions_canvas{style: 'min-height: 250px'}
+    
+      - @questions.each do |question|
+      
+        .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
+        
+          %h4= question.content
+          
+          %ul.list-group
+          
+            - question.answers.each do |answer|
+            
+              %li.list-group-item
+                
+                %div{id: "answer_#{answer.id}_container"}
+              
+                  %input{name: "chosen_answer_id_for_question_#{question.id}", type:'radio', value: answer.id, id: "answer_#{answer.id}"}
+                  
+                  %label{for: "answer_#{answer.id}"}= answer.content                
+                    
+    .row#control_buttons
+    
+      %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
+      
+        %button.btn.btn-primary.btn-lg.pull-left.icon-backward{id: 'previous_btn', type: 'button'}
+        
+        %span.badge#question_number{style: 'margin-top: 12px'}                
+        
+        %button.btn.btn-primary.btn-lg.pull-right.icon-forward{id: 'next_btn', type: 'button'}
+        
+        %button.btn.btn-primary.btn-lg.pull-right{id: 'finish_exercise_btn', type: 'button', style: 'display:none'} Hoàn tất
+        
+    .row#retake_btn{style: 'display:none'}
+    
+      %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
+      
+        %a.btn.btn-primary.pull-left{href: exercise_lesson_path(@lesson)} Làm lại bài tập
+  
+  #beloved
+    = render 'shared/beloved'
+    
+    %div{style: 'text-align:center; margin-top: 20px'}
+    
+      %a#view_exercise_result_btn.btn.btn-primary Xem kết quả

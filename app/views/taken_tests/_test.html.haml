@@ -25,29 +25,29 @@
   
   = form_for @test, :url => test_path, html:{id: 'test_form'} do |f|
   
-    = f.fields_for :items do |builder|
-      
-      - question = @questions.detect {|q| q.id == builder.object.question_id}
-        
-      .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
-      
-        = builder.hidden_field :id, value: builder.object.id
-      
-        = builder.hidden_field :question_id, value: question.id
-      
-        %h4= question.content
-               
-        %ul.list-group
-                   
-        - question.answers.each do |answer|
-        
-          %li.list-group-item
-          
-            = builder.radio_button :chosen_answer_id, answer.id, :class=> "answer answer_#{answer.id}", 'data-id' => "#{answer.id}"
-            
-            = builder.label "chosen_answer_id_#{answer.id}", answer.content, style:'display:inline'
+    #questions{style: 'min-height: 250px'}
     
-    %br
+      = f.fields_for :items do |builder|
+        
+        - question = @questions.detect {|q| q.id == builder.object.question_id}
+          
+        .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
+        
+          = builder.hidden_field :id, value: builder.object.id
+        
+          = builder.hidden_field :question_id, value: question.id
+        
+          %h4= question.content
+                 
+          %ul.list-group
+                     
+          - question.answers.each do |answer|
+          
+            %li.list-group-item
+            
+              = builder.radio_button :chosen_answer_id, answer.id, :class=> "answer answer_#{answer.id}", 'data-id' => "#{answer.id}"
+              
+              = builder.label "chosen_answer_id_#{answer.id}", answer.content, style:'display:inline'
     
     .row
     
@@ -68,4 +68,6 @@
       %div.col-sm-6.col-md-4{style: 'margin-top: 15px; text-align:center'}
               
         %a#test_submit.btn.btn-primary.btn-lg Hoàn Tất
+        
+      #stored_answers
    
