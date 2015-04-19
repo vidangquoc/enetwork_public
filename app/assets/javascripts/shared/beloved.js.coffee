@@ -4,7 +4,7 @@ $=jQuery
 #public functions  
 window.initializeBeloved = ->
   
-  setupCropBox(image_of_beloved_url) if setup_image_cropping_on_start?
+  setupCropBox(image_of_beloved_url) if setup_image_cropping_on_start? && setup_image_cropping_on_start
   
   $('#image_of_beloved_change_btn').on 'click', ->
     
@@ -207,9 +207,9 @@ hide_cut_button = -> $('#image_of_beloved_crop_btn').hide()
                                            
 show_cut_button = -> $('#image_of_beloved_crop_btn').show()
 
-enlarge_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 260
+enlarge_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 270
 
-shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 200
+shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270200, height: 200
 
 replace_image = (image_url)->
   

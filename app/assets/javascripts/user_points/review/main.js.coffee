@@ -60,8 +60,6 @@ class Reviewer
     
     $('input[name=review_mode]').change =>
       
-      #alert('change')
-            
       $('input[name=review_mode]').each ->
         
         $(this).closest('label').toggleClass('active', $(this).is(':checked') )
@@ -69,12 +67,13 @@ class Reviewer
         $(this).prev('span').toggleClass('icon-eye-open', $(this).is(':checked') )
         
       @list_points()
-               
+    
+    initializeBeloved()
+    
     
   load_points: ->
      
-    #load = ( if @points.length != 0 && !@already_reviewed_confirmation() then false else true )
-    load = true
+    load = ( if @points.length != 0 && !@already_reviewed_confirmation() then false else true )
         
     if load
       

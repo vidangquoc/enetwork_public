@@ -6,6 +6,8 @@
 /* 'jquery.json-2.4.min' */
 //= require 'jquery.scrollTo-1.4.3.1'
 
+
+//= require shared/beloved
 //= require ./review/main
 //= require ./review/review_tracker
 //= require ./review/sound_handler

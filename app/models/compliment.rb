@@ -9,9 +9,8 @@ class Compliment < ActiveRecord::Base
     system:     'Hệ thống',
     father:     'Cha',
     mother:     'Mẹ',
-    wife:       'Vợ',
-    husband:    'Chồng',
     child:      'Con',
+    spouse:     'Bạn đời',
     lover:      'Người yêu',
     hater:      'Người bạn ghét'
   }

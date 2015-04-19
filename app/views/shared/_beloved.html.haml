@@ -1,12 +1,14 @@
-= content_for :extra_javascripts do
-
-  :javascript
+= inline_javascript do
   
-    var setup_image_cropping_on_start = #{current_user.image_of_beloved? && !current_user.image_of_beloved_ready? ? true : false}
-    var image_of_beloved_url = "#{current_user.image_of_beloved.url}"
+  var setup_image_cropping_on_start = #{current_user.image_of_beloved? && !current_user.image_of_beloved_ready? ? true : false}
+  var image_of_beloved_url = "#{current_user.image_of_beloved.url}"
 
+:css
+  .form-group{margin-bottom: 8px}
+  
+  
+  
 
-    
 #image_of_beloved_canvas
 
   %div#beloved_compliment_and_image
@@ -31,7 +33,7 @@
   
       .col-sm-6.cropping_canvas_col
       
-        %form#image_cropping_form.form-horizontal
+        %form#image_cropping_form.form-horizontal{autocomplete: 'off'}
 
           %fieldset
           
@@ -39,9 +41,20 @@
       
               %div.btn.btn-default
         
-                %input#user_image_of_beloved{type: 'file', name: 'user[image_of_beloved]'}
+                %input#user_image_of_beloved{type: 'file', name: 'user[image_of_beloved]', placeholder: 'Chọn hình'}
+                
+            .form-group
+            
+              %select#user_relationship_to_beloved.form-control{name: 'user[relationship_to_beloved]'}
+              
+                %option{value: ''} -- Người này là:
+                
+                - Compliment::FROM.except(:system).each_pair do |key, name|
+                
+                  %option{value: key, selected: (current_user.relationship_to_beloved == key)}= name          
             
             .form-group
+            
               .cropping_outer_container
                 
                 %div#image_of_beloved_loader_container
@@ -57,7 +70,7 @@
                   -if current_user.image_of_beloved? && current_user.image_of_beloved_ready?
                   
                     %img{src: current_user.image_of_beloved.url}
-                    
+                  
             .form-group{style: 'text-align:center'}
             
               %a#image_of_beloved_crop_btn.btn.btn-primary Xong
