@@ -36,6 +36,14 @@ class User < ActiveRecord::Base
     :presence => true  
   }
   
+  validates :image_of_beloved, {
+    :presence => true, on: :image_of_beloved_uploader
+  }
+  
+  validates :relationship_to_beloved, {
+    presence: true, on: :image_of_beloved_uploader
+  }
+  
   has_many :invitations, :foreign_key => 'sender_id'
   #
   has_many :friendships, :dependent => :destroy

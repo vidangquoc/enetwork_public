@@ -1,14 +1,27 @@
 #= require cropper/cropper
 $=jQuery
 
-#public functions  
+#public functions
 window.initializeBeloved = ->
   
   setupCropBox(image_of_beloved_url) if setup_image_cropping_on_start? && setup_image_cropping_on_start
   
+  $('.error_tip').tooltip
+    title: -> $(this).attr('title')
+    trigger: 'manual'
+  .on 'change', -> hide_errors()
+  
   $('#image_of_beloved_change_btn').on 'click', ->
     
     $('#beloved_compliment_and_image, #image_cropping_canvas').toggle()
+    
+    $('#user_image_of_beloved').val('')
+    
+  #$('#image_of_beloved_cancel_btn').on 'click', ->
+  #  
+  #  destroy_existing_cropper()
+  #  
+  #  $('#beloved_compliment_and_image, #image_cropping_canvas').toggle()
   
   $('#user_image_of_beloved').on 'click', -> $(this).val('')
   
@@ -78,28 +91,25 @@ uploadImage = ->
     data: new FormData($('#image_cropping_form').get(0))
     contentType: false
     processData: false
-    success: (response)->
+  .done (response)-> setupCropBox(response.image_url)         
+  .always -> hide_loader(); show_cut_button()
       
-      hide_loader()
-      
-      setupCropBox(response.image_url)
-           
-    error: -> hide_loader()
-      
-
 cropImage = ->
   
   form_data =  new FormData($('#image_cropping_form').get(0))
   
-  croppingData = $('#image_of_beloved').cropper('getData')
-  form_data.append('user[image_of_beloved_cropping_data][width]', croppingData.width)
-  form_data.append('user[image_of_beloved_cropping_data][height]', croppingData.height)
-  form_data.append('user[image_of_beloved_cropping_data][x]', croppingData.x)
-  form_data.append('user[image_of_beloved_cropping_data][y]', croppingData.y)
+  if $('#image_of_beloved').data('cropping_enabled')? and $('#image_of_beloved').data('cropping_enabled')
+    croppingData = $('#image_of_beloved').cropper('getData')
+    form_data.append('user[image_of_beloved_cropping_data][width]', croppingData.width)
+    form_data.append('user[image_of_beloved_cropping_data][height]', croppingData.height)
+    form_data.append('user[image_of_beloved_cropping_data][x]', croppingData.x)
+    form_data.append('user[image_of_beloved_cropping_data][y]', croppingData.y)
   
-  url = if supportDataUri() then '/upload_image_of_beloved' else '/crop_image_of_beloved'  
+  url = if supportDataUri() then '/upload_and_crop_image_of_beloved' else '/crop_image_of_beloved'
   
-  cropping_start()
+  show_loader();
+  hide_zoom_control_buttons();
+  hide_cut_button();
   
   $.ajax
   
@@ -107,10 +117,12 @@ cropImage = ->
     url: url
     data: form_data
     contentType: false
-    processData: false    
-    success: (response)->
+    processData: false
+    
+  .done (response)->
       
-      cropping_end()
+      shrink_cropping_container();
+      destroy_existing_cropper();
       
       $('#beloved_compliment_and_image, #image_cropping_canvas').toggle()
       
@@ -120,8 +132,30 @@ cropImage = ->
       
       $('#beloved_compliment').hide()
       
-    error: -> cropping_end()  
+  .fail (response)->
+        
+    show_errors(response.responseJSON) if response.status == 422 # unprocessable entity
+    
+  .always ->
+    hide_loader()
+    show_cut_button()
+      
+  
+show_errors = (errorJSON)->    
+  
+  for key, errors of errorJSON
+        
+    $field = $('#user_' + key)
+    
+    $field.closest('.form-group').addClass('has-error')
+    
+    $field.attr('title', errors[0])
+    
+    $field.tooltip('show')
 
+hide_errors = ->
+  $('.form-group').removeClass('has-error')
+  $('.error_tip').tooltip('hide')
 
 setupCropBox = (image_url)->
   
@@ -169,6 +203,7 @@ setupCropBox = (image_url)->
                       
       setCanvasBorderContraintTimeout()
 
+    $('#image_of_beloved').data('cropping_enabled', true)
       
 setCanvasBorderContraintTimeout = ->
   
@@ -191,10 +226,6 @@ constraintCanvasBorder =->
 
 supportDataUri = -> $('<input type="file">').prop('files')? && (window.URL? && URL.createObjectURL?)
 
-cropping_start = -> show_loader(); hide_zoom_control_buttons(); hide_cut_button();
-
-cropping_end = -> hide_loader(); shrink_cropping_container(); destroy_existing_cropper();
-
 show_loader = -> $('#image_of_beloved_loader_container').show()
 
 hide_loader = -> $('#image_of_beloved_loader_container').hide()
@@ -209,7 +240,7 @@ show_cut_button = -> $('#image_of_beloved_crop_btn').show()
 
 enlarge_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270, height: 270
 
-shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 270200, height: 200
+shrink_cropping_container = -> $('#image_of_beloved_cropping_container').css width: 200, height: 200
 
 replace_image = (image_url)->
   
@@ -220,5 +251,10 @@ replace_image = (image_url)->
   $image = $('<img>').attr('id', 'image_of_beloved').attr('src', image_url)
   
   $('#image_of_beloved_cropping_container').append($image)
-
-destroy_existing_cropper = ->  $('#image_of_beloved').cropper('destroy')
+  
+destroy_existing_cropper = ->
+  hide_zoom_control_buttons()
+  shrink_cropping_container()
+  $('#image_of_beloved').cropper('destroy')
+  $('#image_of_beloved').data('cropping_enabled', false)
+  $('#image_of_beloved').attr('src', $('#current_image_of_beloved').attr('src') )

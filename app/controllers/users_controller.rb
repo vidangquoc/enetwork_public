@@ -52,21 +52,36 @@ class UsersController < ApplicationController
   end
   
   def upload_image_of_beloved
-    if request.patch? or request.put?
-      current_user.image_of_beloved_cropping_data = image_of_beloved_params[:image_of_beloved_cropping_data]
+    if request.patch? or request.put?     
       if current_user.update_attributes(image_of_beloved_params)
-        render json: {status: 'ok', image_url: current_user.image_of_beloved.url}
+        render json: {image_url: current_user.image_of_beloved.url}
       else     
-        render json: {status: 'error', errors: current_user.errors}
+        render json: current_user.errors, status: :unprocessable_entity
+      end
+    end
+  end
+  
+  def upload_and_crop_image_of_beloved
+    if request.patch? or request.put?     
+      current_user.image_of_beloved_cropping_data = image_of_beloved_params[:image_of_beloved_cropping_data]
+      current_user.attributes = image_of_beloved_params     
+      if current_user.save(context: :image_of_beloved_uploader)
+        render json: {image_url: current_user.image_of_beloved.url}
+      else     
+        render json: current_user.errors, status: :unprocessable_entity
       end
     end
   end
   
   def crop_image_of_beloved
-    current_user.image_of_beloved_cropping_data = image_of_beloved_cropping_params[:image_of_beloved_cropping_data]
-    current_user.image_of_beloved.recreate_versions!
-    current_user.save!
-    render json: {image_url: current_user.image_of_beloved.url}
+    current_user.attributes = image_of_beloved_cropping_params
+    if current_user.valid?(:image_of_beloved_uploader)
+      current_user.image_of_beloved.recreate_versions!
+      current_user.save
+      render json: {image_url: current_user.image_of_beloved.url}
+    else
+      render json: current_user.errors, status: :unprocessable_entity
+    end
   end
 
   private
@@ -89,11 +104,11 @@ class UsersController < ApplicationController
   end
   
   def image_of_beloved_params
-    params.require(:user).permit(:image_of_beloved, :image_of_beloved_cropping_data => [:x, :y, :width, :height])
+    params.require(:user).permit(:relationship_to_beloved, :image_of_beloved, :image_of_beloved_cropping_data => [:x, :y, :width, :height])
   end
   
   def image_of_beloved_cropping_params
-    params.require(:user).permit(:image_of_beloved_cropping_data => [:x, :y, :width, :height])
+    params.require(:user).permit(:relationship_to_beloved, :image_of_beloved_cropping_data => [:x, :y, :width, :height])
   end
   
 end

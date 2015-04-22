@@ -2,8 +2,8 @@
 
 require_relative '../spec_helper'
 
-describe User do  
-        
+describe User do
+    
   describe 'validations' do
     
     subject {FactoryGirl.build :user}
@@ -87,6 +87,14 @@ describe User do
             
       it { should validate_presence_of(:last_name) }
       
+    end
+    
+    describe 'image_of_beloved' do
+      it { should validate_presence_of(:image_of_beloved).on(:image_of_beloved_uploader) }      
+    end
+    
+    describe 'relationship_to_beloved' do
+      it { should validate_presence_of(:relationship_to_beloved).on(:image_of_beloved_uploader) }      
     end
     
   end

@@ -52,6 +52,10 @@ vi:
               blank: Hãy nhập tên.
             last_name:
               blank: Hãy nhập họ.
+            relationship_to_beloved:
+              blank: Hãy xác định quan hệ
+            image_of_beloved:
+              blank: Hãy chọn hình
               
         administrator:
           attributes:

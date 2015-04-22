@@ -39,7 +39,8 @@ Enetwork::Application.routes.draw do
   get 'basic_information' => 'users#basic_information'
   match 'update_basic_information' => 'users#update_basic_information', via: [:put, :patch]
   match 'upload_image_of_beloved' => 'users#upload_image_of_beloved', via: [:get, :put, :patch]
-  match 'crop_image_of_beloved' => 'users#crop_image_of_beloved', via: [:put, :patch]  
+  match 'crop_image_of_beloved' => 'users#crop_image_of_beloved', via: [:put, :patch]
+  match 'upload_and_crop_image_of_beloved' => 'users#upload_and_crop_image_of_beloved', via: [:get, :put, :patch]
   
   match 'test' => 'taken_tests#wizard', via: [:get, :put, :patch, :post]
   
