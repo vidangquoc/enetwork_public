@@ -5,7 +5,7 @@ module EnetworkActions
   end
   
   def select(select_field_name, value)
-    page.select(value.to_s, :from => select_field_name)
+    find(:select, select_field_name).find(:option,value).select_option
   end   
   
   def click(target)
@@ -116,7 +116,7 @@ module EnetworkFunctions
   end
   
   def ajax_complete?   
-    page.document.should have_selector("body.ajax-completed")    
+    expect(page.document).to have_selector("body.ajax-completed")    
   end
   
   def get_texts(class_name)

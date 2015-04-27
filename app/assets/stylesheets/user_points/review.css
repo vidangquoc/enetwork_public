@@ -31,28 +31,32 @@ header .navbar {margin: 0}
 }
 
 #current_point{
+  position: absolute;
+  text-align: center;
+  width: 100%;
   line-height: 2.5em
 }
 
-#review_form_container {
+#language_mode {
   position: absolute;
   right: 0;
   top: 0;
+  height: 47px;
   width: 132px;  
   padding: 0px 5px; 
 }
 
-#review_form_container .input-group{
+#language_mode .input-group{
   width: 100%;
   margin-top: 5px;
   text-align: center;
 }
 
-#review_form_container .input-group label {
+#language_mode .input-group label {
   line-height: 20px
 }
 
-#review_options_trigger {
+/*#review_options_trigger {
   position: absolute;
   right: 0;
   top: 0;
@@ -61,13 +65,19 @@ header .navbar {margin: 0}
   cursor: pointer;
   width: 45px;
   height: 45px;  
-}
+}*/
 
 #number_of_points_container{
   position: absolute;
   top: 0;
   left: 3px;
 }
+
+#number_of_points{width: 86px}
+
+#control_buttons{display: none}
+
+#beloved{display: none}
 
 input.review_mode{display:none}
 

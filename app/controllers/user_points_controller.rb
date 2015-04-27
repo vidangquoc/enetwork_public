@@ -18,7 +18,15 @@ class UserPointsController < ApplicationController
     end
               
     if current_user.save
-      render :json => {status: 'ok', due_points: current_user.user_points.due.size }
+      
+      compliment = Compliment.find_compliment(
+                                for_task: 'review',
+                                for_gender: current_user.gender,
+                                from: (current_user.relationship_to_beloved.blank? ? 'system' : current_user.relationship_to_beloved )
+                              )
+      
+      render :json => {status: 'ok', due_points: current_user.user_points.due.size, compliment: compliment }
+      
     else
       render :json => {status: 'failed', message: 'Lỗi! Không thể lưu dữ liệu'}
     end          

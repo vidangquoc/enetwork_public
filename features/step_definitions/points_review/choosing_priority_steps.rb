@@ -10,13 +10,13 @@ Given(/^I have 20 points in my learning bag$/) do
   choose_main_example_for_points  
 end
 When(/^I get (\d+) points for reviewing$/) do |number_of_points|
-  fillin 'number_of_points', number_of_points
+  select 'number_of_points', number_of_points
   click 'start_review'
   ajax_complete?
   @point_ids = get_point_ids
 end
 Then(/^I see a list of (\d+) points$/) do |number_of_points|
-  @point_ids.count.should be_equal(number_of_points.to_i)
+  expect(@point_ids.count).to eq number_of_points.to_i
 end
 
 
@@ -52,7 +52,7 @@ Given(/^I have following points in my learning bag$/) do |table|
   
 end
 Then(/^I see the following points$/) do |table|   
-  @point_ids.sort.should == @user.user_points.joins(:point).where( ['content in (?)', table.raw.flatten! ]).map(&:id).sort  
+  expect(@point_ids.sort).to eq @user.user_points.joins(:point).where( ['content in (?)', table.raw.flatten! ]).map(&:id).sort  
 end
 
 

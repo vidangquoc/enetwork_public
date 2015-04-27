@@ -49,6 +49,7 @@ group :test, :development do
   gem 'capybara'
   gem 'selenium-webdriver'
   gem "capybara-webkit" # for runing javasript test without opening a browser
+  gem "poltergeist" # for runing javasript test without opening a browser
   gem 'launchy'
   gem 'spork-rails'
   gem 'factory_girl_rails'

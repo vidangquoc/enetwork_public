@@ -67,10 +67,11 @@ window.getCompliment = (options)->
       $('#beloved_compliment').html(compliment).show()
       
       options.callback() if options.callback?
+            
       
 window.setCompliment = (compliment)->
   
-  $('#beloved_compliment').html(compliment)
+  $('#beloved_compliment').html(compliment).show()
   
   
 #private functions

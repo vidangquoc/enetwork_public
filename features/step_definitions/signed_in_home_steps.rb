@@ -3,7 +3,7 @@ Then(/^I see my current level$/) do
 end
 
 Then(/^I see a link to view my current lesson$/) do
-  has_link href: pre_test_path
+  has_link href: lesson_path(@user.current_lesson)
 end
 
 Then(/^I see a link to take current lesson test$/) do

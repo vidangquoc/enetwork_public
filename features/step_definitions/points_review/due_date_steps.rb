@@ -30,7 +30,7 @@ Given(/^I go to reviewing page$/) do
   visit points_review_path
 end
 Given(/^I get all of them for reviewing$/) do
-  fillin 'number_of_points', 100
+  select 'number_of_points', 100
   click 'start_review'  
   ajax_complete?
 end
@@ -54,12 +54,12 @@ Then(/^They will be updated as the following$/) do |table|
                   .change_hash_values(:review_due_date) do |date|      
                     date.parse_date
                   end
-    
+  expect(  
   @user.user_points.includes(:point).map do |user_point|
     { :content => user_point.point.content,
       :effectively_reviewed_times => user_point.effectively_reviewed_times,
       :review_due_date => user_point.review_due_date
     }
-  end.should == raw_data
+  end).to eq raw_data
   
 end

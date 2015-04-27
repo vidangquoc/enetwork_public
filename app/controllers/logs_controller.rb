@@ -5,7 +5,7 @@ class LogsController < ApplicationController
     
     if !Rails.env.production?
       
-      Lg.log(params[:log_content])
+      Log.debug(params[:log_content])
       
       respond_to do |format|
         format.js { render json: {} }

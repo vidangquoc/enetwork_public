@@ -27,11 +27,11 @@ class Compliment < ActiveRecord::Base
     female: 'Nữ'
   }
   
-  CORRECT_PERCENTAGES = {
-    80 => '>= 80%',
-    70 => '70% -> 79%',
-    0 =>  '0% -> 69%'
-  }
+  #CORRECT_PERCENTAGES = {
+  #  80 => '>= 80%',
+  #  70 => '70% -> 79%',
+  #  0 =>  '0% -> 69%'
+  #}
   
   CORRECTNESS_LEVELS = {
     1 => 'Very Low',

@@ -107,8 +107,6 @@ class Reviewer
   
     @resize_display_screen()
     
-    @center_review_form()
-        
     @align_text_on_screen()
     
   
@@ -123,34 +121,18 @@ class Reviewer
     $('#display_screen').css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
     
   
-  maximize_review_form: ->    
+  maximize_review_form: ->
     
-    $('#review_form_container').css('height', '132px')
-    
-    $('#number_of_points, #start_review').closest('.input-group').show()
+    $('#review_form').show()
+    $('#control_buttons').hide()
+    $('#beloved').hide()
         
-    $('#review_form_container').data('maximized', true).show()
-    
-    @center_review_form()
-    
-               
   minimize_review_form: ->
-     
-    $('#number_of_points, #start_review').closest('.input-group').hide()
     
-    $('#review_form_container').css('height', '47px').css( 'top', 0 ).css( 'right', 0 )      
-       
-    $('#review_form_container').data('maximized', false)
     
-  
-  center_review_form: ->
-    
-    if $('#review_form_container').data('maximized') == true
-    
-      $('#review_form_container').css( 'top', ( $('#display_screen').height() - $('#review_form_container').height() )/2 )
-      
-      $('#review_form_container').css( 'right', ( $('#display_screen').width() - $('#review_form_container').outerWidth() )/2 )
-  
+    $('#review_form').hide()
+    $('#control_buttons').show()  
+          
   
   document_clicked: (event) ->
         
@@ -200,7 +182,7 @@ class Reviewer
     @update_reviewed_times()
     
     @reset_display_creen()
-  
+    
   
   register_sounds: ->
   
@@ -278,7 +260,8 @@ class Reviewer
     @align_text_on_screen()
     
   
-  align_text_on_screen: -> $("#current_point").css('margin-top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
+  #align_text_on_screen: -> $("#current_point").css('margin-top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
+  align_text_on_screen: -> $("#current_point").css('top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
   
   
   point_content_to_show: (point) ->
@@ -336,6 +319,10 @@ class Reviewer
     .success (response) =>
          
       $("#due_points").html(' ' + response.due_points)
+      
+      setCompliment(response.compliment?.content)
+      
+      @show_beloved()
     
     .error ->
       
@@ -396,4 +383,8 @@ class Reviewer
   
     
   display_example: (example) -> $("#current_point").html(example.content + '<br/>=> &nbsp;' + example.meaning)
+  
+  show_beloved: -> $('#beloved').show()
+  
+  hide_beloved: -> $('#beloved').hide()
     

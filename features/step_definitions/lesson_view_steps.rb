@@ -1,10 +1,10 @@
 Given(/^A lesson exists$/) do
   #context
   @lesson = Lesson.one
-  @category1, @category2 = Category.create_2
+  #@category1, @category2 = Category.create_2
   @point1, @point2, @point3, @point4 = @lesson.has_4_points(:assoc)
-  @category1.add_points [@point1, @point3]
-  @category2.add_points [@point2, @point4]  
+  #@category1.add_points [@point1, @point3]
+  #@category2.add_points [@point2, @point4]  
 end
 And(/^I view the lesson$/) do
   visit lesson_path(@lesson)

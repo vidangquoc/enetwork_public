@@ -31,21 +31,19 @@
       %span#due_points.text-primary
         = current_user.user_points.due.size             
   
-  #current_point{'data-id' => 0}
-  
-    hello
+  #current_point{'data-id' => 0}    
   
   /  
     %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
   
     
-  #beloved{style: 'display:inline-block;position:absolute; top: 0; left: 0;'}
+  #beloved{}
   
     = render 'shared/beloved'
     
-  #review_form_container.well            
+  #language_mode.well            
       
-    = form_tag points_review_path, :id => 'review_form' do
+    %form
             
       .input-group
               
@@ -55,29 +53,32 @@
             %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} vi 
           %label.btn.btn-default            
             %span
-            %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} en
-            
-      .input-group
-        
-        %span.input-group-addon Số từ
-        
-        = text_field_tag :number_of_points, 20, class: 'form-control'
-        
-      .input-group
-             
-        %button.btn.btn-lg.btn-default.icon-play{id: 'start_review', type: 'button'}            
-      
+            %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} en      
+          
+                  
 = content_for :footer do
 
   #bottom_navbar.navbar-inverse.navbar-fixed-bottom
     
     .container
             
-      %form.navbar-form.navbar-left{role: "search"}
+      %form#control_buttons.navbar-form.navbar-left{role: "search"}
         .form-group
-          %button.btn.btn-default.icon-backward{id: 'previous_point', type: 'button', disabled: true}         
-          %button.btn.btn-default.icon-forward{id: 'next_point', type: 'button', disabled: true}         
-          %button.btn.btn-default.icon-question-sign{id: 'remind', type: 'button', disabled: true}            
-          %button.btn.btn-default.icon-volume-up{id: 'listen_sound', type: 'button', disabled: true}          
-          %button.btn.btn-default{id: 'finish_review', type: 'button', disabled: true} Ôn Xong
+          %button.btn.btn-lg.btn-default.icon-backward{id: 'previous_point', type: 'button', disabled: true}         
+          %button.btn.btn-lg.btn-default.icon-forward{id: 'next_point', type: 'button', disabled: true}         
+          %button.btn.btn-lg.btn-default.icon-question-sign{id: 'remind', type: 'button', disabled: true}            
+          %button.btn.btn-lg.btn-default.icon-volume-up{id: 'listen_sound', type: 'button', disabled: true}          
+          %button#finish_review.btn.btn-lg.btn-primary{type: 'button', disabled: true} Ôn Xong
+      
+      = form_tag points_review_path, :id => 'review_form', class: 'navbar-form navbar-left', role: 'search' do
+        
+        
+        .form-group
+        
+          %button#start_review.btn.btn-lg.btn-primary{type: 'button'} Ôn
+          
+          %select#number_of_points.form-control{name: 'number_of_points'}
+            - number_of_points.each do |value, text|      
+              %option{value: value}= text         
+              
           
