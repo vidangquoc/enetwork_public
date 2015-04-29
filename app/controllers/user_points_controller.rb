@@ -4,7 +4,7 @@ class UserPointsController < ApplicationController
     
     if request.post?
            
-      render :json => current_user.points_for_review( params[:number_of_points].to_i ).to_json(:include => :main_example)
+      render :json => current_user.points_for_review(10).to_json(:include => :main_example)
       
     end
     
