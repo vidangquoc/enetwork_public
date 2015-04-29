@@ -30,11 +30,19 @@ header .navbar {margin: 0}
   position: relative;
 }
 
-#current_point{
+/*#current_point{
   position: absolute;
   text-align: center;
   width: 100%;
   line-height: 2.5em
+}*/
+
+#review_pane{
+  display: inline-block;
+  text-align:left;
+  width: 100%;
+  max-width: 600px;
+  padding: 0px 10px;
 }
 
 #language_mode {
@@ -106,3 +114,12 @@ input.review_mode{display:none}
 #bottom_navbar form .btn{margin-left: 5px}
 
 #bottom_navbar form .btn:first-child{margin-left: 0px}
+
+
+.mode{
+  display: none
+}
+
+.spelling{
+  display: block;
+}

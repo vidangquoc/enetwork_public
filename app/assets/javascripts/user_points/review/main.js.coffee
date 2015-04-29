@@ -14,6 +14,8 @@ class Reviewer
   sound_handler: null
   
   examples: {}
+  
+  mode: 'spelling' #listening, speaking
       
   constructor: ->
     
@@ -26,15 +28,21 @@ class Reviewer
       onregistered: => @all_sound_registered()
       
         
-    $('#start_review').click    => @load_points()
+    $('#start_review').on 'click',    => @load_points()
     
-    $('#next_point').click      => @display_next_point()
+    $('#next_point').on 'click',      => @display_next_point()
     
-    $('#previous_point').click  => @display_previous_point()
+    $('#next_word').on 'click',       => @check_spelling_correctness()
     
-    $('#listen_sound').click    => @listen_current_point_sound()
+    $('#remind_btn').on 'click',      => @remind_point_spelling()
     
-    $('#finish_review').click   => @finish_review()
+    $('#point_spelling').on 'keyup', (event) => @check_spelling_correctness() if event.which == 13
+    
+    $('#previous_point').on 'click',  => @display_previous_point()
+    
+    $('#listen_sound').on 'click',    => @listen_current_point_sound()
+    
+    $('#finish_review').on 'click',   => @finish_review()
     
     $('#remind').popover
     
@@ -68,7 +76,52 @@ class Reviewer
     
     initializeBeloved()
     
+  change_mode: ->
+    if @mode == 'spelling'
+      @mode = 'listening'
+    else if @mode == 'listening'
+      @mode = 'speaking'
+    else
+      alert 'finished'
+      
+    $('.mode').hide()
+    $('.' + @mode).show()
+  
+  remind_point_spelling: ->
+    $('#reminded_content').html( @split_content @review_tracker.current_point() ).show()
+    @play_sound()
+    @review_tracker.record_reminding()
     
+  split_content: (point)-> if point.split_content then point.split_content else point.content
+  
+  move_on_to_next_point: ->
+    if @mode == 'spelling'
+      @check_spelling_correctness()
+    else if @mode == 'listening'
+      @display_point @review_tracker.next_point()
+    else
+      alert 'Not know what to do'
+    
+  check_spelling_correctness: ->
+    
+    #return $('#point_spelling').fadeOut('fast').fadeIn('fast') if $.trim( $('#point_spelling').val() ) == ''
+  
+    if true #@review_tracker.current_point().content == $.trim( $('#point_spelling').val() )
+      
+      @display_point @review_tracker.next_point()
+      
+    else
+      
+      clearTimeout($('#wrong_answer_tooltip').data('timeout_id')) if $('#wrong_answer_tooltip').data('timeout_id')?
+      
+      $('#wrong_answer_tooltip').tooltip('show')
+      
+      $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
+        $('#wrong_answer_tooltip').tooltip('hide')
+      , 2500
+    
+    $('#point_spelling').val('')
+  
   load_points: ->
      
     load = ( if @points.length != 0 && !@already_reviewed_confirmation() then false else true )
@@ -145,7 +198,7 @@ class Reviewer
     
     @reset_display_creen()
             
-    @review_tracker = new ReviewTracker(points)
+    @review_tracker = new ReviewTracker(points, => @change_mode() )
     
     @register_sounds()
     
@@ -166,7 +219,7 @@ class Reviewer
   
     @review_tracker = null
        
-    $("#current_point").text('')
+    $("#current_point").html('')
     
     @maximize_review_form()
    
@@ -235,8 +288,10 @@ class Reviewer
     $("#current_point").attr('data-id', point.id)      
     
     @draw_point_on_screen @point_content_to_show(point)
+    
+    @play_sound() #if @mode == 'listening'
       
-    @play_sound() if @en_to_vi() && play_sound
+    #@play_sound() if @en_to_vi() && play_sound      
   
     
   listen_current_point_sound: ->
@@ -248,32 +303,39 @@ class Reviewer
     @review_tracker.record_reminding() if @vi_to_en()
   
     
-  play_sound: -> @sound_handler.play( @current_point(), @learn_by_example() )
+  play_sound: -> @sound_handler.play( @current_point(), true )
   
   
   draw_point_on_screen: (point_content)->
+    
+    $('#reminded_content').html('').hide()
         
-    $("#current_point").text(point_content)
+    $("#current_point").html(point_content)
     
     @align_text_on_screen()
     
   
-  #align_text_on_screen: -> $("#current_point").css('margin-top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
-  align_text_on_screen: -> $("#current_point").css('top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
+  align_text_on_screen: -> #$("#current_point").css('top', ( $("#display_screen").height() - $("#current_point").height() )/2  )
+    $("#review_pane").css('margin-top', ( $("#display_screen").height() - $("#review_pane").height() )/2  )
   
   
   point_content_to_show: (point) ->
     
-    if @learn_by_example()
-        
-      if @en_to_vi()
-          if point.main_example? then point.main_example.content else ''
-      else
-          if point.main_example? then point.main_example.meaning else ''
-            
+    if @mode == 'spelling'
+      point.meaning
     else
-        
-      if @en_to_vi() then point.content else point.meaning
+      "I don't know"
+    
+    #if @learn_by_example()
+    #    
+    #  if @en_to_vi()
+    #      if point.main_example? then point.main_example.content else ''
+    #  else
+    #      if point.main_example? then point.main_example.meaning else ''
+    #        
+    #else
+    #    
+    #  if @en_to_vi() then point.content else point.meaning
   
     
   current_point: -> @review_tracker.current_point()
