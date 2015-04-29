@@ -52,8 +52,6 @@ class Reviewer
     
     $('#remind').mouseout           -> $(this).popover('hide')
         
-    $('#number_of_points').keyup    -> $('#number_of_points').val $('#number_of_points').val().replace(/[^0-9]+/,'')
-    
     $(window).resize                => @organize_ui()
     
     $(window).load                  => @organize_ui(); @maximize_review_form()    
