@@ -72,7 +72,7 @@ class User < ActiveRecord::Base
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
   
   def points_for_review(number_of_points)    
-    user_point_ids = user_points.sort_by(&:review_priority).first(number_of_points).map(&:id)
+    user_point_ids = user_points.due.sort_by(&:review_priority).first(number_of_points).map(&:id)
     Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids]).shuffle
   end
   

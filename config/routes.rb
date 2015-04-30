@@ -27,7 +27,7 @@ Enetwork::Application.routes.draw do
     
   get 'about_us' => 'pages#about_us'
   match 'points_review' =>  'user_points#review', via: [:get, :post]
-  post 'process_review' => 'user_points#process_review'  
+  match 'process_review' => 'user_points#process_review', via: [:get, :post]
   get 'remind_confirmation' => "pages#remind_confirmation"
   get 'signin' => 'sessions#new'
   get 'confirm_registration' => "users#confirm_registration"
