@@ -6,7 +6,7 @@ class UserPointsController < ApplicationController
     
     @total_due_points = current_user.user_points.due.size
         
-    @points = current_user.points_for_review(3) if @total_due_points > 0   
+    @points = current_user.points_for_review(Constants.reviewing_number_of_points) if @total_due_points > 0   
         
   end
   
@@ -17,27 +17,23 @@ class UserPointsController < ApplicationController
       user_point.process_review(reminded_times.to_i)
     end if !params[:reminded_times].nil?
               
-    if current_user.save
+    current_user.save!
       
-      @number_of_due_points = current_user.user_points.due.size
-      
-      if @number_of_due_points == 0
-        
-        @compliment = Compliment.find_compliment(
-                                for_task: 'review',
-                                for_gender: current_user.gender,
-                                from: (current_user.relationship_to_beloved.blank? ? 'system' : current_user.relationship_to_beloved )
-                              )
-      else
-        
-        @points_to_review = current_user.points_for_review(3)
-        
-      end
-      
-    else
-      render :json => {status: 'failed', message: 'Lỗi! Không thể lưu dữ liệu'}
-    end          
+    @number_of_due_points = current_user.user_points.due.size
     
+    if @number_of_due_points == 0
+      
+      @compliment = Compliment.find_compliment(
+                              for_task: 'review',
+                              for_gender: current_user.gender,
+                              from: (current_user.relationship_to_beloved.blank? ? 'system' : current_user.relationship_to_beloved )
+                            )
+    else
+      
+      @points_to_review = current_user.points_for_review(Constants.reviewing_number_of_points)
+      
+    end
+  
   end
   
   private

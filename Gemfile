@@ -18,6 +18,7 @@ gem "twitter-bootstrap-rails"
 gem 'mini_magick'
 gem 'carrierwave'
 gem 'paranoia' # hide record when deleted
+gem 'recursive-open-struct'
 #gem "espinita"
 
 gem 'acts_as_list'
@@ -66,6 +67,7 @@ group :test, :development do
   gem 'bullet'
   gem 'spring'
   gem 'spring-commands-rspec'
+  gem 'awesome_print'
   #gem 'rack-mini-profiler'
   gem 'brakeman' #check for security holes  
   gem 'capistrano', '~> 3.1.0'
