@@ -25,7 +25,7 @@
         
           %td
           
-            %a{href:"https://www.google.com/search?tbm=isch&q=#{point.content}", target: 'blank', style: 'display:inline-block'}
+            %a{href:"https://www.google.com/search?tbm=isch&q=#{point.google_search_key.blank? ? point.content : point.google_seach_key}", target: 'blank', style: 'display:inline-block'}
             
               %img{src: image_path('various/google-icon.png'), style: 'cursor: pointer', width: '20px', height: '20px'}
             
