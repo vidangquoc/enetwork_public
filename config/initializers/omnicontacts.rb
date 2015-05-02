@@ -4,13 +4,13 @@ Rails.application.middleware.use OmniContacts::Builder do
   #importer :hotmail, "client_id", "client_secret"
   
   # yahoo
-  yahoo_consumer_id = CONSTANTS['yahoo_mail_contacts'][Rails.env]['consumer_id']
-  yahoo_consumer_secret = CONSTANTS['yahoo_mail_contacts'][Rails.env]['consumer_secret']
+  yahoo_consumer_id = Constants.yahoo_mail_contacts.consumer_id
+  yahoo_consumer_secret = Constants.yahoo_mail_contacts.consumer_secret
   importer :yahoo, yahoo_consumer_id, yahoo_consumer_secret
   
   # gmail
-  gmail_client_id = CONSTANTS['gmail_contacts'][Rails.env]['client_id']
-  gmail_client_secret = CONSTANTS['gmail_contacts'][Rails.env]['client_secret']
+  gmail_client_id = Constants.gmail_contacts.client_id
+  gmail_client_secret = Constants.gmail_contacts.client_secret
   importer :gmail, gmail_client_id, gmail_client_secret, :max_results => 1000
   
 end

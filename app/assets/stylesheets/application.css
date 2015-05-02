@@ -46,3 +46,9 @@ span.required {
   width: 20px;
   height: 20px;
 }
+
+a.btn-large-font, button.btn-large-font{
+  font-size: 30px;
+  padding-bottom: 4px;
+  padding-top: 4px; 
+}

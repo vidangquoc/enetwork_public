@@ -1,7 +1,5 @@
 class UserPoint < ActiveRecord::Base  
-  
-  REVIEW_MODES = {:en_vi => 1 , :vi_en => 2}
-  
+    
   belongs_to :user
   belongs_to :point
   

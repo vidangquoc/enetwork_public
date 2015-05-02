@@ -1,14 +1,20 @@
-= content_for :extra_stylesheets do
-  
-  %style
-  
-    #{"."}jumbotron .btn{margin-bottom: 5px}
+:css
+
+  .jumbotron .btn{margin-bottom: 5px}
     
 #empty_point_list_notice.jumbotron
-  %p
-    Dữ liệu của bạn đang trống. Để có dữ liệu bạn cần phải làm bài kiểm.
-    Sau khi vượt qua bài kiểm các mục cần nhớ sẽ được thêm vào dữ liệu của bạn.
+  
+  %p.well
+  
+    - if @total_points > 0
+      
+      Tuyệt, bạn không có mục cần ôn!
+      
+    - else
     
+      Dữ liệu của bạn đang trống. Để có dữ liệu bạn cần phải làm bài kiểm.
+      Sau khi vượt qua bài kiểm các mục cần nhớ sẽ được thêm vào dữ liệu của bạn.
+      
   %p
     
     .row

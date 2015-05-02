@@ -4,77 +4,69 @@
 = inline_javascript do
     
   var points_review_path = "#{points_review_path}"
-  var process_review_path = "#{process_review_path}"
-  var review_modes = #{UserPoint::REVIEW_MODES.to_json.html_safe}
+  var process_review_path = "#{process_review_path}"  
   var swf_files_path = "#{asset_path('soundmanager2.swf')}"
   var sound_path = "#{sound_path("(sound_id)")}"
   var point_example_path = "#{example_point_path("(point_id)")}"
-
+  var points = #{@points.to_json(:include => :main_example).html_safe}
 
 = render 'shared/message_modal'
 
 #progress_bar
   .progress.progress-info
     #progress_indicator.bar
-      
-#points{style: 'display:none'}
 
 #display_screen.well
 
   #number_of_points_container
     %h5
-      Tổng:     
-      %span#total_points.text-primary
-        = current_user.user_points.size
-      ,      
-      Cần ôn:     
+      Tổng    
+      %span#total_points.text-primary= @total_points
+      mục,          
+      cần ôn
       %span#due_points.text-primary
-        = current_user.user_points.due.size             
-  
-  #current_point{'data-id' => 0}    
-  
-  /  
-    %button#review_options_trigger.btn.btn-default.icon-cog{type: 'button'}
-  
+        = @total_due_points
+      mục
     
-  #beloved{}
+  #review_pane
+  
+    %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
+    
+      %div.mode.spelling.review_title
+        %i Nhập và đọc từ tiếng anh của:
+        
+      %div.mode.listening.review_title
+        %i Nghe và lập lại những gì bạn nghe thấy
+        
+      %div.mode.speaking.review_title
+        %i Đọc câu tiếng anh tương ứng với câu sau:
+        
+      %div#current_point.mode.spelling.speaking.well
+      
+    %div#reminded_content.mode.alert.alert-warning
+    
+    %div{style: 'margin-top: 10px'}
+    
+      %div.mode.spelling.form-group{style: 'position: relative'}
+      
+        %input#point_spelling.form-control{autocomlete: 'off', placeholder: 'tiếng Anh'}
+        
+        %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
+      
+  #beloved
   
     = render 'shared/beloved'
-    
-  #language_mode.well            
       
-    %form
-            
-      .input-group
-              
-        .btn-group.btn-group-justified{style: 'margin-bottom:1px', "data-toggle" => "buttons"}
-          %label.btn.btn-default.active            
-            %span.icon-eye-open
-            %input.review_mode#review_mode_vi_en{name: "review_mode", type: "radio", checked: 'checked'} vi 
-          %label.btn.btn-default            
-            %span
-            %input.review_mode#review_mode_en_vi{name: "review_mode", type: "radio"} en      
-          
-                  
 = content_for :footer do
 
   #bottom_navbar.navbar-inverse.navbar-fixed-bottom
     
     .container
-            
-      %form#control_buttons.navbar-form.navbar-left{role: "search"}
-        .form-group
-          %button.btn.btn-lg.btn-default.icon-backward{id: 'previous_point', type: 'button', disabled: true}         
-          %button.btn.btn-lg.btn-default.icon-forward{id: 'next_point', type: 'button', disabled: true}         
-          %button.btn.btn-lg.btn-default.icon-question-sign{id: 'remind', type: 'button', disabled: true}            
-          %button.btn.btn-lg.btn-default.icon-volume-up{id: 'listen_sound', type: 'button', disabled: true}          
-          %button#finish_review.btn.btn-lg.btn-primary{type: 'button', disabled: true} Ôn Xong
-      
+                 
       = form_tag points_review_path, :id => 'review_form', class: 'navbar-form navbar-left', role: 'search' do
-        
-        
+                
         .form-group
-                         
-          %a#start_review.btn.btn-lg.btn-primary.icon-arrow-right
+          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp. ( Lưu ý: mục nào được trợ giúp nhiều sẽ được ôn thường xuyên hơn )'}
+          %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục'}
               
           

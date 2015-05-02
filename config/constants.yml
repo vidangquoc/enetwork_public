@@ -20,6 +20,11 @@ yahoo_mail_contacts:
     consumer_id: dj0yJmk9eHJoNE96YkdBNFhtJmQ9WVdrOVVVdzFhVGg2TkhVbWNHbzlPVGN3TURnd05qWXkmcz1jb25zdW1lcnNlY3JldCZ4PTZm
     consumer_secret: 0fd12382795f69cd71a1bde317103178fe02eee0
     
+reviewing_number_of_points:
+  production: 10
+  development: 3
+  test: 10
+    
 system_email: Hocthuoclongtienganh<no-reply@hocthuoclongtienganh.com>
 
 domain: thugianxiu.com
@@ -31,4 +36,6 @@ lesson_test_passing_percent: 80
 allowed_time_per_question: 30
 
 allowed_to_retake_test_after: 1
+
+
 

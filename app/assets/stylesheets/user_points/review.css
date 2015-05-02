@@ -11,8 +11,6 @@ html, body{
 .active_point{background: gray}
 .inactive_point{background: black}
 
-.navbar select{margin-top: 5px; width: 93px; margin-right: 10px}
-
 header .navbar {margin: 0}
 
 #progress_bar{width:100px; display:none}
@@ -30,79 +28,70 @@ header .navbar {margin: 0}
   position: relative;
 }
 
-#current_point{
-  position: absolute;
-  text-align: center;
+#review_pane{
+  display: none;
+  text-align:left;
   width: 100%;
-  line-height: 2.5em
+  max-width: 600px;
+  padding: 0px 10px;
 }
-
-#language_mode {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 47px;
-  width: 132px;  
-  padding: 0px 5px; 
-}
-
-#language_mode .input-group{
-  width: 100%;
-  margin-top: 5px;
-  text-align: center;
-}
-
-#language_mode .input-group label {
-  line-height: 20px
-}
-
-/*#review_options_trigger {
-  position: absolute;
-  right: 0;
-  top: 0;
-  padding:3px;
-  font-size: 2em;
-  cursor: pointer;
-  width: 45px;
-  height: 45px;  
-}*/
 
 #number_of_points_container{
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 3px;  
 }
 
-#number_of_points{
-  /*width: 86px;*/
-  width: 68px;
-  padding-left: 3px;
-  padding-right: 3px;
-}
-
-#start_review{
-  vertical-align: middle;
-  font-size: 30px;
-  padding-bottom: 4px;
-  padding-top: 4px; 
-  /*padding-top: 8px;
-  padding-bottom: 8px;  */
-}
-
-#control_buttons{display: none}
-
-#control_buttons .btn{vertical-align: middle}
-
 #beloved{display: none}
 
-input.review_mode{display:none}
+#bottom_navbar form.navbar-form{
+  margin: 0px;
+  border: 0px;
+  padding: 6px 0px;
+  width: 100%
+}
 
-#bottom_navbar form.navbar-form{margin: 0px; border: 0px; padding: 6px 0px; width: 100%}
+#bottom_navbar form.navbar-form .form-group{
+  margin: 0px;
+  text-align: center;
+  display: block
+}
 
-#bottom_navbar form.navbar-form .form-group{margin: 0px; text-align: center; display: block}
+#bottom_navbar .btn{
+  vertical-align: middle; 
+}
 
-#bottom_navbar .container{padding: 0px}
+#no_due_points{
+  display: none
+}
 
-#bottom_navbar form .btn{margin-left: 5px}
+#current_point.well{
+  padding:8px;
+  margin: 0
+}
 
-#bottom_navbar form .btn:first-child{margin-left: 0px}
+#wrong_answer_tooltip{
+  position:absolute;
+  width: 145px;
+  height: 1px;
+  display:block;
+  top: 5px
+}
+
+#reminded_content{
+  margin-bottom: 0px;
+  padding: 8px 13px;
+}
+
+.mode{
+  display: none
+}
+
+.spelling{
+  display: block;
+}
+
+.review_title{
+  padding-bottom: 4px;
+  font-size: 0.9em
+}

@@ -82,17 +82,9 @@ namespace :db do
       end
       
     end
-    
-    desc 'Clean data for test user'
-    task :clean_test_user => :environment do
-      u = User.find_by email: 'dangquocvi@gmail.com'
-      u.taken_tests.destroy_all
-      u.user_points.destroy_all
-      u.update_attribute :current_lesson_id, 1
-    end
-    
+       
   end
-  
+    
   namespace :test do
     
     desc "Clean test database"
@@ -104,3 +96,22 @@ namespace :db do
   end
   
 end
+
+namespace :dev_user do
+  
+  desc 'Clean data for test user'
+  task clean: :environment do
+    u = User.find_by email: 'dangquocvi@gmail.com'
+    u.taken_tests.destroy_all
+    u.user_points.destroy_all
+    u.update_attribute :current_lesson_id, 1
+  end
+  
+  desc 'Create due points for test user'
+  task create_due_points: :environment do
+    u = User.find_by email: 'dangquocvi@gmail.com'
+    u.user_points.limit(5).update_all review_due_date: Date.today
+  end
+  
+end
+  
