@@ -7,3 +7,5 @@ $ ->
   grammar_point_id = window.location.hash.substr(1)
   
   $('#grammar_point_' + grammar_point_id).css(border: 'green 2px solid', padding: '5px') if grammar_point_id?
+  
+  $('.tool-tip').popover trigger: 'hover click'

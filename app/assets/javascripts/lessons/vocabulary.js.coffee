@@ -37,5 +37,8 @@ $ ->
     sound_handler.play(point, true)
     
   $('.content').tooltip trigger: 'hover click'
+  
+  $('.point_sound').popover trigger: 'hover click'
     
-  $('.vi-tip').popover()
+  $('.vi-tip').popover trigger: 'hover click'
+  
