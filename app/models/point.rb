@@ -47,7 +47,7 @@ class Point < ActiveRecord::Base
   
   mount_uploader :image, PointImageUploader
     
-  after_save :update_sound
+  after_save :update_sound, :update_pronunciation
   
   after_update :main_example_changed  
   
@@ -102,7 +102,17 @@ class Point < ActiveRecord::Base
     
   end
   
-  
+  def update_pronunciation
+    
+    if content_changed?
+            
+      update pronunciation: nil, possible_pronunciations: nil
+      find_pronunciation
+      
+    end
+    
+  end  
+    
   def find_sound
     
     sound = Sound.find_by_for_content(self.content)
@@ -129,6 +139,29 @@ class Point < ActiveRecord::Base
       
     end    
   end
+  
+  def find_pronunciation
+    
+    valid_pronunciation_characters= %w{ˈ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
+    
+    pronunciations = []
+    url = "http://thefreedictionary.com/#{self.content}" 
+    web_content = open(url).read || nil
+        
+    if !web_content.nil?     
+      pronunciations = Nokogiri::HTML.parse(web_content).css(".pron").map{|node| node.content.strip.sub('(', '').sub(')', '').strip} 
+    end
+    
+    valid_pronunciations = pronunciations.select{|pron| (pron.split('') - valid_pronunciation_characters).length == 0}
+        
+    self.pronunciation = valid_pronunciations.first if valid_pronunciations.length == 1
+    
+    self.possible_pronunciations = pronunciations.join(' <-> ')
+    
+    save
+    
+  end
+  handle_asynchronously :find_pronunciation
   
   def main_example_changed
        

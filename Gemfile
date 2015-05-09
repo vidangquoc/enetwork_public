@@ -19,6 +19,7 @@ gem 'mini_magick'
 gem 'carrierwave'
 gem 'paranoia' # hide record when deleted
 gem 'recursive-open-struct'
+gem 'actionpack-page_caching'
 #gem "espinita"
 
 gem 'acts_as_list'

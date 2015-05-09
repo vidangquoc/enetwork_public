@@ -29,7 +29,7 @@
             
               %img{src: image_path('various/google-icon.png'), style: 'cursor: pointer', width: '20px', height: '20px'}
                             
-            %img.point_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, title: point.pronounciation, style: 'cursor: pointer'}
+            %img.point_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, title: point.pronunciation, style: 'cursor: pointer'}
             
             - meaning_image = capture_haml do
               - if point.image.file

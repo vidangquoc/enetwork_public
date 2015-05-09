@@ -6,6 +6,7 @@ class Sound < ActiveRecord::Base
   }
   
   after_create :schedule_fetching_sound
+  after_save :expire_sound_cache
   
   def fetch_data
     
@@ -51,6 +52,20 @@ class Sound < ActiveRecord::Base
   
   def of_a_phase?
     Point.is_phase?(self.for_content)
+  end
+  
+  def expire_sound_cache
+    if mp3_changed?
+      ActionController::Base.expire_page(
+        Rails.application.routes.url_helpers.url_for(
+                                                    controller: 'sounds',
+                                                    action: 'show',
+                                                    id: self.id,
+                                                    format: 'mp3',
+                                                    only_path: true
+        )
+      )
+    end    
   end
   
 end
