@@ -25,7 +25,9 @@ class Lesson < ActiveRecord::Base
   scope :active, -> { where ["active = ?", true] }
   scope :within_level, ->(level_id) { where ["level_id = ?", level_id] }
   scope :position_ascending, -> { order('position ASC') }
-  scope :position_greater_than, ->(position) { where ["position > ?", position] }  
+  scope :position_greater_than, ->(position) { where ["position > ?", position] }
+  
+  after_save :expire_page_cache
     
   def next_active
     
@@ -158,6 +160,10 @@ class Lesson < ActiveRecord::Base
       highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/i, '\1<i><b>\2</b></i>\3')
     end
     highlighted_content
+  end
+  
+  def expire_page_cache
+    Log.debug 'Expired'
   end
   
 end

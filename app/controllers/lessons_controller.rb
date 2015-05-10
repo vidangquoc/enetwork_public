@@ -1,5 +1,11 @@
 class LessonsController < ApplicationController
-    
+  
+  skip_before_filter :authenticate, only: [:show, :vocabulary]
+  
+  def points
+    @points = Lesson.find(1).points
+  end
+  
   def index
     
     lessons = current_user.previous_active_lessons.includes(:level).order('levels.number, lessons.position')
@@ -45,11 +51,6 @@ class LessonsController < ApplicationController
   end
     
   private
-  
-  def load_lesson
-    
-    
-  end
     
   def group_lessons_in_levels(lessons)      
     

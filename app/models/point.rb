@@ -33,7 +33,7 @@ class Point < ActiveRecord::Base
     :presence => true
   } 
     
-  belongs_to :lesson, touch: true
+  belongs_to :lesson
   belongs_to :sound
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
   belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'
@@ -47,7 +47,7 @@ class Point < ActiveRecord::Base
   
   mount_uploader :image, PointImageUploader
     
-  after_save :update_sound, :update_pronunciation
+  after_save :update_sound, :update_pronunciation, :touch_lesson
   
   after_update :main_example_changed  
   
@@ -180,6 +180,10 @@ class Point < ActiveRecord::Base
       
     end
     
-  end  
+  end
+  
+  def touch_lesson
+    lesson.update updated_at: DateTime.now if !lesson.nil?
+  end
     
 end

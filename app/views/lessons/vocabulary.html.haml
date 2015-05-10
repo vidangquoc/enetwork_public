@@ -4,8 +4,9 @@
   
   %script{type: 'text/javascript'}  
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
-    var sound_path = "#{sound_path("(sound_id)")}"
-    var points = #{@lesson.points.to_json(:include => [:main_example]).html_safe}
+    var sound_path = "#{sound_path("(sound_id)", "(version)")}"
+    //var points = #{@lesson.points.to_json( :include => [ :main_example => {:sound => {only: [:id, :updated_at]}}, :sound => {only: [:id, :updated_at]} ] ).html_safe}
+    var points = #{ raw render(:template => "lessons/points.json", :locals => { :points => @lesson.points }) }
 
 :css
   .popover-title{padding: 3px 3px 3px 5px; border: 0}

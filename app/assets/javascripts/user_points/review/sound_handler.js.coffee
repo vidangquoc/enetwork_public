@@ -64,10 +64,9 @@ class @SoundHandler
          
   _register_sound_howler: (point) ->
   
-  
     SoundHandler.sounds['sound_' + point.id] = new Howl
     
-      urls: [@options.sound_path.replace('(sound_id)', point.sound_id) + '.mp3']
+      urls: [@options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3']
       
       autoplay: false
       
@@ -79,7 +78,7 @@ class @SoundHandler
       
         SoundHandler.sounds['example_sound_' + point.id] = new Howl
         
-          urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id) + '.mp3']
+          urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3']
           
           autoplay: false
           

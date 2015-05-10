@@ -61,6 +61,7 @@ class Sound < ActiveRecord::Base
                                                     controller: 'sounds',
                                                     action: 'show',
                                                     id: self.id,
+                                                    version: self.updated_at_was.to_i,
                                                     format: 'mp3',
                                                     only_path: true
         )

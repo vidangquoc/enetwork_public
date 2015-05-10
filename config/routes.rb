@@ -18,11 +18,14 @@ Enetwork::Application.routes.draw do
       get :learn_vocabulary
       get :exercise
     end
+    collection do
+      get :points
+    end
   end
   resources :points, only: [] do
     get :example, on: :member
   end
-  resources :sounds, only: [:show]  
+  #resources :sounds, only: [:show]  
   resources :logs, only: :create
   resources :articles, only: :show
     
@@ -41,9 +44,9 @@ Enetwork::Application.routes.draw do
   match 'update_basic_information' => 'users#update_basic_information', via: [:put, :patch]
   match 'upload_image_of_beloved' => 'users#upload_image_of_beloved', via: [:get, :put, :patch]
   match 'crop_image_of_beloved' => 'users#crop_image_of_beloved', via: [:put, :patch]
-  match 'upload_and_crop_image_of_beloved' => 'users#upload_and_crop_image_of_beloved', via: [:get, :put, :patch]
-  
+  match 'upload_and_crop_image_of_beloved' => 'users#upload_and_crop_image_of_beloved', via: [:get, :put, :patch]  
   match 'test' => 'taken_tests#wizard', via: [:get, :put, :patch, :post]
+  get 'sounds/:id/:version' => 'sounds#show' , as: :sound
   
   get 'clear_session_data' => 'sessions#clear_data'
   
