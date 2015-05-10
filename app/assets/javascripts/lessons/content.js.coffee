@@ -8,4 +8,4 @@ $ ->
   
   $('#grammar_point_' + grammar_point_id).css(border: 'green 2px solid', padding: '5px') if grammar_point_id?
   
-  $('.tool-tip').popover trigger: 'hover click'
+  $('.tool-tip, .vi-tip').popover trigger: 'hover click'
