@@ -67,5 +67,6 @@ class Sound < ActiveRecord::Base
       )
     end    
   end
+  handle_asynchronously :expire_sound_cache
   
 end
