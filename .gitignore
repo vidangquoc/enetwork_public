@@ -16,6 +16,7 @@
 /public/assets
 /public/system
 public/uploads
+public/sounds
 *.komodoproject
 /config/live_database.yml
 *.sql

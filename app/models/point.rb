@@ -33,7 +33,7 @@ class Point < ActiveRecord::Base
     :presence => true
   } 
     
-  belongs_to :lesson
+  belongs_to :lesson, touch: true
   belongs_to :sound
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
   belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'
@@ -106,7 +106,7 @@ class Point < ActiveRecord::Base
     
     if content_changed?
             
-      update pronunciation: nil, possible_pronunciations: nil
+      update_columns pronunciation: nil, possible_pronunciations: nil #skip callbacks
       find_pronunciation
       
     end
@@ -145,7 +145,7 @@ class Point < ActiveRecord::Base
     valid_pronunciation_characters= %w{ˈ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
     
     pronunciations = []
-    url = "http://thefreedictionary.com/#{self.content}" 
+    url = "http://thefreedictionary.com/#{CGI.escape(self.content)}" 
     web_content = open(url).read || nil
         
     if !web_content.nil?     
