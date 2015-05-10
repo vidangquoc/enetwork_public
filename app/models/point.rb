@@ -153,8 +153,15 @@ class Point < ActiveRecord::Base
     end
     
     valid_pronunciations = pronunciations.select{|pron| (pron.split('') - valid_pronunciation_characters).length == 0}
-        
-    self.pronunciation = valid_pronunciations.first if valid_pronunciations.length == 1
+    
+    if valid_pronunciations.length == 1      
+      self.pronunciation = valid_pronunciations.first      
+    else
+      url = "http://vdict.com/word?word=#{CGI.escape(self.content)}"
+      web_content = open(url).read || nil
+      vdict_pronunciations = Nokogiri::HTML.parse(web_content).css(".pronounce").map{|node| node.content.strip.gsub('/', '').gsub(/\s/,'').strip}.uniq
+      self.pronunciation = vdict_pronunciations.first if vdict_pronunciations.length == 1
+    end
     
     self.possible_pronunciations = pronunciations.join(' <-> ')
     
