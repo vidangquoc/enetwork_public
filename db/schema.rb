@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150504110754) do
+ActiveRecord::Schema.define(version: 20150510125450) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -157,7 +157,7 @@ ActiveRecord::Schema.define(version: 20150504110754) do
     t.string   "image"
     t.string   "google_search_key"
     t.string   "pronunciation"
-    t.string   "possible_pronunciations"
+    t.text     "possible_pronunciations"
   end
 
   add_index "points", ["deleted_at"], name: "index_points_on_deleted_at", using: :btree
@@ -183,11 +183,12 @@ ActiveRecord::Schema.define(version: 20150504110754) do
   end
 
   create_table "sounds", force: true do |t|
-    t.string  "for_content"
-    t.binary  "ogg"
-    t.binary  "mp3"
-    t.boolean "fetched",       default: false
-    t.integer "fetched_times", default: 0
+    t.string   "for_content"
+    t.binary   "ogg"
+    t.binary   "mp3"
+    t.boolean  "fetched",       default: false
+    t.integer  "fetched_times", default: 0
+    t.datetime "updated_at"
   end
 
   create_table "taken_test_items", force: true do |t|

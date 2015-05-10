@@ -147,9 +147,9 @@ class Point < ActiveRecord::Base
     pronunciations = []
     url = "http://thefreedictionary.com/#{CGI.escape(self.content)}" 
     web_content = open(url).read || nil
-        
+       
     if !web_content.nil?     
-      pronunciations = Nokogiri::HTML.parse(web_content).css(".pron").map{|node| node.content.strip.sub('(', '').sub(')', '').strip} 
+      pronunciations = Nokogiri::HTML.parse(web_content).css(".pron").map{|node| node.content.strip.sub('(', '').sub(')', '').gsub(/\s/,'').strip}.uniq
     end
     
     valid_pronunciations = pronunciations.select{|pron| (pron.split('') - valid_pronunciation_characters).length == 0}
