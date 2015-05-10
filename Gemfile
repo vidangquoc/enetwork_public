@@ -20,6 +20,7 @@ gem 'carrierwave'
 gem 'paranoia' # hide record when deleted
 gem 'recursive-open-struct'
 gem 'actionpack-page_caching'
+gem 'nokogiri'
 #gem "espinita"
 
 gem 'acts_as_list'

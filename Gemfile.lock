@@ -355,6 +355,7 @@ DEPENDENCIES
   method_source
   mini_magick
   mysql2
+  nokogiri
   omnicontacts
   parallel_tests
   paranoia
