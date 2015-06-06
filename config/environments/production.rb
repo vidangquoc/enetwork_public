@@ -66,14 +66,14 @@ Enetwork::Application.configure do
   # config.active_record.auto_explain_threshold_in_seconds = 0.5
   
   #action mailer
-  config.action_mailer.default_url_options = { :host => 'hocthuoclongtienganh.com' }
+  config.action_mailer.default_url_options = { :host => 'encake.com' }
   #
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
     authentication: :plain,
     address: "smtp.mailgun.org",
     port: 587,
-    domain: "hocthuoclongtienganh.com",
+    domain: "encake.com",
     user_name: AppConfig[:smtp_username],
     password: AppConfig[:smtp_password],
     openssl_verify_mode: 'none',

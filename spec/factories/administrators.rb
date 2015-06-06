@@ -3,12 +3,12 @@
 FactoryGirl.define do
   factory :administrator do
     
-    email "super@hocthuoclongtienganh.com"
+    email "super@encake.com"
     password "vidaica"    
     role "super"
     
     factory :moderator do
-      email 'moderator@hocthuoclongtienganh.com'
+      email 'moderator@encake.com'
       role 'moderator'
     end
     
