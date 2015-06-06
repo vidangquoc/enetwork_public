@@ -37,7 +37,7 @@ module ApplicationHelper
   end
   
   def readable_domain_name
-    %w{hoc thuoc long tieng anh.com}.map do |word|
+    %w{en cake.com}.map do |word|
       "<span style='margin-left:2px'>#{word}</span>"
     end
     .join('').html_safe
