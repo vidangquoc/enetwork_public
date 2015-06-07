@@ -36,6 +36,15 @@ class UserPointsController < ApplicationController
   
   end
   
+  def make_points_due
+    if current_user.email == "laogiangongan@yahoo.com.vn"
+      current_user.user_points.update_all review_due_date: DateTime.now - 1.days
+      render text: "All points have been made due"
+    else
+      render text: "Not a valid test user"
+    end
+  end
+  
   private
   
   def get_user_points(args)

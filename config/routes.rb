@@ -6,6 +6,7 @@ Enetwork::Application.routes.draw do
   resources :users, only: [:new, :create]
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]
+    get :make_points_due, on: :collection
   end
   resources :sessions, only: [:new, :create, :destroy]
   resources :invitations, only: [:new, :create] do
