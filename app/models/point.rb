@@ -101,17 +101,6 @@ class Point < ActiveRecord::Base
     end  
     
   end
-  
-  def update_pronunciation
-    
-    if content_changed?
-            
-      update_columns pronunciation: nil, possible_pronunciations: nil #skip callbacks
-      find_pronunciation
-      
-    end
-    
-  end  
     
   def find_sound
     
@@ -140,35 +129,25 @@ class Point < ActiveRecord::Base
     end    
   end
   
-  def find_pronunciation
+  def update_pronunciation
     
-    valid_pronunciation_characters= %w{ˈ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
-    
-    pronunciations = []
-    url = "http://thefreedictionary.com/#{CGI.escape(self.content)}" 
-    web_content = open(url).read || nil
-       
-    if !web_content.nil?     
-      pronunciations = Nokogiri::HTML.parse(web_content).css(".pron").map{|node| node.content.strip.sub('(', '').sub(')', '').gsub(/\s/,'').strip}.uniq
+    if content_changed?
+            
+      update_columns pronunciation: nil, possible_pronunciations: nil #skip callbacks
+      find_pronunciation
+      
     end
-    
-    valid_pronunciations = pronunciations.select{|pron| (pron.split('') - valid_pronunciation_characters).length == 0}
-    
-    if valid_pronunciations.length == 1      
-      self.pronunciation = valid_pronunciations.first      
-    else
-      url = "http://vdict.com/word?word=#{CGI.escape(self.content)}"
-      web_content = open(url).read || nil
-      vdict_pronunciations = Nokogiri::HTML.parse(web_content).css(".pronounce").map{|node| node.content.strip.gsub('/', '').gsub(/\s/,'').strip}.uniq
-      self.pronunciation = vdict_pronunciations.first if vdict_pronunciations.length == 1
-    end
-    
-    self.possible_pronunciations = pronunciations.join(' <-> ')
-    
-    save
     
   end
-  handle_asynchronously :find_pronunciation
+  
+  def find_pronunciation
+        
+    pronunciations = Network::WordPronunciation.fetch_for(self.content)
+    
+    update_columns pronunciation: pronunciations[:valid_pronunciation], possible_pronunciations: pronunciations[:possible_pronunciations].join(' <-> ') #skip callbacks
+    
+  end
+  handle_asynchronously :find_pronunciation  
   
   def main_example_changed
        

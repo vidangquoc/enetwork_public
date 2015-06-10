@@ -63,55 +63,59 @@ class @SoundHandler
     
          
   _register_sound_howler: (point) ->
+    
+    if point.sound_id? && point.sound_id != 0
   
-    SoundHandler.sounds['sound_' + point.id] = new Howl
-    
-      urls: [@options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3']
+      SoundHandler.sounds['sound_' + point.id] = new Howl
       
-      autoplay: false
-      
-      onload: => this._sound_loaded()
-      
-      onloaderror: => this._sound_loaded()
-    
-    if point.main_example?  
-      
-        SoundHandler.sounds['example_sound_' + point.id] = new Howl
+        urls: [@options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3']
         
-          urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3']
-          
-          autoplay: false
-          
-          onload: => this._sound_loaded()
-          
-          onloaderror: => this._sound_loaded()
+        autoplay: false
+        
+        onload: => this._sound_loaded()
+        
+        onloaderror: => this._sound_loaded()
+    
+    if point.main_example? && point.main_example.sound_id? && point.main_example.sound_id != 0
+           
+      SoundHandler.sounds['example_sound_' + point.id] = new Howl
+      
+        urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3']
+        
+        autoplay: false
+        
+        onload: => this._sound_loaded()
+        
+        onloaderror: => this._sound_loaded()
   
   
   _register_sound_sm2: (point) ->                
     
     auto = if @options.auto_load? then @options.auto_load else true
-              
-    soundManager.createSound
-          
-      id: 'sound_' + point.id
-      
-      url: @options.sound_path.replace('(sound_id)', point.sound_id) + '.mp3'          
-      
-      autoLoad: auto
-      
-      autoPlay: auto
-      
-      volume: 0
-      
-      onload: => this._sound_loaded()
     
-    if point.main_example?
+    if point.sound_id? && point.sound_id != 0
+              
+      soundManager.createSound
+            
+        id: 'sound_' + point.id
+        
+        url: @options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3'  
+        
+        autoLoad: auto
+        
+        autoPlay: auto
+        
+        volume: 0
+        
+        onload: => this._sound_loaded()
+    
+    if point.main_example? && point.main_example.sound_id? && point.main_example.sound_id != 0
         
         soundManager.createSound
               
           id: 'example_sound_' + point.id
           
-          url: @options.sound_path.replace('(sound_id)', point.main_example.sound_id) + '.mp3'          
+          url: @options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3'
           
           autoLoad: auto
           
@@ -161,7 +165,7 @@ class @SoundHandler
     sound.play(volume:100)
   
   
-  _use_howler: ->
+  _use_howler: ->    
     
     this._browser_support_audio() && this._browser_can_play_mp3()
   

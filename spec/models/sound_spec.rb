@@ -3,8 +3,18 @@ require 'spec_helper'
 describe Sound do
   
   before :each do
-    allow(TTS::Engine).to receive(:word_to_speech).and_return(nil)
-    allow(TTS::Engine).to receive(:phase_to_speech).and_return(nil)
+        
+    word_sound = File.open(Rails.root.join('spec','factories','sample_sounds','admiration.mp3'), 'rb'){ |io| io.read }
+    phase_sound = File.open(Rails.root.join('spec','factories','sample_sounds','i_love_you.mp3'), 'rb'){ |io| io.read }
+    
+    allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(word_sound)
+    allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(phase_sound)
+    
+    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({
+                                                                          possible_pronunciations: ["proʊ", "pro 2"],
+                                                                          valid_pronunciations: ["proʊ"]
+                                                                        })
+    
   end
   
   describe 'validations' do      
@@ -37,9 +47,7 @@ describe Sound do
           context 'word has only one sound' do
           
             it 'updates sound data and set fetched flag to true' do
-              
-              allow(TTS::Engine).to receive(:word_to_speech).and_return('an audio string') # mimic a susscessful conversion of word to speech
-                         
+                            
               sound.fetch_data
               expect(sound.mp3).not_to be_nil
               expect(sound.fetched?).to be true
@@ -52,7 +60,7 @@ describe Sound do
             
             before :each do
               
-              allow(TTS::Engine).to receive(:word_to_speech).and_return(['sound 1','sound 2']) # mimic a susscessful conversion of word to speech                           
+              allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(['sound 1','sound 2']) # mimic a susscessful conversion of word to speech                           
               
             end
             
@@ -77,7 +85,7 @@ describe Sound do
             it 'updates sound data for points' do                          
               
               3.Points.each do |point|
-                point.update_attributes :content => sound.for_content                
+                point.update_columns :content => sound.for_content
               end
               
               sound.fetch_data
@@ -103,6 +111,8 @@ describe Sound do
           
           it 'does not update sound data and does not set fetched flag to true' do
             
+            allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(nil)
+            
             sound = Sound.create(:for_content => 'love')
             sound.fetch_data
             expect(sound.mp3).to be_nil
@@ -121,9 +131,7 @@ describe Sound do
         context 'phase is converted successfully to speech' do
         
           it 'updates sound data and set fetched flag to true' do
-            
-            allow(TTS::Engine).to receive(:phase_to_speech).and_return('an audio string') # mimic a susscessful conversion of phase to speech
-                       
+                        
             sound.fetch_data
             expect(sound.mp3).not_to be_nil
             expect(sound.fetched?).to be true
@@ -135,6 +143,8 @@ describe Sound do
         context 'phase is not converted successfully to speech' do
           
           it 'does not update sound data and does not set fetched flag to true' do
+            
+            allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(nil)
             
             sound.fetch_data
             expect(sound.mp3).to be_nil
@@ -161,9 +171,56 @@ describe Sound do
         Sound.one
         
       end
-      
+           
     end
+    
+    #context 'after updating' do
+    #  
+    #  it 'expires sound cache if sound data change' do
+    #           
+    #    sound = Sound.create(:for_content => 'love')
+    #            
+    #    expect(sound.mp3).not_to be nil
+    #    
+    #    cache_file_path = create_page_cache_for_sound(sound)
+    #            
+    #    sound.update_attribute :mp3, "new mp3 content"
+    #            
+    #    expect(File.exists? cache_file_path).to be false
+    #                    
+    #  end
+    #        
+    #end
     
   end
   
 end
+
+#def create_page_cache_for_sound(sound)
+#  
+#  cache_file_path = cache_file_path_for_sound(sound)
+#         
+#  FileUtils.mkdir_p File.dirname(cache_file_path)
+#
+#  File.open(cache_file_path, 'wb'){|file| file.write(sound.mp3)}
+#  
+#  cache_file_path
+#  
+#end
+#
+#def cache_file_path_for_sound(sound)
+#  
+#  cache_file_path = Rails.application.routes.url_helpers.url_for(
+#                                                    controller: 'sounds',
+#                                                    action: 'show',
+#                                                    id: sound.id,
+#                                                    version: sound.updated_at.to_i,
+#                                                    format: 'mp3',
+#                                                    only_path: true
+#                                                    )
+#        
+#  cache_file_path = Rails.public_path.join( cache_file_path.sub(/^\//, '') ).to_s
+#  
+#  cache_file_path
+#  
+#end

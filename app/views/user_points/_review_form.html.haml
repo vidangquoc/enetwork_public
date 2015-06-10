@@ -6,9 +6,9 @@
   var points_review_path = "#{points_review_path}"
   var process_review_path = "#{process_review_path}"  
   var swf_files_path = "#{asset_path('soundmanager2.swf')}"
-  var sound_path = "#{sound_path("(sound_id)")}"
-  var point_example_path = "#{example_point_path("(point_id)")}"
-  var points = #{@points.to_json(:include => :main_example).html_safe}
+  var sound_path = "#{sound_path("(sound_id)", "(version)")}"
+  var point_example_path = "#{example_point_path("(point_id)")}"  
+  var points = #{ raw render(:template => "user_points/review.json") }
 
 = render 'shared/message_modal'
 

@@ -3,8 +3,8 @@ require 'spec_helper'
 describe Point do
   
   before :each do
-    allow(TTS::Engine).to receive(:word_to_speech).and_return(nil)
-    allow(TTS::Engine).to receive(:phase_to_speech).and_return(nil)
+    allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(nil)
+    allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(nil)
   end
   
   describe 'validations' do

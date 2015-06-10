@@ -6,11 +6,11 @@ class Sound < ActiveRecord::Base
   }
   
   after_create :schedule_fetching_sound
-  after_save :expire_sound_cache
+  after_update :expire_sound_cache
   
   def fetch_data
     
-    mp3_data = of_a_word? ? TTS::Engine.word_to_speech(for_content) : TTS::Engine.phase_to_speech(for_content)       
+    mp3_data = of_a_word? ? Network::TextToSpeech.word_to_speech(for_content) : Network::TextToSpeech.phase_to_speech(for_content)       
       
     if mp3_data.instance_of?(Array)
       
@@ -56,8 +56,8 @@ class Sound < ActiveRecord::Base
   
   def expire_sound_cache
     if mp3_changed?
-      ActionController::Base.expire_page(
-        Rails.application.routes.url_helpers.url_for(
+      
+      cache_file_path = Rails.application.routes.url_helpers.url_for(
                                                     controller: 'sounds',
                                                     action: 'show',
                                                     id: self.id,
@@ -65,7 +65,9 @@ class Sound < ActiveRecord::Base
                                                     format: 'mp3',
                                                     only_path: true
         )
-      )
+           
+      ActionController::Base.expire_page(cache_file_path)
+      
     end    
   end
   handle_asynchronously :expire_sound_cache

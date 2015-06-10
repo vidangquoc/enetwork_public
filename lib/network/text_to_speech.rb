@@ -1,8 +1,8 @@
 require 'open-uri'
 
-module TTS
+module Network
   
-  class Engine     
+  class TextToSpeech     
     
     def self.word_to_speech(word)
             
