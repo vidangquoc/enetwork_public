@@ -136,6 +136,11 @@ vi:
               blank: Hãy chọn bài học
             content:
               blank: Hãy nhập nội dung
+              
+        common_word:
+          attributes:
+            content:
+              blank: Hãy nhập nội dung
   
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   
