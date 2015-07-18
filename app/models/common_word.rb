@@ -1,63 +1,43 @@
 class CommonWord < ActiveRecord::Base
   
-  TYPES = {
-    n:      'Noun',
-    prn:    'Proper Name',
-    pron:   'Pronoun',
-    adj:    'Adjective',
-    art:    'Article',
-    v:      'Verb',
-    adv:    'Adverb',
-    conj:   'Conjunction',
-    interj: 'Interjection',
-    prep:   'Preposition',
-    exp:    'Expression'
-  }
-  
   validates :content, {
     :presence => true
   }
   
-  has_many common_word_varieties, dependant: :destroy
+  has_many :common_word_meanings, dependent: :destroy
   
-  def find_type_and_meaning
+  def find_meanings
     
-    #url = "http://vdict.com/word?word=#{CGI.escape(self.content)}"
-    #web_content = open(url).read || nil
+    meanings = Network::WordMeaning.fetch_for(content)
     
-    web_content = File.read(Rails.root.join("spec/factories/sample_files/international.html"))
+    if meanings.any?
+      
+      meanings.each do |meaning|
+        
+        common_word_meaning = CommonWordMeaning.new({
+                                                        common_word_id: self.id,
+                                                        content: content,
+                                                        type_name: meaning[:type_name],
+                                                        word_type: CommonWordMeaning.convert_type(meaning[:type_name]),
+                                                        meaning: meaning[:meaning],
+                                                      })
+        
+        common_word_meaning.save
+        
+      end
+      
+      self.meaning_fetched = true
+          
+    end
     
-    doc = Nokogiri::HTML.parse(web_content)
-       
-    type_name = doc.css(".phanloai").first.content
+    self.meaning_finding_times ||= 0
     
-    self.word_type = convert_type(type_name)
+    self.meaning_finding_times += 1
     
     save
     
   end
-  
-  private
-  
-  def convert_type(name)
-    
-    map = {
-      "tính từ" => "adj",
-      "danh từ" => "n",
-      "nội động từ" => "v",
-      "ngoại động từ" => "v",
-      "động từ" => "v",
-      "liên từ" => "conj",
-      "giới từ" => "prep",
-      "phó từ" => "adv",
-      "mạo từ" => "art",
-      "đại từ" => "pron"
-    }
-    
-    map[name]
-    
-  end
-  
+
 end
 
 class << CommonWord
@@ -80,6 +60,15 @@ class << CommonWord
     
   end
   
+  def find_meanings_for_words()
+    
+    where(meaning_fetched: [false, nil], meaning_finding_times: 0).order("meaning_finding_times ASC").find_each do |word|
+      word.find_meanings
+      sleep rand(0..1)
+    end
+    
+  end
+  
   private
   
   def find_new_words_in_line(line)
@@ -91,8 +80,7 @@ class << CommonWord
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
             .select {|item| item =~ /^[A-Za-z\-]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
-            .collect{|item| item.scan(/[A-Za-z\-]+/).first } # remove punctuation characters from words
-            .collect{|item| item.singularize }
+            .collect{|item| item.scan(/[A-Za-z\-]+/).first } # remove punctuation characters from words            
             .compact
            
     words.each do |word|

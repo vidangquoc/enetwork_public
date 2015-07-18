@@ -46,23 +46,52 @@ RSpec.describe CommonWord, type: :model do
       
     end
     
-    describe "find_type_and_meaning" do
+    describe "find_meanings" do
       
       before :each do
-        @word = CommonWord.create! content: "international"
-        @word.find_type_and_meaning
+          @word = CommonWord.create! content: "international"
       end
       
-      it "gets the right type" do
-        expect(@word.word_type).to eq "adj"
+      context "meanings found" do
+        
+        before :each do
+          @word.find_meanings
+        end
+      
+        it "fetchs the right meanings" do
+          expect(@word.common_word_meanings.any?{|item| item.word_type == "adj" and item.meaning =~ /quốc tế/}).to be true
+          expect(@word.common_word_meanings.any?{|item| item.word_type == "n" and item.meaning =~ /cuộc thi đấu quốc tế/}).to be true
+        end
+        
+        it "sets meaning_fetched to true" do
+          expect(@word.meaning_fetched).to be true
+        end
+        
+        it "increases meaning_finding_times" do
+          expect(@word.meaning_finding_times).to eq 1
+        end
+        
       end
       
-      it "gets the right meaning" do
-        expect(@word.meaning).to match(/quốc tế/)
+      context "no meanings found" do
+        
+        before :each do
+          allow(Network::WordMeaning).to receive(:fetch_for).and_return([])
+          @word.find_meanings
+        end
+        
+        it "does not set meaning_fetched to true" do
+          expect(@word.meaning_fetched).to be false
+        end
+        
+        it "increases meaning_finding_times" do
+          expect(@word.meaning_finding_times).to eq 1
+        end
+        
       end
       
     end
-    
+        
   end
   
 end

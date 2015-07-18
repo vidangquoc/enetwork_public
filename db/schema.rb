@@ -11,11 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-<<<<<<< HEAD
-ActiveRecord::Schema.define(version: 20150715025551) do
-=======
-ActiveRecord::Schema.define(version: 20150510042850) do
->>>>>>> cache sound with version
+ActiveRecord::Schema.define(version: 20150717134337) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -39,13 +35,22 @@ ActiveRecord::Schema.define(version: 20150510042850) do
     t.text   "content"
   end
 
+  create_table "common_word_meanings", force: true do |t|
+    t.integer "common_word_id"
+    t.string  "content"
+    t.string  "word_type"
+    t.text    "meaning"
+    t.boolean "selected",       default: false
+    t.string  "type_name"
+  end
+
   create_table "common_words", force: true do |t|
-    t.string   "content"
-    t.string   "word_type"
-    t.string   "meaning"
-    t.text     "context"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.string  "content"
+    t.string  "word_type"
+    t.string  "meaning"
+    t.text    "context"
+    t.integer "meaning_finding_times", default: 0
+    t.boolean "meaning_fetched",       default: false
   end
 
   create_table "compliments", force: true do |t|
@@ -112,8 +117,6 @@ ActiveRecord::Schema.define(version: 20150510042850) do
   create_table "grammar_points", force: true do |t|
     t.integer  "lesson_id"
     t.string   "content"
-    t.datetime "created_at"
-    t.datetime "updated_at"
     t.datetime "deleted_at"
   end
 
@@ -253,10 +256,8 @@ ActiveRecord::Schema.define(version: 20150510042850) do
   add_index "users", ["email"], name: "index_users_on_email", using: :btree
 
   create_table "word_variations", force: true do |t|
-    t.integer  "point_id"
-    t.string   "content"
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.integer "point_id"
+    t.string  "content"
   end
 
 end

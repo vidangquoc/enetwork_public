@@ -61,11 +61,7 @@ namespace :db do
         end
 
         puts 'Finish creating answers'
-             
-        3.Categories.serial_update({:name => ['Word','Expression','Grammar Point']}).add_points(Point.a)    
-       
-        puts 'Finish creating categories'
-        
+                     
         user = User.one
         user.has_friendships( 20.Users.map {|friend| {friend_id: friend.id} } )        
         
