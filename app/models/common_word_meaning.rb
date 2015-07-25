@@ -7,6 +7,8 @@ class CommonWordMeaning < ActiveRecord::Base
     adj:    'Adjective',
     art:    'Article',
     v:      'Verb',
+    vi:     'Intransitive Verb',
+    vt:     'Transitive Verb',
     adv:    'Adverb',
     conj:   'Conjunction',
     interj: 'Interjection',
@@ -28,26 +30,30 @@ class CommonWordMeaning < ActiveRecord::Base
   
   belongs_to :common_word
   
+  def specify_type()
+    update_attribute :word_type, self.class.convert_type(type_name)
+  end
+  
 end
 
 class << CommonWordMeaning
   
   def convert_type(name)
     
-    map = {
-      "tính từ" => "adj",
-      "danh từ" => "n",
-      "nội động từ" => "v",
-      "ngoại động từ" => "v",
-      "động từ" => "v",
-      "liên từ" => "conj",
-      "giới từ" => "prep",
-      "phó từ" => "adv",
-      "mạo từ" => "art",
-      "đại từ" => "pron"
-    }
-    
-    map[name]
+    case name
+    when /nội động từ/, /Intransitive Verb/ then "vi"
+    when /ngoại động từ/, /Transitive Verb/ then "vt"
+    when /động từ/, /Verb/ then "v"
+    when /tính từ/, /Adjective/ then "adj"
+    when /danh từ/, /Noun/ then "n"
+    when /liên từ/, /Conjunction/ then "conj"
+    when /giới từ/, /Preposition/ then "prep"
+    when /phó từ/, /Adverb/ then "adv"
+    when /mạo từ/, /Article/ then "art"
+    when /đại từ/, /Pronoun/ then "pron"
+    when /thán từ/, /Interjection/ then "interj"
+    when /định ngữ/ then "exp"
+    end
     
   end
   

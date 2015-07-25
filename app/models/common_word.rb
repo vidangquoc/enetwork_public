@@ -69,20 +69,24 @@ class << CommonWord
     
   end
   
+  def extract_words(text)
+    
+    text
+    .split(/\s+/) # split content by space characters
+    .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
+    .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
+    .select {|item| item =~ /^[A-Za-z\-]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
+    .collect{|item| item.scan(/[A-Za-z\-]+/).first } # remove punctuation characters from words            
+    .compact
+            
+  end
+  
   private
   
   def find_new_words_in_line(line)
     
-    new_words = []
-    
-    words = line
-            .split(/\s+/) # split content by space characters
-            .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
-            .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
-            .select {|item| item =~ /^[A-Za-z\-]+([.,:!?])?$/} # keeps only character containing A-Z,a-z and punctuation characters
-            .collect{|item| item.scan(/[A-Za-z\-]+/).first } # remove punctuation characters from words            
-            .compact
-           
+    new_words = extract_words(line)
+        
     words.each do |word|
       if CommonWord.find_by(content:word).nil?
         new_words.push(word)

@@ -163,7 +163,7 @@ class Lesson < ActiveRecord::Base
   end
   
   def expire_page_cache
-    Log.debug 'Expired'
+    
   end
   
 end
