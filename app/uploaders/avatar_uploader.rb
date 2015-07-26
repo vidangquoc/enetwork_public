@@ -1,6 +1,6 @@
 # encoding: utf-8
 
-class AvatarUploader < CarrierWave::Uploader::Base
+class AvatarUploader < BaseUploader
  
   #include CarrierWave::RMagick
   include CarrierWave::MiniMagick

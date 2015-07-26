@@ -1,6 +1,6 @@
 # encoding: utf-8
 
-class ImageOfBelovedUploader < CarrierWave::Uploader::Base
+class ImageOfBelovedUploader < BaseUploader
  
   include CarrierWave::MiniMagick
 

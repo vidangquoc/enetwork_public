@@ -1,6 +1,6 @@
 # encoding: utf-8
 
-class PointImageUploader < CarrierWave::Uploader::Base
+class PointImageUploader < BaseUploader
  
   #include CarrierWave::RMagick
   include CarrierWave::MiniMagick
