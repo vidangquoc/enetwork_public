@@ -5,9 +5,10 @@ class Point < ActiveRecord::Base
     
   POINT_TYPES = {
     n:      'Noun',
-    prn:      'Proper Name',
+    prn:    'Proper Name',
     pron:   'Pronoun',
     adj:    'Adjective',
+    dadj:   'Demonstrative Adjective',
     art:    'Article',
     v:      'Verb',
     adv:    'Adverb',

@@ -44,6 +44,7 @@ class << CommonWordMeaning
     when /nội động từ/, /Intransitive Verb/ then "vi"
     when /ngoại động từ/, /Transitive Verb/ then "vt"
     when /động từ/, /Verb/ then "v"
+    when /tính từ chỉ định/, /Demonstrative Adjective/ then "dadj"
     when /tính từ/, /Adjective/ then "adj"
     when /danh từ/, /Noun/ then "n"
     when /liên từ/, /Conjunction/ then "conj"
