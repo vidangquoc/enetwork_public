@@ -92,7 +92,7 @@ class Lesson < ActiveRecord::Base
       
         words.each do |key, word_data|
           
-          point = points.build(content: word_data['word']['content'], split_content: word_data['split_content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
+          point = points.build(content: word_data['word']['content'], split_content: word_data['word']['split_content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
           point.save(validate: false)
           
           if !word_data['example'].nil?
