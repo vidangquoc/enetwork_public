@@ -110,7 +110,7 @@ class Lesson < ActiveRecord::Base
             end
           end
           
-          word_data['variations'].to_s.split(',').map(&:strip).each do |variation|
+          word_data['variations'].to_s.split('|').map(&:strip).each do |variation|
             point.variations.create content: variation
           end
           
