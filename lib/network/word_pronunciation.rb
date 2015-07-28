@@ -24,9 +24,7 @@ module Network
       private
       
       def fetch_from_thefreedictionary(word)
-        
-        valid_pronunciation_characters= %w{ˈ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
-      
+                
         pronunciations = []
         
         url = "http://thefreedictionary.com/#{CGI.escape(word)}" 
@@ -48,6 +46,10 @@ module Network
         
         pronunciations
         
+      end
+      
+      def valid_pronunciation_characters
+        %w{ˈ ʌ ɑ ː æ e ə ɜ ʳ ɪ i ɒ ɔ ʊ u a o b d f g h j k l m n ŋ p r s ʃ t θ ð v w z ʒ}
       end
       
     end
