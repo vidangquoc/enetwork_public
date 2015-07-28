@@ -12,12 +12,12 @@ silly:
     answers: Yes, I'm | Yes, I am | Yes, I'm not
     right_answer: Yes, I am
     right_answer_explanation:
-  variations:
+  variations: sillily
     
 homesick:
   word:
     content: homesick
-    split_content:
+    split_content: home.sick
     meaning: nhớ nhà
     type: adj
   example:
@@ -42,9 +42,9 @@ slow:
   question:
     content: Am I slow?
     answers:  No, you're not | No, you are | No, you isn't
-    right_answer:No, you're not
+    right_answer: No, you're not
     right_answer_explanation:
-  variations:
+  variations: slowly | slower | slowest
     
 good-hearted:
   word:
@@ -58,7 +58,7 @@ good-hearted:
   question:
     content: Am I good-hearted?
     answers: No, you are | No, you isn't | No, you aren't
-    right_answer:
+    right_answer: No, you aren't
     right_answer_explanation:
   variations:
     
@@ -92,7 +92,7 @@ lazy:
     answers: No, we're | No, we isn't | No, we're not
     right_answer: No, we're not
     right_answer_explanation:
-  variations:
+  variations: lazily
     
 fast:
   word:
@@ -108,7 +108,7 @@ fast:
     answers:  No, we aren't | No, we're | No, we isn't
     right_answer:  No, we aren't
     right_answer_explanation:
-  variations:
+  variations: faster | fastest
     
 poor:
   word:
@@ -124,7 +124,7 @@ poor:
     answers: Yes, they're | Yes, they aren't | Yes, they are
     right_answer:  Yes, they are
     right_answer_explanation:
-  variations: poorly
+  variations: poorly | poorer | poorest
     
 this:
   word:
@@ -142,7 +142,7 @@ this:
     right_answer_explanation:
   variations:
     
-cars:
+car:
   word:
     content: car
     split_content:
@@ -154,9 +154,9 @@ cars:
   question:
     content: Are your cars slow?
     answers: No, they are | No, they aren't | No, they are
-    right_answer:No, they aren't
+    right_answer: No, they aren't
     right_answer_explanation:
-  variations:cars
+  variations: cars
     
 arrogant:
   word:
@@ -170,7 +170,7 @@ arrogant:
   question:
     content: Is he arrogant?
     answers: Yes, he's | Yes, he isn't | Yes, he is
-    right_answer:Yes, he is
+    right_answer: Yes, he is
     right_answer_explanation:
   variations: arrogantly
     
@@ -179,7 +179,7 @@ modest:
     content: modest
     split_content: mo.dest
     meaning: khiêm tốn
-    type:adj
+    type: adj
   example:
     content: Is Ben modest? No, he's not.
     meaning: Ben có khiêm tốn không? Không, anh ấy không (khiêm tốn).
@@ -225,9 +225,9 @@ generous:
   question:
     content: Is Jane generous?
     answers: Yes, she is | Yes, she's | Yes, she isn't
-    right_answer:Yes, she is
+    right_answer: Yes, she is
     right_answer_explanation:
-  variations:
+  variations: generously
     
 unhappy:
   word:
@@ -243,7 +243,7 @@ unhappy:
     answers: No, she's not | No, she is | No, she aren't
     right_answer: No, she's not
     right_answer_explanation:
-  variations:
+  variations: unhappily, unhappier
     
 sweet:
   word:
@@ -259,7 +259,7 @@ sweet:
     answers: No, she is | No, she aren't | No, she isn't
     right_answer: No, she isn't
     right_answer_explanation:
-  variations: sweetly
+  variations: sweetly, sweetest
     
 candy:
   word:
@@ -275,7 +275,7 @@ candy:
     answers:  Yes, it is | Yes, it's | Yes, it isn't
     right_answer: Yes, it is
     right_answer_explanation:
-  variations:
+  variations: candies
     
 big:
   word:
@@ -291,7 +291,7 @@ big:
     answers: No, it is | No, it aren't | No, it's not
     right_answer: No, it's not
     right_answer_explanation:
-  variations: bigly, biggest, bigger
+  variations: bigly|bigger|biggest
     
 cold:
   word:
@@ -305,8 +305,8 @@ cold:
   question:
     content: Is it cold today?
     answers: No, it isn't | No, it is | No, it aren't
-    right_answer:No, it isn't
+    right_answer: No, it isn't
     right_answer_explanation:
-  variations: coldly, colder, coldest
+  variations: coldly|colder|coldest
     
     
