@@ -1,213 +1,321 @@
-smart:
+rich:
   word:
-    content: smart
-    meaning: thông minh
-    type: adj
-    category_id: 1
-  example:
-    content: Am I smart?
-    meaning: Tôi có thông minh không?
-  question:
-    content: ___ I smart?
-    answers: Im, Is, Are
-    right_answer: Im
-  variations: smartly
-    
-laos:
-  word:
-    content: Laos
-    meaning: nước Lào
-    type: n
-    category_id: 1
-  example:
-    content: Are you from Laos?
-    meaning: Có phải bạn đến từ Lào không?
-  question:
-    content: ___ you from Laos?
-    answers: Im, Is, Are
-    right_answer: Are
-    
-teachers:
-  word:
-    content: teacher
-    meaning: giáo viên
-    type: n
-    category_id: 1
-  example:
-    content: Are we teachers?
-    meaning: Có phải chúng ta là giáo viên không?
-  question:
-    content: ___ we teachers?
-    answers: Im, Is, Are
-    right_answer: Are
-    
-strong:
-  word:
-    content: strong
-    meaning: khỏe, mạnh
-    type: adj
-    category_id: 1
-  example:
-    content: Are they strong?
-    meaning: Họ có mạnh không?
-  question: 
-    content: ___ they strong?
-    answers: Am, Is, Are
-    right_answer: Are
-    
-hard:
-  word:
-    content: hard-working
-    meaning: siêng làm việc
-    type: adj
-    category_id: 1
-  example:
-    content: Is he  hard-working?
-    meaning: Anh ấy có siêng làm việc không?
-  question:
-    content: ___ he  hard-working?
-    answers: Am, Is, Are
-    right_answer: Is
-    
-excellent:
-  word:
-    content: excellent
-    meaning: xuất sắc
-    type: adj
-    category_id: 1
-  example:
-    content: Is she an excellent student?
-    meaning: Cô ấy có phải là một sinh viên xuất sắc không?
-  question:
-    content: ___ she an excellent student?
-    answers: Am, Is, Are
-    right_answer: Is
-  variations: excellently
-    
-bad:
-  word:
-    content: bad
-    meaning: xấu, dở, tồi
+    content: rich
+    split_content:
+    meaning: 
     type:
-    category_id: 
   example:
-    content: Is it bad?
-    meaning: Nó có tồi không?
+    content: Am I rich?
+    meaning: 
   question:
-    content: ___ it  bad?
-    answers: Am, Is, Are
-    right_answer: Is
-  variations: badly
-
-boy:
-  word:
-    content: boy
-    meaning: cậu bé
-    type: n
-    category_id: 1
-  example:
-    content: a good boy.
-    meaning: một cậu bé tốt.
-  variations: boys
+    content: [[T&amp;ocirc;i gi&amp;agrave;u kh&amp;ocirc;ng?]] Am I rich?
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
     
-yes:
+silly:
   word:
-    content: yes
-    meaning: phải, có (sử dụng khi xác nhận một câu hỏi)
-    type: adv
-    category_id: 1
+    content: silly
+    split_content:
+    meaning: 
+    type:
   example:
-    content: Is Jack a good boy? Yes, he is a good boy.
-    meaning: Jack có phải là một cậu bé tốt không? Phải, nó là một cậu bé tốt.
+    content: Are you silly? Yes, I am
+    meaning: 
   question:
-    content: ___ Jack a good boy? Yes, he is a good boy.
-    answers: Am, Is, Are
-    right_answer: Is
-  variations: yeses
+    content: Are you silly? Yes, I am
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
     
-today:
+homesick:
   word:
-    content: today
-    meaning: hôm nay
-    type: adv
-    category_id: 1
-    
-no:
-  word:
-    content: no
-    meaning: không (sử dụng khi phủ định câu hỏi)
-    type: adv
-    category_id: 1
+    content: homesick
+    split_content:
+    meaning: 
+    type:
   example:
-    content: Are Tom and Ben here today? No, they aren't here today.
-    meaning: Hôm nay, Tom và Ben có ở đây không?
+    content: Are you homesick? No, I&#39;m not
+    meaning: 
   question:
-    content: ___ Tom and Ben here today? No, they aren't here today.
-    answers: Im, Is, Are
-    right_answer: Are
-
-brown:
+    content: Are you homesick? No, I&#39;m not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+slow:
   word:
-    content: Brown
-    meaning: (tên riêng) Brown
-    type: n
-    category_id: 1
-  
-mrs:
-  word:
-    content: Mrs.
-    meaning: bà (dùng trước họ hoặc tên đầy đủ của một người nữ đã có gia đình)
-    type: n
-    category_id: 1
+    content: slow
+    split_content:
+    meaning: 
+    type:
   example:
-    content: Is Mrs. Brown a secretary? Yes, Mrs. Brown is a secretary.
-    meaning: Bà Brown có phải là thư kí không? Phải, bà Brown là thư kí.
+    content: Am I slow? No, you&#39;re not
+    meaning: 
   question:
-    content: ___ Mrs. Brown a secretary? Yes, Mrs. Brown is a secretary
-    answers: Am, Is, Are
-    right_answer: Is
+    content: Am I slow? No, you&#39;re not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
     
-chickens:
+good-hearted:
   word:
-    content: chicken
-    meaning: con gà
-    type: n
-    category_id: 1
+    content: good-hearted
+    split_content:
+    meaning: 
+    type:
   example:
-    content: Are chickens birds? Yes, chickens are birds.
-    meaning: Những con gà có phải là chim không? Phải, những con gà là chim.
+    content: Am I good-hearted? No, you aren&#39;t
+    meaning: 
   question:
-    content: ___ chickens birds? Yes, chickens are birds.
-    answers: Am, Is, Are
-    right_answer: Are
-  variations: chickens
+    content: Am I good-hearted? No, you aren&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
     
-ready:
+colleagues:
   word:
-    content: ready
-    meaning: sẵn sàng
-    type: adj
-    category_id: 1
-    
-for:
-  word:
-    content: for
-    meaning: cho
-    type: adv
-    category_id: 1
-    
-lesson:
-  word:
-    content: lesson
-    meaning: bài học
-    type: n
-    category_id: 1
+    content: colleagues
+    split_content:
+    meaning: 
+    type:
   example:
-    content: Are you ready for the next lesson? No, I'm not ready for the next lesson.
-    meaning: Bạn có sẵn sàng cho bài học kế tiếp không? Không, tôi không sẵn sàng cho bài học kế tiếp.
+    content: Are you and Bob colleagues? Yes, we are
+    meaning: 
   question:
-    content: ___ you ready for the next lesson? No, I'm not ready for the next lesson.
-    answers: Am, Is, Are
-    right_answer: Are
-  variations: lessons
-  
+    content: Are you and Bob colleagues? Yes, we are
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+lazy:
+  word:
+    content: lazy
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are we lazy? No, we&#39;re not
+    meaning: 
+  question:
+    content: Are we lazy? No, we&#39;re not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+fast:
+  word:
+    content: fast
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are we fast? No, we aren&#39;t
+    meaning: 
+  question:
+    content: Are we fast? No, we aren&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+poor:
+  word:
+    content: poor
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are they poor? Yes, they are
+    meaning: 
+  question:
+    content: Are they poor? Yes, they are
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+this:
+  word:
+    content: this
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are the students in this class intelligent? No, they&#39;re not
+    meaning: 
+  question:
+    content: Are the students in this class intelligent? No, they&#39;re not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+cars:
+  word:
+    content: cars
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are your cars slow? No, the aren&#39;t
+    meaning: 
+  question:
+    content: Are your cars slow? No, the aren&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+arrogant:
+  word:
+    content: arrogant
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is he arrogant? Yes, he is
+    meaning: 
+  question:
+    content: Is he arrogant? Yes, he is
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+modest:
+  word:
+    content: modest
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is Ben modest? No, he&#39;s not
+    meaning: 
+  question:
+    content: Is Ben modest? No, he&#39;s not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+married:
+  word:
+    content: married
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is Bob married? No, he isn&#39;t
+    meaning: 
+  question:
+    content: Is Bob married? No, he isn&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+jame:
+  word:
+    content: jame
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is Jame in your class? Yes, she is
+    meaning: 
+  question:
+    content: Is Jame in your class? Yes, she is
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+unhappy:
+  word:
+    content: unhappy
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is she unhappy? No, she&#39;s not
+    meaning: 
+  question:
+    content: Is she unhappy? No, she&#39;s not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+sweet:
+  word:
+    content: sweet
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is she sweet? No, she isn&#39;t
+    meaning: 
+  question:
+    content: Is she sweet? No, she isn&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+candy:
+  word:
+    content: candy
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is a candy sweet? Yes, it is
+    meaning: 
+  question:
+    content: Is a candy sweet? Yes, it is
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+big:
+  word:
+    content: big
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is an ant big? No, it&#39;s not
+    meaning: 
+  question:
+    content: Is an ant big? No, it&#39;s not
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+cold:
+  word:
+    content: cold
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is it cold today? No, it isn&#39;t
+    meaning: 
+  question:
+    content: Is it cold today? No, it isn&#39;t
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+    
