@@ -33,6 +33,8 @@ module Network
     
     def self.phase_to_speech(phase)
       
+      return nil #temporarily because google has restricted accessing to their tts engine
+      
       phase_sound_url = 'http://translate.google.com/translate_tts?tl=en&q={phase}'
       
       get_url_content( phase_sound_url.sub( "{phase}", CGI.escape(phase) ) )
