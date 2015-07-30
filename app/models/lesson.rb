@@ -156,7 +156,7 @@ class Lesson < ActiveRecord::Base
   end  
   
   def highlight_words_in_content(words)
-    highlighted_content = content
+    highlighted_content = content.gsub(/\{\{\{.*\}\}\}/, '')
     words.each do |word|
       highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/i, '\1<i><b>\2</b></i>\3')
     end

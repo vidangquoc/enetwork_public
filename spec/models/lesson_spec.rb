@@ -132,9 +132,9 @@ describe Lesson do
         expect(@lesson.highlight_new_words_in_content).to eq "<i><b>hard-working</b></i>"
       end
       
-      it 'does not highlight words in {{{ and }}}' do
-        @lesson.content = "{{{ no highlight }}}"
-        expect(@lesson.highlight_new_words_in_content).to eq "{{{ no highlight }}}"
+      it 'exclude content in {{{ and }}}' do
+        @lesson.content = "{{{ no highlight }}} highlight"
+        expect(@lesson.highlight_new_words_in_content).to eq " <i><b>highlight</b></i>"
       end
       
     end
