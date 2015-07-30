@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150717134337) do
+ActiveRecord::Schema.define(version: 20150730061659) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -42,6 +42,7 @@ ActiveRecord::Schema.define(version: 20150717134337) do
     t.text    "meaning"
     t.boolean "selected",       default: false
     t.string  "type_name"
+    t.integer "popularity",     default: 1
   end
 
   create_table "common_words", force: true do |t|

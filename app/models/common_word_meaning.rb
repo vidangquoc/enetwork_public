@@ -16,6 +16,13 @@ class CommonWordMeaning < ActiveRecord::Base
     exp:    'Expression'
   }
   
+  POPULARITIES = {
+    1 => 'Popular',
+    2 => 'Rather Popular',
+    3 => 'Rare',
+    4 => 'Very Rare'
+  }
+  
   validates :common_word_id, {
     :presence => true
   }
