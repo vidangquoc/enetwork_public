@@ -69,7 +69,7 @@ class Lesson < ActiveRecord::Base
     result = []
     new_words = find_new_words_in_content
     new_words.each do |word|
-      example = normalize_content.match(/^.*#{word}.*$/i)[0].strip.chomp('.') rescue nil
+      example = normalize_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
       result.push({word: word, example: example})
     end
     result
