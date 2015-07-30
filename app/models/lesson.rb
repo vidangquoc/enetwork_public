@@ -133,7 +133,7 @@ class Lesson < ActiveRecord::Base
     new_words = []
     
     words = normalize_content
-            .gsub(/\{\{\{.*\}\}\}/, '') #exclude all content in {{{ and }}}
+            .gsub(/\(\(\(.*\)\)\)/, '') #exclude all content in {{{ and }}}
             .split(/\s+/) # split content by space characters
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
@@ -156,7 +156,7 @@ class Lesson < ActiveRecord::Base
   end  
   
   def highlight_words_in_content(words)
-    highlighted_content = content.gsub(/\{\{\{.*\}\}\}/, '')
+    highlighted_content = content.gsub(/\(\(\(.*\)\)\)/, '')
     words.each do |word|
       highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/i, '\1<i><b>\2</b></i>\3')
     end
