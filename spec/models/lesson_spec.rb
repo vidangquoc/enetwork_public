@@ -121,13 +121,7 @@ describe Lesson do
         @lesson.content= "<strong> strong"
         expect(@lesson.highlight_new_words_in_content).to eq "<strong> <i><b>strong</b></i>"
       end
-      
-      #it 'does not highlight the plural form of a noun if the noun has already existed in the database' do
-      #  FactoryGirl.create :point, content: 'cat'
-      #  @lesson.content='cats'
-      #  expect(@lesson.highlight_new_words_in_content).to eq "cats"
-      #end
-      
+            
       it 'hightlights only the first occurrence of a noun despite its singular/plural form' do
         @lesson.content = "mango mangoes"
         expect(@lesson.highlight_new_words_in_content).to eq "<i><b>mango</b></i> mangoes"
@@ -136,6 +130,11 @@ describe Lesson do
       it 'highlight words with dashes correctly' do
         @lesson.content = "hard-working"
         expect(@lesson.highlight_new_words_in_content).to eq "<i><b>hard-working</b></i>"
+      end
+      
+      it 'does not highlight words in {{{ and }}}' do
+        @lesson.content = "{{{ no highlight }}}"
+        expect(@lesson.highlight_new_words_in_content).to eq "{{{ no highlight }}}"
       end
       
     end
@@ -167,6 +166,27 @@ describe Lesson do
           {
             word: 'another',
             example: 'This is another sentence'
+          }
+        ]
+        
+        expect(@lesson.extract_new_words_and_examples_from_content).to eq(expected_result)
+        
+      end
+      
+      it 'ignores content that is in {{{ and }}}' do
+        
+        @lesson.content = <<-CONTENT
+        
+          {{{ This is a sentence. }}}
+          
+          This is another.     
+          
+        CONTENT
+        
+        expected_result = [         
+          {
+            word: 'another',
+            example: 'This is another'
           }
         ]
         

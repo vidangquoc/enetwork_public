@@ -133,6 +133,7 @@ class Lesson < ActiveRecord::Base
     new_words = []
     
     words = normalize_content
+            .gsub(/\{\{\{.*\}\}\}/, '') #exclude all content in {{{ and }}}
             .split(/\s+/) # split content by space characters
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words

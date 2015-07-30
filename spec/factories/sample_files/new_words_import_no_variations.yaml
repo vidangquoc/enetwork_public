@@ -8,7 +8,7 @@ love:
     meaning: Tôi yêu em
   question:
     content: I __ you
-    answers: love, loves, loved
+    answers: love| loves| loved
     right_answer: love
   #no variations here
     
@@ -22,6 +22,6 @@ hate:
     meaning: Tôi ghét bạn
   question:
     content: I __ you
-    answers: hate, hates, hated
+    answers: hate| hates| hated
     right_answer: hate
-  variations: hating, hated     
+  variations: hating| hated     
