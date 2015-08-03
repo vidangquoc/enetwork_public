@@ -1,312 +1,256 @@
-silly:
+where:
   word:
-    content: silly
+    content: where
     split_content:
-    meaning: ngớ ngẩn
-    type: adj
-  example:
-    content: Are you silly? Yes, I am.
-    meaning: Bạn có ngớ ngẩn không? Có.
-  question:
-    content: Are you silly?
-    answers: Yes, I'm | Yes, I am | Yes, I'm not
-    right_answer: Yes, I am
-    right_answer_explanation:
-  variations: sillily
-    
-homesick:
-  word:
-    content: homesick
-    split_content: home.sick
-    meaning: nhớ nhà
-    type: adj
-  example:
-    content: Are you homesick? No, I'm not.
-    meaning: Bạn có nhớ nhà không? Không, tôi không (nhớ nhà).
-  question:
-    content: Are you homesick?
-    answers: No, I'm not | No, I am | No, I amn't
-    right_answer: No, I'm not
-    right_answer_explanation:
-  variations:
-    
-slow:
-  word:
-    content: slow
-    split_content:
-    meaning: chậm
-    type: adj
-  example:
-    content: Am I slow? No, you're not.
-    meaning: Tôi có chậm chạp không? Không, bạn không (chậm chạp).
-  question:
-    content: Am I slow?
-    answers:  No, you're not | No, you are | No, you isn't
-    right_answer: No, you're not
-    right_answer_explanation:
-  variations: slowly | slower | slowest
-    
-good-hearted:
-  word:
-    content: good-hearted
-    split_content:
-    meaning: tốt bụng
-    type: adj
-  example:
-    content: Am I good-hearted? No, you aren't.
-    meaning: Tôi có tốt bụng không? Không, bạn không (tốt bụng).
-  question:
-    content: Am I good-hearted?
-    answers: No, you are | No, you isn't | No, you aren't
-    right_answer: No, you aren't
-    right_answer_explanation:
-  variations:
-    
-colleague:
-  word:
-    content: colleague
-    split_content: co.lleague
-    meaning: đồng nghiệp
-    type: n
-  example:
-    content: Are you and Bob colleagues? Yes, we are.
-    meaning: Bạn và Bob là đồng nghiệp phải không? Đúng, chúng tôi là (đồng nghiệp).
-  question:
-    content: Are you and Bob colleagues?
-    answers:  Yes, we are | Yes, we're | Yes, we aren't
-    right_answer: Yes, we are
-    right_answer_explanation:
-  variations: colleagues
-    
-lazy:
-  word:
-    content: lazy
-    split_content: la.zy
-    meaning: lười biếng
-    type: adj
-  example:
-    content: Are we lazy? No, we're not.
-    meaning: Chúng ta có lười không? Không, chúng ta không (lười).
-  question:
-    content: Are we lazy?
-    answers: No, we're | No, we isn't | No, we're not
-    right_answer: No, we're not
-    right_answer_explanation:
-  variations: lazily
-    
-fast:
-  word:
-    content: fast
-    split_content:
-    meaning: nhanh
-    type: adj
-  example:
-    content: Are we fast? No, we aren't.
-    meaning: Chúng ta có nhanh không? Không, chúng ta không (nhanh).
-  question:
-    content: Are we fast?
-    answers:  No, we aren't | No, we're | No, we isn't
-    right_answer:  No, we aren't
-    right_answer_explanation:
-  variations: faster | fastest
-    
-poor:
-  word:
-    content: poor
-    split_content:
-    meaning: nghèo
-    type: adj
-  example:
-    content: Are they poor? Yes, they are.
-    meaning: Họ có nghèo không? Có, họ có (nghèo).
-  question:
-    content: Are they poor?
-    answers: Yes, they're | Yes, they aren't | Yes, they are
-    right_answer:  Yes, they are
-    right_answer_explanation:
-  variations: poorly | poorer | poorest
-    
-this:
-  word:
-    content: this
-    split_content:
-    meaning: này
+    meaning: 
     type:
   example:
-    content: Are the students in this class intelligent? No, they're not.
-    meaning: Sinh viên trong lớp này có thông minh không? Không, họ không (thông minh).
+    content: (((   Where asks about place. Where comes at the beginning of the question, in front of be.  )))
+    meaning: 
   question:
-    content: Are the students in this class intelligent?
-    answers:  No, they're not | No, they are | No, they isn't
-    right_answer: No, they're not
+    content: (((   Where asks about place. Where comes at the beginning of the question, in front of be.  )))
+    answers: 
+    right_answer:
     right_answer_explanation:
   variations:
     
-car:
+terace:
   word:
-    content: car
+    content: terace
     split_content:
-    meaning: xe hơi
-    type: n
-  example:
-    content: Are your cars slow? No, the aren't.
-    meaning: Mấy chiếc xe hơi của bạn có chậm không? Không, chúng không (chậm).
-  question:
-    content: Are your cars slow?
-    answers: No, they are | No, they aren't | No, they are
-    right_answer: No, they aren't
-    right_answer_explanation:
-  variations: cars
-    
-arrogant:
-  word:
-    content: arrogant
-    split_content: a.rro.gant
-    meaning: kiêu ngạo
-    type: adj
-  example:
-    content: Is he arrogant? Yes, he is.
-    meaning: Anh ta có kiêu ngạo không? Có, anh ta có (kiêu ngạo).
-  question:
-    content: Is he arrogant?
-    answers: Yes, he's | Yes, he isn't | Yes, he is
-    right_answer: Yes, he is
-    right_answer_explanation:
-  variations: arrogantly
-    
-modest:
-  word:
-    content: modest
-    split_content: mo.dest
-    meaning: khiêm tốn
-    type: adj
-  example:
-    content: Is Ben modest? No, he's not.
-    meaning: Ben có khiêm tốn không? Không, anh ấy không (khiêm tốn).
-  question:
-    content: Is Ben modest?
-    answers:  No, he's not | No, he is | No, he aren't
-    right_answer:  No, he's not
-    right_answer_explanation:
-  variations: modestly
-    
-married:
-  word:
-    content: married
-    split_content: ma.rried
-    meaning: đã lập gia đình
-    type: adj
-  example:
-    content: Is Bob married? No, he isn't.
-    meaning: Bob lập gia đình chưa? Không, anh ấy chưa (lập gia đình).
-  question:
-    content: Is Bob married?
-    answers:  No, he isn't | No, he is | No, he aren't
-    right_answer: No, he isn't
-    right_answer_explanation:
-  variations:
-    
-Jane:
-  word:
-    content: Jane
-    split_content:
-    meaning: (tên riêng) Jane
-    type: prn
-
-generous:
-  word:
-    content: generous
-    split_content: ge.ne.rous
-    meaning: hào phóng, rộng rãi
-    type: adj
-  example:
-    content: Is Jane generous? Yes, she is.
-    meaning: Jane có hào phóng không? Có, cô ấy có (hào phóng).
-  question:
-    content: Is Jane generous?
-    answers: Yes, she is | Yes, she's | Yes, she isn't
-    right_answer: Yes, she is
-    right_answer_explanation:
-  variations: generously
-    
-unhappy:
-  word:
-    content: unhappy
-    split_content: un.ha.ppy
-    meaning: không hạnh phúc, bất hạnh
+    meaning: 
     type:
   example:
-    content: Is she unhappy? No, she's not.
-    meaning: Cô ấy có bất hạnh không? Không, cô ấy không (bất hạnh).
+    content: Where are you? On the terace.
+    meaning: 
   question:
-    content: Is she unhappy?
-    answers: No, she's not | No, she is | No, she aren't
-    right_answer: No, she's not
+    content: Where are you? On the terace.
+    answers: 
+    right_answer:
     right_answer_explanation:
-  variations: unhappily, unhappier
+  variations:
     
-sweet:
+jakata:
   word:
-    content: sweet
+    content: jakata
     split_content:
-    meaning: ngọt, ngọt ngào
-    type: adj
+    meaning: 
+    type:
   example:
-    content: Is she sweet? No, she isn't.
-    meaning: Cô ấy có ngọt ngào không? Không, cô ấy không (ngọt ngào).
+    content: Where are we? We're in Jakata.
+    meaning: 
   question:
-    content: Is she sweet?
-    answers: No, she is | No, she aren't | No, she isn't
-    right_answer: No, she isn't
+    content: Where are we? We're in Jakata.
+    answers: 
+    right_answer:
     right_answer_explanation:
-  variations: sweetly, sweetest
+  variations:
     
-candy:
+school:
   word:
-    content: candy
-    split_content: can.dy
-    meaning: kẹo
-    type: n
-  example:
-    content: Is a candy sweet? Yes, it is.
-    meaning: Một cục kẹo có ngọt không? Có, nó có (ngọt).
-  question:
-    content: Is a candy sweet?
-    answers:  Yes, it is | Yes, it's | Yes, it isn't
-    right_answer: Yes, it is
-    right_answer_explanation:
-  variations: candies
-    
-big:
-  word:
-    content: big
+    content: school
     split_content:
-    meaning: to, lớn
-    type: adj
+    meaning: 
+    type:
   example:
-    content: Is an ant big? No, it's not.
-    meaning: Một con kiến có to không? Không, nó không (to).
+    content: Where are they? At the school.
+    meaning: 
   question:
-    content: Is an ant big?
-    answers: No, it is | No, it aren't | No, it's not
-    right_answer: No, it's not
+    content: Where are they? At the school.
+    answers: 
+    right_answer:
     right_answer_explanation:
-  variations: bigly|bigger|biggest
+  variations:
     
-cold:
+kitchen:
   word:
-    content: cold
+    content: kitchen
     split_content:
-    meaning: lạnh, nguội
-    type: adj
+    meaning: 
+    type:
   example:
-    content: Is it cold today? No, it isn't.
-    meaning: Hôm nay trời lạnh không? Không, nó không (lạnh).
+    content: Where is he? He's in the kitchen.
+    meaning: 
   question:
-    content: Is it cold today?
-    answers: No, it isn't | No, it is | No, it aren't
-    right_answer: No, it isn't
+    content: Where is he? He's in the kitchen.
+    answers: 
+    right_answer:
     right_answer_explanation:
-  variations: coldly|colder|coldest
+  variations:
     
+now:
+  word:
+    content: now
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Where is she now? In her room.
+    meaning: 
+  question:
+    content: Where is she now? In her room.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+cambodia:
+  word:
+    content: cambodia
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is Cambodia in Asia? Yes, it is.
+    meaning: 
+  question:
+    content: Is Cambodia in Asia? Yes, it is.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+pencil:
+  word:
+    content: pencil
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Where is the pencil? It's on the table.
+    meaning: 
+  question:
+    content: Where is the pencil? It's on the table.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+train:
+  word:
+    content: train
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is the train station here? Yes, it is.
+    meaning: 
+  question:
+    content: Is the train station here? Yes, it is.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+station:
+  word:
+    content: station
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is the train station here? Yes, it is.
+    meaning: 
+  question:
+    content: Is the train station here? Yes, it is.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+ticket:
+  word:
+    content: ticket
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Is your ticket here? Yes, It's here.
+    meaning: 
+  question:
+    content: Is your ticket here? Yes, It's here.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+drawer:
+  word:
+    content: drawer
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Where are the pencils? They're in the drawer.
+    meaning: 
+  question:
+    content: Where are the pencils? They're in the drawer.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+toilet:
+  word:
+    content: toilet
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are the cats in the toilet? Yes, they are.
+    meaning: 
+  question:
+    content: Are the cats in the toilet? Yes, they are.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+desk:
+  word:
+    content: desk
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Where are your books. On my desk.
+    meaning: 
+  question:
+    content: Where are your books. On my desk.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+hand:
+  word:
+    content: hand
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Are your candies in your hand? No, they aren't in my hand.
+    meaning: 
+  question:
+    content: Are your candies in your hand? No, they aren't in my hand.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
+    
+zoo:
+  word:
+    content: zoo
+    split_content:
+    meaning: 
+    type:
+  example:
+    content: Where are the students? At the zoo.
+    meaning: 
+  question:
+    content: Where are the students? At the zoo.
+    answers: 
+    right_answer:
+    right_answer_explanation:
+  variations:
     

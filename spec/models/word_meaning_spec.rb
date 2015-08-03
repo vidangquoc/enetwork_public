@@ -16,6 +16,14 @@ RSpec.describe Network::WordMeaning do
       
     end
     
+    it "ignores the meanings if the page title does not match the searched word" do
+      
+      result = Network::WordMeaning.fetch_for("called")
+      
+      expect(result.count).to be 0
+      
+    end
+    
   end
   
 end

@@ -11,7 +11,7 @@ class << Network::WordMeaning
     url = "http://vdict.com/word?word=#{CGI.escape(word)}"
     web_content = open(url).read || nil
     
-    return [] if web_content.nil?
+    return [] if web_content.nil? || !page_header_matches_word?(web_content, word)
     
     create_meanings_from_related_nodes( get_meaning_related_nodes(web_content) )
     
@@ -53,6 +53,11 @@ class << Network::WordMeaning
     
     meanings
     
+  end
+  
+  def page_header_matches_word?(web_content, word)
+    header = Nokogiri::HTML.parse(web_content).at_css('.word_title').content.strip
+    header == word.strip
   end
   
 end
