@@ -56,7 +56,7 @@ class << Network::WordMeaning
   end
   
   def page_header_matches_word?(web_content, word)
-    header = Nokogiri::HTML.parse(web_content).at_css('.word_title').content.strip
+    header = Nokogiri::HTML.parse(web_content).at_css('.word_title').content.strip rescue ''
     header == word.strip
   end
   

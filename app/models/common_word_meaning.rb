@@ -41,6 +41,14 @@ class CommonWordMeaning < ActiveRecord::Base
     update_attribute :word_type, self.class.convert_type(type_name)
   end
   
+  def get_official_type
+    if ['vi', 'vt', 'v'].include? word_type
+      'v'
+    else
+      word_type
+    end
+  end
+  
 end
 
 class << CommonWordMeaning

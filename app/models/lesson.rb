@@ -8,7 +8,7 @@ class Lesson < ActiveRecord::Base
   }
   
   validates :content, {
-    :presence => true    
+    :presence => true
   }
   
   validates :level_id, {
@@ -68,8 +68,9 @@ class Lesson < ActiveRecord::Base
   def extract_new_words_and_examples_from_content
     result = []
     new_words = find_new_words_in_content
+    compact_content = normalize_content.gsub(/\(\(\(.*\)\)\)/, '')
     new_words.each do |word|
-      example = normalize_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
+      example = compact_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
       result.push({word: word, example: example})
     end
     result
