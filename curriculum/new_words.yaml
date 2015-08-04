@@ -2,255 +2,262 @@ where:
   word:
     content: where
     split_content:
-    meaning: 
-    type:
+    meaning: đâu, ở đâu
+    type: adv
   example:
-    content: (((   Where asks about place. Where comes at the beginning of the question, in front of be.  )))
-    meaning: 
+    content: Where am I? You're in my home.
+    meaning: Tôi đang ở đâu? Bạn đang ở nhà tôi.
   question:
-    content: (((   Where asks about place. Where comes at the beginning of the question, in front of be.  )))
-    answers: 
-    right_answer:
+    content: A. Where ___ I? B. You're in my home.
+    answers: am | is | are
+    right_answer: am
     right_answer_explanation:
   variations:
     
-terace:
+roof:
   word:
-    content: terace
-    split_content:
-    meaning: 
-    type:
+    content: roof
+    split_content: roof
+    meaning: mái nhà, nóc
+    type: n
   example:
-    content: Where are you? On the terace.
-    meaning: 
+    content: Where are you? On the roof.
+    meaning: Bạn đâu rồi? Trên mái nhà.
   question:
-    content: Where are you? On the terace.
-    answers: 
-    right_answer:
+    content: A. Where ___ you? B. On the roof.
+    answers: am | is | are
+    right_answer: are
     right_answer_explanation:
-  variations:
+  variations: roofs
     
-jakata:
+garage:
   word:
-    content: jakata
-    split_content:
-    meaning: 
-    type:
+    content: garage
+    split_content: ga.rage
+    meaning: ga ra (nhà để ô tô)
+    type: n
   example:
-    content: Where are we? We're in Jakata.
-    meaning: 
+    content: Where are we? We're in the garage.
+    meaning: Chúng ta đang ở đâu? Chúng ta đang ở ga ra.
   question:
-    content: Where are we? We're in Jakata.
-    answers: 
-    right_answer:
+    content: A. Where ___ we? B. We're in the garage.
+    answers: am | is | are
+    right_answer: are
     right_answer_explanation:
-  variations:
+  variations: garages
     
 school:
   word:
     content: school
     split_content:
-    meaning: 
-    type:
+    meaning: trường, trường học
+    type: n
   example:
     content: Where are they? At the school.
-    meaning: 
+    meaning: Họ đang ở đâu? Ỏ trường.
   question:
-    content: Where are they? At the school.
-    answers: 
-    right_answer:
+    content: A. Where ___ they? B. At the school.
+    answers: am | is | are
+    right_answer: are
     right_answer_explanation:
-  variations:
+  variations: schools
     
-kitchen:
+kichen:
   word:
-    content: kitchen
-    split_content:
-    meaning: 
-    type:
+    content: kichen
+    split_content: ki.chen
+    meaning: nhà bếp
+    type: n
   example:
-    content: Where is he? He's in the kitchen.
-    meaning: 
+    content: Where is he? He's in the kichen.
+    meaning: Anh ấy ở đâu? Anh ấy ở trong nhà bếp.
   question:
-    content: Where is he? He's in the kitchen.
-    answers: 
-    right_answer:
+    content: A. Where ___ he? B. He's in the kichen.
+    answers: am | is | are
+    right_answer: is
     right_answer_explanation:
-  variations:
+  variations: kichens
     
 now:
   word:
     content: now
     split_content:
-    meaning: 
-    type:
+    meaning: bây giờ
+    type: adv
   example:
     content: Where is she now? In her room.
-    meaning: 
+    meaning: Bây giờ cô ấy ở đâu? Trong phòng của cô ấy.
   question:
-    content: Where is she now? In her room.
-    answers: 
-    right_answer:
+    content: A. Where ___ she now? B. In her room.
+    answers: am | is | are
+    right_answer: is
     right_answer_explanation:
   variations:
     
 cambodia:
   word:
     content: cambodia
-    split_content:
-    meaning: 
-    type:
+    split_content: cam.bo.dia
+    meaning: Cam-pu-chia
+    type: prn
   example:
     content: Is Cambodia in Asia? Yes, it is.
-    meaning: 
+    meaning: Cam-pu-chia ở châu á phải không? Phải, nó ở (châu Á)
   question:
-    content: Is Cambodia in Asia? Yes, it is.
-    answers: 
-    right_answer:
+    content: A. Is Cambodia in Asia? B. Yes, it ___.
+    answers: am | is | are
+    right_answer: is
     right_answer_explanation:
   variations:
     
 pencil:
   word:
     content: pencil
-    split_content:
-    meaning: 
-    type:
+    split_content: pen.cil
+    meaning: bút chì
+    type: n
   example:
     content: Where is the pencil? It's on the table.
-    meaning: 
+    meaning: Cái bút chì đâu rồi? Nó ở trên (cái) bàn.
   question:
-    content: Where is the pencil? It's on the table.
-    answers: 
-    right_answer:
+    content: A. Where is the pencil? B. ___ on the table.
+    answers: It's | They're | We're
+    right_answer: It's
     right_answer_explanation:
-  variations:
+  variations: pencils
     
 train:
   word:
     content: train
     split_content:
-    meaning: 
-    type:
+    meaning: xe lửa
+    type: n
   example:
-    content: Is the train station here? Yes, it is.
-    meaning: 
-  question:
-    content: Is the train station here? Yes, it is.
-    answers: 
-    right_answer:
-    right_answer_explanation:
+    content: train station
+    meaning: nhà ga xe lửa
   variations:
     
 station:
   word:
     content: station
-    split_content:
-    meaning: 
-    type:
+    split_content: sta.tion
+    meaning: nhà ga
+    type: n
   example:
-    content: Is the train station here? Yes, it is.
-    meaning: 
+    content: train station
+    meaning: nhà ga xe lửa
+  variations: stations
+    
+train_station:
+  word:
+    content: train station
+    split_content:
+    meaning: nhà ga xe lửa
+    type: n
+  example:
+    content: Where is the train station? It is here.
+    meaning: Nhà ga xe lửa ở đâu? Nó ở đây.
   question:
-    content: Is the train station here? Yes, it is.
-    answers: 
-    right_answer:
+    content: A. Where ___ the train station? B. It is here.
+    answers: am | is | are
+    right_answer: is
     right_answer_explanation:
-  variations:
+  variations:    
     
 ticket:
   word:
     content: ticket
-    split_content:
-    meaning: 
-    type:
+    split_content: ti.cket
+    meaning: vé
+    type: n
   example:
     content: Is your ticket here? Yes, It's here.
-    meaning: 
+    meaning: Vé của anh có ở đây không? Có, nó ở đây.
   question:
-    content: Is your ticket here? Yes, It's here.
-    answers: 
-    right_answer:
+    content: A. ___ your ticket here? B. Yes, It's here.
+    answers: Am | Is | Are
+    right_answer: Is
     right_answer_explanation:
-  variations:
+  variations: tickets
     
 drawer:
   word:
     content: drawer
-    split_content:
-    meaning: 
-    type:
+    split_content: draw.er
+    meaning: ngăn kéo
+    type: n
   example:
     content: Where are the pencils? They're in the drawer.
-    meaning: 
+    meaning: Mấy cái bút chì đâu rồi? Tụi nó ở trong ngăn kéo.
   question:
-    content: Where are the pencils? They're in the drawer.
-    answers: 
-    right_answer:
+    content: A. Where ___ the pencils? B. They're in the drawer.
+    answers: am | is | are
+    right_answer: are
     right_answer_explanation:
-  variations:
+  variations: drawers
     
 toilet:
   word:
     content: toilet
-    split_content:
-    meaning: 
-    type:
+    split_content: toi.let
+    meaning: nhà vệ sinh
+    type: n
   example:
     content: Are the cats in the toilet? Yes, they are.
-    meaning: 
+    meaning: Mấy con mèo có trong nhà vệ sinh không? Có, chúng có (trong nhà vệ sinh)
   question:
-    content: Are the cats in the toilet? Yes, they are.
-    answers: 
-    right_answer:
+    content: A. ___ the cats in the toilet? B. Yes, they are.
+    answers: Im | Is | Are
+    right_answer: Are
     right_answer_explanation:
-  variations:
+  variations: toilets
     
 desk:
   word:
     content: desk
     split_content:
-    meaning: 
-    type:
+    meaning: bàn giấy, bàn làm việc
+    type: n
   example:
     content: Where are your books. On my desk.
-    meaning: 
+    meaning: Mấy cuốn sách của anh đâu rồi? Trên bàn làm việc của tôi.
   question:
-    content: Where are your books. On my desk.
-    answers: 
-    right_answer:
+    content: A. Where ___ your books. B. On my desk.
+    answers: Am | Is | Are
+    right_answer: Are
     right_answer_explanation:
-  variations:
+  variations: desks
     
 hand:
   word:
     content: hand
     split_content:
-    meaning: 
-    type:
+    meaning: bàn tay
+    type: n
   example:
     content: Are your candies in your hand? No, they aren't in my hand.
-    meaning: 
+    meaning: Mấy cái kẹo của mày ở trong tay mày phải không? Không, chúng không ở trong tay tao.
   question:
-    content: Are your candies in your hand? No, they aren't in my hand.
-    answers: 
-    right_answer:
+    content: A. ___ your candies in your hand? B. No, they aren't in my hand.
+    answers: Am | Is | Are
+    right_answer: Are
     right_answer_explanation:
-  variations:
+  variations: hands
     
 zoo:
   word:
     content: zoo
     split_content:
-    meaning: 
-    type:
+    meaning: sở thú, vườn thú
+    type: n
   example:
     content: Where are the students? At the zoo.
-    meaning: 
+    meaning: Các sinh viên đâu rôi? Ở sở thú.
   question:
-    content: Where are the students? At the zoo.
-    answers: 
-    right_answer:
+    content: A. Where ___ the students? B. At the zoo.
+    answers: am | is | are
+    right_answer: are
     right_answer_explanation:
-  variations:
+  variations: zoos
+    
     
