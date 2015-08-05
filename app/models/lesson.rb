@@ -146,7 +146,7 @@ class Lesson < ActiveRecord::Base
       
       phase = phase.sub('((', '').sub('))', '').squeeze(' ').strip
       
-      new_words[new_words.index(key)] = find_new_words_in_text(phase) + [phase.sub('((', '').sub('))', '').squeeze(' ').strip]
+      new_words[new_words.index(key)] = find_new_words_in_text(phase) + [phase]
       
     end
     
@@ -206,14 +206,14 @@ class Lesson < ActiveRecord::Base
     case number
     when 0 then 'zero'
     when 1 then 'one'
-    when 1 then 'two'
-    when 1 then 'three'
-    when 1 then 'four'
-    when 1 then 'five'
-    when 1 then 'six'
-    when 1 then 'seven'
-    when 1 then 'eight'
-    when 1 then 'nine'
+    when 2 then 'two'
+    when 3 then 'three'
+    when 4 then 'four'
+    when 5 then 'five'
+    when 6 then 'six'
+    when 7 then 'seven'
+    when 8 then 'eight'
+    when 9 then 'nine'
     end
   end
   
