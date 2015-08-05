@@ -6,8 +6,9 @@
 
   + Tạo nội dung bài
   + Xem từ mới trong bài, đảm bảo mỗi câu ví dụ có một từ mới
+  + Chọn nghĩa cho các từ mới
   + Xuất các từ mới ra tập tin
-  + Hoàn thiện tập tin chứa từ mới
+  + Hoàn thiện tập tin chứa từ mới ( kiểm tra lại nghĩa của từ với google dictionary và vdict )
   + Nhập từ mới cho bài học từ tập tin chứa từ mới
   
   + Kiểm tra nội dung bài học
@@ -16,9 +17,9 @@
   + Thêm điểm ngữ pháp cho bài học
       
   + Kiểm tra minh họa hình ảnh của các từ mới (bằng google search)
-  + Kiểm tra âm thanh của từ mới
-  + Kiểm tra phiên âm của từ mới
-  + Kiểm tra nghĩa của từ mới
+  + Kiểm tra âm thanh, phiên âm của từ mới
+  + Kiểm tra dạng tách từ của từ mới
+  + Kiểm tra từ loại, nghĩa của từ mới
   
   + Kiểm tra điểm ngữ pháp của ví dụ
   + Kiểm tra âm thanh của ví dụ

@@ -137,6 +137,11 @@ describe Lesson do
         expect(@lesson.highlight_new_words_in_content).to eq " <i><b>highlight</b></i>"
       end
       
+      it 'highlights phase in (( and ))' do
+        @lesson.content = "(( existed phase ))"
+        expect(@lesson.highlight_new_words_in_content).to eq "((<i><b> existed phase </b></i>))"
+      end
+      
     end
     
     describe 'extract_new_words_and_examples_from_content' do
@@ -161,11 +166,11 @@ describe Lesson do
         expected_result = [
           {
             word: 'sentence',
-            example: 'This is a sentence'
+            example: 'This is a sentence.'
           },
           {
             word: 'another',
-            example: 'This is another sentence'
+            example: 'This is another sentence.'
           }
         ]
         
@@ -186,7 +191,30 @@ describe Lesson do
         expected_result = [         
           {
             word: 'another',
-            example: 'This is another'
+            example: 'This is another.'
+          }
+        ]
+        
+        expect(@lesson.extract_new_words_and_examples_from_content).to eq(expected_result)
+        
+      end
+      
+      it 'considers a phase in (( and )) as a new word' do
+        
+        @lesson.content = <<-CONTENT
+        
+          This (( is special))
+          
+        CONTENT
+        
+        expected_result = [         
+          {
+            word: 'special',
+            example: 'This is special'
+          },
+          {
+            word: 'is special',
+            example: 'This is special'
           }
         ]
         

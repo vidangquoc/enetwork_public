@@ -25,6 +25,7 @@ gem 'nokogiri'
 
 gem 'acts_as_list'
 gem "cancan"
+#gem 'to_words'
 
 gem 'sass-rails'
 gem 'coffee-rails'

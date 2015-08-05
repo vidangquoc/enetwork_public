@@ -27,7 +27,7 @@ class Lesson < ActiveRecord::Base
   scope :position_ascending, -> { order('position ASC') }
   scope :position_greater_than, ->(position) { where ["position > ?", position] }
   
-  after_save :expire_page_cache
+  #after_save :expire_page_cache
     
   def next_active
     
@@ -71,7 +71,7 @@ class Lesson < ActiveRecord::Base
     compact_content = normalize_content.gsub(/\(\(\(.*\)\)\)/, '')
     new_words.each do |word|
       example = compact_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
-      result.push({word: word, example: example})
+      result.push({word: word, example: example.sub('((', '').sub('))', '').squeeze(' ').strip})
     end
     result
   end
@@ -131,10 +131,34 @@ class Lesson < ActiveRecord::Base
   
   def find_new_words_in_content
     
+    looked_in_content = normalize_content
+                        .gsub(/\(\(\(.*\)\)\)/, '') #exclude all content in ((( and )))
+    
+    special_phases = looked_in_content.scan(/\(\([^(]*\)\)/)
+    
+    special_phases = Hash[special_phases.each_with_index.map{|phase, index| ["special-phase-#{index_to_unique_string(index)}", phase]}]
+    
+    special_phases.each_pair{|key, phase| looked_in_content = looked_in_content.sub(phase, key)}
+    
+    new_words = find_new_words_in_text(looked_in_content)
+    
+    special_phases.each_pair do |key, phase|
+      
+      phase = phase.sub('((', '').sub('))', '').squeeze(' ').strip
+      
+      new_words[new_words.index(key)] = find_new_words_in_text(phase) + [phase.sub('((', '').sub('))', '').squeeze(' ').strip]
+      
+    end
+    
+    new_words.flatten.map(&:downcase).uniq{|word| word.singularize}
+    
+  end
+  
+  def find_new_words_in_text(text)
+    
     new_words = []
     
-    words = normalize_content
-            .gsub(/\(\(\(.*\)\)\)/, '') #exclude all content in {{{ and }}}
+    words = text
             .split(/\s+/) # split content by space characters
             .collect{|item| item.sub(/^.*>(?=\w)/,'')} #remove leading html tags from words
             .collect{|item| item.sub(/<.*$/,'')} # remove  trailing html tags from words
@@ -148,7 +172,7 @@ class Lesson < ActiveRecord::Base
       end    
     end
     
-    new_words.map(&:downcase).uniq{|word| word.singularize}
+    new_words
     
   end
   
@@ -157,15 +181,40 @@ class Lesson < ActiveRecord::Base
   end  
   
   def highlight_words_in_content(words)
+    
     highlighted_content = content.gsub(/\(\(\(.*\)\)\)/, '')
+    
+    special_phases = highlighted_content.scan(/\(\([^(]*\)\)/)
+    
+    special_phases.each_with_index{|phase, index| highlighted_content = highlighted_content.sub(phase, "((#{index}))")}
+    
     words.each do |word|
       highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/i, '\1<i><b>\2</b></i>\3')
     end
+    
+    special_phases.each_with_index{|phase, index| highlighted_content = highlighted_content.sub(  "((#{index}))", phase.sub(/(\(\()([^\(\)]*)(\)\))/, '\1<i><b>\2</b></i>\3')  )}
+    
     highlighted_content
+    
   end
   
-  def expire_page_cache
-    
+  def index_to_unique_string(index)
+    index.to_s.chars.map{|char| number_to_word(char.to_i)}.join('_')
+  end
+  
+  def number_to_word(number)
+    case number
+    when 0 then 'zero'
+    when 1 then 'one'
+    when 1 then 'two'
+    when 1 then 'three'
+    when 1 then 'four'
+    when 1 then 'five'
+    when 1 then 'six'
+    when 1 then 'seven'
+    when 1 then 'eight'
+    when 1 then 'nine'
+    end
   end
   
 end
