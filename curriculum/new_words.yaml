@@ -1,249 +1,247 @@
-dictionary:
+fever:
   word:
-    content: dictionary
-    split_content: dic.tion.na.ry
-    meaning: từ điển
+    content: fever
+    split_content: fe.ver
+    meaning: cơn sốt
     type: n
   example:
-    content: I has a dictionary.
-    meaning: Tôi có một cuốn từ điển.
-  question:
-    content: I ___ a dictionary.
-    answers: have | has
-    right_answer: have    
-  variations: dictionaries
+    content: have a fever.
+    meaning: bị sốt.  
+  variations: fevers
     
-pocket:
+have a fever:
   word:
-    content: pocket
-    split_content: poc.ket
-    meaning: túi (quần áo)
-    type: n
-  example:
-    content: You have a pen in your pocket.
-    meaning: Bạn có một cây viết trong túi.
-  question:
-    content: You ___ a pen in your pocket.
-    answers: have | has
-    right_answer: have 
-  variations: pockets
-    
-grammar:
-  word:
-    content: grammar
-    split_content: gra.mmar
-    meaning: (ngôn ngữ học) ngữ pháp
-    type: n
-  example:
-    content: We have grammar books.
-    meaning: Chúng ta có những cuốn sách ngữ pháp.
-  question:
-    content: We ___ grammar books.
-    answers: have | has
-    right_answer: have 
-  variations:
-    
-two:
-  word:
-    content: two
-    split_content:
-    meaning: số hai
-    type: n
-  example:
-    content: They have two cats.
-    meaning: Họ có hai con mèo.
-  question:
-    content: They ___ two cats.
-    answers: have | has
-    right_answer: have 
-  variations: twos
-    
-orange:
-  word:
-    content: orange
-    split_content: o.range
-    meaning: màu cam
-    type: n
-  example:
-    content: He has an orange grammar book.
-    meaning: Anh ta có một cuốn sách ngữ pháp màu cam.
-  question:
-    content: He ___ an orange grammar book.
-    answers: have | has
-    right_answer: has 
-  variations:
-    
-raincoat:
-  word:
-    content: raincoat
-    split_content: rain.coat
-    meaning: áo mưa
-    type: n
-  example:
-    content: She has a blue raincoat.
-    meaning: Cô ấy có một cái áo mưa màu xanh dương.
-  question:
-    content: She ___ a blue raincoat.
-    answers: have | has
-    right_answer: has
-  variations: raincoats
-    
-legs:
-  word:
-    content: leg
-    split_content:
-    meaning: chân 
-    type: n
-  example:
-    content: I have a dog. It has three legs.
-    meaning: Tôi có một con chó. Nó có ba chân.
-  question:
-    content: I ___ a dog. It has three legs.
-    answers: have | has
-    right_answer: have 
-  variations: legs
-    
-
-daughters:
-  word:
-    content: daughter
-    split_content: daugh.ter
-    meaning: con gái
-    type: n
-  example:
-    content: Mr. and Mrs. Brown have two daughters.
-    meaning: Ông bà Brown có hai cô con gái.
-  question:
-    content: Mr. and Mrs. Brown ___ two daughters.
-    answers: have | has
-    right_answer: have 
-  variations: daughters
-    
-his:
-  word:
-    content: his
+    content: have a fever
     split_content: 
-    meaning: của nó, của anh ấy, của ông ấy ... (dùng cho giống đực số ít)
+    meaning: bị sốt
+    type: exp 
+  example:
+    content: She has a fever.
+    meaning: Cô ấy bị sốt.
+  question:
+    content: She ___ a fever.
+    answers: have | has
+    right_answer: has
+    
+cold:
+  word:
+    content: cold
+    split_content: 
+    meaning: bệnh cảm lạnh
+    type: n
+  example:
+    content: have a cold.
+    meaning: bị cảm lạnh.
+  variations: colds
+    
+have a cold:
+  word:
+    content: have a cold
+    split_content: 
+    meaning: bị cảm lạnh
+    type: exp
+  example:
+    content: They have colds.
+    meaning: Họ bị cảm lạnh.
+  question:
+    content: They ___ colds.
+    answers: have | has
+    right_answer: have
+    
+flu:
+  word:
+    content: flu
+    split_content: 
+    meaning: bệnh cúm
+    type: n
+  example:
+    content: have the flu.
+    meaning: bị cúm
+    
+have the flu:
+  word:
+    content: have the flu
+    split_content: 
+    meaning: bị cúm
+    type: exp
+  example:
+    content: Ben has the flu.
+    meaning: Ben bị cúm.
+  question:
+    content: Ben ___ the flu.
+    answers: have | has
+    right_answer: has
+    
+headache:
+  word:
+    content: headache
+    split_content: head.ache
+    meaning: cơn đau đầu
+    type: n
+  example:
+    content: have a headache.
+    meaning: bị đau đầu.
+  variations: 
+    
+have a headache:
+  word:
+    content: have a headache
+    split_content: 
+    meaning: bị đau đầu
+    type: exp
+  example:
+    content: Mr. Bob has a headache.
+    meaning: Ngài Bob bị đau đầu.
+  question:
+    content: Mr. Bob ___ a headache.
+    answers: have | has
+    right_answer: has
+    
+patient:
+  word:
+    content: patient
+    split_content: pa.tient
+    meaning: người bệnh, bệnh nhân
+    type: n
+  example:
+    content: The patients have headaches.
+    meaning: Các bệnh nhân bị đau đầu.
+  question:
+    content: The patients ___ headaches.
+    answers: have | has
+    right_answer: have
+  variations: patients
+    
+toothache:
+  word:
+    content: toothache
+    split_content: tooth.ache
+    meaning: cơn đau răng
+    type: n
+  example:
+    content: have a toothache.
+    meaning: bị đau răng.
+  variations: toothaches
+    
+have a toothache:
+  word:
+    content: have a toothache
+    split_content: 
+    meaning: bị đau răng
+    type: exp
+  example:
+    content: They have toothaches.
+    meaning: Họ bị đau răng.
+  question:
+    content: They ___ toothaches.
+    answers: have | has
+    right_answer: have
+    
+sore:
+  word:
+    content: sore
+    split_content: 
+    meaning: đau
     type: adj
   example:
-    content: Bob has a book on his desk.
-    meaning: Bob có một cuốn sách trên bàn làm việc của anh ấy.
-  question:
-    content: Bob ___ a book on his desk.
-    answers: have | has
-    right_answer:    
-  variations:
-
-mary:
+    content: have a sore throat.
+    meaning: bị đau họng
+    
+throat:
   word:
-    content: Mary
-    split_content:
-    meaning: (tên riêng) Mary
+    content: throat
+    split_content: 
+    meaning: họng
+    type: n
+  example:
+    content: have a sore throat.
+    meaning: bị đau họng.
+  variations: throats
+    
+have a sore throat:
+  word:
+    content: have a sore throat
+    split_content: 
+    meaning: bị đau họng
+    type: exp
+  example:
+    content: Mrs. Brown has a sore throat.
+    meaning: Bà Brown bị đau họng.
+  question:
+    content: Mrs. Brown ___ a sore throat.
+    answers: have | has
+    right_answer: has
+    
+backache:
+  word:
+    content: backache
+    split_content: back.ache
+    meaning: cơn đau lưng
+    type: n
+  example:
+    content: have a backache.
+    meaning: bị đau lưng
+  variations: backaches
+    
+have a backache:
+  word:
+    content: have a backache
+    split_content: 
+    meaning: bị đau lưng
+    type: exp
+  example:
+    content: Tom and Ben have backaches.
+    meaning: Tom và Ben bị đau lưng.
+  question:
+    content: Tom and Ben ___ backaches.
+    answers: have | has
+    right_answer: have
+    
+worker:
+  word:
+    content: worker
+    split_content: work.er
+    meaning: thợ, công nhân
+    type: n
+  example:
+    content: The workers have backaches.
+    meaning: Các công nhân bị đau lưng.
+  question:
+    content: The workers ___ backaches.
+    answers: have | has
+    right_answer: have
+  variations: workers
+    
+melisa:
+  word:
+    content: Melisa
+    split_content: 
+    meaning: (tên riêng) Melisa
     type: prn
-        
-earrings:
+  
+stomachache:
   word:
-    content: earring
-    split_content: ear.ring
-    meaning: khuyên tai
+    content: stomachache
+    split_content: sto.mach.ache 
+    meaning: cơn đau bụng
     type: n
   example:
-    content: Jane and Mary have earings.
-    meaning: Jan và Mary có những cái khuyên tai.
-  question:
-    content: Jane and Mary ___ earings.
-    answers: have | has
-    right_answer: have  
-  variations: earrings
+    content: have a stomachache.
+    meaning: bị đau bụng.
+  variations: stomachaches
     
-cover:
+have a stomachache:
   word:
-    content: cover
-    split_content:
-    meaning: vỏ, bìa (sách)
-    type: n
+    content: have a stomachache
+    split_content: 
+    meaning: bị đau bụng
+    type: exp
   example:
-    content: My grammar book has an orange cover.
-    meaning: Sách ngữ pháp của tôi có một cái bìa màu cam.
+    content: Melisa has a stomachache.
+    meaning: Melisa bị đau bụng.
   question:
-    content: My grammar book ___ an orange cover.
+    content: Melisa ___ a stomachache.
     answers: have | has
     right_answer: has
-  variations: covers
-    
-our:
-  word:
-    content: our
-    split_content:
-    meaning: của chúng ta, của chúng tôi
-    type: adj
-  example:
-    content: We have books on our desks.
-    meaning: Chúng ta có những cuốn sách ở trên bàn của chúng ta.
-  question:
-    content: We ___ books on our desks.
-    answers: have | has
-    right_answer: have 
-  variations:
-    
-wallet:
-  word:
-    content: wallet
-    split_content: wa.llet
-    meaning: ví
-    type: n
-  example:
-    content: Tom has a wallet in his pocket.
-    meaning: Tom có một cái ví trong túi quần của anh ấy.
-  question:
-    content: Tom ___ a wallet in his pocket.
-    answers: have | has
-    right_answer: has    
-  variations: wallets
-    
-purse:
-  word:
-    content: purse
-    split_content:
-    meaning: ví ( dành cho nữ )
-    type: n
-  example:
-    content: Maria has a pen in her purse.
-    meaning: Maria có một cây viết trong ví của cô ấy.
-  question:
-    content: Maria ___ a pen in her purse.
-    answers: have | has
-    right_answer: has 
-  variations: purses
-    
-tails:
-  word:
-    content: tail
-    split_content:
-    meaning: đuôi
-    type: n
-  example:
-    content: Cats have tails.
-    meaning: Những con mèo có những cái đuôi.
-  question:
-    content: Cats ___ tails.
-    answers: have | has
-    right_answer: have   
-  variations: tails
-    
-beak:
-  word:
-    content: beak
-    split_content:
-    meaning: mỏ (chim)
-    type: n
-  example:
-    content: A duck has a beak.
-    meaning: Một con vịt có một cái mỏ.
-  question:
-    content: A duck ___ a beak.
-    answers: have | has
-    right_answer: has
-  variations: beaks
     
     
