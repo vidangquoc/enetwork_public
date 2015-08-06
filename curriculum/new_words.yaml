@@ -1,247 +1,226 @@
-fever:
+name:
   word:
-    content: fever
-    split_content: fe.ver
-    meaning: cơn sốt
+    content: name
+    split_content: 
+    meaning: tên
     type: n
   example:
-    content: have a fever.
-    meaning: bị sốt.  
-  variations: fevers
-    
-have a fever:
-  word:
-    content: have a fever
-    split_content: 
-    meaning: bị sốt
-    type: exp 
-  example:
-    content: She has a fever.
-    meaning: Cô ấy bị sốt.
+    content: I have a name. My name is Ben.
+    meaning: Tôi có một cái tên. Tên tôi là Ben.
   question:
-    content: She ___ a fever.
-    answers: have | has
-    right_answer: has
+    content: I have a name. __ name is Ben.
+    answers: My | Your | Her
+    right_answer: My
+  variations: names
     
-cold:
+blouse:
   word:
-    content: cold
+    content: blouse
     split_content: 
-    meaning: bệnh cảm lạnh
+    meaning: áo cánh (của phụ nữ)
     type: n
   example:
-    content: have a cold.
-    meaning: bị cảm lạnh.
-  variations: colds
-    
-have a cold:
-  word:
-    content: have a cold
-    split_content: 
-    meaning: bị cảm lạnh
-    type: exp
-  example:
-    content: They have colds.
-    meaning: Họ bị cảm lạnh.
+    content: You have a blouse. Your blouse is brown.
+    meaning: Bạn có một cái áo cánh. Áo cánh của bạn màu nâu.
   question:
-    content: They ___ colds.
-    answers: have | has
-    right_answer: have
-    
-flu:
+    content: You have a blouse. __ blouse is brown.
+    answers: My | Your | Her
+    right_answer: Your
+  variations: blouses
+
+
+yellow:
   word:
-    content: flu
-    split_content: 
-    meaning: bệnh cúm
+    content: yellow
+    split_content: ye.llow 
+    meaning: màu vàng
     type: n
-  example:
-    content: have the flu.
-    meaning: bị cúm
-    
-have the flu:
+
+yellow:
   word:
-    content: have the flu
-    split_content: 
-    meaning: bị cúm
-    type: exp
-  example:
-    content: Ben has the flu.
-    meaning: Ben bị cúm.
-  question:
-    content: Ben ___ the flu.
-    answers: have | has
-    right_answer: has
-    
-headache:
-  word:
-    content: headache
-    split_content: head.ache
-    meaning: cơn đau đầu
-    type: n
-  example:
-    content: have a headache.
-    meaning: bị đau đầu.
-  variations: 
-    
-have a headache:
-  word:
-    content: have a headache
-    split_content: 
-    meaning: bị đau đầu
-    type: exp
-  example:
-    content: Mr. Bob has a headache.
-    meaning: Ngài Bob bị đau đầu.
-  question:
-    content: Mr. Bob ___ a headache.
-    answers: have | has
-    right_answer: has
-    
-patient:
-  word:
-    content: patient
-    split_content: pa.tient
-    meaning: người bệnh, bệnh nhân
-    type: n
-  example:
-    content: The patients have headaches.
-    meaning: Các bệnh nhân bị đau đầu.
-  question:
-    content: The patients ___ headaches.
-    answers: have | has
-    right_answer: have
-  variations: patients
-    
-toothache:
-  word:
-    content: toothache
-    split_content: tooth.ache
-    meaning: cơn đau răng
-    type: n
-  example:
-    content: have a toothache.
-    meaning: bị đau răng.
-  variations: toothaches
-    
-have a toothache:
-  word:
-    content: have a toothache
-    split_content: 
-    meaning: bị đau răng
-    type: exp
-  example:
-    content: They have toothaches.
-    meaning: Họ bị đau răng.
-  question:
-    content: They ___ toothaches.
-    answers: have | has
-    right_answer: have
-    
-sore:
-  word:
-    content: sore
-    split_content: 
-    meaning: đau
+    content: yellow
+    split_content: ye.llow 
+    meaning: có màu vàng
     type: adj
   example:
-    content: have a sore throat.
-    meaning: bị đau họng
-    
-throat:
-  word:
-    content: throat
-    split_content: 
-    meaning: họng
-    type: n
-  example:
-    content: have a sore throat.
-    meaning: bị đau họng.
-  variations: throats
-    
-have a sore throat:
-  word:
-    content: have a sore throat
-    split_content: 
-    meaning: bị đau họng
-    type: exp
-  example:
-    content: Mrs. Brown has a sore throat.
-    meaning: Bà Brown bị đau họng.
+    content: We have dictionaries. Our dictionaries are yellow.
+    meaning: Chúng tôi có những cuốn từ điển. Từ điển của chúng tôi màu vàng.
   question:
-    content: Mrs. Brown ___ a sore throat.
-    answers: have | has
-    right_answer: has
+    content: We have dictionaries. ___ dictionaries are yellow.
+    answers: Your | Their | Our
+    right_answer: Our
+  variations: 
     
-backache:
+their:
   word:
-    content: backache
-    split_content: back.ache
-    meaning: cơn đau lưng
-    type: n
-  example:
-    content: have a backache.
-    meaning: bị đau lưng
-  variations: backaches
-    
-have a backache:
-  word:
-    content: have a backache
+    content: their
     split_content: 
-    meaning: bị đau lưng
-    type: exp
+    meaning: của họ, của chúng
+    type: adj
   example:
-    content: Tom and Ben have backaches.
-    meaning: Tom và Ben bị đau lưng.
+    content: Bob and Mary have a daughter. Their daughter is cute.
+    meaning: Bob và Mary có một cô con gái. Con gái của họ thì đáng yêu.
   question:
-    content: Tom and Ben ___ backaches.
-    answers: have | has
-    right_answer: have
+    content: Bob and Mary have a daughter. ___ daughter is cute.
+    answers: Our | Their | Her
+    right_answer: Their
+  variations: 
     
-worker:
+sue:
   word:
-    content: worker
-    split_content: work.er
-    meaning: thợ, công nhân
-    type: n
-  example:
-    content: The workers have backaches.
-    meaning: Các công nhân bị đau lưng.
-  question:
-    content: The workers ___ backaches.
-    answers: have | has
-    right_answer: have
-  variations: workers
-    
-melisa:
-  word:
-    content: Melisa
+    content: Sue
     split_content: 
-    meaning: (tên riêng) Melisa
+    meaning: (tên riêng) Sue
     type: prn
-  
-stomachache:
+    
+skirt:
   word:
-    content: stomachache
-    split_content: sto.mach.ache 
-    meaning: cơn đau bụng
+    content: skirt
+    split_content: 
+    meaning: váy
     type: n
   example:
-    content: have a stomachache.
-    meaning: bị đau bụng.
-  variations: stomachaches
-    
-have a stomachache:
-  word:
-    content: have a stomachache
-    split_content: 
-    meaning: bị đau bụng
-    type: exp
-  example:
-    content: Melisa has a stomachache.
-    meaning: Melisa bị đau bụng.
+    content: Sue has a skirt. Her skirt is orange.
+    meaning: Sue có một cái váy. Váy của cô ấy có màu cam.
   question:
-    content: Melisa ___ a stomachache.
-    answers: have | has
-    right_answer: has
+    content: Sue has a skirt. ___ skirt is orange.
+    answers: Her | She | Our
+    right_answer: Her
+  variations: skirts
+    
+belt:
+  word:
+    content: belt
+    split_content: 
+    meaning: dây nịt
+    type: n
+  example:
+    content: John has a belt. His belt is brown.
+    meaning: John có một cái dây nịt. Dây nịt của anh ta màu nâu.
+  question:
+    content: John has a belt. ___ belt is brown.
+    answers: He | His | Her
+    right_answer: His
+  variations: belts
+    
+its:
+  word:
+    content: its
+    split_content: 
+    meaning: của nó
+    type: adj
+  example:
+    content: I have a dog. Its tail is short.
+    meaning: Tôi có một con chó. Đuôi của nó thì ngắn.
+  question:
+    content: I have a dog. Its tail is short.
+    answers: Their | It | Its
+    right_answer: Its
+  variations: 
+    
+friend:
+  word:
+    content: friend
+    split_content: 
+    meaning: bạn
+    type: n
+  example:
+    content: I have a friend. My friend is handsome.
+    meaning: Tôi có  một người bạn. Bạn của tôi thì đẹp trai.
+  question:
+    content: I have a friend. ___ friend is handsome.
+    answers: I | Our | My
+    right_answer: My
+  variations: friends
+    
+sweater:
+  word:
+    content: sweater
+    split_content: swea.ter
+    meaning: áo đan dài tay (bằng len hoặc chất liệu khác)
+    type: n
+  example:
+    content: You have a sweater. Your sweater is blue.
+    meaning: Bạn có một cái áo đan dài tay. Áo đan dài tay của bạn màu xanh dương.
+  question:
+    content: You have a sweater. ___ sweater is blue.
+    answers: You | Their | Your
+    right_answer: Your
+  variations: sweaters
+    
+baby:
+  word:
+    content: baby
+    split_content: ba.by
+    meaning: em bé
+    type: n
+  example:
+    content: Sue and I have a baby. Our baby is cute.
+    meaning: Sue và Tôi có một em bé. Em bé của chúng tôi thì đáng yêu.
+  question:
+    content: Sue and I have a baby. ___ baby is cute.
+    answers: Our | Your | We
+    right_answer: Our
+  variations: babies
+    
+jacket:
+  word:
+    content: jacket
+    split_content: jack.et
+    meaning: áo khoác (ngắn tới eo, hoặc hông)
+    type: n
+  example:
+    content: I have a jacket. My jacket is yellow.
+    meaning: Tôi có một cái áo khoác. Áo khoác của tôi màu vàng.
+  question:
+    content: I have a jacket. ___ jacket is yellow.
+    answers: I | My  | Their
+    right_answer: My
+  variations: jackets
+    
+girlfriend:
+  word:
+    content: girlfriend
+    split_content: girl.friend
+    meaning: bạn gái
+    type: n
+  example:
+    content: Bob and Tom have girlfriends. Their girlfriends are beautiful.
+    meaning: Bob và Tom có bạn gái. Bạn gái của họ thì đẹp.
+  question:
+    content: Bob and Tom have girlfriends. ___ girlfriends are beautiful.
+    answers: They | Their | His
+    right_answer: Their
+  variations: girlfriends
+    
+hat:
+  word:
+    content: hat
+    split_content: 
+    meaning: nón
+    type: 
+  example:
+    content: Ben has a hat. His hat is big.
+    meaning: Ben có một cái nón. Nón của anh ấy thì lớn.
+  question:
+    content: Ben has a hat. ___ hat is big.
+    answers: He | Our | His
+    right_answer: His
+  variations: hats
+    
+fur:
+  word:
+    content: fur
+    split_content: 
+    meaning: "lông (của thú: chó, mèo, cáo ...)"
+    type: n
+  example:
+    content: I have a cat. Its fur is orange.
+    meaning: Tôi có một con mèo. Lông nó màu cam.
+  question:
+    content: I have a cat. Its fur is orange.
+    answers: It | It's | Its
+    right_answer: Its
+  variations: 
     
     
