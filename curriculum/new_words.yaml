@@ -1,226 +1,181 @@
-name:
+this:
   word:
-    content: name
+    content: this
     split_content: 
-    meaning: tên
-    type: n
+    meaning: đây; cái này, việc này, điều này
+    type: pron
   example:
-    content: I have a name. My name is Ben.
-    meaning: Tôi có một cái tên. Tên tôi là Ben.
+    content: This is a dog.
+    meaning: Đây là một con chó
   question:
-    content: I have a name. __ name is Ben.
-    answers: My | Your | Her
-    right_answer: My
-  variations: names
-    
-blouse:
-  word:
-    content: blouse
-    split_content: 
-    meaning: áo cánh (của phụ nữ)
-    type: n
-  example:
-    content: You have a blouse. Your blouse is brown.
-    meaning: Bạn có một cái áo cánh. Áo cánh của bạn màu nâu.
-  question:
-    content: You have a blouse. __ blouse is brown.
-    answers: My | Your | Her
-    right_answer: Your
-  variations: blouses
-
-
-yellow:
-  word:
-    content: yellow
-    split_content: ye.llow 
-    meaning: màu vàng
-    type: n
-
-yellow:
-  word:
-    content: yellow
-    split_content: ye.llow 
-    meaning: có màu vàng
-    type: adj
-  example:
-    content: We have dictionaries. Our dictionaries are yellow.
-    meaning: Chúng tôi có những cuốn từ điển. Từ điển của chúng tôi màu vàng.
-  question:
-    content: We have dictionaries. ___ dictionaries are yellow.
-    answers: Your | Their | Our
-    right_answer: Our
+    content: ___ is a dog.
+    answers: This | His | Her
+    right_answer: This
   variations: 
     
-their:
+that:
   word:
-    content: their
+    content: that
     split_content: 
-    meaning: của họ, của chúng
-    type: adj
+    meaning: đó; cái đó, việc đó, điều đó
+    type: pron
   example:
-    content: Bob and Mary have a daughter. Their daughter is cute.
-    meaning: Bob và Mary có một cô con gái. Con gái của họ thì đáng yêu.
+    content: That is a cat.
+    meaning: Đó là một con mèo.
   question:
-    content: Bob and Mary have a daughter. ___ daughter is cute.
-    answers: Our | Their | Her
-    right_answer: Their
+    content: ___ is a cat.
+    answers: His | Her | That
+    right_answer: That
   variations: 
     
-sue:
+notebook:
   word:
-    content: Sue
+    content: notebook
     split_content: 
-    meaning: (tên riêng) Sue
-    type: prn
-    
-skirt:
-  word:
-    content: skirt
-    split_content: 
-    meaning: váy
+    meaning: sổ tay, sổ ghi chép
     type: n
   example:
-    content: Sue has a skirt. Her skirt is orange.
-    meaning: Sue có một cái váy. Váy của cô ấy có màu cam.
+    content: This is a notebook. That is a book.
+    meaning: Đây là một cuốn sổ tay. Đó là một cuốn sách.
   question:
-    content: Sue has a skirt. ___ skirt is orange.
-    answers: Her | She | Our
-    right_answer: Her
-  variations: skirts
-    
-belt:
-  word:
-    content: belt
-    split_content: 
-    meaning: dây nịt
-    type: n
-  example:
-    content: John has a belt. His belt is brown.
-    meaning: John có một cái dây nịt. Dây nịt của anh ta màu nâu.
-  question:
-    content: John has a belt. ___ belt is brown.
-    answers: He | His | Her
-    right_answer: His
-  variations: belts
-    
-its:
-  word:
-    content: its
-    split_content: 
-    meaning: của nó
-    type: adj
-  example:
-    content: I have a dog. Its tail is short.
-    meaning: Tôi có một con chó. Đuôi của nó thì ngắn.
-  question:
-    content: I have a dog. Its tail is short.
-    answers: Their | It | Its
-    right_answer: Its
+    content: This is a notebook. That ___ a book.
+    answers: is | are | his
+    right_answer: is
   variations: 
     
-friend:
+umbrella:
   word:
-    content: friend
+    content: umbrella
     split_content: 
-    meaning: bạn
+    meaning: cây dù
     type: n
   example:
-    content: I have a friend. My friend is handsome.
-    meaning: Tôi có  một người bạn. Bạn của tôi thì đẹp trai.
+    content: This is an umbrella. That is a table.
+    meaning: Đây là một cây dù. Đó là một cái bàn.
   question:
-    content: I have a friend. ___ friend is handsome.
-    answers: I | Our | My
-    right_answer: My
-  variations: friends
+    content: This ___ an umbrella. That is a table.
+    answers: are | is | am
+    right_answer: is
+  variations: umbrellas
     
-sweater:
+tie:
   word:
-    content: sweater
-    split_content: swea.ter
-    meaning: áo đan dài tay (bằng len hoặc chất liệu khác)
-    type: n
-  example:
-    content: You have a sweater. Your sweater is blue.
-    meaning: Bạn có một cái áo đan dài tay. Áo đan dài tay của bạn màu xanh dương.
-  question:
-    content: You have a sweater. ___ sweater is blue.
-    answers: You | Their | Your
-    right_answer: Your
-  variations: sweaters
-    
-baby:
-  word:
-    content: baby
-    split_content: ba.by
-    meaning: em bé
-    type: n
-  example:
-    content: Sue and I have a baby. Our baby is cute.
-    meaning: Sue và Tôi có một em bé. Em bé của chúng tôi thì đáng yêu.
-  question:
-    content: Sue and I have a baby. ___ baby is cute.
-    answers: Our | Your | We
-    right_answer: Our
-  variations: babies
-    
-jacket:
-  word:
-    content: jacket
-    split_content: jack.et
-    meaning: áo khoác (ngắn tới eo, hoặc hông)
-    type: n
-  example:
-    content: I have a jacket. My jacket is yellow.
-    meaning: Tôi có một cái áo khoác. Áo khoác của tôi màu vàng.
-  question:
-    content: I have a jacket. ___ jacket is yellow.
-    answers: I | My  | Their
-    right_answer: My
-  variations: jackets
-    
-girlfriend:
-  word:
-    content: girlfriend
-    split_content: girl.friend
-    meaning: bạn gái
-    type: n
-  example:
-    content: Bob and Tom have girlfriends. Their girlfriends are beautiful.
-    meaning: Bob và Tom có bạn gái. Bạn gái của họ thì đẹp.
-  question:
-    content: Bob and Tom have girlfriends. ___ girlfriends are beautiful.
-    answers: They | Their | His
-    right_answer: Their
-  variations: girlfriends
-    
-hat:
-  word:
-    content: hat
+    content: tie
     split_content: 
-    meaning: nón
-    type: 
-  example:
-    content: Ben has a hat. His hat is big.
-    meaning: Ben có một cái nón. Nón của anh ấy thì lớn.
-  question:
-    content: Ben has a hat. ___ hat is big.
-    answers: He | Our | His
-    right_answer: His
-  variations: hats
-    
-fur:
-  word:
-    content: fur
-    split_content: 
-    meaning: "lông (của thú: chó, mèo, cáo ...)"
+    meaning: cà vạt
     type: n
   example:
-    content: I have a cat. Its fur is orange.
-    meaning: Tôi có một con mèo. Lông nó màu cam.
+    content: This is my tie. That is your tie.
+    meaning: Đây là cà vạt của tôi. Đó là cà vạt của bạn.
   question:
-    content: I have a cat. Its fur is orange.
-    answers: It | It's | Its
-    right_answer: Its
+    content: ___ is my tie. That is your tie.
+    answers: This | His | Our
+    right_answer: This
+  variations: 
+    
+dress:
+  word:
+    content: dress
+    split_content: 
+    meaning: váy đầm
+    type: n
+  example:
+    content: This is my dress. That is her dress.
+    meaning: Đây là váy đầm của tôi. Đó là váy đầm của cô ấy.
+  question:
+    content: This is my dress. __ is her dress.
+    answers: She | Are | That
+    right_answer: That
+  variations: 
+    
+axe:
+  word:
+    content: axe
+    split_content: 
+    meaning: cái rìu
+    type: n
+  example:
+    content: Is this an axe? Yes, it is.
+    meaning: Đây có phải là một cái rìu không? Phải.
+  question:
+    content: ___ this an axe? Yes, it is.
+    answers: Are | That | Is
+    right_answer: Is
+  variations: 
+    
+briefcase:
+  word:
+    content: briefcase
+    split_content: brief.case
+    meaning: cái cặp (để giấy tờ, tài liệu)
+    type: n
+  example:
+    content: Is that a briefcase? No, it isn't.
+    meaning: Đó có phải là cặp của bạn không? Không, nó không phải.
+  question:
+    content: Is ___ a briefcase? No, it isn't.
+    answers: his | our | that
+    right_answer: that
+  variations: briefcase
+    
+necklace:
+  word:
+    content: necklace
+    split_content: neck.lace
+    meaning: dây chuyền
+    type: n
+  example:
+    content: Is this my necklace? Yes, it is.
+    meaning: Đây có phải dây chuyền của tôi không? Phải.
+  question:
+    content: Is this __ necklace? Yes, it is.
+    answers: he | she | my
+    right_answer: 
+  variations: 
+    
+watch:
+  word:
+    content: watch
+    split_content: 
+    meaning: đồng hồ đeo tay
+    type: n
+  example:
+    content: Is that your watch? No, it isn't.
+    meaning: Đó có phải đồng hồ của bạn không? Không, nó không phải.
+  question:
+    content: ___ that your watch? No, it isn't.
+    answers: Are | This | Is
+    right_answer: Is
+  variations: watches
+    
+gray:
+  word:
+    content: gray
+    split_content: 
+    meaning: có màu xám
+    type: adj
+  example:
+    content: This book is gray. That book is blue.
+    meaning: Cuốn sách này màu xám. Cuốn sách kia màu xanh.
+  question:
+    content: This book ___ gray. That book is blue.
+    answers: is | that | are
+    right_answer: 
+  variations: 
+    
+black:
+  word:
+    content: black
+    split_content: 
+    meaning: có màu đen
+    type: adj
+  example:
+    content: This dog is black. That dog is yellow.
+    meaning: Con chó này màu đen. Con chó kia màu vàng.
+  question:
+    content: This dog is black. ___ dog is yellow.
+    answers: That | Are | Is
+    right_answer: That
   variations: 
     
     
