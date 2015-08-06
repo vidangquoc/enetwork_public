@@ -37,11 +37,11 @@ class Example < ActiveRecord::Base
 
   def find_sound
     
-    sound = Sound.find_by_for_content(self.content)
+    sound = Sound.find_by_for_content(stripped_content)
     
     if sound.nil?
       
-      new_sound = Sound.create(:for_content => self.content)
+      new_sound = Sound.create(:for_content => stripped_content)
       self.update_column('sound_id', new_sound.id)
             
     else           
@@ -53,6 +53,10 @@ class Example < ActiveRecord::Base
   end
   
   private
+  
+  def stripped_content
+    self.content.strip.chomp(".")
+  end
   
   def check_to_set_as_main_example
         
