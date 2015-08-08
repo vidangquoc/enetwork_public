@@ -1,211 +1,181 @@
-these:
+what:
   word:
-    content: these
+    content: what
     split_content: 
-    meaning: đây (dùng cho số nhiều)
+    meaning: gì (dùng để hỏi)
     type: pron
   example:
-    content: These are dogs. That is a cat.
-    meaning: Đây là những con chó. Đó là một con mèo.
+    content: What is this? That's my notebook.
+    meaning: Đây là gì? Đó là cuốn vở của tôi.
   question:
-    content: ___ are dogs. That is a cat.
-    answers: This | These
-    right_answer: These
+    content: What ___ this? That's my notebook.
+    answers: is | are
+    right_answer: is
   variations: 
-    
-those:
+        
+who:
   word:
-    content: those
+    content: who
     split_content: 
-    meaning: đó (dùng cho số nhiều)
+    meaning: ai (dùng để hỏi)
     type: pron
   example:
-    content: Those are cats. This is a dog.
-    meaning: Đó là những con mèo. Đây là một con chó.
+    content: Who's this? That's Ms. Marry.
+    meaning: Ai đây? Đó là cô Marry.
   question:
-    content: Those are cats. ___ is a dog.
-    answers: This | These
-    right_answer: This
-  variations: 
-    
-lion:
+    content: Who ___ this? That's Ms. Marry.
+    answers: is | are
+    right_answer: is
+  variations:
+        
+tree:
   word:
-    content: lion
-    split_content: li.on
-    meaning: con sư tử
-    type: n
-  example:
-    content: These are lions. Those are camels.
-    meaning: Đây là những con sư tử. Đó là những con lạc đà.
-  question:
-    content: These are lions. ___ are camels.
-    answers: That  | Those
-    right_answer: Those
-  variations: lions
-    
-tiger:
-  word:
-    content: tiger
-    split_content: ti.ger
-    meaning: con cọp
-    type: n
-  example:
-    content: Those are tigers. These are cats.
-    meaning: Đó là những con cọp. Đây là những con mèo.
-  question:
-    content: ___ is a tiger. These are cats.
-    answers: That | Those
-    right_answer: That
-  variations: tigers
-    
-glasses:
-  word:
-    content: glasses
-    split_content: glass.es
-    meaning: cặp mắt kiếng
-    type: n
-  example:
-    content: These are my glasses. Those are your glasses.
-    meaning: Đây là mắt kiếng của tôi. Đó là mắt kiếng của bạn.
-  question:
-    content: ___ are my glasses. Those are your glasses.
-    answers: These | This
-    right_answer: These
-  variations: 
-    
-sunglasses:
-  word:
-    content: sunglasses
-    split_content: sun.glass.es
-    meaning: cặp mắt kiếng mát
-    type: n
-  example:
-    content: Those are her sunglasses. These are my sunglasses.
-    meaning: Đó là kiếng mát của cô ấy. Đây là kiếng mát của tôi.
-  question:
-    content: ___ are her sunglasses. These are my sunglasses.
-    answers: That | Those
-    right_answer: Those
-  variations: 
-    
-boot:
-  word:
-    content: boot
+    content: tree
     split_content: 
-    meaning: giày ống
+    meaning: cây
     type: n
   example:
-    content: Are these boots? Yes, they are.
-    meaning: Đây có phải là những chiếc giày ống không? Phải.
+    content: What are these? They're trees.
+    meaning: Những thứ này là gì?  Chúng là những cái cây.
   question:
-    content: A. Is ___ a boot? B. Yes, it is.
-    answers: these | this
-    right_answer: this
-  variations: boots
+    content: What ___ these? They're trees.
+    answers: is | are
+    right_answer: are
+  variations: trees
     
-sandal:
+classmate:
   word:
-    content: sandal
-    split_content: san.dal
-    meaning: dép, dép quai hậu
+    content: classmate
+    split_content: class.mate
+    meaning: bạn cùng lớp
     type: n
   example:
-    content: Are those sandals? No, they aren't.
-    meaning: Đó có phải là những chiếc dép không? Không.
+    content: Who are these? They're my classmates.
+    meaning: Những người này là ai? Họ là bạn cùng lớp của tôi.
   question:
-    content: A. Are ___ sandals? B. No, they aren't.
-    answers: that | those
-    right_answer: those
-  variations: sandals
+    content: Who ___ these? They're my classmates.
+    answers: is | are
+    right_answer: are
+  variations: classmates
     
-pants:
+egg:
   word:
-    content: pants
+    content: egg
     split_content: 
-    meaning: quần dài
-    type: 
-  example:
-    content: Are these his pants? Yes, they are.
-    meaning: Đây có phải quần dài của anh ấy không? Phải.
-  question:
-    content: A. Are ___ his pants? B. Yes, they are.
-    answers: this | these
-    right_answer: these
-  variations: 
-    
-jeans:
-  word:
-    content: jeans
-    split_content: 
-    meaning: quần jean
-    type: 
-  example:
-    content: Are those her jeans? No, they aren't.
-    meaning: Đó có phải là quần jean của cô ấy không? Không.
-  question:
-    content: A. Are ___ her jeans? B. No, they aren't.
-    answers: that | those
-    right_answer: those
-  variations: 
-    
-coat:
-  word:
-    content: coat
-    split_content: 
-    meaning: áo khoác (thường dài qua hông)
+    meaning: trứng
     type: n
   example:
-    content: These coats are black. Those coats are orange.
-    meaning: Những cái áo khoác này màu đen. Những cái áo khoác kia màu cam.
+    content: What's that? That's an egg.
+    meaning: Đó là gì? Đó là một quả trứng.
   question:
-    content: ___ coat is black. Those coats are orange.
-    answers: This | These
-    right_answer: This
-  variations: 
+    content: ___'s that? That's an egg.
+    answers: What | Who
+    right_answer: What
+  variations: eggs
     
-white:
+miss:
   word:
-    content: white
+    content: Miss
     split_content: 
-    meaning: có màu trắng
-    type: adj
-  example:
-    content: Those pencils are white. These pencils are black.
-    meaning: Những cái bút chì này màu trắng. Những cái bút chì kia màu đen.
-  question:
-    content: ___ pencil is white. These pencils are black.
-    answers: That | Those
-    right_answer: That
-  variations: 
-    
-eraser:
-  word:
-    content: eraser
-    split_content: e.ra.ser
-    meaning: cục gôm
+    meaning: cô (đặt trước họ hoặc tên đầy đủ của một người nữ chưa lập gia đình)
     type: n
   example:
-    content: This eraser is on my desk. Those erasers are on your desk.
-    meaning: Cục gôm này trên bàn tôi. Những cục gôm kia trên bàn bạn.
+    content: Who is that? That's Miss Ann.
+    meaning: Đó là ai? Đó là cô Ann.
   question:
-    content: ___ eraser is on my desk. Those erasers are on your desk.
-    answers: This | These
-    right_answer: This
-  variations: erasers
-    
-red:
-  word:
-    content: red
-    split_content: 
-    meaning: có màu đỏ
-    type: adj
-  example:
-    content: Those hats are red. This hat is blue.
-    meaning: Những cái nón kia màu đỏ. Cái nón này màu xanh dương.
-  question:
-    content: ___ hats are red. This hat is blue.
-    answers: That | Those
-    right_answer: Those
+    content: ___ is that? That's Miss Ann.
+    answers: What | Who
+    right_answer: Who
   variations: 
+    
+apple:
+  word:
+    content: apple
+    split_content: a.pple
+    meaning: quả táo
+    type: n
+  example:
+    content: What are those? They're apples.
+    meaning: Những cái đó là gì? Chúng là những trái táo.
+  question:
+    content: ___ are those? They're apple trees.
+    answers: What | Who
+    right_answer: What
+  variations: apples
+    
+parent:
+  word:
+    content: parent
+    split_content: 
+    meaning: cha; mẹ
+    type: n
+  example:
+    content: Who are those? They're my parents.
+    meaning: Những người đó là ai? Họ là cha mẹ tôi.
+  question:
+    content: Who ___ those? They're my parents.
+    answers: is | are
+    right_answer: are
+  variations: parents
+    
+thing:
+  word:
+    content: thing
+    split_content: 
+    meaning: thứ, điều
+    type: n
+  example:
+    content: What is this thing? It's a cat.
+    meaning: Thứ này là gì vậy? Nó là một con mèo.
+  question:
+    content: ___ is this thing? It's a cat.
+    answers: What | Who
+    right_answer: What
+  variations: things
+    
+girl:
+  word:
+    content: girl
+    split_content: 
+    meaning: cô gái
+    type: n
+  example:
+    content: Who is this girl? She's my sister.
+    meaning: Cô gái này là ai? Cô ấy là chị (em) tôi.
+  question:
+    content: ___ is this girl? She's my sister.
+    answers: What | Who
+    right_answer: Who
+  variations: girls
+    
+coconut:
+  word:
+    content: coconut
+    split_content: co.co.nut
+    meaning: quả dừa
+    type: n
+  example:
+    content: What are these things? They're coconuts.
+    meaning: Những thứ này là gì vậy? Chúng là những quả dừa.
+  question:
+    content: What ___ these things? They're coconuts.
+    answers: is | are
+    right_answer: are
+  variations: coconuts
+    
+son:
+  word:
+    content: son
+    split_content: 
+    meaning: con trai (của ai đó)
+    type: n
+  example:
+    content: Who are these boys? They're my sons.
+    meaning: Những cậu bé này là ai? Chúng là con trai tôi.
+  question:
+    content: Who ___ these boys? They're my sons.
+    answers: is | are
+    right_answer: are
+  variations: sons
     
     
