@@ -50,25 +50,17 @@ class Lesson < ActiveRecord::Base
   end
   
   def strip_excluded_content
-    
-    stripped_content = content
-    
-    open_index = close_index = 0
-    
-    while open_index and close_index
-      open_index = stripped_content.index('[[[')
-      close_index = stripped_content.index(']]]')
-      stripped_content[open_index, close_index + 3 - open_index] = '' if open_index and close_index
-    end
-    
-    stripped_content
+        
+    strip_content_within(content, '[[[', ']]]')
     
   end
   
   def extract_new_words_and_examples_from_content
     result = []
     new_words = find_new_words_in_content
-    compact_content = normalize_content.gsub(/\(\(\(.*\)\)\)/, '')
+    compact_content = normalize_content
+    compact_content = strip_content_not_for_new_word_searching(compact_content) #exclude all content in ((( and )))
+                      
     new_words.each do |word|
       example = compact_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
       result.push({word: word, example: example.sub('((', '').sub('))', '').squeeze(' ').strip})
@@ -132,8 +124,8 @@ class Lesson < ActiveRecord::Base
   def find_new_words_in_content
     
     looked_in_content = normalize_content
-                        .gsub(/\(\(\(.*\)\)\)/, '') #exclude all content in ((( and )))
-    
+    looked_in_content = strip_content_not_for_new_word_searching(looked_in_content) #exclude all content in ((( and )))
+                                                
     special_phases = looked_in_content.scan(/\(\([^(]*\)\)/)
     
     special_phases = Hash[special_phases.each_with_index.map{|phase, index| ["special-phase-#{index_to_unique_string(index)}", phase]}]
@@ -182,7 +174,7 @@ class Lesson < ActiveRecord::Base
   
   def highlight_words_in_content(words)
     
-    highlighted_content = content.gsub(/\(\(\(.*\)\)\)/, '')
+    highlighted_content = strip_content_not_for_new_word_searching(content)
     
     special_phases = highlighted_content.scan(/\(\([^(]*\)\)/)
     
@@ -215,6 +207,28 @@ class Lesson < ActiveRecord::Base
     when 8 then 'eight'
     when 9 then 'nine'
     end
+  end
+  
+  def strip_content_not_for_new_word_searching(content)
+    strip_content_within(content, '(((', ')))')
+  end
+  
+  def strip_content_within(content_to_strip, open_string, close_string)
+    
+    raise "Open string and close string must have the same length" if open_string.length != close_string.length
+    
+    stripped_content = content_to_strip
+    
+    open_index = close_index = 0
+    
+    while open_index and close_index
+      open_index = stripped_content.index(open_string)
+      close_index = stripped_content.index(close_string)
+      stripped_content[open_index, close_index + open_string.length - open_index] = '' if open_index and close_index
+    end
+    
+    stripped_content
+    
   end
   
 end

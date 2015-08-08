@@ -133,7 +133,7 @@ describe Lesson do
       end
       
       it 'exclude content in ((( and )))' do
-        @lesson.content = "((( no highlight ))) highlight"
+        @lesson.content = "(((\n no highlight \n))) highlight"
         expect(@lesson.highlight_new_words_in_content).to eq " <i><b>highlight</b></i>"
       end
       
@@ -297,7 +297,16 @@ describe Lesson do
             
     end
     
+    
+    describe 'strip_excluded_content' do
+      it 'strips content between [[[ and ]]]' do
+        @lesson = Lesson.one
+        @lesson.content = "The [[[ striped content]]] is here"
+        expect(@lesson.strip_excluded_content).to eq "The  is here"
+      end
+    end
+    
   end
-  
+   
   
 end
