@@ -1,181 +1,211 @@
-this:
+these:
   word:
-    content: this
+    content: these
     split_content: 
-    meaning: đây; cái này, việc này, điều này
+    meaning: đây (dùng cho số nhiều)
     type: pron
   example:
-    content: This is a dog.
-    meaning: Đây là một con chó
+    content: These are dogs. That is a cat.
+    meaning: Đây là những con chó. Đó là một con mèo.
   question:
-    content: ___ is a dog.
-    answers: This | His | Her
+    content: ___ are dogs. That is a cat.
+    answers: This | These
+    right_answer: These
+  variations: 
+    
+those:
+  word:
+    content: those
+    split_content: 
+    meaning: đó (dùng cho số nhiều)
+    type: pron
+  example:
+    content: Those are cats. This is a dog.
+    meaning: Đó là những con mèo. Đây là một con chó.
+  question:
+    content: Those are cats. ___ is a dog.
+    answers: This | These
     right_answer: This
   variations: 
     
-that:
+lion:
   word:
-    content: that
-    split_content: 
-    meaning: đó; cái đó, việc đó, điều đó
-    type: pron
+    content: lion
+    split_content: li.on
+    meaning: con sư tử
+    type: n
   example:
-    content: That is a cat.
-    meaning: Đó là một con mèo.
+    content: These are lions. Those are camels.
+    meaning: Đây là những con sư tử. Đó là những con lạc đà.
   question:
-    content: ___ is a cat.
-    answers: His | Her | That
+    content: These are lions. ___ are camels.
+    answers: That  | Those
+    right_answer: Those
+  variations: lions
+    
+tiger:
+  word:
+    content: tiger
+    split_content: ti.ger
+    meaning: con cọp
+    type: n
+  example:
+    content: Those are tigers. These are cats.
+    meaning: Đó là những con cọp. Đây là những con mèo.
+  question:
+    content: ___ is a tiger. These are cats.
+    answers: That | Those
     right_answer: That
+  variations: tigers
+    
+glasses:
+  word:
+    content: glasses
+    split_content: glass.es
+    meaning: cặp mắt kiếng
+    type: n
+  example:
+    content: These are my glasses. Those are your glasses.
+    meaning: Đây là mắt kiếng của tôi. Đó là mắt kiếng của bạn.
+  question:
+    content: ___ are my glasses. Those are your glasses.
+    answers: These | This
+    right_answer: These
   variations: 
     
-notebook:
+sunglasses:
   word:
-    content: notebook
-    split_content: 
-    meaning: sổ tay, sổ ghi chép
+    content: sunglasses
+    split_content: sun.glass.es
+    meaning: cặp mắt kiếng mát
     type: n
   example:
-    content: This is a notebook. That is a book.
-    meaning: Đây là một cuốn sổ tay. Đó là một cuốn sách.
+    content: Those are her sunglasses. These are my sunglasses.
+    meaning: Đó là kiếng mát của cô ấy. Đây là kiếng mát của tôi.
   question:
-    content: This is a notebook. That ___ a book.
-    answers: is | are | his
-    right_answer: is
+    content: ___ are her sunglasses. These are my sunglasses.
+    answers: That | Those
+    right_answer: Those
   variations: 
     
-umbrella:
+boot:
   word:
-    content: umbrella
+    content: boot
     split_content: 
-    meaning: cây dù
+    meaning: giày ống
     type: n
   example:
-    content: This is an umbrella. That is a table.
-    meaning: Đây là một cây dù. Đó là một cái bàn.
+    content: Are these boots? Yes, they are.
+    meaning: Đây có phải là những chiếc giày ống không? Phải.
   question:
-    content: This ___ an umbrella. That is a table.
-    answers: are | is | am
-    right_answer: is
-  variations: umbrellas
+    content: A. Is ___ a boot? B. Yes, it is.
+    answers: these | this
+    right_answer: this
+  variations: boots
     
-tie:
+sandal:
   word:
-    content: tie
-    split_content: 
-    meaning: cà vạt
+    content: sandal
+    split_content: san.dal
+    meaning: dép, dép quai hậu
     type: n
   example:
-    content: This is my tie. That is your tie.
-    meaning: Đây là cà vạt của tôi. Đó là cà vạt của bạn.
+    content: Are those sandals? No, they aren't.
+    meaning: Đó có phải là những chiếc dép không? Không.
   question:
-    content: ___ is my tie. That is your tie.
-    answers: This | His | Our
+    content: A. Are ___ sandals? B. No, they aren't.
+    answers: that | those
+    right_answer: those
+  variations: sandals
+    
+pants:
+  word:
+    content: pants
+    split_content: 
+    meaning: quần dài
+    type: 
+  example:
+    content: Are these his pants? Yes, they are.
+    meaning: Đây có phải quần dài của anh ấy không? Phải.
+  question:
+    content: A. Are ___ his pants? B. Yes, they are.
+    answers: this | these
+    right_answer: these
+  variations: 
+    
+jeans:
+  word:
+    content: jeans
+    split_content: 
+    meaning: quần jean
+    type: 
+  example:
+    content: Are those her jeans? No, they aren't.
+    meaning: Đó có phải là quần jean của cô ấy không? Không.
+  question:
+    content: A. Are ___ her jeans? B. No, they aren't.
+    answers: that | those
+    right_answer: those
+  variations: 
+    
+coat:
+  word:
+    content: coat
+    split_content: 
+    meaning: áo khoác (thường dài qua hông)
+    type: n
+  example:
+    content: These coats are black. Those coats are orange.
+    meaning: Những cái áo khoác này màu đen. Những cái áo khoác kia màu cam.
+  question:
+    content: ___ coat is black. Those coats are orange.
+    answers: This | These
     right_answer: This
   variations: 
     
-dress:
+white:
   word:
-    content: dress
+    content: white
     split_content: 
-    meaning: váy đầm
-    type: n
+    meaning: có màu trắng
+    type: adj
   example:
-    content: This is my dress. That is her dress.
-    meaning: Đây là váy đầm của tôi. Đó là váy đầm của cô ấy.
+    content: Those pencils are white. These pencils are black.
+    meaning: Những cái bút chì này màu trắng. Những cái bút chì kia màu đen.
   question:
-    content: This is my dress. __ is her dress.
-    answers: She | Are | That
+    content: ___ pencil is white. These pencils are black.
+    answers: That | Those
     right_answer: That
   variations: 
     
-axe:
+eraser:
   word:
-    content: axe
+    content: eraser
+    split_content: e.ra.ser
+    meaning: cục gôm
+    type: n
+  example:
+    content: This eraser is on my desk. Those erasers are on your desk.
+    meaning: Cục gôm này trên bàn tôi. Những cục gôm kia trên bàn bạn.
+  question:
+    content: ___ eraser is on my desk. Those erasers are on your desk.
+    answers: This | These
+    right_answer: This
+  variations: erasers
+    
+red:
+  word:
+    content: red
     split_content: 
-    meaning: cái rìu
-    type: n
-  example:
-    content: Is this an axe? Yes, it is.
-    meaning: Đây có phải là một cái rìu không? Phải.
-  question:
-    content: ___ this an axe? Yes, it is.
-    answers: Are | That | Is
-    right_answer: Is
-  variations: 
-    
-briefcase:
-  word:
-    content: briefcase
-    split_content: brief.case
-    meaning: cái cặp (để giấy tờ, tài liệu)
-    type: n
-  example:
-    content: Is that a briefcase? No, it isn't.
-    meaning: Đó có phải là cặp của bạn không? Không, nó không phải.
-  question:
-    content: Is ___ a briefcase? No, it isn't.
-    answers: his | our | that
-    right_answer: that
-  variations: briefcase
-    
-necklace:
-  word:
-    content: necklace
-    split_content: neck.lace
-    meaning: dây chuyền
-    type: n
-  example:
-    content: Is this my necklace? Yes, it is.
-    meaning: Đây có phải dây chuyền của tôi không? Phải.
-  question:
-    content: Is this __ necklace? Yes, it is.
-    answers: he | she | my
-    right_answer: 
-  variations: 
-    
-watch:
-  word:
-    content: watch
-    split_content: 
-    meaning: đồng hồ đeo tay
-    type: n
-  example:
-    content: Is that your watch? No, it isn't.
-    meaning: Đó có phải đồng hồ của bạn không? Không, nó không phải.
-  question:
-    content: ___ that your watch? No, it isn't.
-    answers: Are | This | Is
-    right_answer: Is
-  variations: watches
-    
-gray:
-  word:
-    content: gray
-    split_content: 
-    meaning: có màu xám
+    meaning: có màu đỏ
     type: adj
   example:
-    content: This book is gray. That book is blue.
-    meaning: Cuốn sách này màu xám. Cuốn sách kia màu xanh.
+    content: Those hats are red. This hat is blue.
+    meaning: Những cái nón kia màu đỏ. Cái nón này màu xanh dương.
   question:
-    content: This book ___ gray. That book is blue.
-    answers: is | that | are
-    right_answer: 
-  variations: 
-    
-black:
-  word:
-    content: black
-    split_content: 
-    meaning: có màu đen
-    type: adj
-  example:
-    content: This dog is black. That dog is yellow.
-    meaning: Con chó này màu đen. Con chó kia màu vàng.
-  question:
-    content: This dog is black. ___ dog is yellow.
-    answers: That | Are | Is
-    right_answer: That
+    content: ___ hats are red. This hat is blue.
+    answers: That | Those
+    right_answer: Those
   variations: 
     
     
