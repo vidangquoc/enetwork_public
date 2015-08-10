@@ -1,181 +1,213 @@
-what:
+snake:
   word:
-    content: what
+    content: snake
     split_content: 
-    meaning: gì (dùng để hỏi)
-    type: pron
+    meaning: con rắn
+    type: n
   example:
-    content: What is this? That's my notebook.
-    meaning: Đây là gì? Đó là cuốn vở của tôi.
+    content: What's that thing? That's a snake.
+    meaning: Đó là thứ gì vậy? Đó là một con rắn.
   question:
-    content: What ___ this? That's my notebook.
-    answers: is | are
-    right_answer: is
+    content: ___'s that thing? That's a snake.
+    answers: What | Who
+    right_answer: What
+  variations: snakes
+    
+woman:
+  word:
+    content: woman
+    split_content: wo.man
+    meaning: phụ nữ
+    type: n
+  example:
+    content: Who's that woman? She's my teacher.
+    meaning: Người phụ nữ đó là ai? Cô ấy là giáo viên của tôi.
+  question:
+    content: ___'s that woman? She's my teacher.
+    answers: What | Who
+    right_answer: Who
   variations: 
-        
-who:
+    
+cow:
   word:
-    content: who
+    content: cow
     split_content: 
-    meaning: ai (dùng để hỏi)
-    type: pron
+    meaning: bò cái (đã trưởng thành)
+    type: n
   example:
-    content: Who's this? That's Ms. Marry.
-    meaning: Ai đây? Đó là cô Marry.
+    content: What are those things? They're cows.
+    meaning: Nghững thứ đó là gì? Chúng là những con bò cái.
   question:
-    content: Who ___ this? That's Ms. Marry.
+    content: What ___ those things? They're cows.
+    answers: is | are
+    right_answer: are
+  variations: cows
+    
+buddy:
+  word:
+    content: buddy
+    split_content: bu.ddy
+    meaning: (thông tục) bạn thân
+    type: n
+  example:
+    content: Who are those boys? They're my buddies.
+    meaning: Những cậu bé kia là ai? Họ là bạn thân của con.
+  question:
+    content: Who ___ those boys? They're my buddies.
+    answers: is | are
+    right_answer: are
+  variations: buddies
+    
+daddy:
+  word:
+    content: daddy
+    split_content: da.ddy
+    meaning: (thông tục) cha
+    type: n
+  example:
+    content: What is a rabbit, daddy?
+    meaning: Cha ơi, một con thỏ là gì?
+    
+ear:
+  word:
+    content: ear
+    split_content: 
+    meaning: tai
+    type: n
+  example:
+    content: What is a rabbit, daddy? It's an animal with big ears.
+    meaning: Cha ơi, một con thỏ là gì? Nó là một con vật nhỏ với những cái tai to.
+  question:
+    content: ___ is a rabbit, daddy? It's an animal with big ears.
+    answers: What | Who
+    right_answer: What
+  variations: daddies
+    
+cook:
+  word:
+    content: Cook
+    split_content: 
+    meaning: (tên riêng) Cook
+    type: prn
+      
+favorite:
+  word:
+    content: favorite
+    split_content: fa.vo.rite
+    meaning: được ưa thích
+    type: adj
+  example:
+    content: Who is your favorite teacher? Mr. Cook.
+    meaning: Ai là giáo viên ưa thích của bạn? Ông Cook.
+  question:
+    content: Who ___ your favorite teacher? Mr. Cook.
     answers: is | are
     right_answer: is
   variations:
-        
-tree:
+    
+pet:
   word:
-    content: tree
+    content: pet
     split_content: 
-    meaning: cây
+    meaning: con vật cưng, con thú cưng
     type: n
   example:
-    content: What are these? They're trees.
-    meaning: Những thứ này là gì?  Chúng là những cái cây.
+    content: What are your favorite pets? They're cats and dogs.
+    meaning: Những vật cưng ưa thích của bạn là gì? Chúng là những con mèo và những con chó.
   question:
-    content: What ___ these? They're trees.
+    content: What ___ your favorite pets? They're cats and dogs.
     answers: is | are
     right_answer: are
-  variations: trees
+  variations: pets
+
     
-classmate:
+ronaldo:
   word:
-    content: classmate
-    split_content: class.mate
-    meaning: bạn cùng lớp
-    type: n
-  example:
-    content: Who are these? They're my classmates.
-    meaning: Những người này là ai? Họ là bạn cùng lớp của tôi.
-  question:
-    content: Who ___ these? They're my classmates.
-    answers: is | are
-    right_answer: are
-  variations: classmates
+    content: Ronaldo
+    split_content:
+    meaning: (tên riêng) Ronaldo
+    type: prn
     
-egg:
+messi:
   word:
-    content: egg
+    content: Messi
     split_content: 
-    meaning: trứng
-    type: n
-  example:
-    content: What's that? That's an egg.
-    meaning: Đó là gì? Đó là một quả trứng.
-  question:
-    content: ___'s that? That's an egg.
-    answers: What | Who
-    right_answer: What
-  variations: eggs
+    meaning: (tên riêng) Messi
+    type:  prn
     
-miss:
+footballer:
   word:
-    content: Miss
-    split_content: 
-    meaning: cô (đặt trước họ hoặc tên đầy đủ của một người nữ chưa lập gia đình)
+    content: footballer
+    split_content: foot.ball.er
+    meaning: cầu thủ bóng đá
     type: n
   example:
-    content: Who is that? That's Miss Ann.
-    meaning: Đó là ai? Đó là cô Ann.
+    content: Who are your favorite footballers? Ronaldo and Messi.
+    meaning: Những cầu thủ ưa thích của bạn là ai? Ronaldo và Messi.
   question:
-    content: ___ is that? That's Miss Ann.
+    content: ___ are your favorite footballers? Ronaldo and Messi.
     answers: What | Who
     right_answer: Who
-  variations: 
+  variations: footballers
     
-apple:
+ghost:
   word:
-    content: apple
-    split_content: a.pple
-    meaning: quả táo
+    content: ghost
+    split_content: 
+    meaning: con ma
     type: n
   example:
-    content: What are those? They're apples.
-    meaning: Những cái đó là gì? Chúng là những trái táo.
+    content: What's it? It's a ghost.
+    meaning: Nó là gì vậy? Nó là một con ma.
   question:
-    content: ___ are those? They're apple trees.
+    content: ___'s it? It's a ghost.
     answers: What | Who
     right_answer: What
-  variations: apples
+  variations: ghosts
     
-parent:
+manager:
   word:
-    content: parent
-    split_content: 
-    meaning: cha; mẹ
+    content: manager
+    split_content: ma.na.ger
+    meaning: người quản lý
     type: n
   example:
-    content: Who are those? They're my parents.
-    meaning: Những người đó là ai? Họ là cha mẹ tôi.
+    content: Who is she? She's my manager.
+    meaning: Cô ấy là ai? Cô ấy là quản lí của tôi.
   question:
-    content: Who ___ those? They're my parents.
+    content: Who ___ she? She's my manager.
     answers: is | are
-    right_answer: are
-  variations: parents
+    right_answer: is
+  variations: managers
     
-thing:
+bat:
   word:
-    content: thing
+    content: bat
     split_content: 
-    meaning: thứ, điều
+    meaning: con dơi
     type: n
   example:
-    content: What is this thing? It's a cat.
-    meaning: Thứ này là gì vậy? Nó là một con mèo.
+    content: What are they? They're bats.
+    meaning: Chúng là gì vậy? Chúng là những con dơi.
   question:
-    content: ___ is this thing? It's a cat.
+    content: ___ are they? They're bats.
     answers: What | Who
     right_answer: What
-  variations: things
+  variations: bats
     
-girl:
+schoolmate:
   word:
-    content: girl
-    split_content: 
-    meaning: cô gái
+    content: schoolmate
+    split_content: school.mate
+    meaning: bạn cùng trường
     type: n
   example:
-    content: Who is this girl? She's my sister.
-    meaning: Cô gái này là ai? Cô ấy là chị (em) tôi.
+    content: Who are they? They're my schoolmates.
+    meaning: Họ là ai? Họ là bạn cùng trường của tôi.
   question:
-    content: ___ is this girl? She's my sister.
-    answers: What | Who
-    right_answer: Who
-  variations: girls
-    
-coconut:
-  word:
-    content: coconut
-    split_content: co.co.nut
-    meaning: quả dừa
-    type: n
-  example:
-    content: What are these things? They're coconuts.
-    meaning: Những thứ này là gì vậy? Chúng là những quả dừa.
-  question:
-    content: What ___ these things? They're coconuts.
+    content: Who ___ they? They're my schoolmates.
     answers: is | are
     right_answer: are
-  variations: coconuts
-    
-son:
-  word:
-    content: son
-    split_content: 
-    meaning: con trai (của ai đó)
-    type: n
-  example:
-    content: Who are these boys? They're my sons.
-    meaning: Những cậu bé này là ai? Chúng là con trai tôi.
-  question:
-    content: Who ___ these boys? They're my sons.
-    answers: is | are
-    right_answer: are
-  variations: sons
+  variations: schoolmates
     
     
