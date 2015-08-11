@@ -1,206 +1,51 @@
-every:
+pilot:
   word:
-    content: every
-    split_content: e.ve.ry
-    meaning: mỗi, mọi
-    type: adj
-  example:
-    content: every night.
-    meaning: mỗi đêm
-    
-night:
-  word:
-    content: night
-    split_content: 
-    meaning: ban đêm (từ lúc mặt trời lặn đến sáng hôm sau)
+    content: pilot
+    split_content: pi.lot
+    meaning: phi công
     type: n
   example:
-    content: at night.
-    meaning: vào ban đêm. 
-  variations: nights
-    
-sleep:
-  word:
-    content: sleep
-    split_content: 
-    meaning: ngủ
-    type: v
-  example:
-    content: We sleep every night.
-    meaning: Chúng ta ngủ mỗi đêm.
-  question:
-    content: We ___ every night.
-    answers: sleep | sleeps
-    right_answer: sleep
-  variations: sleeping
+    content: Bob is a pilot.
+    meaning: Bob là một phi công.
+  variations: pilots
 
-to:
+plane:
   word:
-    content: to
+    content: plane
     split_content: 
-    meaning: đến, tới
-    type: prep
-  example:
-    content: go to class
-    meaning: đi tới lớp
-    
-morning:
-  word:
-    content: morning
-    split_content: mor.ning
-    meaning: buổi sáng
+    meaning: máy bay
     type: n
   example:
-    content: good morning
-    meaning: chào buổi sáng
-  variations: mornings
-            
-go:
+    content: fly a plane
+    meaning: lái máy bay
+  variations: planes
+    
+fly:
   word:
-    content: go
+    content: fly
     split_content: 
-    meaning: đi
+    meaning: lái (phương tiện bay)
     type: v
   example:
-    content: I go to class every morning.
-    meaning: Tôi đi đến lớp mỗi buổi sáng.
+    content: Bob is a pilot. He flies a plane.
+    meaning: Bob là một phi công. Anh ấy lái máy bay.
   question:
-    content: I ___ to class every morning.
-    answers: go | goes
-    right_answer: go
-  variations: going
-        
-televison:
-  word:
-    content: televison
-    split_content: te.le.vi.son
-    meaning: đài truyền hình
-    type: n
-  example:
-    content: John watches televison at night.
-    meaning: John xem truyền hình vào ban đêm.
-  question:
-    content: John ___ televison at night.
-    answers: watch | watches | watchs
-    right_answer: watches
-  variations: televisons
-    
-take:
-  word:
-    content: take
-    split_content: 
-    meaning: đưa, dẫn, dắt
-    type: v
-  example:
-    content: Mr. Cook takes his son to school every morning.
-    meaning: Ông Cook đưa con trai đến trường mỗi sáng.
-  question:
-    content: Mr. Cook ___ his son to school every morning.
-    answers: take | takes
-    right_answer: takes
-  variations: taking
-    
-cry:
-  word:
-    content: cry
-    split_content: 
-    meaning: khóc
-    type: v
-  example:
-    content: Our baby cries at night.
-    meaning: Bé của chúng tôi khóc vào ban đêm.
-  question:
-    content: Our baby ___ at night.
-    answers: cry | crys | cries
-    right_answer: cries
-  variations: crying
-    
-day:
-  word:
-    content: day
-    split_content: 
-    meaning: ngày
-    type: n
-  example:
-    content: I take my daughter to class every day.
-    meaning: Tôi dẫn con gái tôi đến lớp mỗi ngày.
-  question:
-    content: I ___ my daughter to class every day.
-    answers: take | takes
-    right_answer: take
-  variations: days
-    
-shave:
-  word:
-    content: shave
-    split_content: 
-    meaning: cạo râu, cạo mặt
-    type: v
-  example:
-    content: Tom shaves every day.
-    meaning: Tom cạo râu mỗi ngày.
-  question:
-    content: Tom ___ every day.
-    answers: shaves | shave
-    right_answer: shaves
-  variations: shaving
-    
-buy:
-  word:
-    content: buy
-    split_content: 
-    meaning: mua
-    type: v
-  example:
-    content: Ann buys apples every day.
-    meaning: Ann mua táo mỗi ngày.
-  question:
-    content: Ann ___ apples every day.
-    answers: buy | buys | buies
-    right_answer: buys
-  variations: buying
-    
-stay:
-  word:
-    content: stay
-    split_content: 
-    meaning: ở (lại nơi nào)
-    type: v
-  example:
-    content: Maria stays at home at night.
-    meaning: Maria ở nhà vào ban đêm.
-  question:
-    content: Maria ___ at home at night.
-    answers: stays | stay | staies
-    right_answer: stays
-  variations: staying
-    
-evening:
-  word:
-    content: evening
-    split_content: e.ve.ning
-    meaning: buổi tối (từ lúc mặt trời lặn cho đến khi đi ngủ)
-    type: n
-  example:
-    content: I shave every evening.
-    meaning: Tôi cạo râu mỗi buổi tối.
-  question:
-    content: I ___ every evening.
-    answers: shave | shaves
-    right_answer: shave
-  variations: shaving
+    content: Bob is a pilot. He ___ a plane.
+    answers: flies | fly | flys
+    right_answer: flies
+  variations: flies | flying | flied
 
-tooth:
+hair:
   word:
-    content: tooth
+    content: hair
     split_content: 
-    meaning: răng (số nhiều là teeth)
+    meaning: tóc, lông (người, thú)
     type: n
   example:
-    content: first tooth
-    meaning: răng sữa
-  variations: teeth
-      
+    content: black hair
+    meaning: tóc đen
+  variations: hairs
+    
 brush:
   word:
     content: brush
@@ -208,12 +53,180 @@ brush:
     meaning: chải, quét
     type: v
   example:
-    content: Mary brushes her teeth at 6:00 every morning.
-    meaning: Mary chải răng vào lúc 6:00 mỗi sáng.
+    content: Mary brushes her hair every evening.
+    meaning: Mary chải tóc mỗi buổi tối.
   question:
-    content: Mary brushes her teeth at 6:00 every morning.
+    content: Mary ___ her hair every evening.
     answers: brush | brushes | brushs
     right_answer: brushes
-  variations: teeth
+  variations: brushes | brushed | brushing
+      
+wash:
+  word:
+    content: wash
+    split_content: 
+    meaning: rửa
+    type: v
+  example:
+    content: Tom washes his hands every day.
+    meaning: Tom rửa tay mỗi ngày.
+  question:
+    content: Tom ___ his hands every day.
+    answers: wash | washs | washes
+    right_answer: washes
+  variations: washes | washing | washed
+
+goodnight:
+  word:
+    content: goodnight
+    split_content: good.night
+    meaning: chúc ngủ ngon, chào tạm biệt (vào buổi tối)
+    type: 
+  example:
+    content: goodnight, daddy
+    meaning: chúc cha ngủ ngon
     
+kiss:
+  word:
+    content: kiss
+    split_content: 
+    meaning: hôn
+    type: v
+  example:
+    content: Bob kisses his son goodnight every night.
+    meaning: Bob hôn con trai anh ấy chúc ngủ ngon mỗi tối.
+  question:
+    content: Bob ___ his son goodnight every night.
+    answers: kiss | kisss | kisses
+    right_answer: kisses
+  variations: kisses | kissing | kissed
+    
+tina:
+  word:
+    content: Tina
+    split_content: 
+    meaning: (tiên riêng) Tina
+    type: 
+  example:
+    content: Tina is my friend.
+    meaning: Tina là bạn tôi.
+  variations: 
+    
+wear:
+  word:
+    content: wear
+    split_content: 
+    meaning: mặc (quần áo...); mang (giày ...); đeo (đồng hồ, khuyên tai...); đội (mũ ...)
+    type: v
+  example:
+    content: Tina wears jeans to class.
+    meaning: Tina mặc quần jeans đến lớp.
+  question:
+    content: Tina ___ jeans to class.
+    answers: wears | wear | weares
+    right_answer: wears
+  variations: wears | wearing | weared
+
+breakfast:
+  word:
+    content: breakfast
+    split_content: break.fast
+    meaning: bữa ăn sáng
+    type: n
+  example:
+    content: eat breakfast
+    meaning: ăn sáng
+  variations: breakfasts
+    
+eat:
+  word:
+    content: eat
+    split_content: 
+    meaning: ăn
+    type: v
+  example:
+    content: Mary eats breakfast at 7:00 every day.
+    meaning: Mary ăn sáng lúc 7 giờ mội ngày.
+  question:
+    content: Mary ___ breakfast at 7:00 every day.
+    answers: eats | eat | eates
+    right_answer: eats
+  variations: eats | eating | eaten
+
+tea:
+  word:
+    content: tea
+    split_content: 
+    meaning: trà; nước trà
+    type: n
+  example:
+    content: drink tea
+    meaning: uống trà
+  variations: 
+    
+drink:
+  word:
+    content: drink
+    split_content: 
+    meaning: uống (rượu, nước...)
+    type: v
+  example:
+    content: Ann drinks tea with her breakfast.
+    meaning: Ann uống trà với bữa sáng của cô ấy.
+  question:
+    content: Ann ___ tea with her breakfast.
+    answers: drink | drinkes | drinks
+    right_answer: drinks
+  variations: drinks | drinking | drunk
+
+food:
+  word:
+    content: food
+    split_content: 
+    meaning: thức ăn
+    type: n
+  example:
+    content: good food
+    meaning: thức ăn ngon
+    
+enjoy:
+  word:
+    content: enjoy
+    split_content: en.joy
+    meaning: thích thú, khoái (cái gì)
+    type: v
+  example:
+    content: Jack enjoys good food.
+    meaning: Jack khoái thức ăn ngon.
+  question:
+    content: Jack ___ good food.
+    answers: enjoys | enjoies | enjoy
+    right_answer: enjoys
+  variations: enjoys | enjoying | enjoyed
+    
+
+ron:
+  word:
+    content: Ron
+    split_content: 
+    meaning: (tên riêng) Ron
+    type: prn
+  example:
+    content: Ron is handsome.
+    meaning: Ron đẹp trai.
+    
+jogs:
+  word:
+    content: jog
+    split_content: 
+    meaning: chạy bộ
+    type: v
+  example:
+    content: Ron jogs every morning.
+    meaning: Ron chạy bộ mỗi sáng.
+  question:
+    content: Ron ___ every morning.
+    answers: jog | jogs | joges
+    right_answer: jogs
+  variations: jogs | jogging | jogged
     
