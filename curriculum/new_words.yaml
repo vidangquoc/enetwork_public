@@ -1,213 +1,219 @@
-snake:
+every:
   word:
-    content: snake
-    split_content: 
-    meaning: con rắn
-    type: n
-  example:
-    content: What's that thing? That's a snake.
-    meaning: Đó là thứ gì vậy? Đó là một con rắn.
-  question:
-    content: ___'s that thing? That's a snake.
-    answers: What | Who
-    right_answer: What
-  variations: snakes
-    
-woman:
-  word:
-    content: woman
-    split_content: wo.man
-    meaning: phụ nữ
-    type: n
-  example:
-    content: Who's that woman? She's my teacher.
-    meaning: Người phụ nữ đó là ai? Cô ấy là giáo viên của tôi.
-  question:
-    content: ___'s that woman? She's my teacher.
-    answers: What | Who
-    right_answer: Who
-  variations: 
-    
-cow:
-  word:
-    content: cow
-    split_content: 
-    meaning: bò cái (đã trưởng thành)
-    type: n
-  example:
-    content: What are those things? They're cows.
-    meaning: Nghững thứ đó là gì? Chúng là những con bò cái.
-  question:
-    content: What ___ those things? They're cows.
-    answers: is | are
-    right_answer: are
-  variations: cows
-    
-buddy:
-  word:
-    content: buddy
-    split_content: bu.ddy
-    meaning: (thông tục) bạn thân
-    type: n
-  example:
-    content: Who are those boys? They're my buddies.
-    meaning: Những cậu bé kia là ai? Họ là bạn thân của con.
-  question:
-    content: Who ___ those boys? They're my buddies.
-    answers: is | are
-    right_answer: are
-  variations: buddies
-    
-daddy:
-  word:
-    content: daddy
-    split_content: da.ddy
-    meaning: (thông tục) cha
-    type: n
-  example:
-    content: What is a rabbit, daddy?
-    meaning: Cha ơi, một con thỏ là gì?
-    
-ear:
-  word:
-    content: ear
-    split_content: 
-    meaning: tai
-    type: n
-  example:
-    content: What is a rabbit, daddy? It's an animal with big ears.
-    meaning: Cha ơi, một con thỏ là gì? Nó là một con vật nhỏ với những cái tai to.
-  question:
-    content: ___ is a rabbit, daddy? It's an animal with big ears.
-    answers: What | Who
-    right_answer: What
-  variations: daddies
-    
-cook:
-  word:
-    content: Cook
-    split_content: 
-    meaning: (tên riêng) Cook
-    type: prn
-      
-favorite:
-  word:
-    content: favorite
-    split_content: fa.vo.rite
-    meaning: được ưa thích
+    content: every
+    split_content: e.ve.ry
+    meaning: mỗi, mọi
     type: adj
   example:
-    content: Who is your favorite teacher? Mr. Cook.
-    meaning: Ai là giáo viên ưa thích của bạn? Ông Cook.
-  question:
-    content: Who ___ your favorite teacher? Mr. Cook.
-    answers: is | are
-    right_answer: is
-  variations:
+    content: every night.
+    meaning: mỗi đêm
     
-pet:
+night:
   word:
-    content: pet
+    content: night
     split_content: 
-    meaning: con vật cưng, con thú cưng
+    meaning: ban đêm (từ lúc mặt trời lặn đến sáng hôm sau)
     type: n
   example:
-    content: What are your favorite pets? They're cats and dogs.
-    meaning: Những vật cưng ưa thích của bạn là gì? Chúng là những con mèo và những con chó.
+    content: at night.
+    meaning: vào ban đêm. 
+  variations: nights
+    
+sleep:
+  word:
+    content: sleep
+    split_content: 
+    meaning: ngủ
+    type: v
+  example:
+    content: We sleep every night.
+    meaning: Chúng ta ngủ mỗi đêm.
   question:
-    content: What ___ your favorite pets? They're cats and dogs.
-    answers: is | are
-    right_answer: are
-  variations: pets
+    content: We ___ every night.
+    answers: sleep | sleeps
+    right_answer: sleep
+  variations: sleeping
 
-    
-ronaldo:
+to:
   word:
-    content: Ronaldo
-    split_content:
-    meaning: (tên riêng) Ronaldo
-    type: prn
-    
-messi:
-  word:
-    content: Messi
+    content: to
     split_content: 
-    meaning: (tên riêng) Messi
-    type:  prn
+    meaning: đến, tới
+    type: prep
+  example:
+    content: go to class
+    meaning: đi tới lớp
     
-footballer:
+morning:
   word:
-    content: footballer
-    split_content: foot.ball.er
-    meaning: cầu thủ bóng đá
+    content: morning
+    split_content: mor.ning
+    meaning: buổi sáng
     type: n
   example:
-    content: Who are your favorite footballers? Ronaldo and Messi.
-    meaning: Những cầu thủ ưa thích của bạn là ai? Ronaldo và Messi.
-  question:
-    content: ___ are your favorite footballers? Ronaldo and Messi.
-    answers: What | Who
-    right_answer: Who
-  variations: footballers
-    
-ghost:
+    content: good morning
+    meaning: chào buổi sáng
+  variations: mornings
+            
+go:
   word:
-    content: ghost
+    content: go
     split_content: 
-    meaning: con ma
+    meaning: đi
+    type: v
+  example:
+    content: I go to class every morning.
+    meaning: Tôi đi đến lớp mỗi buổi sáng.
+  question:
+    content: I ___ to class every morning.
+    answers: go | goes
+    right_answer: go
+  variations: going
+        
+televison:
+  word:
+    content: televison
+    split_content: te.le.vi.son
+    meaning: đài truyền hình
     type: n
   example:
-    content: What's it? It's a ghost.
-    meaning: Nó là gì vậy? Nó là một con ma.
+    content: John watches televison at night.
+    meaning: John xem truyền hình vào ban đêm.
   question:
-    content: ___'s it? It's a ghost.
-    answers: What | Who
-    right_answer: What
-  variations: ghosts
+    content: John ___ televison at night.
+    answers: watch | watches | watchs
+    right_answer: watches
+  variations: televisons
     
-manager:
+take:
   word:
-    content: manager
-    split_content: ma.na.ger
-    meaning: người quản lý
-    type: n
-  example:
-    content: Who is she? She's my manager.
-    meaning: Cô ấy là ai? Cô ấy là quản lí của tôi.
-  question:
-    content: Who ___ she? She's my manager.
-    answers: is | are
-    right_answer: is
-  variations: managers
-    
-bat:
-  word:
-    content: bat
+    content: take
     split_content: 
-    meaning: con dơi
-    type: n
+    meaning: đưa, dẫn, dắt
+    type: v
   example:
-    content: What are they? They're bats.
-    meaning: Chúng là gì vậy? Chúng là những con dơi.
+    content: Mr. Cook takes his son to school every morning.
+    meaning: Ông Cook đưa con trai đến trường mỗi sáng.
   question:
-    content: ___ are they? They're bats.
-    answers: What | Who
-    right_answer: What
-  variations: bats
+    content: Mr. Cook ___ his son to school every morning.
+    answers: take | takes
+    right_answer: takes
+  variations: taking
     
-schoolmate:
+cry:
   word:
-    content: schoolmate
-    split_content: school.mate
-    meaning: bạn cùng trường
+    content: cry
+    split_content: 
+    meaning: khóc
+    type: v
+  example:
+    content: Our baby cries at night.
+    meaning: Bé của chúng tôi khóc vào ban đêm.
+  question:
+    content: Our baby ___ at night.
+    answers: cry | crys | cries
+    right_answer: cries
+  variations: crying
+    
+day:
+  word:
+    content: day
+    split_content: 
+    meaning: ngày
     type: n
   example:
-    content: Who are they? They're my schoolmates.
-    meaning: Họ là ai? Họ là bạn cùng trường của tôi.
+    content: I take my daughter to class every day.
+    meaning: Tôi dẫn con gái tôi đến lớp mỗi ngày.
   question:
-    content: Who ___ they? They're my schoolmates.
-    answers: is | are
-    right_answer: are
-  variations: schoolmates
+    content: I ___ my daughter to class every day.
+    answers: take | takes
+    right_answer: take
+  variations: days
+    
+shave:
+  word:
+    content: shave
+    split_content: 
+    meaning: cạo râu, cạo mặt
+    type: v
+  example:
+    content: Tom shaves every day.
+    meaning: Tom cạo râu mỗi ngày.
+  question:
+    content: Tom ___ every day.
+    answers: shaves | shave
+    right_answer: shaves
+  variations: shaving
+    
+buy:
+  word:
+    content: buy
+    split_content: 
+    meaning: mua
+    type: v
+  example:
+    content: Ann buys apples every day.
+    meaning: Ann mua táo mỗi ngày.
+  question:
+    content: Ann ___ apples every day.
+    answers: buy | buys | buies
+    right_answer: buys
+  variations: buying
+    
+stay:
+  word:
+    content: stay
+    split_content: 
+    meaning: ở (lại nơi nào)
+    type: v
+  example:
+    content: Maria stays at home at night.
+    meaning: Maria ở nhà vào ban đêm.
+  question:
+    content: Maria ___ at home at night.
+    answers: stays | stay | staies
+    right_answer: stays
+  variations: staying
+    
+evening:
+  word:
+    content: evening
+    split_content: e.ve.ning
+    meaning: buổi tối (từ lúc mặt trời lặn cho đến khi đi ngủ)
+    type: n
+  example:
+    content: I shave every evening.
+    meaning: Tôi cạo râu mỗi buổi tối.
+  question:
+    content: I ___ every evening.
+    answers: shave | shaves
+    right_answer: shave
+  variations: shaving
+
+tooth:
+  word:
+    content: tooth
+    split_content: 
+    meaning: răng (số nhiều là teeth)
+    type: n
+  example:
+    content: first tooth
+    meaning: răng sữa
+  variations: teeth
+      
+brush:
+  word:
+    content: brush
+    split_content: 
+    meaning: chải, quét
+    type: v
+  example:
+    content: Mary brushes her teeth at 6:00 every morning.
+    meaning: Mary chải răng vào lúc 6:00 mỗi sáng.
+  question:
+    content: Mary brushes her teeth at 6:00 every morning.
+    answers: brush | brushes | brushs
+    right_answer: brushes
+  variations: teeth
     
     
