@@ -1,232 +1,199 @@
-pilot:
+carol:
   word:
-    content: pilot
-    split_content: pi.lot
-    meaning: phi công
-    type: n
-  example:
-    content: Bob is a pilot.
-    meaning: Bob là một phi công.
-  variations: pilots
-
-plane:
-  word:
-    content: plane
+    content: Carol
     split_content: 
-    meaning: máy bay
-    type: n
-  example:
-    content: fly a plane
-    meaning: lái máy bay
-  variations: planes
-    
-fly:
-  word:
-    content: fly
-    split_content: 
-    meaning: lái (phương tiện bay)
-    type: v
-  example:
-    content: Bob is a pilot. He flies a plane.
-    meaning: Bob là một phi công. Anh ấy lái máy bay.
-  question:
-    content: Bob is a pilot. He ___ a plane.
-    answers: flies | fly | flys
-    right_answer: flies
-  variations: flies | flying | flied
-
-hair:
-  word:
-    content: hair
-    split_content: 
-    meaning: tóc, lông (người, thú)
-    type: n
-  example:
-    content: black hair
-    meaning: tóc đen
-  variations: hairs
-    
-brush:
-  word:
-    content: brush
-    split_content: 
-    meaning: chải, quét
-    type: v
-  example:
-    content: Mary brushes her hair every evening.
-    meaning: Mary chải tóc mỗi buổi tối.
-  question:
-    content: Mary ___ her hair every evening.
-    answers: brush | brushes | brushs
-    right_answer: brushes
-  variations: brushes | brushed | brushing
-      
-wash:
-  word:
-    content: wash
-    split_content: 
-    meaning: rửa
-    type: v
-  example:
-    content: Tom washes his hands every day.
-    meaning: Tom rửa tay mỗi ngày.
-  question:
-    content: Tom ___ his hands every day.
-    answers: wash | washs | washes
-    right_answer: washes
-  variations: washes | washing | washed
-
-goodnight:
-  word:
-    content: goodnight
-    split_content: good.night
-    meaning: chúc ngủ ngon, chào tạm biệt (vào buổi tối)
-    type: 
-  example:
-    content: goodnight, daddy
-    meaning: chúc cha ngủ ngon
-    
-kiss:
-  word:
-    content: kiss
-    split_content: 
-    meaning: hôn
-    type: v
-  example:
-    content: Bob kisses his son goodnight every night.
-    meaning: Bob hôn con trai anh ấy chúc ngủ ngon mỗi tối.
-  question:
-    content: Bob ___ his son goodnight every night.
-    answers: kiss | kisss | kisses
-    right_answer: kisses
-  variations: kisses | kissing | kissed
-    
-tina:
-  word:
-    content: Tina
-    split_content: 
-    meaning: (tiên riêng) Tina
-    type: 
-  example:
-    content: Tina is my friend.
-    meaning: Tina là bạn tôi.
-  variations: 
-    
-wear:
-  word:
-    content: wear
-    split_content: 
-    meaning: mặc (quần áo...); mang (giày ...); đeo (đồng hồ, khuyên tai...); đội (mũ ...)
-    type: v
-  example:
-    content: Tina wears jeans to class.
-    meaning: Tina mặc quần jeans đến lớp.
-  question:
-    content: Tina ___ jeans to class.
-    answers: wears | wear | weares
-    right_answer: wears
-  variations: wears | wearing | weared
-
-breakfast:
-  word:
-    content: breakfast
-    split_content: break.fast
-    meaning: bữa ăn sáng
-    type: n
-  example:
-    content: eat breakfast
-    meaning: ăn sáng
-  variations: breakfasts
-    
-eat:
-  word:
-    content: eat
-    split_content: 
-    meaning: ăn
-    type: v
-  example:
-    content: Mary eats breakfast at 7:00 every day.
-    meaning: Mary ăn sáng lúc 7 giờ mội ngày.
-  question:
-    content: Mary ___ breakfast at 7:00 every day.
-    answers: eats | eat | eates
-    right_answer: eats
-  variations: eats | eating | eaten
-
-tea:
-  word:
-    content: tea
-    split_content: 
-    meaning: trà; nước trà
-    type: n
-  example:
-    content: drink tea
-    meaning: uống trà
-  variations: 
-    
-drink:
-  word:
-    content: drink
-    split_content: 
-    meaning: uống (rượu, nước...)
-    type: v
-  example:
-    content: Ann drinks tea with her breakfast.
-    meaning: Ann uống trà với bữa sáng của cô ấy.
-  question:
-    content: Ann ___ tea with her breakfast.
-    answers: drink | drinkes | drinks
-    right_answer: drinks
-  variations: drinks | drinking | drunk
-
-food:
-  word:
-    content: food
-    split_content: 
-    meaning: thức ăn
-    type: n
-  example:
-    content: good food
-    meaning: thức ăn ngon
-    
-enjoy:
-  word:
-    content: enjoy
-    split_content: en.joy
-    meaning: thích thú, khoái (cái gì)
-    type: v
-  example:
-    content: Jack enjoys good food.
-    meaning: Jack khoái thức ăn ngon.
-  question:
-    content: Jack ___ good food.
-    answers: enjoys | enjoies | enjoy
-    right_answer: enjoys
-  variations: enjoys | enjoying | enjoyed
-    
-
-ron:
-  word:
-    content: Ron
-    split_content: 
-    meaning: (tên riêng) Ron
+    meaning: (tên riêng) Carol
     type: prn
   example:
-    content: Ron is handsome.
-    meaning: Ron đẹp trai.
+    content: Carol is a beautiful girl.
+    meaning: Carol là một cô gái đẹp.
+  variations: 
     
-jogs:
+carry:
   word:
-    content: jog
-    split_content: 
-    meaning: chạy bộ
+    content: carry
+    split_content: ca.rry
+    meaning: mang (từ nơi này sang nơi khác bằng sức)
     type: v
   example:
-    content: Ron jogs every morning.
-    meaning: Ron chạy bộ mỗi sáng.
+    content: Carol carries her books to class every day.
+    meaning: Carol mang những cuốn sách của cô ấy đến lớp mỗi ngày.
   question:
-    content: Ron ___ every morning.
-    answers: jog | jogs | joges
-    right_answer: jogs
-  variations: jogs | jogging | jogged
+    content: Carol ___ her books to class every day.
+    answers: carry | carrys | carries
+    right_answer: carries
+  variations: carries | carrying | carried
+    
+afternoon:
+  word:
+    content: afternoon
+    split_content: af.ter.noon
+    meaning: buổi chiều (từ giữa trưa đến khi mặt trời lặn)
+    type: n
+  example:
+    content: Jane drinks tea every afternoon.
+    meaning: Jane uống trà mỗi chiều.
+  question:
+    content: Jane ___ tea every afternoon.
+    answers: drinks | drink | drinkes
+    right_answer: drinks
+  variations: afternoons
+    
+english:
+  word:
+    content: English
+    split_content: Eng.lish
+    meaning: tiếng Anh
+    type: n
+  example:
+    content: study English
+    meaning: học tiếng Anh
+    
+study:
+  word:
+    content: study
+    split_content: stu.dy
+    meaning: học (về một môn học, chủ đề)
+    type: v
+  example:
+    content: I study English with my friends.
+    meaning: Tôi học tiếng Anh với các bạn của tôi.
+  question:
+    content: I ___ English with my friends.
+    answers: study | studies | studys
+    right_answer: study
+  variations: studies | studying | studied
+
+    
+walk:
+  word:
+    content: walk
+    split_content: 
+    meaning: đi bộ
+    type: v
+  example:
+    content: We walk to shool every morning.
+    meaning: Chúng tôi đi bộ đến trường mỗi buổi sáng.
+  question:
+    content: We ___ to shool every morning.
+    answers: walks | walk | walkes
+    right_answer: 
+  variations: walks | walking | walked 
+    
+speak:
+  word:
+    content: speak
+    split_content: 
+    meaning: nói
+    type: v
+  example:
+    content: Jane speaks English every day.
+    meaning: Jane nói tiếng Anh mỗi ngày.
+  question:
+    content: Jane ___ English every day.
+    answers: speaks | speak | speakes
+    right_answer: speaks
+  variations: speaks | speaking | spoke | spoken
+    
+nine:  
+  word:
+    content: nine
+    split_content: 
+    meaning: chín (số đếm)
+    type: n
+  example:
+    content: nine camels
+    meaning: chín con lạc đà
+    
+begin:
+  word:
+    content: begin
+    split_content: be.gin
+    meaning: bắt đầu
+    type: v
+  example:
+    content: Class begins at 9:00 every day.
+    meaning: Lớp bắt đầu lúc 9 giờ mỗi ngày.
+  question:
+    content: Class ___ at 9:00 every day.
+    answers: begin | begines | begins
+    right_answer: begins
+  variations: begins | begining | began | begun
+
+twelve:  
+  word:
+    content: twelve
+    split_content: 
+    meaning: mười hai (số đếm)
+    type: n
+  example:
+    content: twelve eggs
+    meaning: mười hai quả trứng
+    
+lunch:
+  word:
+    content: lunch
+    split_content: 
+    meaning: bữa ăn trưa
+    type: n
+  example:
+    content: eat lunch
+    meaning: ăn trưa
+  variations: lunchs  
+  
+stop:
+  word:
+    content: stop
+    split_content: 
+    meaning: dừng
+    type: v
+  example:
+    content: The workers stop at 12:00 for lunch.
+    meaning: Các công nhân dừng lúc 12 giờ cho bữa trưa.
+  question:
+    content: The workers ___ at 12:00 for lunch.
+    answers: stop | stops | stopes
+    right_answer: stop
+  variations: stops | stopping | stopped
+      
+cafeteria:
+  word:
+    content: cafeteria
+    split_content: ca.fe.te.ria
+    meaning: quán ăn tự phục vụ
+    type: 
+  example:
+    content: We eat in the cafeteria.
+    meaning: Chúng tôi ăn ở quán tự phục vụ.
+  question:
+    content: We ___ in the cafeteria.
+    answers: eat | eats | eates
+    right_answer: eat
+  variations: cafeterias
+    
+alex:
+  word:
+    content: Alex
+    split_content: 
+    meaning: (tên riêng) Alex
+    type: prn
+  example:
+    content: Alex is generous.
+    meaning: Alex thì hào phóng.
+    
+teach:
+  word:
+    content: teach
+    split_content: 
+    meaning: dạy
+    type: v
+  example:
+    content: Alex teaches English.
+    meaning: Alex dạy tiếng Anh.
+  question:
+    content: Alex ___ English.
+    answers: teachs | teach | teaches
+    right_answer: teaches
+  variations: teaches | teaching | taught
+    
     
