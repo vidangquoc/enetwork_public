@@ -1,277 +1,296 @@
-late:
+go:
   word:
-    content: late
+    content: go
     split_content: 
-    meaning: muộn, chậm, trễ
-    type: adj
+    meaning: đi
+    type: v
   example:
-    content: Maria is often late for class.
-    meaning: Maria thường đến lớp trễ.
+    content: Mary goes to school every day.
+    meaning: Mary đi đến trường mỗi ngày.
   question:
-    content: Maria ___ late for class.
-    answers: is often | often is 
-    right_answer: is often
-  variations: 
+    content: Mary ___ to school every day.
+    answers: go | gos | goes
+    right_answer: goes
+  variations: goes | going | went | gone
+    
+bed:
+  word:
+    content: bed
+    split_content: 
+    meaning: cái giường
+    type: n
+  example:
+    content: go to bed
+    meaning: đi ngủ
+  variations: beds
 
-time:
+go to bed: 
   word:
-    content: time
+    content: go to bed
     split_content: 
-    meaning: thời gian
-    type: n
-  example:
-    content: I rarely have time for a big breakfast.
-    meaning: Tôi hiếm khi có thời gian cho một bữa sáng lớn.
-  question:
-    content: I ___ time for a big breakfast.
-    answers: rarely have | have rarely
-    right_answer: rarely have
-  variations: 
-    
-on time:
-  word:
-    content: on time
-    split_content: 
-    meaning: đúng giờ
+    meaning: đi ngủ
     type: exp
   example:
-    content: John is always on time for class.
-    meaning: John luôn đến lớp đúng giờ.
+    content: He rarely goes to bed late.
+    meaning: Anh ta ít khi đi ngủ trể.
   question:
-    content: John ___ on time for class.
-    answers: always is | is always
-    right_answer: is always
-  variations: 
-    
-visit:
+    content: He rarely ___ to bed late.
+    answers: goes  | go | gos
+    right_answer: goes
+  variations: goes to bed | going to bed | went to bed | gone to bed
+  
+turtle:
   word:
-    content: visit
-    split_content: vi.sit
-    meaning: thăm
-    type: v
-  example:
-    content: Mary often visits her parents.
-    meaning: Mary thường thăm cha mẹ của cô ấy.
-  question:
-    content: Mary ___ her parents.
-    answers: often visit | visits often | often visits
-    right_answer: often visits
-  variations: visits | visiting | visited
-    
-mike:
-  word:
-    content: Mike
+    content: turtle
     split_content: 
-    meaning: (tên riêng) Mike
+    meaning: con rùa
+    type: n
+  example:
+    content: Mrs. Smith has a turtle.
+    meaning: Cô Smirth có một con rùa.
+  question:
+    content: Mrs. Smith ___ a turtle.
+    answers: has | have | haves
+    right_answer: has
+  variations: turtles
+    
+andy:
+  word:
+    content: Andy
+    split_content: 
+    meaning: (tên riêng) Andy
     type: prn
   example:
-    content: Mike is generous.
-    meaning: Mike thì rộng lượng.
+    content: Andy has a dog.
+    meaning: Andy có một con chó.
     
-come:
+shop:
   word:
-    content: come
+    content: Andy
     split_content: 
-    meaning: đến, tới
+    meaning: mua sắm
     type: v
   example:
-    content: Mike rarely comes to class on time.
-    meaning: Mike hiềm khi đến lớp đúng giờ.
-  question:
-    content: Mike ___ to class on time.
-    answers: rarely comes | comes rarely | rarely come
-    right_answer: arely comes
-  variations: comes | comming | came
-    
-hometown:
+    content: go shopping
+    meaning: đi mua sắm
+  variations: shops | shopping | shopped
+  
+go shopping:
   word:
-    content: hometown
-    split_content: home.town
-    meaning: quê, quê hương
-    type: n
-  example:
-    content: Ben usually visits his hometown.
-    meaning: Ben thường thăm quê của anh ấy.
-  question:
-    content: Ben ___ his hometown.
-    answers: usually visits | visits usually | usually visit
-    right_answer: 
-  variations: 
-    
-early:
-  word:
-    content: early
+    content: shopping
     split_content: 
-    meaning: sớm
-    type: adj
-  example:
-    content: Bob is usually at home in the early evening.
-    meaning: Bob thì thường ở nhà vào đầu buổi tối.
-  question:
-    content: Bob ___ at home in the early evening.
-    answers: is usually | usually is
-    right_answer: is usually
-  variations: 
-    
-snow:
-  word:
-    content: snow
-    split_content: 
-    meaning: tuyết rơi
-    type: v
-  example:
-    content: It never snows in my hometown.
-    meaning: Tuyết không bao giờ rơi ở quê tôi.
-  question:
-    content: It ___ in my hometown.
-    answers: never snow | never snows | snows never
-    right_answer: never snows
-  variations: snows | snowing | snowed
-    
-movie:
-  word:
-    content: movie
-    split_content: mo.vie
-    meaning: phim
-    type: n
-  example:
-    content: go to a movie
-    meaning: đi xem phim 
-  variations: movies
-    
-go to a movie:
-  word:
-    content: go to a movie
-    split_content: 
-    meaning: đi xem phim
+    meaning: đi mua sắm
     type: exp
   example:
-    content: I usually go to a movie in the late afternoon.
-    meaning: Tôi thường đi xem phim vào cuối buổi chiều.
+    content: Andy sometimes goes shopping with her friends.
+    meaning: Andy thỉnh thoảng đi mua sắm với các bạn của cô ấy.
   question:
-    content: I ___ to a movie in the late afternoon.
-    answers: usually go | go usually | usually gos
-    right_answer: 
-  variations: 
-    
-cold:
+    content: Andy sometimes ___ shopping with her friends.
+    answers: go | goes | gos
+    right_answer: goes
+  variations: goes shopping | going shopping | went shopping | gone shopping
+  
+laura:
   word:
-    content: cold
+    content: Laura
     split_content: 
-    meaning: lạnh, nguội
-    type: adj
-  example:
-    content: It is never very cold in my hometown.
-    meaning: Trời không bao giờ quá lạnh ở quê tôi.
-  question:
-    content: It ___ very cold in my hometown.
-    answers: never is | is never
-    right_answer: is never
-  variations: 
-    
-tim:
-  word:
-    content: Tim
-    split_content: 
-    meaning: (tên riêng) Tim
+    meaning: (tên riêng) Laura
     type: prn
   example:
-    content: Tim is my friend.
-    meaning: Tim là bạn tôi.
+    content: Laura has a cute cat.
+    meaning: Laura có một con mèo dễ thương.
     
-spend:
+snack:
   word:
-    content: spend
+    content: snack
     split_content: 
-    meaning: dành, bỏ (thời gian); tiêu (tiền)
+    meaning: bữa ăn nhẹ
+    type: n
+  example:
+    content: have a snack
+    meaning: có (ăn) một bữa ăn nhẹ
+  variations: snacks
+    
+have a snack:
+  word:
+    content: have a snack
+    split_content: 
+    meaning: ăn một bữa ăn nhẹ
+    type: n
+  example:
+    content: Ms. Laura has a snack every night.
+    meaning: Cô Lau ra ăn một bữa nhẹ mỗi tối.
+  question:
+    content: Ms. Laura ___ a snack every night.
+    answers: have | has | haves
+    right_answer: has
+  variations: has a snack | having a snake | had a snack
+
+homework:
+  word:
+    content: homework
+    split_content: 
+    meaning: bài tập về nhà
+    type: n
+  example:
+    content: do homework
+    meaning: làm bài tập về nhà
+    
+do:
+  word:
+    content: do
+    split_content: 
+    meaning: làm
     type: v
   example:
-    content: Tim seldom spends time with his friends.
-    meaning: (Tim ít khi bỏ thời gian với bạn của anh ấy.)
+    content: Tom and Ben always do their homework.
+    meaning: Tom và Ben luôn làm bài tập về nhà.
   question:
-    content: Tim ___ time with his friends.
-    answers: seldom spend | seldom spends | spend seldom
-    right_answer: seldom spends
-  variations: spends | spending | spent    
- 
-o'clock:
-  word:
-    content: o'clock
-    split_content: 
-    meaning: giờ (dùng để nói về thời gian)
-    type: adv
-  example:
-    content: at 5 o'clock in the afternoon
-    meaning: vào lúc 5 giờ chiều 
+    content: Tom and Ben always ___ their homework.
+    answers: do  | does | dos
+    right_answer: do
+  variations: does | doing | did | done
     
-after:
+yoko:
   word:
-    content: after
-    split_content: af.ter
-    meaning: sau, sau khi
+    content: Yoko
+    split_content: 
+    meaning: (tên riêng) Yoko
+    type: prn
+  example:
+    content: Yoko is hard-working.
+    meaning: Yoko thì siêng năng.
+  variations: 
+    
+diner:
+  word:
+    content: diner
+    split_content: di.ner
+    meaning: bữa ăn tối
+    type: n
+  example:
+    content: have diner
+    meaning: ăn tối
+  variations: diners
+    
+have diner:
+  word:
+    content: have diner
+    split_content:
+    meaning: ăn tối
+    type: n
+  example:
+    content: Yoko always has diner at 7 o'clock.
+    meaning: Yoko luôn ăn tối lúc 7 giờ.
+  question:
+    content: Yoko always ___ diner at 7 o'clock.
+    answers: have  | has | haves
+    right_answer: has
+  variations: has dinner | having diner | had dinner
+    
+exercise:
+  word:
+    content: exercise
+    split_content: ex.er.cise
+    meaning: bài tập
+    type: n
+  example:
+    content: We do exercises in class every day.
+    meaning: Chúng tôi làm bài tập trong lớp mỗi ngày.
+  question:
+    content: We ___ exercises in class every day.
+    answers: do | does | dos
+    right_answer: do
+  variations: exercises
+    
+rob:
+  word:
+    content: Rob
+    split_content: 
+    meaning: (tên riêng) Rob
+    type: prn
+  example:
+    content: Rob is smart.
+    meaning: Rob thì thông minh.
+    
+weekend:
+  word:
+    content: weekend
+    split_content: week.end
+    meaning: cuối tuần
+    type: n
+  example:
+    content: Rob goes downtown every weekend.
+    meaning: Rob đi vào khu trung tâm mỗi cuối tuần.
+  question:
+    content: Rob ___ downtown every weekend.
+    answers: goes | go | gos
+    right_answer: goes
+  variations: weekends
+    
+beach:
+  word:
+    content: beach
+    split_content: 
+    meaning: bãi biển
+    type: n
+  example:
+    content: My friends often go to the beach.
+    meaning: Các bạn tôi thường đi đến bãi biển.
+  question:
+    content: My friends often ___ to the beach.
+    answers: goes | go | gos
+    right_answer: go
+  variations: beaches
+    
+until:
+  word:
+    content: until
+    split_content: un.til
+    meaning: đến, cho đến
     type: prep
   example:
-    content: Tom is usually at the library after 5 o'clock in the afternoon.
-    meaning: Tom thường ở tại thư viện sau 5 giờ
-  question:
-    content: Tom ___ at the library after 5 o'clock in the afternoon.
-    answers: is usually | usually is
-    right_answer: is usually
-  variations:
+    content: until midnight
+    meaning: cho đến giữa đêm
     
-skip:
+midnight:
   word:
-    content: skip
+    content: midnight
     split_content: 
-    meaning: bỏ qua
-    type: v
-  example:
-    content: He sometimes skips breakfast.
-    meaning: Anh ấy thỉnh thoảng bỏ bữa sáng.
-  question:
-    content: He ___ breakfast.
-    answers: sometimes skip | skips sometimes | sometimes skips
-    right_answer: sometimes skips
-  variations: skips | skipping | skipped 
-    
-by:
-  word:
-    content: by
-    split_content: 
-    meaning: trước
+    meaning: giữa đêm (lúc mười hai giờ đêm)
     type: n
   example:
-    content: by lunchtime
-    meaning: trước giờ ăn trưa  
+    content: Ben sometimes does his homework until midnight.
+    meaning: Ben thỉnh thoảng làm bài tập về nhà đến giữa đêm.
+  question:
+    content: Ben sometimes ___ his homework until midnight.
+    answers: does | do | dos
+    right_answer: does
+  variations: midnight
     
-lunchtime:
+swim:
   word:
-    content: lunchtime
+    content: swim
     split_content: 
-    meaning: giờ ăn trưa
+    meaning: bơi
     type: n
   example:
-    content: I am usually very hungry by lunchtime.
-    meaning: Tôi thường rất đói trước giờ ăn trưa.
-  question:
-    content: I ___ very hungry by lunchtime.
-    answers: am usually | usually am
-    right_answer: am usually
-  variations: lunchtimes
+    content: go swimming
+    meaning: đi bơi
     
-coffee:
+go swimming:
   word:
-    content: coffee
-    split_content: co.ffee
-    meaning: cà phê
-    type: n
+    content: go swimming
+    split_content: 
+    meaning: đi bơi
+    type: exp
   example:
-    content: We never drink coffee.
-    meaning: Chúng tôi không bao giờ uống cà phê.
+    content: I usually go swimming on weekends.
+    meaning: Tôi thường xuyên đi bơi vào cuối tuần.
   question:
-    content: We ___ coffee.
-    answers: never drink | drink never | never drinks
-    right_answer: never drink
-  variations: 
+    content: I usually ___ swimming on weekends.
+    answers: goes | go | gos
+    right_answer: go
+  variations: goes swimming | went swimming | gone swimming
     
-    
+        
