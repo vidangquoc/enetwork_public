@@ -29,7 +29,7 @@
             
               %img{src: image_path('various/google-icon.png'), style: 'cursor: pointer', width: '20px', height: '20px'}
                             
-            %img.point_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, title: point.pronunciation, style: 'cursor: pointer'}
+            %img.point_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, 'data-content' =>  point.pronunciation, style: 'cursor: pointer'}
             
             - meaning_image = capture_haml do
               - if point.image.file
@@ -43,11 +43,11 @@
                   
               = point.meaning
                                                                                                             
-            %span.btn.btn-info.btn-xs.vi-tip{'data-content' => meaning_image,
-                                          title: meaning_html,                                          
+            %span.btn.btn-info.btn-xs.vi-tip{'data-content' => meaning_html ,
+                                          title: meaning_image,                                          
                                           'data-html' => "true"} vi
                       
-            %span.content{title: point.split_content.blank? ? '' : point.content}        
+            %span.vi-tip{'data-content' => point.split_content.blank? ? '' : point.content}        
               
               = point.split_content.blank? ? point.content : point.split_content
                     
@@ -57,7 +57,7 @@
             
               %img.point_example_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, style: 'cursor: pointer'}
                
-              %span.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', title: point.main_example.meaning} vi
+              %span.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'data-content' => point.main_example.meaning} vi
               
               = point.main_example.content
               
