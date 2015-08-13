@@ -1,286 +1,277 @@
-tv:
+late:
   word:
-    content: TV
+    content: late
     split_content: 
-    meaning: viết tắt của television
-    type: n
+    meaning: muộn, chậm, trễ
+    type: adj
   example:
-    content: watch TV
-    meaning: xem ti vi
-    
-once:
-  word:
-    content: once
-    split_content: 
-    meaning: một lần
-    type: adv
-  example:
-    content: Tom watches TV once a day.
-    meaning: Tom xem ti vi một lần một ngày.
+    content: Maria is often late for class.
+    meaning: Maria thường đến lớp trễ.
   question:
-    content: Tom watches TV ___ a day.
-    answers: once | one | one time
-    right_answer: once
+    content: Maria ___ late for class.
+    answers: is often | often is 
+    right_answer: is often
   variations: 
-    
-week:
-  word:
-    content: week
-    split_content: 
-    meaning: tuần
-    type: n
-  example:
-    content: Bob brushes his teeth once a week.
-    meaning: Bob chải răng một lần một tuần.
-  question:
-    content: Bob brushes his teeth ___ a week.
-    answers: one | once | one time
-    right_answer: once
-  variations: weeks
-    
-twice:
-  word:
-    content: twice
-    split_content: 
-    meaning: hai lần
-    type: adv
-  example:
-    content: Mary walks to school twice a day.
-    meaning: Mary đi bộ đến trường hai lần một ngày.
-  question:
-    content: Mary walks to school ___ a day.
-    answers: two | two times | twice
-    right_answer: twice
-  variations: 
-    
-practice:
-  word:
-    content: practice
-    split_content: prac.tice
-    meaning: thực hành
-    type: v
-  example:
-    content: The students practice English twice a week.
-    meaning: Các sinh viên thực hành tiếng Anh hai lần một tuần
-  question:
-    content: The students practice English ___ a week.
-    answers: twice | two | two times
-    right_answer: twice
-  variations: practices | practicing | practiced
-    
+
 time:
   word:
     content: time
     split_content: 
-    meaning: lần
+    meaning: thời gian
     type: n
   example:
-    content: Mr. Brown drinks tea three times a day.
-    meaning: Ông Brown uống trà ba lần một ngày.
+    content: I rarely have time for a big breakfast.
+    meaning: Tôi hiếm khi có thời gian cho một bữa sáng lớn.
   question:
-    content: Mr. Brown drinks tea ___ a day.
-    answers: three times | three | three time
-    right_answer: three times
-  variations: times
+    content: I ___ time for a big breakfast.
+    answers: rarely have | have rarely
+    right_answer: rarely have
+  variations: 
     
-four:
+on time:
   word:
-    content: four
+    content: on time
     split_content: 
-    meaning: số bốn
-    type: n
+    meaning: đúng giờ
+    type: exp
   example:
-    content: I eat bananas four times a day.
-    meaning: Tôi ăn chuối bốn lần một ngày.
+    content: John is always on time for class.
+    meaning: John luôn đến lớp đúng giờ.
   question:
-    content: I eat bananas ___ a day.
-    answers: four | four times | four time
-    right_answer: four times
-  variations: fours
+    content: John ___ on time for class.
+    answers: always is | is always
+    right_answer: is always
+  variations: 
     
-see:
+visit:
   word:
-    content: see
-    split_content: 
-    meaning: gặp, thăm
+    content: visit
+    split_content: vi.sit
+    meaning: thăm
     type: v
   example:
-    content: I see my parents three times a week.
-    meaning: Tôi gặp cha mẹ tôi ba lần một tuần.
+    content: Mary often visits her parents.
+    meaning: Mary thường thăm cha mẹ của cô ấy.
   question:
-    content: I see my parents ___ a week.
-    answers: three time | three times | three
-    right_answer: three times
-  variations: sees | seeing | saw | seen
+    content: Mary ___ her parents.
+    answers: often visit | visits often | often visits
+    right_answer: often visits
+  variations: visits | visiting | visited
     
-month:
+mike:
   word:
-    content: month
+    content: Mike
     split_content: 
-    meaning: tháng
-    type: n
+    meaning: (tên riêng) Mike
+    type: prn
   example:
-    content: Bob sees his ant once a month.
-    meaning: Bob thăm cô của anh ấy một lần một tháng.
-  question:
-    content: Bob sees his ant ___ a month.
-    answers: one | one time | once
-    right_answer: once
-  variations: months
+    content: Mike is generous.
+    meaning: Mike thì rộng lượng.
     
-year:
+come:
   word:
-    content: year
+    content: come
     split_content: 
-    meaning: năm
-    type: n
-  example:
-    content: He sees his sister twelve times a year.
-    meaning: Anh ấy thăm chị (em) gái của anh ấy mười hai lần một năm.
-  question:
-    content: He sees his sister ___ a year.
-    answers: twelve time | twelve | twelve times
-    right_answer: twelve times
-  variations: years
-    
-vegetable:
-  word:
-    content: vegetable
-    split_content: 
-    meaning: rau (củ) (cải bắp, su hào, cà chua, khoai tây, cà rốt ...)
-    type: n
-  example:
-    content: I eat vegetables for breakfast once a month.
-    meaning: Tôi ăn rau cho bữa sáng một lần một tháng.
-  question:
-    content: I eat vegetables for breakfast ___ a month.
-    answers: one | once | one time
-    right_answer: once
-  variations: vegetables
-    
-anna:
-  word:
-    content: Anna
-    split_content: 
-    meaning: (tên riêng) Anna
-    type: 
-  example:
-    content: Anna is pretty.
-    meaning: Anna thì xinh.
-  
-bus:
-  word:
-    content: bus
-    split_content: 
-    meaning: xe buýt
-    type: n
-  example:
-    content: take the bus
-    meaning: bắt xe buýt
-  variations: buses
-    
-take the bus:
-  word:
-    content: take the bus
-    split_content: 
-    meaning: bắt xe buýt
-    type: n
-  example:
-    content: Anna takes the bus seven times a week.
-    meaning: Anna bắt xe buýt bảy lần một tuần.
-  question:
-    content: Anna takes the bus ___ a week.
-    answers: seven times | seven time | seven
-    right_answer: seven times
-  variations:    
-    
-classroom:
-  word:
-    content: classroom
-    split_content: class.room
-    meaning: phòng học
-    type: n
-  example:
-    content: The students speak English in the classroom four times a week.
-    meaning: Các sinh viên nói tiếng Anh trong phòng học bốn lần một tuần.
-  question:
-    content: The students speak English in the classroom ___ a week.
-    answers: four | four time | four times
-    right_answer: four times
-  variations: classrooms
-
-music:
-  word:
-    content: music
-    split_content: mu.sic
-    meaning: nhạc, âm nhạc
-    type: n
-  example:
-    content: listen to music
-    meaning: nghe nhạc
-     
-listen:
-  word:
-    content: listen
-    split_content: lis.ten
-    meaning: nghe, lắng nghe
+    meaning: đến, tới
     type: v
   example:
-    content: Ben listens to music twice a day.
-    meaning: Ben nghe nhạc hai lần một ngày.
+    content: Mike rarely comes to class on time.
+    meaning: Mike hiềm khi đến lớp đúng giờ.
   question:
-    content: Ben listens to music ___ a day.
-    answers: twice | two | two times
-    right_answer: twice
-  variations: listens | listening | listened
-        
-joe:
-  word:
-    content: Joe
-    split_content: 
-    meaning: (tên riêng) Joe
-    type: 
-  example:
-    content: Joe is good-looking.
-    meaning: Joe thì đẹp trai.  
+    content: Mike ___ to class on time.
+    answers: rarely comes | comes rarely | rarely come
+    right_answer: arely comes
+  variations: comes | comming | came
     
-five:
+hometown:
   word:
-    content: five
-    split_content: 
-    meaning: số năm
+    content: hometown
+    split_content: home.town
+    meaning: quê, quê hương
     type: n
   example:
-    content: Joe takes the bus five times a week.
-    meaning: Joe bắt xe buýt năm lần một tuần.
+    content: Ben usually visits his hometown.
+    meaning: Ben thường thăm quê của anh ấy.
   question:
-    content: Joe takes the bus ___ a week.
-    answers: five | five time | five times
-    right_answer: five times
+    content: Ben ___ his hometown.
+    answers: usually visits | visits usually | usually visit
+    right_answer: 
+  variations: 
+    
+early:
+  word:
+    content: early
+    split_content: 
+    meaning: sớm
+    type: adj
+  example:
+    content: Bob is usually at home in the early evening.
+    meaning: Bob thì thường ở nhà vào đầu buổi tối.
+  question:
+    content: Bob ___ at home in the early evening.
+    answers: is usually | usually is
+    right_answer: is usually
+  variations: 
+    
+snow:
+  word:
+    content: snow
+    split_content: 
+    meaning: tuyết rơi
+    type: v
+  example:
+    content: It never snows in my hometown.
+    meaning: Tuyết không bao giờ rơi ở quê tôi.
+  question:
+    content: It ___ in my hometown.
+    answers: never snow | never snows | snows never
+    right_answer: never snows
+  variations: snows | snowing | snowed
+    
+movie:
+  word:
+    content: movie
+    split_content: mo.vie
+    meaning: phim
+    type: n
+  example:
+    content: go to a movie
+    meaning: đi xem phim 
+  variations: movies
+    
+go to a movie:
+  word:
+    content: go to a movie
+    split_content: 
+    meaning: đi xem phim
+    type: exp
+  example:
+    content: I usually go to a movie in the late afternoon.
+    meaning: Tôi thường đi xem phim vào cuối buổi chiều.
+  question:
+    content: I ___ to a movie in the late afternoon.
+    answers: usually go | go usually | usually gos
+    right_answer: 
+  variations: 
+    
+cold:
+  word:
+    content: cold
+    split_content: 
+    meaning: lạnh, nguội
+    type: adj
+  example:
+    content: It is never very cold in my hometown.
+    meaning: Trời không bao giờ quá lạnh ở quê tôi.
+  question:
+    content: It ___ very cold in my hometown.
+    answers: never is | is never
+    right_answer: is never
+  variations: 
+    
+tim:
+  word:
+    content: Tim
+    split_content: 
+    meaning: (tên riêng) Tim
+    type: prn
+  example:
+    content: Tim is my friend.
+    meaning: Tim là bạn tôi.
+    
+spend:
+  word:
+    content: spend
+    split_content: 
+    meaning: dành, bỏ (thời gian); tiêu (tiền)
+    type: v
+  example:
+    content: Tim seldom spends time with his friends.
+    meaning: (Tim ít khi bỏ thời gian với bạn của anh ấy.)
+  question:
+    content: Tim ___ time with his friends.
+    answers: seldom spend | seldom spends | spend seldom
+    right_answer: seldom spends
+  variations: spends | spending | spent    
+ 
+o'clock:
+  word:
+    content: o'clock
+    split_content: 
+    meaning: giờ (dùng để nói về thời gian)
+    type: adv
+  example:
+    content: at 5 o'clock in the afternoon
+    meaning: vào lúc 5 giờ chiều 
+    
+after:
+  word:
+    content: after
+    split_content: af.ter
+    meaning: sau, sau khi
+    type: prep
+  example:
+    content: Tom is usually at the library after 5 o'clock in the afternoon.
+    meaning: Tom thường ở tại thư viện sau 5 giờ
+  question:
+    content: Tom ___ at the library after 5 o'clock in the afternoon.
+    answers: is usually | usually is
+    right_answer: is usually
   variations:
     
-bill:
+skip:
   word:
-    content: bill
+    content: skip
     split_content: 
-    meaning: hoá đơn
-    type: n
-  example:
-    content: pay the bill
-    meaning: thanh toán hóa đơn
-      
-pay:
-  word:
-    content: pay
-    split_content: 
-    meaning: trả, thanh toán (tiền ...)
+    meaning: bỏ qua
     type: v
   example:
-    content: Jack pays his bills once a month.
-    meaning: Jack thanh toán các hóa đơn của anh ấy một tháng một lần.
+    content: He sometimes skips breakfast.
+    meaning: Anh ấy thỉnh thoảng bỏ bữa sáng.
   question:
-    content: Jack pays his bills ___ a month.
-    answers: once | one | one time
-    right_answer: once
-  variations: pays | paying | paid
+    content: He ___ breakfast.
+    answers: sometimes skip | skips sometimes | sometimes skips
+    right_answer: sometimes skips
+  variations: skips | skipping | skipped 
+    
+by:
+  word:
+    content: by
+    split_content: 
+    meaning: trước
+    type: n
+  example:
+    content: by lunchtime
+    meaning: trước giờ ăn trưa  
+    
+lunchtime:
+  word:
+    content: lunchtime
+    split_content: 
+    meaning: giờ ăn trưa
+    type: n
+  example:
+    content: I am usually very hungry by lunchtime.
+    meaning: Tôi thường rất đói trước giờ ăn trưa.
+  question:
+    content: I ___ very hungry by lunchtime.
+    answers: am usually | usually am
+    right_answer: am usually
+  variations: lunchtimes
+    
+coffee:
+  word:
+    content: coffee
+    split_content: co.ffee
+    meaning: cà phê
+    type: n
+  example:
+    content: We never drink coffee.
+    meaning: Chúng tôi không bao giờ uống cà phê.
+  question:
+    content: We ___ coffee.
+    answers: never drink | drink never | never drinks
+    right_answer: never drink
+  variations: 
+    
     
