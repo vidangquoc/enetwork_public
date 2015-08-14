@@ -1,296 +1,266 @@
-go:
+furry:
   word:
-    content: go
+    content: furry
     split_content: 
-    meaning: đi
-    type: v
+    meaning: được phủ bởi lông mao (chó, mèo, cáo ...)
+    type: adj
   example:
-    content: Mary goes to school every day.
-    meaning: Mary đi đến trường mỗi ngày.
+    content: I don't like furry animals.
+    meaning: Tôi không thích các con vật lông mao.
   question:
-    content: Mary ___ to school every day.
-    answers: go | gos | goes
-    right_answer: goes
-  variations: goes | going | went | gone
+    content: I ___ furry animals.
+    answers: don't like | don't likes | doesn't like
+    right_answer: don't like
+  variations: furrier | furriest
     
-bed:
+lemonade:
   word:
-    content: bed
-    split_content: 
-    meaning: cái giường
+    content: lemonade
+    split_content: le.mo.nade
+    meaning: nước chanh
     type: n
   example:
-    content: go to bed
-    meaning: đi ngủ
-  variations: beds
-
-go to bed: 
-  word:
-    content: go to bed
-    split_content: 
-    meaning: đi ngủ
-    type: exp
-  example:
-    content: He rarely goes to bed late.
-    meaning: Anh ta ít khi đi ngủ trể.
+    content: Mary doesn't like lemonade.
+    meaning: Mary không thích nước chanh.
   question:
-    content: He rarely ___ to bed late.
-    answers: goes  | go | gos
-    right_answer: goes
-  variations: goes to bed | going to bed | went to bed | gone to bed
-  
-turtle:
-  word:
-    content: turtle
-    split_content: 
-    meaning: con rùa
-    type: n
-  example:
-    content: Mrs. Smith has a turtle.
-    meaning: Cô Smirth có một con rùa.
-  question:
-    content: Mrs. Smith ___ a turtle.
-    answers: has | have | haves
-    right_answer: has
-  variations: turtles
-    
-andy:
-  word:
-    content: Andy
-    split_content: 
-    meaning: (tên riêng) Andy
-    type: prn
-  example:
-    content: Andy has a dog.
-    meaning: Andy có một con chó.
-    
-shop:
-  word:
-    content: Andy
-    split_content: 
-    meaning: mua sắm
-    type: v
-  example:
-    content: go shopping
-    meaning: đi mua sắm
-  variations: shops | shopping | shopped
-  
-go shopping:
-  word:
-    content: shopping
-    split_content: 
-    meaning: đi mua sắm
-    type: exp
-  example:
-    content: Andy sometimes goes shopping with her friends.
-    meaning: Andy thỉnh thoảng đi mua sắm với các bạn của cô ấy.
-  question:
-    content: Andy sometimes ___ shopping with her friends.
-    answers: go | goes | gos
-    right_answer: goes
-  variations: goes shopping | going shopping | went shopping | gone shopping
-  
-laura:
-  word:
-    content: Laura
-    split_content: 
-    meaning: (tên riêng) Laura
-    type: prn
-  example:
-    content: Laura has a cute cat.
-    meaning: Laura có một con mèo dễ thương.
-    
-snack:
-  word:
-    content: snack
-    split_content: 
-    meaning: bữa ăn nhẹ
-    type: n
-  example:
-    content: have a snack
-    meaning: có (ăn) một bữa ăn nhẹ
-  variations: snacks
-    
-have a snack:
-  word:
-    content: have a snack
-    split_content: 
-    meaning: ăn một bữa ăn nhẹ
-    type: n
-  example:
-    content: Ms. Laura has a snack every night.
-    meaning: Cô Lau ra ăn một bữa nhẹ mỗi tối.
-  question:
-    content: Ms. Laura ___ a snack every night.
-    answers: have | has | haves
-    right_answer: has
-  variations: has a snack | having a snake | had a snack
-
-homework:
-  word:
-    content: homework
-    split_content: 
-    meaning: bài tập về nhà
-    type: n
-  example:
-    content: do homework
-    meaning: làm bài tập về nhà
-    
-do:
-  word:
-    content: do
-    split_content: 
-    meaning: làm
-    type: v
-  example:
-    content: Tom and Ben always do their homework.
-    meaning: Tom và Ben luôn làm bài tập về nhà.
-  question:
-    content: Tom and Ben always ___ their homework.
-    answers: do  | does | dos
-    right_answer: do
-  variations: does | doing | did | done
-    
-yoko:
-  word:
-    content: Yoko
-    split_content: 
-    meaning: (tên riêng) Yoko
-    type: prn
-  example:
-    content: Yoko is hard-working.
-    meaning: Yoko thì siêng năng.
+    content: Mary ___ lemonade.
+    answers: don't like | doesn't likes | doesn't like
+    right_answer: doesn't like
   variations: 
     
-diner:
+long:
   word:
-    content: diner
-    split_content: di.ner
-    meaning: bữa ăn tối
+    content: long
+    split_content: 
+    meaning: dài, lâu
+    type: adv
+  example:
+    content: Ants don't live long.
+    meaning: Những con kiến không sống lâu.
+  question:
+    content: Ants ___ long.
+    answers: don't live | don't live | don't live
+    right_answer: don't live
+  variations: 
+    
+much:
+  word:
+    content: much
+    split_content: 
+    meaning: nhiều
+    type: adv
+  example:
+    content: My cats don't eat very much.
+    meaning: Những con mèo của tôi không ăn nhiều lắm.
+  question:
+    content: My cats ___ very much.
+    answers:  doesn't eat |  don't eats |  don't eat
+    right_answer:  don't eat
+  variations: 
+    
+life:
+  word:
+    content: life
+    split_content: 
+    meaning: đời, cuộc đời
     type: n
   example:
-    content: have diner
-    meaning: ăn tối
-  variations: diners
+    content: An ant doesn't have a long life.
+    meaning: Một con kiến không có một đời sống dài.
+  question:
+    content: An ant ___ a long life.
+    answers: doesn't has | doesn't have | don't have
+    right_answer: doesn't have
+  variations: lives
     
-have diner:
+butterfly:
   word:
-    content: have diner
+    content: butterfly
+    split_content: bu.tter.fly
+    meaning: con bướm
+    type: n
+  example:
+    content: She doesn't like butterflies.
+    meaning: Cô ấy không thích những con bướm.
+  question:
+    content: She ___ butterflies.
+    answers: doesn't like | don't like | doesn't likes
+    right_answer: doesn't like
+  variations: butterflies
+    
+stranger:
+  word:
+    content: stranger
+    split_content: strang.er
+    meaning: người lạ
+    type: n
+  example:
+    content: Mike and Peter are strangers. Mike doesn't know Peter.
+    meaning: Mike và Peter là những người lạ. Mike không biết Peter.
+  question:
+    content: Mike and Peter are strangers. Mike ___ Peter.
+    answers: don't know | doesn't know | doesn't knows
+    right_answer: doesn't know
+  variations: strangers
+    
+french:
+  word:
+    content: French
+    split_content: 
+    meaning: tiếng Pháp, người Pháp
+    type: n
+  example:
+    content: Mike and Ben don't speak French. They speak English.
+    meaning: Mike và Ben không nói tiếng Pháp. Họ nói tiếng Anh.
+  question:
+    content: Mike and Ben ___ French. They speak English.
+    answers: don't speaks | don't speak | doesn't speak
+    right_answer: don't speak
+  variations: 
+    
+nice:
+  word:
+    content: nice
+    split_content: 
+    meaning: dễ chịu; đẹp (thời tiết)
+    type: adj
+  example:
+    content: Her dog isn't very nice. She doesn't like it.
+    meaning: Con chó của cô ấy thì không dễ chịu lắm. Cô ấy không thích nó.
+  question:
+    content: Her dog isn't very nice. She ___ it.
+    answers: doesn't like | don't likes | don't like
+    right_answer: doesn't like
+  variations: nicer | nicest
+    
+need:
+  word:
+    content: need
+    split_content: 
+    meaning: cần
+    type: v
+  example:
+    content: It's a nice day today. You don't need your umbrella.
+    meaning: Hôm nay là một ngày đẹp. Bạn không cần dù của bạn.
+  question:
+    content: It's a nice day today. You ___ your umbrella.
+    answers: don't need | doesn't needs | doesn't need
+    right_answer: don't need
+  variations: needs | needed
+    
+shower:
+  word:
+    content: shower
+    split_content: show.er
+    meaning: phòng tắm vòi sen, bồn tắm vòi sen
+    type: n
+  example:
+    content: take a shower
+    meaning: tắm vòi sen
+    
+take shower:
+  word:
+    content: take a shower
     split_content:
-    meaning: ăn tối
+    meaning: tắm vòi sen
     type: n
   example:
-    content: Yoko always has diner at 7 o'clock.
-    meaning: Yoko luôn ăn tối lúc 7 giờ.
+    content: Ann takes showers. She doesn't take baths.
+    meaning: Ann tắm vòi sen. Cô ấy không tắm bồn.
   question:
-    content: Yoko always ___ diner at 7 o'clock.
-    answers: have  | has | haves
-    right_answer: has
-  variations: has dinner | having diner | had dinner
+    content: Ann takes showers. She ___ baths.
+    answers: doesn't take | doesn't takes | don't takes
+    right_answer: doesn't take
+  variations: takes a shower | taking a shower | took a shower | taken a shower
     
-exercise:
+weather:
   word:
-    content: exercise
-    split_content: ex.er.cise
-    meaning: bài tập
+    content: weather
+    split_content: wea.ther
+    meaning: thời tiết
     type: n
   example:
-    content: We do exercises in class every day.
-    meaning: Chúng tôi làm bài tập trong lớp mỗi ngày.
+    content: This city doesn't have a nice weather in the winter.
+    meaning: Thành phố này không có thời tiết đẹp vào mùa đông.
   question:
-    content: We ___ exercises in class every day.
-    answers: do | does | dos
-    right_answer: do
-  variations: exercises
+    content: This city ___ a nice weather in the winter.
+    answers: don't have | doesn't have | doesn't has
+    right_answer: doesn't have
+  variations: weathers
     
-rob:
+parrot:
   word:
-    content: Rob
+    content: parrot
+    split_content: pa.rrot
+    meaning: con vẹt
+    type: n
+  example:
+    content: Nick has a dog. He doesn't have a parrot.
+    meaning: Nick có một con chó. Anh ấy không có một con vẹt.
+  question:
+    content: Nick has a dog. He ___ a parrot.
+    answers: doesn't have | don't have | don't has
+    right_answer: doesn't have
+  variations: parrots
+    
+rain:
+  word:
+    content: rain
     split_content: 
-    meaning: (tên riêng) Rob
-    type: prn
+    meaning: mưa
+    type: v
   example:
-    content: Rob is smart.
-    meaning: Rob thì thông minh.
+    content: It rains much in my city. It doesn't rain much here.
+    meaning: Trời mưa nhiều ở thành phố của tôi. Trời không mưa nhiều ở đây.
+  question:
+    content: It rains much in my city. It ___ much here.
+    answers: don't rain | doesn't rains | doesn't rain
+    right_answer: doesn't rain
+  variations: rains | raining | rained
     
-weekend:
+football:
   word:
-    content: weekend
-    split_content: week.end
-    meaning: cuối tuần
+    content: football
+    split_content: foot.ball
+    meaning: môn bóng đá
     type: n
   example:
-    content: Rob goes downtown every weekend.
-    meaning: Rob đi vào khu trung tâm mỗi cuối tuần.
+    content: They don't like football. They like tennis.
+    meaning: Họ không thích bóng đá. Họ thích quần vợt.
   question:
-    content: Rob ___ downtown every weekend.
-    answers: goes | go | gos
-    right_answer: goes
-  variations: weekends
+    content: They ___ football. They like tennis.
+    answers: doesn't like | don't likes | don't like
+    right_answer: don't like
+  variations: footballs
     
-beach:
+play:
   word:
-    content: beach
+    content: play
     split_content: 
-    meaning: bãi biển
+    meaning: chơi
+    type: v
+  example:
+    content: I play football. I don't play tennis.
+    meaning: Tôi chơi bóng đá. Tôi không chơi quần vợt.
+  question:
+    content: I play football. I ___ tennis.
+    answers: don't plays | don't play | doesn't play
+    right_answer: don't play
+  variations: plays | playing | played
+    
+baseball:
+  word:
+    content: baseball
+    split_content: base.ball
+    meaning: môn bóng chày
     type: n
   example:
-    content: My friends often go to the beach.
-    meaning: Các bạn tôi thường đi đến bãi biển.
+    content: Ben and Bob don't play baseball. They play football.
+    meaning: Ben và Bon không chơi bóng chày. Họ chơi bóng đá.
   question:
-    content: My friends often ___ to the beach.
-    answers: goes | go | gos
-    right_answer: go
-  variations: beaches
+    content: Ben and Bob ___ baseball. They play football.
+    answers: doesn't play | doesn't plays | don't play
+    right_answer: don't play
+  variations: baseballs
     
-until:
-  word:
-    content: until
-    split_content: un.til
-    meaning: đến, cho đến
-    type: prep
-  example:
-    content: until midnight
-    meaning: cho đến giữa đêm
     
-midnight:
-  word:
-    content: midnight
-    split_content: 
-    meaning: giữa đêm (lúc mười hai giờ đêm)
-    type: n
-  example:
-    content: Ben sometimes does his homework until midnight.
-    meaning: Ben thỉnh thoảng làm bài tập về nhà đến giữa đêm.
-  question:
-    content: Ben sometimes ___ his homework until midnight.
-    answers: does | do | dos
-    right_answer: does
-  variations: midnight
-    
-swim:
-  word:
-    content: swim
-    split_content: 
-    meaning: bơi
-    type: n
-  example:
-    content: go swimming
-    meaning: đi bơi
-    
-go swimming:
-  word:
-    content: go swimming
-    split_content: 
-    meaning: đi bơi
-    type: exp
-  example:
-    content: I usually go swimming on weekends.
-    meaning: Tôi thường xuyên đi bơi vào cuối tuần.
-  question:
-    content: I usually ___ swimming on weekends.
-    answers: goes | go | gos
-    right_answer: go
-  variations: goes swimming | went swimming | gone swimming
-    
-        
