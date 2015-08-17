@@ -29,6 +29,7 @@ gem "cancan"
 
 gem 'sass-rails'
 gem 'coffee-rails'
+gem 'yui-compressor'
 gem 'uglifier'
 gem "therubyracer"
 gem 'execjs'
