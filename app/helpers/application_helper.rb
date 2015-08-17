@@ -87,4 +87,18 @@ module ApplicationHelper
     
   end
   
+  def show_lesson_content(lesson)
+    
+    content_lesson = @lesson.master_lesson.nil? ? @lesson : @lesson.master_lesson
+    
+    content = content_lesson.strip_excluded_content
+    
+    content = tooltipize_lesson_content(content)
+    
+    content = markup_for_grammar_points_in_lesson_content(content)
+    
+    content.html_safe  
+    
+  end
+  
 end

@@ -1,18 +1,11 @@
 = include_javascript 'lessons/content'
-
-:css
-  .popover-title{padding: 3px 3px 3px 5px; border: 0}
-  .popover-content{padding: 0}
-  table{border-collapse: collapse; border: none}
-  td, th{height: 38px; padding: 4px; border: none; border-bottom: solid lightgray 1px}
-
+= include_stylesheet 'lessons/show'
+  
 .well
 
   = render 'title_and_tabs'
 
   - if ! @lesson.video_url.nil?
     #lesson_video
-    
-  - content_lesson = @lesson.master_lesson.nil? ? @lesson : @lesson.master_lesson
-  
-  = markup_for_grammar_points_in_lesson_content(tooltipize_lesson_content(content_lesson.strip_excluded_content.html_safe) )
+      
+  = show_lesson_content(@lesson)
