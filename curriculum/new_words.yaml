@@ -1,202 +1,284 @@
-report:
+chocolate:
   word:
-    content: report
-    split_content: re.port
-    meaning: bản tin (trên báo, đài...);
+    content: chocolate
+    split_content: cho.co.late
+    meaning: sô-cô-la
     type: n
   example:
-    content: Alex watches reports. She doesn't watch movies.
-    meaning: Alex xem các bản tin. Cô ấy không xem các bộ phim.
+    content: Does Mary like chocolate? Yes, she does.
+    meaning: Mary có thích sô-cô-la không? Có, cô ấy có.
   question:
-    content: Alex watches reports. She ____ movies.
-    answers: don't watch | doesn't watch | doesn't watches
-    right_answer: doesn't watch
-  variations: reports
-    
-area:
-  word:
-    content: area
-    split_content: a.re.a
-    meaning: vùng, khu vực
-    type: n
-  example:
-    content: It doesn't snow in this area in the winter.
-    meaning: Trời không có tuyết rởi ở vùng này vào mùa đông.
-  question:
-    content: It ___ in this area in the winter.
-    answers: doesn't snows | doesn't snow | don't snow
-    right_answer: doesn't snow
-  variations: areas
-    
-apartment:
-  word:
-    content: apartment
-    split_content: a.part.ment
-    meaning: căn hộ
-    type: n
-  example:
-    content: Rob and Ben live in an apartment. They don't live in a hotel.
-    meaning: Rob và Ben sống trong một căn hộ. Họ không sống trong một khách sạn.
-  question:
-    content: Rob and Ben live in an apartment. They ___ in a hotel.
-    answers: doesn't live | don't lives | don't live
-    right_answer: don't live
-  variations: apartments 
-    
-russian:
-  word:
-    content: russian
-    split_content: ru.ssi.an
-    meaning: tiếng Nga, người Nga
-    type: n
-  example:
-    content: Mr. David teaches English. He doesn't teach Russian.
-    meaning: Ông David dạy tiếng Anh. Ông ấy không dạy tiếng Nga.
-  question:
-    content: Mr. David teaches English. He ___ Russian.
-    answers: doesn't teaches | doesn't teach | don't teach
-    right_answer: doesn't teach
-  variations: russians
-
-mathematics:
-  word:
-    content: mathematics
-    split_content: ma.the.ma.tics
-    meaning: toán, toán học
-    type: n
-  example:
-    content: study mathematics
-    meaning: học toán
-    
-history:
-  word:
-    content: history
-    split_content: 
-    meaning: lịch sử, sử học 
-    type: n
-  example:
-    content: Mark studies history. He doesn't study mathematics.
-    meaning: Mark học lịch sử. Anh ấy không học toán.
-  question:
-    content: Mark studies history. He ___ mathematics.
-    answers: doesn't study | doesn't studies | don't studies
-    right_answer: doesn't study
-  variations: histories
-    
-a lot:
-  word:
-    content: a lot
-    split_content: 
-    meaning: nhiều
-    type: exp
-  example:
-    content: It doesn't rain a lot in this city.
-    meaning: Trời không mưa nhiều ở thành phố này.
-  question:
-    content: It ___ a lot in this city.
-    answers: doesn't rain | don't rain | doesn't rains
-    right_answer: doesn't rain
+    content: ___ Mary like chocolate? Yes, she does.
+    answers: Do | Does
+    right_answer: Does
   variations: 
     
-sunday:
+orange:
   word:
-    content: Sunday
-    split_content: Sun.day 
-    meaning: chủ nhật
+    content: orange
+    split_content: o.range
+    meaning: quả cam
     type: n
   example:
-    content: We don't go to class on Sunday.
-    meaning: Chúng ta không đi đến lớp vào chủ nhật.
-  question:
-    content: We ___ to class on Sunday.
-    answers: don't go | don't goes | doesn't goes
-    right_answer: don't go
-  variations: Sundays
+    content: an orange
+    meaning: một quả cam
     
-typewriter:
+juice:
   word:
-    content: typewriter
-    split_content: type.wri.ter
-    meaning: máy đánh chữ
+    content: juice
+    split_content: 
+    meaning: nước ép (của quả, thịt, rau)
     type: n
   example:
-    content: Ben has a computer. He doesn't have a typewriter.
-    meaning: Ben có một cái máy tính. Anh ấy không có một máy đánh chữ.
+    content: Do Mike and Ben like orange juice? No, they don't.
+    meaning: Mike và Ben có thích nước cam ép không? Không, họ không.
   question:
-    content: Ben has a computer. He ___ a typewriter.
-    answers: doesn't have | doesn't has | don't have
-    right_answer: doesn't have
-  variations: typewriters
+    content: ___ Mike and Ben like orange juice? No, they don't.
+    answers: Do | Does
+    right_answer: Do
+  variations:
+    
+rob:
+  word:
+    content: rob
+    split_content: 
+    meaning: (tên riêng) Rob
+    type: prn
+  example:
+    content: I like Rob.
+    meaning: Tôi thích Rob.
+    
+spanish:
+  word:
+    content: spanish
+    split_content: spa.nish
+    meaning: tiếng Tây Ban Nha, người Tây Ban Nha
+    type: n
+  example:
+    content: Does Rob speak Spanish? No, he doesn't.
+    meaning: Rob có nói tiếng Tây Ban Nha không? Không, anh ấy không.
+  question:
+    content: ___ Rob speak Spanish? No, he doesn't.
+    answers: Do | Does
+    right_answer: Does
+  variations: 
+    
+cell:
+  word:
+    content: cell
+    split_content: 
+    meaning: tế bào
+    type: n
+  example:
+    content: a cell
+    meaning: một tế bào
+  variations: cells
+    
+phone:
+  word:
+    content: phone
+    split_content: 
+    meaning: (thông tục) điện thoại
+    type: n
+  example:
+    content: phone number
+    meaning: số điện thoại
+    
+cell phone:
+  word:
+    content: cell phone
+    split_content: 
+    meaning: điện thoại di động
+    type: n
+  example:
+    content: Do Ann and Tom have cell phones? Yes, they do.
+    meaning: An và Tom có điện thoại di động không? Có, họ có.
+  question:
+    content: ___ Ann and Tom have cell phones? Yes, they do.
+    answers: Do | Does
+    right_answer: Do
+  variations: cell phones
+    
+italian:
+  word:
+    content: Italian
+    split_content: 
+    meaning: tiếng Ý, người Ý
+    type: n
+  example:
+    content: Does Maria speak Italian? Yes, she does.
+    meaning: Maria có nói tiếng Ý không? Có, cô ấy có.
+  question:
+    content: ___ Maria speak Italian? Yes, she does.
+    answers: Do | Does
+    right_answer: Does
+  variations: Italians
+    
+drive:
+  word:
+    content: drive
+    split_content: 
+    meaning: lái (xe, tàu...)
+    type: v
+  example:
+    content: Does John drive a car? No, he doesn't.
+    meaning: John có lái xe hơi không? Không, anh ấy không.
+  question:
+    content: ___ John drive a car? No, he doesn't.
+    answers: Do | Does
+    right_answer: Does
+  variations: drive | driving | drove | driven
+    
+theater:
+  word:
+    content: theater
+    split_content: thea.ter
+    meaning: rạp hát, nhà hát
+    type: n
+  example:
+    content: Do you go to movie theaters? No, I don't.
+    meaning: Bạn có đi đến những rạp chiếu phim không? Không, tôi không.
+  question:
+    content: ___ you go to movie theaters? No, I don't.
+    answers: Do | Does
+    right_answer: Do
+  variations:     
+    
+april:
+  word:
+    content: April
+    split_content: A.pril
+    meaning: tháng tư
+    type: n
+  example:
+    content: Does it rain a lot in April? Yes, it does.
+    meaning: Trời có mưa nhiều trong tháng tư không? Có, nó có.
+  question:
+    content: ___ it rain a lot in April? Yes, it does.
+    answers: Do | Does
+    right_answer: Does
+  variations: Aprils
+    
+frog:
+  word:
+    content: frog
+    split_content: 
+    meaning: con ếch, con cóc, con nhái, con ểnh ương ...
+    type: n
+  example:
+    content: Do frogs have whiskers? No, they don't.
+    meaning: Những con ếch có những cái ria mép không. Không, chúng không có.
+  question:
+    content: ___ frogs have whiskers? No, they don't.
+    answers: Do | Does
+    right_answer: Do
+  variations: frogs
+    
+dream:
+  word:
+    content: dream
+    split_content: 
+    meaning: mơ, mơ thấy
+    type: v
+  example:
+    content: Do you dream in English? Yes, I do.
+    meaning: Bạn có mơ bằng tiếng anh không? Có, tôi có.
+  question:
+    content: ___ you dream in English? Yes, I do.
+    answers: Do | Does
+    right_answer: Do
+  variations: dreams | dreaming | dreamed
+    
+meat:
+  word:
+    content: meat
+    split_content: 
+    meaning: thịt (thức ăn)
+    type: n
+  example:
+    content: Does Tom eat red meat? Yes, he does.
+    meaning: Tom có ăn thịt đỏ không? Có, anh ấy có.
+  question:
+    content: ___ Tom eat red meat? Yes, he does.
+    answers: Do | Does
+    right_answer: Does
+  variations: 
 
-newspaper:
+read meat:
   word:
-    content: newspaper
-    split_content: news.pa.per 
-    meaning: tờ báo
+    content: meat
+    split_content: 
+    meaning: thịt đỏ (loại thịt khi còn sống có màu đỏ, như thịt bò, thịt heo, thịt cừu ...)
     type: n
   example:
-    content: read a newspaper.
-    meaning: đọc một tờ báo.
-  variations: newspapers
+    content: I don't eat red meat.
+    meaning: Tôi không ăn thịt đỏ.
     
-read:
+ask:
   word:
-    content: read
+    content: ask
     split_content: 
-    meaning: đọc
+    meaning: hỏi
     type: v
   example:
-    content: Mary doesn't read newspapers. She reads books.
-    meaning: Mary không đọc những tờ báo. Cô ấy đọc những quyển sách.
-  question:
-    content: Mary ___ newspapers. She reads books.
-    answers: doesn't read | doesn't read | doesn't read
-    right_answer: doesn't read
-  variations: reads | reading
+    content: ask a question
+    meaning: hỏi một câu
+  variations: asks | asking | asked
     
-plums:
+question:
   word:
-    content: plum
-    split_content: 
-    meaning: quả mận
+    content: question
+    split_content: ques.tion
+    meaning: câu hỏi
     type: n
   example:
-    content: I don't like bananas. I like plums.
-    meaning: Tôi không thích những quả chuối. Tôi thích những quả mận.
+    content: Do you usually ask questions in class? No, I don't.
+    meaning: Bạn có thường xuyên hỏi các câu hỏi trong lớp không? Không, Tôi không có.
   question:
-    content: I ___ bananas. I like plums.
-    answers: don't like | don't likes | doesn't like
-    right_answer: don't like
-  variations: plums
+    content: ___ you usually ask questions in class? No, I don't.
+    answers: Do | Do
+    right_answer: Do
+  variations: questions
     
-use:
+shop:
   word:
-    content: use
+    content: shop
     split_content: 
-    meaning: dùng, sử dụng
+    meaning: mua sắm (bằng cách đi đến các cửa hàng hay vào các website)
     type: v
   example:
-    content: We use typewriters. We don't use computers.
-    meaning: Chúng tôi dùng những cái máy đánh chữ. Chúng tôi không dùng những cái máy tính.
-  question:
-    content: We use typewriters. We ___ computers.
-    answers: don't use | don't use | don't use
-    right_answer: don't use
-  variations: uses | using | used
-    
-whiskers:
+    content: She shops for groceries once a week.
+    meaning: Cô ấy mua sắm tạp phẩm hai lần một tuần.
+  variations: shops | shopping | shopped
+  
+go shopping:
   word:
-    content: whisker
-    split_content: whis.ker
-    meaning: ria mép (mèo, cọp ...)
+    content: go shopping
+    split_content: 
+    meaning: đi mua sắm
     type: n
   example:
-    content: Cats have whiskers. Birds don't have whiskers.
-    meaning: Những con mèo có những cái ria mép. Những con chim không có những cái ria mép.
+    content: Do you go shopping with your friends? Yes, I do.
+    meaning: Bạn có đi mua sắm với các bạn của bạn không? Có, tôi có.
   question:
-    content: Cats has whiskers. Birds ___ whiskers.
-    answers: don't has | don't have | doesn't have
-    right_answer: don't have
-  variations: whiskers
+    content: ___ you go shopping with your friends? Yes, I do.
+    answers: Do | Does
+    right_answer: Do
+  variations: goes shopping | going shopping | went shopping | gone shopping
+    
+hard:
+  word:
+    content: hard
+    split_content: 
+    meaning: tích cực (với sự nổ lực lớn)
+    type: adv
+  example:
+    content: Does Bob study hard? Yes, he does.
+    meaning: Bob học có tích cực không? Có, anh ấy có.
+  question:
+    content: ___ Bob study hard? Yes, he does.
+    answers: Do | Does
+    right_answer: Does
+  variations: 
     
     
