@@ -1,266 +1,202 @@
-furry:
+report:
   word:
-    content: furry
-    split_content: 
-    meaning: được phủ bởi lông mao (chó, mèo, cáo ...)
-    type: adj
-  example:
-    content: I don't like furry animals.
-    meaning: Tôi không thích các con vật lông mao.
-  question:
-    content: I ___ furry animals.
-    answers: don't like | don't likes | doesn't like
-    right_answer: don't like
-  variations: furrier | furriest
-    
-lemonade:
-  word:
-    content: lemonade
-    split_content: le.mo.nade
-    meaning: nước chanh
+    content: report
+    split_content: re.port
+    meaning: bản tin (trên báo, đài...);
     type: n
   example:
-    content: Mary doesn't like lemonade.
-    meaning: Mary không thích nước chanh.
+    content: Alex watches reports. She doesn't watch movies.
+    meaning: Alex xem các bản tin. Cô ấy không xem các bộ phim.
   question:
-    content: Mary ___ lemonade.
-    answers: don't like | doesn't likes | doesn't like
-    right_answer: doesn't like
-  variations: 
+    content: Alex watches reports. She ____ movies.
+    answers: don't watch | doesn't watch | doesn't watches
+    right_answer: doesn't watch
+  variations: reports
     
-long:
+area:
   word:
-    content: long
-    split_content: 
-    meaning: dài, lâu
-    type: adv
+    content: area
+    split_content: a.re.a
+    meaning: vùng, khu vực
+    type: n
   example:
-    content: Ants don't live long.
-    meaning: Những con kiến không sống lâu.
+    content: It doesn't snow in this area in the winter.
+    meaning: Trời không có tuyết rởi ở vùng này vào mùa đông.
   question:
-    content: Ants ___ long.
-    answers: don't live | don't live | don't live
-    right_answer: don't live
-  variations: 
+    content: It ___ in this area in the winter.
+    answers: doesn't snows | doesn't snow | don't snow
+    right_answer: doesn't snow
+  variations: areas
     
-much:
+apartment:
   word:
-    content: much
+    content: apartment
+    split_content: a.part.ment
+    meaning: căn hộ
+    type: n
+  example:
+    content: Rob and Ben live in an apartment. They don't live in a hotel.
+    meaning: Rob và Ben sống trong một căn hộ. Họ không sống trong một khách sạn.
+  question:
+    content: Rob and Ben live in an apartment. They ___ in a hotel.
+    answers: doesn't live | don't lives | don't live
+    right_answer: don't live
+  variations: apartments 
+    
+russian:
+  word:
+    content: russian
+    split_content: ru.ssi.an
+    meaning: tiếng Nga, người Nga
+    type: n
+  example:
+    content: Mr. David teaches English. He doesn't teach Russian.
+    meaning: Ông David dạy tiếng Anh. Ông ấy không dạy tiếng Nga.
+  question:
+    content: Mr. David teaches English. He ___ Russian.
+    answers: doesn't teaches | doesn't teach | don't teach
+    right_answer: doesn't teach
+  variations: russians
+
+mathematics:
+  word:
+    content: mathematics
+    split_content: ma.the.ma.tics
+    meaning: toán, toán học
+    type: n
+  example:
+    content: study mathematics
+    meaning: học toán
+    
+history:
+  word:
+    content: history
+    split_content: 
+    meaning: lịch sử, sử học 
+    type: n
+  example:
+    content: Mark studies history. He doesn't study mathematics.
+    meaning: Mark học lịch sử. Anh ấy không học toán.
+  question:
+    content: Mark studies history. He ___ mathematics.
+    answers: doesn't study | doesn't studies | don't studies
+    right_answer: doesn't study
+  variations: histories
+    
+a lot:
+  word:
+    content: a lot
     split_content: 
     meaning: nhiều
-    type: adv
+    type: exp
   example:
-    content: My cats don't eat very much.
-    meaning: Những con mèo của tôi không ăn nhiều lắm.
+    content: It doesn't rain a lot in this city.
+    meaning: Trời không mưa nhiều ở thành phố này.
   question:
-    content: My cats ___ very much.
-    answers:  doesn't eat |  don't eats |  don't eat
-    right_answer:  don't eat
-  variations: 
-    
-life:
-  word:
-    content: life
-    split_content: 
-    meaning: đời, cuộc đời
-    type: n
-  example:
-    content: An ant doesn't have a long life.
-    meaning: Một con kiến không có một đời sống dài.
-  question:
-    content: An ant ___ a long life.
-    answers: doesn't has | doesn't have | don't have
-    right_answer: doesn't have
-  variations: lives
-    
-butterfly:
-  word:
-    content: butterfly
-    split_content: bu.tter.fly
-    meaning: con bướm
-    type: n
-  example:
-    content: She doesn't like butterflies.
-    meaning: Cô ấy không thích những con bướm.
-  question:
-    content: She ___ butterflies.
-    answers: doesn't like | don't like | doesn't likes
-    right_answer: doesn't like
-  variations: butterflies
-    
-stranger:
-  word:
-    content: stranger
-    split_content: strang.er
-    meaning: người lạ
-    type: n
-  example:
-    content: Mike and Peter are strangers. Mike doesn't know Peter.
-    meaning: Mike và Peter là những người lạ. Mike không biết Peter.
-  question:
-    content: Mike and Peter are strangers. Mike ___ Peter.
-    answers: don't know | doesn't know | doesn't knows
-    right_answer: doesn't know
-  variations: strangers
-    
-french:
-  word:
-    content: French
-    split_content: 
-    meaning: tiếng Pháp, người Pháp
-    type: n
-  example:
-    content: Mike and Ben don't speak French. They speak English.
-    meaning: Mike và Ben không nói tiếng Pháp. Họ nói tiếng Anh.
-  question:
-    content: Mike and Ben ___ French. They speak English.
-    answers: don't speaks | don't speak | doesn't speak
-    right_answer: don't speak
-  variations: 
-    
-nice:
-  word:
-    content: nice
-    split_content: 
-    meaning: dễ chịu; đẹp (thời tiết)
-    type: adj
-  example:
-    content: Her dog isn't very nice. She doesn't like it.
-    meaning: Con chó của cô ấy thì không dễ chịu lắm. Cô ấy không thích nó.
-  question:
-    content: Her dog isn't very nice. She ___ it.
-    answers: doesn't like | don't likes | don't like
-    right_answer: doesn't like
-  variations: nicer | nicest
-    
-need:
-  word:
-    content: need
-    split_content: 
-    meaning: cần
-    type: v
-  example:
-    content: It's a nice day today. You don't need your umbrella.
-    meaning: Hôm nay là một ngày đẹp. Bạn không cần dù của bạn.
-  question:
-    content: It's a nice day today. You ___ your umbrella.
-    answers: don't need | doesn't needs | doesn't need
-    right_answer: don't need
-  variations: needs | needed
-    
-shower:
-  word:
-    content: shower
-    split_content: show.er
-    meaning: phòng tắm vòi sen, bồn tắm vòi sen
-    type: n
-  example:
-    content: take a shower
-    meaning: tắm vòi sen
-    
-take shower:
-  word:
-    content: take a shower
-    split_content:
-    meaning: tắm vòi sen
-    type: n
-  example:
-    content: Ann takes showers. She doesn't take baths.
-    meaning: Ann tắm vòi sen. Cô ấy không tắm bồn.
-  question:
-    content: Ann takes showers. She ___ baths.
-    answers: doesn't take | doesn't takes | don't takes
-    right_answer: doesn't take
-  variations: takes a shower | taking a shower | took a shower | taken a shower
-    
-weather:
-  word:
-    content: weather
-    split_content: wea.ther
-    meaning: thời tiết
-    type: n
-  example:
-    content: This city doesn't have a nice weather in the winter.
-    meaning: Thành phố này không có thời tiết đẹp vào mùa đông.
-  question:
-    content: This city ___ a nice weather in the winter.
-    answers: don't have | doesn't have | doesn't has
-    right_answer: doesn't have
-  variations: weathers
-    
-parrot:
-  word:
-    content: parrot
-    split_content: pa.rrot
-    meaning: con vẹt
-    type: n
-  example:
-    content: Nick has a dog. He doesn't have a parrot.
-    meaning: Nick có một con chó. Anh ấy không có một con vẹt.
-  question:
-    content: Nick has a dog. He ___ a parrot.
-    answers: doesn't have | don't have | don't has
-    right_answer: doesn't have
-  variations: parrots
-    
-rain:
-  word:
-    content: rain
-    split_content: 
-    meaning: mưa
-    type: v
-  example:
-    content: It rains much in my city. It doesn't rain much here.
-    meaning: Trời mưa nhiều ở thành phố của tôi. Trời không mưa nhiều ở đây.
-  question:
-    content: It rains much in my city. It ___ much here.
-    answers: don't rain | doesn't rains | doesn't rain
+    content: It ___ a lot in this city.
+    answers: doesn't rain | don't rain | doesn't rains
     right_answer: doesn't rain
-  variations: rains | raining | rained
+  variations: 
     
-football:
+sunday:
   word:
-    content: football
-    split_content: foot.ball
-    meaning: môn bóng đá
+    content: Sunday
+    split_content: Sun.day 
+    meaning: chủ nhật
     type: n
   example:
-    content: They don't like football. They like tennis.
-    meaning: Họ không thích bóng đá. Họ thích quần vợt.
+    content: We don't go to class on Sunday.
+    meaning: Chúng ta không đi đến lớp vào chủ nhật.
   question:
-    content: They ___ football. They like tennis.
-    answers: doesn't like | don't likes | don't like
-    right_answer: don't like
-  variations: footballs
+    content: We ___ to class on Sunday.
+    answers: don't go | don't goes | doesn't goes
+    right_answer: don't go
+  variations: Sundays
     
-play:
+typewriter:
   word:
-    content: play
+    content: typewriter
+    split_content: type.wri.ter
+    meaning: máy đánh chữ
+    type: n
+  example:
+    content: Ben has a computer. He doesn't have a typewriter.
+    meaning: Ben có một cái máy tính. Anh ấy không có một máy đánh chữ.
+  question:
+    content: Ben has a computer. He ___ a typewriter.
+    answers: doesn't have | doesn't has | don't have
+    right_answer: doesn't have
+  variations: typewriters
+
+newspaper:
+  word:
+    content: newspaper
+    split_content: news.pa.per 
+    meaning: tờ báo
+    type: n
+  example:
+    content: read a newspaper.
+    meaning: đọc một tờ báo.
+  variations: newspapers
+    
+read:
+  word:
+    content: read
     split_content: 
-    meaning: chơi
+    meaning: đọc
     type: v
   example:
-    content: I play football. I don't play tennis.
-    meaning: Tôi chơi bóng đá. Tôi không chơi quần vợt.
+    content: Mary doesn't read newspapers. She reads books.
+    meaning: Mary không đọc những tờ báo. Cô ấy đọc những quyển sách.
   question:
-    content: I play football. I ___ tennis.
-    answers: don't plays | don't play | doesn't play
-    right_answer: don't play
-  variations: plays | playing | played
+    content: Mary ___ newspapers. She reads books.
+    answers: doesn't read | doesn't read | doesn't read
+    right_answer: doesn't read
+  variations: reads | reading
     
-baseball:
+plums:
   word:
-    content: baseball
-    split_content: base.ball
-    meaning: môn bóng chày
+    content: plum
+    split_content: 
+    meaning: quả mận
     type: n
   example:
-    content: Ben and Bob don't play baseball. They play football.
-    meaning: Ben và Bon không chơi bóng chày. Họ chơi bóng đá.
+    content: I don't like bananas. I like plums.
+    meaning: Tôi không thích những quả chuối. Tôi thích những quả mận.
   question:
-    content: Ben and Bob ___ baseball. They play football.
-    answers: doesn't play | doesn't plays | don't play
-    right_answer: don't play
-  variations: baseballs
+    content: I ___ bananas. I like plums.
+    answers: don't like | don't likes | doesn't like
+    right_answer: don't like
+  variations: plums
+    
+use:
+  word:
+    content: use
+    split_content: 
+    meaning: dùng, sử dụng
+    type: v
+  example:
+    content: We use typewriters. We don't use computers.
+    meaning: Chúng tôi dùng những cái máy đánh chữ. Chúng tôi không dùng những cái máy tính.
+  question:
+    content: We use typewriters. We ___ computers.
+    answers: don't use | don't use | don't use
+    right_answer: don't use
+  variations: uses | using | used
+    
+whiskers:
+  word:
+    content: whisker
+    split_content: whis.ker
+    meaning: ria mép (mèo, cọp ...)
+    type: n
+  example:
+    content: Cats have whiskers. Birds don't have whiskers.
+    meaning: Những con mèo có những cái ria mép. Những con chim không có những cái ria mép.
+  question:
+    content: Cats has whiskers. Birds ___ whiskers.
+    answers: don't has | don't have | doesn't have
+    right_answer: don't have
+  variations: whiskers
     
     
