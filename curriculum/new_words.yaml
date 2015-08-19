@@ -1,284 +1,248 @@
-chocolate:
+restaurant:
   word:
-    content: chocolate
-    split_content: cho.co.late
-    meaning: sô-cô-la
+    content: restaurant
+    split_content: res.tau.rant
+    meaning: nhà hàng
     type: n
   example:
-    content: Does Mary like chocolate? Yes, she does.
-    meaning: Mary có thích sô-cô-la không? Có, cô ấy có.
+    content: Where do you eat dinner every day? At a restaurant.
+    meaning: Mỗi ngày bạn ăn tối ở đâu? Ở một nhà hàng.
   question:
-    content: ___ Mary like chocolate? Yes, she does.
-    answers: Do | Does
-    right_answer: Does
-  variations: 
+    content: Where do you ___ dinner every day? At a restaurant.
+    answers: eat | eats
+    right_answer: eat
+  variations: restaurants    
     
-orange:
+post office:
   word:
-    content: orange
-    split_content: o.range
-    meaning: quả cam
-    type: n
-  example:
-    content: an orange
-    meaning: một quả cam
-    
-juice:
-  word:
-    content: juice
+    content: post
     split_content: 
-    meaning: nước ép (của quả, thịt, rau)
+    meaning: bưu điện
     type: n
   example:
-    content: Do Mike and Ben like orange juice? No, they don't.
-    meaning: Mike và Ben có thích nước cam ép không? Không, họ không.
+    content: Where does Mark work? At the post office.
+    meaning: Mark làm việc ở đâu? Ở bưu điện.
   question:
-    content: ___ Mike and Ben like orange juice? No, they don't.
-    answers: Do | Does
-    right_answer: Do
-  variations:
-    
-rob:
-  word:
-    content: rob
-    split_content: 
-    meaning: (tên riêng) Rob
-    type: prn
-  example:
-    content: I like Rob.
-    meaning: Tôi thích Rob.
-    
-spanish:
-  word:
-    content: spanish
-    split_content: spa.nish
-    meaning: tiếng Tây Ban Nha, người Tây Ban Nha
-    type: n
-  example:
-    content: Does Rob speak Spanish? No, he doesn't.
-    meaning: Rob có nói tiếng Tây Ban Nha không? Không, anh ấy không.
-  question:
-    content: ___ Rob speak Spanish? No, he doesn't.
-    answers: Do | Does
-    right_answer: Does
-  variations: 
-    
-cell:
-  word:
-    content: cell
-    split_content: 
-    meaning: tế bào
-    type: n
-  example:
-    content: a cell
-    meaning: một tế bào
-  variations: cells
-    
-phone:
-  word:
-    content: phone
-    split_content: 
-    meaning: (thông tục) điện thoại
-    type: n
-  example:
-    content: phone number
-    meaning: số điện thoại
-    
-cell phone:
-  word:
-    content: cell phone
-    split_content: 
-    meaning: điện thoại di động
-    type: n
-  example:
-    content: Do Ann and Tom have cell phones? Yes, they do.
-    meaning: An và Tom có điện thoại di động không? Có, họ có.
-  question:
-    content: ___ Ann and Tom have cell phones? Yes, they do.
-    answers: Do | Does
-    right_answer: Do
-  variations: cell phones
-    
-italian:
-  word:
-    content: Italian
-    split_content: 
-    meaning: tiếng Ý, người Ý
-    type: n
-  example:
-    content: Does Maria speak Italian? Yes, she does.
-    meaning: Maria có nói tiếng Ý không? Có, cô ấy có.
-  question:
-    content: ___ Maria speak Italian? Yes, she does.
-    answers: Do | Does
-    right_answer: Does
-  variations: Italians
-    
-drive:
-  word:
-    content: drive
-    split_content: 
-    meaning: lái (xe, tàu...)
-    type: v
-  example:
-    content: Does John drive a car? No, he doesn't.
-    meaning: John có lái xe hơi không? Không, anh ấy không.
-  question:
-    content: ___ John drive a car? No, he doesn't.
-    answers: Do | Does
-    right_answer: Does
-  variations: drive | driving | drove | driven
-    
-theater:
-  word:
-    content: theater
-    split_content: thea.ter
-    meaning: rạp hát, nhà hát
-    type: n
-  example:
-    content: Do you go to movie theaters? No, I don't.
-    meaning: Bạn có đi đến những rạp chiếu phim không? Không, tôi không.
-  question:
-    content: ___ you go to movie theaters? No, I don't.
-    answers: Do | Does
-    right_answer: Do
-  variations:     
-    
-april:
-  word:
-    content: April
-    split_content: A.pril
-    meaning: tháng tư
-    type: n
-  example:
-    content: Does it rain a lot in April? Yes, it does.
-    meaning: Trời có mưa nhiều trong tháng tư không? Có, nó có.
-  question:
-    content: ___ it rain a lot in April? Yes, it does.
-    answers: Do | Does
-    right_answer: Does
-  variations: Aprils
-    
-frog:
-  word:
-    content: frog
-    split_content: 
-    meaning: con ếch, con cóc, con nhái, con ểnh ương ...
-    type: n
-  example:
-    content: Do frogs have whiskers? No, they don't.
-    meaning: Những con ếch có những cái ria mép không. Không, chúng không có.
-  question:
-    content: ___ frogs have whiskers? No, they don't.
-    answers: Do | Does
-    right_answer: Do
-  variations: frogs
-    
-dream:
-  word:
-    content: dream
-    split_content: 
-    meaning: mơ, mơ thấy
-    type: v
-  example:
-    content: Do you dream in English? Yes, I do.
-    meaning: Bạn có mơ bằng tiếng anh không? Có, tôi có.
-  question:
-    content: ___ you dream in English? Yes, I do.
-    answers: Do | Does
-    right_answer: Do
-  variations: dreams | dreaming | dreamed
-    
-meat:
-  word:
-    content: meat
-    split_content: 
-    meaning: thịt (thức ăn)
-    type: n
-  example:
-    content: Does Tom eat red meat? Yes, he does.
-    meaning: Tom có ăn thịt đỏ không? Có, anh ấy có.
-  question:
-    content: ___ Tom eat red meat? Yes, he does.
-    answers: Do | Does
-    right_answer: Does
-  variations: 
+    content: Where ___ Mark work? At the post office.
+    answers: do | does
+    right_answer: does
+  variations: post offices
 
-read meat:
+kangaroo:
   word:
-    content: meat
-    split_content: 
-    meaning: thịt đỏ (loại thịt khi còn sống có màu đỏ, như thịt bò, thịt heo, thịt cừu ...)
+    content: kangaroo
+    split_content: kan.ga.roo
+    meaning: con căng-gu-ru
     type: n
   example:
-    content: I don't eat red meat.
-    meaning: Tôi không ăn thịt đỏ.
+    content: Where do kangaroos live? In Australia.
+    meaning: Những con căng-gu-ru sống ở đâu? Ở Úc.
+  question:
+    content: Where do kangaroos ___? In Australia.
+    answers: live | lives
+    right_answer: live
+  variations: kangaroos
     
-ask:
+clothes:
   word:
-    content: ask
-    split_content: 
-    meaning: hỏi
-    type: v
-  example:
-    content: ask a question
-    meaning: hỏi một câu
-  variations: asks | asking | asked
-    
-question:
-  word:
-    content: question
-    split_content: ques.tion
-    meaning: câu hỏi
+    content: clothes
+    split_content: clo.thes
+    meaning: quần áo
     type: n
   example:
-    content: Do you usually ask questions in class? No, I don't.
-    meaning: Bạn có thường xuyên hỏi các câu hỏi trong lớp không? Không, Tôi không có.
+    content: Where does Mary buy her clothes? In shops.
+    meaning: Mary mua quần áo của cô ấy ở đâu? 
   question:
-    content: ___ you usually ask questions in class? No, I don't.
-    answers: Do | Do
-    right_answer: Do
-  variations: questions
-    
-shop:
-  word:
-    content: shop
-    split_content: 
-    meaning: mua sắm (bằng cách đi đến các cửa hàng hay vào các website)
-    type: v
-  example:
-    content: She shops for groceries once a week.
-    meaning: Cô ấy mua sắm tạp phẩm hai lần một tuần.
-  variations: shops | shopping | shopped
-  
-go shopping:
-  word:
-    content: go shopping
-    split_content: 
-    meaning: đi mua sắm
-    type: n
-  example:
-    content: Do you go shopping with your friends? Yes, I do.
-    meaning: Bạn có đi mua sắm với các bạn của bạn không? Có, tôi có.
-  question:
-    content: ___ you go shopping with your friends? Yes, I do.
-    answers: Do | Does
-    right_answer: Do
-  variations: goes shopping | going shopping | went shopping | gone shopping
-    
-hard:
-  word:
-    content: hard
-    split_content: 
-    meaning: tích cực (với sự nổ lực lớn)
-    type: adv
-  example:
-    content: Does Bob study hard? Yes, he does.
-    meaning: Bob học có tích cực không? Có, anh ấy có.
-  question:
-    content: ___ Bob study hard? Yes, he does.
-    answers: Do | Does
-    right_answer: Does
+    content: Where does Mary ___ her clothes? In shops.
+    answers: buy | buys
+    right_answer: buy
   variations: 
+    
+vacation:
+  word:
+    content: vacation
+    split_content: va.ca.tion
+    meaning: kỳ nghỉ
+    type: n
+  example:
+    content: summer vacation
+    meaning: kì nghỉ hè
+  variations: vacations
+  
+florida:
+  word:
+    content: Florida
+    split_content: 
+    meaning: Florida (một tiểu bang của Mĩ)
+    type: 
+  example:
+    content: go to Florida
+    meaning: đi đến Florida  
+    
+go on vacation:
+  word:
+    content: go on vacation
+    split_content: 
+    meaning: đi nghỉ lễ
+    type: n
+  example:
+    content: Where do Bob and Jane go on vacation? To Florida.
+    meaning: Bon và Jane đi nghỉ lễ ở đâu? Đến Florida.
+  question:
+    content: Where do Bob and Jane ___ on vacation? To Florida.
+    answers: go | goes
+    right_answer: go
+  variations: goes on vacation | going on vacation | went on vacation | gone on vacation  
+    
+bookstore:
+  word:
+    content: bookstore
+    split_content: 
+    meaning: hiệu sách
+    type: n
+  example:
+    content: Where does Melisa buy her books? In bookstores.
+    meaning: Melisa mua những cuốn sách của cô ấy ở đâu? Trong các hiệu sách.
+  question:
+    content: Where ___ Melisa buy her books? In bookstores.
+    answers: do | does
+    right_answer: do
+  variations: bookstores
+    
+park:
+  word:
+    content: park
+    split_content: 
+    meaning: công viên
+    type: n
+  example:
+    content: Where do they play football? In a park.
+    meaning: Họ chơi đá banh ở đâu? Trong một công viên.
+  question:
+    content: Where do they ___ football? In a park.
+    answers: play | plays
+    right_answer: play
+  variations: parks
+    
+keep:
+  word:
+    content: keep
+    split_content:
+    meaning: giữ
+    type: v
+  example:
+    content: Where does Tina keep her books? In a drawer.
+    meaning: Tina giữ (cất) những cuốn sách của cô ấy ở đâu? Trong một ngăn kéo.
+  question:
+    content: Where ___ Tina keep her books? In a drawer.
+    answers: do | does
+    right_answer: does
+  variations: keeps | keeping | kept
+    
+supermarket:
+  word:
+    content: supermarket
+    split_content: su.per.mar.ket
+    meaning: siêu thị
+    type: n
+  example:
+    content: Where does Alex go after class? To a supermarket.
+    meaning: Alex đi đâu sau khi tan lớp? Đến một cái siêu thị.
+  question:
+    content: Where does Alex ___ after class? To a supermarket.
+    answers: go | goes
+    right_answer: go
+  variations: supermarkets
+    
+boss:
+  word:
+    content: boss
+    split_content: 
+    meaning: (từ lóng) ông chủ, thủ trưởng
+    type: n
+  example:
+    content: Where does your boss eat dinner? At a restaurant.
+    meaning: Ông chủ của bạn ăn tối ở đâu? Tại một nhà hàng.
+  question:
+    content: Where ___ your boss eat dinner? At a restaurant.
+    answers: do | does
+    right_answer: does
+  variations: bosses
+    
+malls:
+  word:
+    content: mall
+    split_content: 
+    meaning: trung tâm mua sắm
+    type: n
+  example:
+    content: Where do your daughters go on weekends? To malls.
+    meaning: Các con gái của bạn đi đâu vào các ngày cuối tuần? Đến các trung tâm mua sắm.
+  question:
+    content: Where ___ your daughters go on weekends? To malls.
+    answers: do | does
+    right_answer: do
+  variations: malls
+    
+father:
+  word:
+    content: father
+    split_content: fa.ther
+    meaning: cha
+    type: n
+  example:
+    content: Where does your father go every morning? To work.
+    meaning: Cha cảu bạn đi đâu mỗi sáng? Đi làm.
+  question:
+    content: Where ___ your father go every morning? To work.
+    answers: do | does
+    right_answer: does
+  variations: fathers
+    
+house:
+  word:
+    content: house
+    split_content: 
+    meaning: căn nhà
+    type: n
+  example:
+    content: Where do you study at night? At my house.
+    meaning: Bạn học ở đâu vào ban đêm? Ở nhà tôi.
+  question:
+    content: Where do you ___ at night? At my house.
+    answers: study | studies
+    right_answer: study
+  variations: houses 
+    
+do exercises:
+  word:
+    content: do exercises
+    split_content: 
+    meaning: tập thể dục
+    type: exp
+  example:
+    content: Where does your sister do exercises every day? At a park.
+    meaning: Chị của bạn tập thể dục ở đâu mỗi ngày? Ở một công viên.
+  question:
+    content: Where does your sister ___ exercises every day? At a park.
+    answers: do | does
+    right_answer: do
+  variations: does exercises | doing exercises | did exercises | done exercises
+    
+refrigerator:
+  word:
+    content: refrigerator
+    split_content: re.fri.ge.ra.tor
+    meaning: tủ lạnh
+    type: n
+  example:
+    content: Where do we keep our food? In the refrigerator.
+    meaning: Chúng ta giữ thức ăn của chúng ta ở đâu? Trong cái tủ lạnh.
+  question:
+    content: Where ___ we keep our food? In the refrigerator.
+    answers: do | does
+    right_answer: do
+  variations: refrigerators
+        
     
     
