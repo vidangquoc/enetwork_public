@@ -15,10 +15,10 @@
 }
 .translator .mark{
   position: absolute;
-  top: -4px;
-  left: 1px;
+  top: 0px;
+  left: 0px;
   width: 3px;
-  height: 2px;
+  height: 1px;
   background-color: green;
 }
 
