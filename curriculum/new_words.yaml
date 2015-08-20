@@ -1,248 +1,319 @@
-restaurant:
+when:
   word:
-    content: restaurant
-    split_content: res.tau.rant
-    meaning: nhà hàng
-    type: n
-  example:
-    content: Where do you eat dinner every day? At a restaurant.
-    meaning: Mỗi ngày bạn ăn tối ở đâu? Ở một nhà hàng.
-  question:
-    content: Where do you ___ dinner every day? At a restaurant.
-    answers: eat | eats
-    right_answer: eat
-  variations: restaurants    
-    
-post office:
-  word:
-    content: post
+    content: when
     split_content: 
-    meaning: bưu điện
-    type: n
+    meaning: khi nào, vào lúc nào
+    type: adv
   example:
-    content: Where does Mark work? At the post office.
-    meaning: Mark làm việc ở đâu? Ở bưu điện.
+    content: When do you eat breakfast? I eat breakfast at 6:30.
+    meaning: Bạn ăn sáng vào lúc nào? Tôi ăn sáng lúc 6:30.
   question:
-    content: Where ___ Mark work? At the post office.
-    answers: do | does
-    right_answer: does
-  variations: post offices
-
-kangaroo:
-  word:
-    content: kangaroo
-    split_content: kan.ga.roo
-    meaning: con căng-gu-ru
-    type: n
-  example:
-    content: Where do kangaroos live? In Australia.
-    meaning: Những con căng-gu-ru sống ở đâu? Ở Úc.
-  question:
-    content: Where do kangaroos ___? In Australia.
-    answers: live | lives
-    right_answer: live
-  variations: kangaroos
-    
-clothes:
-  word:
-    content: clothes
-    split_content: clo.thes
-    meaning: quần áo
-    type: n
-  example:
-    content: Where does Mary buy her clothes? In shops.
-    meaning: Mary mua quần áo của cô ấy ở đâu? 
-  question:
-    content: Where does Mary ___ her clothes? In shops.
-    answers: buy | buys
-    right_answer: buy
-  variations: 
-    
-vacation:
-  word:
-    content: vacation
-    split_content: va.ca.tion
-    meaning: kỳ nghỉ
-    type: n
-  example:
-    content: summer vacation
-    meaning: kì nghỉ hè
-  variations: vacations
-  
-florida:
-  word:
-    content: Florida
-    split_content: 
-    meaning: Florida (một tiểu bang của Mĩ)
-    type: 
-  example:
-    content: go to Florida
-    meaning: đi đến Florida  
-    
-go on vacation:
-  word:
-    content: go on vacation
-    split_content: 
-    meaning: đi nghỉ lễ
-    type: n
-  example:
-    content: Where do Bob and Jane go on vacation? To Florida.
-    meaning: Bon và Jane đi nghỉ lễ ở đâu? Đến Florida.
-  question:
-    content: Where do Bob and Jane ___ on vacation? To Florida.
-    answers: go | goes
-    right_answer: go
-  variations: goes on vacation | going on vacation | went on vacation | gone on vacation  
-    
-bookstore:
-  word:
-    content: bookstore
-    split_content: 
-    meaning: hiệu sách
-    type: n
-  example:
-    content: Where does Melisa buy her books? In bookstores.
-    meaning: Melisa mua những cuốn sách của cô ấy ở đâu? Trong các hiệu sách.
-  question:
-    content: Where ___ Melisa buy her books? In bookstores.
+    content: When ___ you eat breakfast? I eat breakfast at 6:30.
     answers: do | does
     right_answer: do
-  variations: bookstores
-    
-park:
+  variations: 
+
+what time: 
   word:
-    content: park
+    content: what time
     split_content: 
-    meaning: công viên
-    type: n
+    meaning: lúc mấy giờ (dùng để hỏi)
+    type: adv
   example:
-    content: Where do they play football? In a park.
-    meaning: Họ chơi đá banh ở đâu? Trong một công viên.
-  question:
-    content: Where do they ___ football? In a park.
-    answers: play | plays
-    right_answer: play
-  variations: parks
+    content: What time do you brush your teeth every morning?
+    meaning: Mỗi sáng bạn đánh răng lúc mấy giờ?
     
-keep:
+finish:
   word:
-    content: keep
-    split_content:
-    meaning: giữ
+    content: finish
+    split_content: fi.nish 
+    meaning: hoàn thành, kết thúc
     type: v
   example:
-    content: Where does Tina keep her books? In a drawer.
-    meaning: Tina giữ (cất) những cuốn sách của cô ấy ở đâu? Trong một ngăn kéo.
+    content: What time do you usually finish work? I usually finish work at 5:45.
+    meaning: Bạn thường kết thúc công việc lúc mấy giờ? Tôi thường kết thúc công việc lúc 5:45.
   question:
-    content: Where ___ Tina keep her books? In a drawer.
-    answers: do | does
-    right_answer: does
-  variations: keeps | keeping | kept
-    
-supermarket:
+    content: What time do you usually ___ work? I usually finish work at 5:45.
+    answers: finish | finishes
+    right_answer: finish
+  variations: finishes | finishing | finished
+
+up:
   word:
-    content: supermarket
-    split_content: su.per.mar.ket
-    meaning: siêu thị
-    type: n
-  example:
-    content: Where does Alex go after class? To a supermarket.
-    meaning: Alex đi đâu sau khi tan lớp? Đến một cái siêu thị.
-  question:
-    content: Where does Alex ___ after class? To a supermarket.
-    answers: go | goes
-    right_answer: go
-  variations: supermarkets
-    
-boss:
-  word:
-    content: boss
+    content: up
     split_content: 
-    meaning: (từ lóng) ông chủ, thủ trưởng
-    type: n
+    meaning: lên
+    type: adv
   example:
-    content: Where does your boss eat dinner? At a restaurant.
-    meaning: Ông chủ của bạn ăn tối ở đâu? Tại một nhà hàng.
-  question:
-    content: Where ___ your boss eat dinner? At a restaurant.
-    answers: do | does
-    right_answer: does
-  variations: bosses
+    content: go up 
+    meaning: đi lên
+  variations:
     
-malls:
+get up:
   word:
-    content: mall
+    content: get up
     split_content: 
-    meaning: trung tâm mua sắm
-    type: n
-  example:
-    content: Where do your daughters go on weekends? To malls.
-    meaning: Các con gái của bạn đi đâu vào các ngày cuối tuần? Đến các trung tâm mua sắm.
-  question:
-    content: Where ___ your daughters go on weekends? To malls.
-    answers: do | does
-    right_answer: do
-  variations: malls
-    
-father:
-  word:
-    content: father
-    split_content: fa.ther
-    meaning: cha
-    type: n
-  example:
-    content: Where does your father go every morning? To work.
-    meaning: Cha cảu bạn đi đâu mỗi sáng? Đi làm.
-  question:
-    content: Where ___ your father go every morning? To work.
-    answers: do | does
-    right_answer: does
-  variations: fathers
-    
-house:
-  word:
-    content: house
-    split_content: 
-    meaning: căn nhà
-    type: n
-  example:
-    content: Where do you study at night? At my house.
-    meaning: Bạn học ở đâu vào ban đêm? Ở nhà tôi.
-  question:
-    content: Where do you ___ at night? At my house.
-    answers: study | studies
-    right_answer: study
-  variations: houses 
-    
-do exercises:
-  word:
-    content: do exercises
-    split_content: 
-    meaning: tập thể dục
+    meaning: dậy (tỉnh giấc và ra khỏi giường)
     type: exp
   example:
-    content: Where does your sister do exercises every day? At a park.
-    meaning: Chị của bạn tập thể dục ở đâu mỗi ngày? Ở một công viên.
+    content: What time does Ben get up? He gets up at 6:45.
+    meaning: Ben dậy lúc mấy giờ? Anh ấy dậy lúc 6:45.
   question:
-    content: Where does your sister ___ exercises every day? At a park.
-    answers: do | does
-    right_answer: do
-  variations: does exercises | doing exercises | did exercises | done exercises
-    
-refrigerator:
+    content: What time ___ Ben get up? He gets up at 6:45.
+    answers: do | does 
+    right_answer: does 
+  variations: gets up | getting u | got up | gotten up
+  
+get:   
   word:
-    content: refrigerator
-    split_content: re.fri.ge.ra.tor
-    meaning: tủ lạnh
+    content: get
+    split_content: 
+    meaning: tới, đến
+    type: exp
+  example:
+    content: get to class
+    meaning: đến lớp
+    
+brother:
+  word:
+    content: brother
+    split_content: bro.ther
+    meaning: anh trai, em trai
     type: n
   example:
-    content: Where do we keep our food? In the refrigerator.
-    meaning: Chúng ta giữ thức ăn của chúng ta ở đâu? Trong cái tủ lạnh.
+    content: When does your brother usually get to class? At 8:00.
+    meaning: Anh của bạn thường đến lớp khi nào? Lúc 8 giờ.
   question:
-    content: Where ___ we keep our food? In the refrigerator.
+    content: When does your brother usually ___ to class? At 8:00.
+    answers: get  | gets
+    right_answer: get
+  variations: brothers
+
+a_m:
+  word:
+    content: A.M
+    split_content: 
+    meaning: dùng trong biểu thức thời gian để chỉ thời gian từ giữa đêm đến giữa trưa
+    type: v
+  example:
+    content: at 8 o'clock A.M
+    meaning: lúc 8 giờ sáng
+
+start:
+  word:
+    content: start
+    split_content: 
+    meaning: bắt đầu
+    type: v
+  example:
+    content: When does the movie start? It starts at 8:15 A.M.
+    meaning: Phim bắt đầu vào lúc nào? Nó bắt đầu lúc 8:15 sáng.
+  question:
+    content: When ___ the movie start? It starts at 8:15 A.M.
+    answers: do | does
+    right_answer: does
+  variations: starts | starting | started
+    
+around:
+  word:
+    content: around
+    split_content: a.round
+    meaning: xung quanh
+    type: adv
+  example:
+    content: What time do you usually get home from school? I usually get home from school around 5 :00.
+    meaning: Bạn thường về nhà từ trường lúc mấy giờ? Tôi thường về nhà từ trường lúc 5:00.
+  question:
+    content: What time do you usually ___ home from school? I usually get home from school around 5 :00.
+    answers: get | gets
+    right_answer: get
+  variations: 
+    
+open:
+  word:
+    content: open
+    split_content: o.pen
+    meaning: mở
+    type: v
+  example:
+    content: When does the restaurant open? It opens at 5:30.
+    meaning: Nhà hàng mở cửa vào lúc nào? Nó mở cửa lúc 5:30.
+  question:
+    content: When ___ the restaurant open? It opens at 5:30.
+    answers: do | does
+    right_answer: does
+  variations: opens | opening | opened
+    
+leave:
+  word:
+    content: leave
+    split_content: 
+    meaning: rời (một nơi nào)
+    type: v
+  example:
+    content: What time does the train leave? It leaves at 9:05 A.M.
+    meaning: Tàu rời (khởi hành) lúc mấy giờ? Nó rời lúc 9:05 sáng.
+  question:
+    content: What time does the train ___? It leaves at 9:05 A.M.
+    answers: leave | leaves
+    right_answer: leave
+  variations: leaves | leaving | left
+    
+wife:
+  word:
+    content: wife
+    split_content: 
+    meaning: vợ
+    type: n
+  example:
+    content: What time does your wife leave home in the morning? She usually leaves home at 7:15.
+    meaning: Vợ anh rời nhà lúc mấy giờ vào buổi sáng? Cô ấy thường rời nhà lúc 7:15.
+  question:
+    content: What time ___ your wife leave home in the morning? She usually leaves home at 7:15.
+    answers: do | does
+    right_answer: does
+  variations: wives
+
+ten:
+  word:
+    content: ten
+    split_content: 
+    meaning: số mười
+    type: n
+  example:
+    content: at ten o'clock
+    meaning: lúc mười giờ  
+  variations: tens 
+    
+saturday:
+  word:
+    content: Saturday
+    split_content: Sa.tur.day
+    meaning: thứ bảy
+    type: n
+  example:
+    content: on Saturday
+    meaning: vào thứ bảy
+  variations: Saturdays
+
+p_m:
+  word:
+    content: P.M
+    split_content: 
+    meaning: dùng trong biểu thức thời gian để chỉ thời gian từ giữa trưa đến giữa đêm
+    type: v
+  example:
+    content: at 8 o'clock A.M
+    meaning: lúc 8 giờ sáng
+          
+close:
+  word:
+    content: close
+    split_content: 
+    meaning: đóng
+    type: v
+  example:
+    content: When does the library close? It closes at ten o'clock P.M. on Saturday.
+    meaning: Thư viện đóng cửa vào lúc nào? Nó đóng cửa lúc 10 giờ tối thứ bảy.
+  question:
+    content: When does the library ___? It closes at ten o'clock P.M. on Saturday.
+    answers: close | closes
+    right_answer: close
+  variations: closes | closing | closed
+    
+
+wake:
+  word:
+    content: wake
+    split_content: 
+    meaning: thức
+    type: v
+  example:
+    content: When do you wake up every morning? At 8:00.
+    meaning:  Mỗi ngày bạn thức dậy khi nào? Lúc 8:00.
+  question:
+    content: When ___ you wake up every morning? At 8:00.
+    answers: do  | does
+    right_answer: do 
+  variations: wakes | woke | woken
+    
+mother:
+  word:
+    content: mother
+    split_content: mo.ther
+    meaning: mẹ
+    type: n
+  example:
+    content: What time does your mother usually eat dinner? She usually eats dinner at 7:00.
+    meaning: Mẹ của bạn thường ăn tối lúc mấy giờ? Bà ấy thường ăn tối lúc 7:00.
+  question:
+    content: What time ___ your mother usually eat dinner? She usually eats dinner at 7:00.
+    answers: do |does 
+    right_answer: does 
+  variations: mothers
+    
+grand:
+  word:
+    content: grand
+    split_content: 
+    meaning: vĩ đại, hùng vĩ
+    type: adj
+  example:
+    content: a grand landscape
+    meaning: một cảnh hùng vĩ
+    
+grand mother:
+  word:
+    content: grand mother
+    split_content: 
+    meaning: bà
+    type: n
+  example:
+    content: When does his grand mother eat lunch? She eats lunch at 11:30.
+    meaning: Bà của anh ấy ăn trưa vào lúc nào? Bà ấy ăn trưa lúc 11:30.
+  question:
+    content: When does his grand mother ___ lunch? She eats lunch at 11:30.
+    answers: eat  | eats
+    right_answer: eat 
+  variations: grand mothers
+
+class:
+  word:
+    content: class
+    split_content: 
+    meaning: buổi học
+    type: n
+  example:
+    content: English classes
+    meaning: các buổi học tiếng anh
+    
+eight:
+  word:
+    content: eight
+    split_content: 
+    meaning: tám (số đếm)
+    type: n
+  example:
+    content: What time do your English classes begin? They begin at eight o'clock P.M.
+    meaning: Các buổi học tiếng anh của bạn bắt đầu lúc mấy giờ? Chúng bắt đầu lúc 8 giờ tối.
+  question:
+    content: What time ___ your English classes begin? They begin at eight o'clock P.M.
     answers: do | does
     right_answer: do
-  variations: refrigerators
-        
+  variations: eights
     
+uncle:
+  word:
+    content: uncle
+    split_content: un.cle
+    meaning: chú; bác; cậu; dượng
+    type: n
+  example:
+    content: When does your uncle usually get up? He usually gets up at 6:30.
+    meaning: Chú của bạn thường thức dậy khi nào? Chú ấy thường thức thức dậy lúc 6:30.
+  question:
+    content: When does your uncle usually ___ up? He usually gets up at 6 :30.
+    answers: get | gets
+    right_answer: get
+  variations: uncles
     

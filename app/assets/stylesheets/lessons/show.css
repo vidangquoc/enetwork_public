@@ -1,7 +1,38 @@
-.popover-title{padding: 3px 3px 3px 5px; border: 0}
-.popover-content{padding: 0}
-table{border-collapse: collapse; border: none}
-td, th{height: 38px; padding: 4px; border: none; border-bottom: solid lightgray 1px}
+
+.popover-title{
+  padding: 3px 3px 3px 5px;
+  border: 0
+}
+.popover-content{
+  padding: 0px 3px;
+  font-weight: normal;
+  color: #333333;  
+}
+.translator{
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.translator .mark{
+  position: absolute;
+  top: -4px;
+  left: 1px;
+  width: 3px;
+  height: 2px;
+  background-color: green;
+}
+
+table{
+  border-collapse: collapse;
+  border: none
+}
+td, th{
+  height: 38px;
+  padding: 4px;
+  border: none;
+  border-bottom: solid lightgray 1px
+}
+
 .indent-1{padding-left: 1em}
 .indent-2{padding-left: 2em}
 .indent-3{padding-left: 3em}
