@@ -1,17 +1,12 @@
-= include_stylesheet 'jquery.powertip/css/jquery.powertip-light'
+= include_stylesheet 'lessons/vocabulary'
+= include_javascript 'lessons/vocabulary'
 
 = content_for :extra_javascripts do
-
-  = javascript_include_tag 'lessons/vocabulary'
   
   %script{type: 'text/javascript'}  
     var swf_files_path = "#{asset_path('soundmanager2.swf')}"
     var sound_path = "#{sound_path("(sound_id)", "(version)")}"
     var points = #{ raw render(:template => "lessons/vocabulary.json")}
-
-:css
-  .popover-title{padding: 3px 3px 3px 5px; border: 0}
-  .popover-content{padding: 0}
     
 .well
 

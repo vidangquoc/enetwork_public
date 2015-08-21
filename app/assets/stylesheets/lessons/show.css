@@ -1,4 +1,4 @@
-.popover-title{
+/*.popover-title{
   padding: 3px 3px 3px 5px;
   border: 0
 }
@@ -6,7 +6,8 @@
   padding: 0px 3px;
   font-weight: normal;
   color: #333333;  
-}
+}*/
+
 .translator{
   position: relative;
   display: inline-block;
@@ -19,17 +20,6 @@
   width: 3px;
   height: 1px;
   background-color: green;
-}
-
-table{
-  border-collapse: collapse;
-  border: none
-}
-td, th{
-  height: 38px;
-  padding: 4px;
-  border: none;
-  border-bottom: solid lightgray 1px
 }
 
 .indent-1{padding-left: 1em}
