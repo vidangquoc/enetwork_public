@@ -1,3 +1,5 @@
+= include_stylesheet 'jquery.powertip/css/jquery.powertip-light'
+
 = content_for :extra_javascripts do
 
   = javascript_include_tag 'lessons/vocabulary'
@@ -43,11 +45,11 @@
                   
               = point.meaning
                                                                                                             
-            %span.btn.btn-info.btn-xs.vi-tip{'data-content' => meaning_html ,
-                                          title: meaning_image,                                          
+            %span.btn.btn-info.btn-xs.vi-tip{'title' => meaning_html ,
+                                                                                    
                                           'data-html' => "true"} vi
                       
-            %span.vi-tip{'data-content' => point.split_content.blank? ? '' : point.content}        
+            %span.vi-tip{'title' => point.split_content.blank? ? '' : point.content}        
               
               = point.split_content.blank? ? point.content : point.split_content
                     
@@ -57,7 +59,7 @@
             
               %img.point_example_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, style: 'cursor: pointer'}
                
-              %span.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'data-content' => point.main_example.meaning} vi
+              %span.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'title' => point.main_example.meaning} vi
               
               = point.main_example.content
               
