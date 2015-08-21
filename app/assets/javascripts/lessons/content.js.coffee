@@ -1,3 +1,5 @@
+#= require 'jquery.powertip/jquery.powertip'
+
 'use strict'
 
 $ = jQuery 
@@ -12,4 +14,4 @@ $ ->
   
   $('.translator').each -> $mark = $('<div>').addClass('mark').appendTo($(this))    
   
-  $('.translator').popover trigger: 'click hover'
+  $('.translator').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
