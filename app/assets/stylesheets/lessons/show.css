@@ -13,6 +13,7 @@
   display: inline-block;
   cursor: pointer;
 }
+
 .translator .mark{
   position: absolute;
   top: 0px;
@@ -20,6 +21,16 @@
   width: 3px;
   height: 1px;
   background-color: green;
+}
+
+.translator .tooltip-trigger{
+  position: absolute;
+  top: -0.3em;
+  left: 0px;
+  height:2em;
+  background-color: gray;
+  opacity: 0.00;
+  z-index: 1;
 }
 
 .indent-1{padding-left: 1em}

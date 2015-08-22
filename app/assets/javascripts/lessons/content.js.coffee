@@ -14,4 +14,14 @@ $ ->
   
   $('.translator').each -> $mark = $('<div>').addClass('mark').appendTo($(this))    
   
-  $('.translator').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
+  $('.translator').each ->
+    
+    $trigger = $('<div>').addClass('tooltip-trigger').attr('title', $(this).attr('title') );
+    $(this).attr('title', '')
+    
+    font_size = parseInt($(this).css('font-size'), 10)
+    width = if $(this).width() < 2*font_size then 2*font_size else $(this).width();
+    $trigger.css(width: width).appendTo $(this)
+  
+  $('.translator .tooltip-trigger').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true  
+    
