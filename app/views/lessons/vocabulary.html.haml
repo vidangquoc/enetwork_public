@@ -20,45 +20,50 @@
       
         %tr{id: "point_#{point.id}"}
         
-          %td
+          %td.google_search
           
             %a{href:"https://www.google.com/search?safe=active&tbm=isch&q=#{point.google_search_key.blank? ? point.content : point.google_search_key}", target: 'blank', style: 'display:inline-block'}
             
-              %img{src: image_path('various/google-icon.png'), style: 'cursor: pointer', width: '20px', height: '20px'}
-                            
-            %img.point_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, 'data-content' =>  point.pronunciation, style: 'cursor: pointer'}
+              %img{src: image_path('various/google-icon.png')}
+              
+          %td.point-sound-container
+          
+            %img.point-sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, 'title' =>  point.pronunciation, style: 'cursor: pointer'}
             
-            - meaning_image = capture_haml do
-              - if point.image.file
-                %div
-                  %img{src: point.image.url}           
-            
+          %td.point-content-container
+          
             - meaning_html = capture_haml do
-              %smal
+            
+              %small
+              
                 %i
+                
                   = "#{point.point_type == 'prn' ? 'n' : point.point_type}."
                   
               = point.meaning
                                                                                                             
-            %span.btn.btn-info.btn-xs.vi-tip{'title' => meaning_html ,
-                                                                                    
-                                          'data-html' => "true"} vi
-                      
-            %span.vi-tip{'title' => point.split_content.blank? ? '' : point.content}        
+            %span.point-content{'title' => meaning_html}
               
               = point.split_content.blank? ? point.content : point.split_content
-                    
-          %td
+                              
                         
-            - if point.main_example
+          - if point.main_example
+          
+            %td.point-example-sound-container
             
-              %img.point_example_sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id, style: 'cursor: pointer'}
-               
-              %span.btn.btn-info.btn-xs.vi-tip{'data-toggle' => 'tooltip', 'data-trigger' => 'click hover', 'title' => point.main_example.meaning} vi
+              %img.point-example-sound{src: asset_path('admin/speaker.png'), 'data-point-id' => point.id}
               
-              = point.main_example.content
+            %td
+            
+              %span.point-example{'title' => point.main_example.meaning}
               
-            - else
+                = point.main_example.content
+            
+          - else
+          
+            %td
+            
+            %td
             
               - example = point.first_example
               

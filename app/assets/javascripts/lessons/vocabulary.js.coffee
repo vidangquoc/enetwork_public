@@ -20,7 +20,7 @@ $ ->
         sound_handler.register(points)
   
     
-  $(".point_sound").click (event)->
+  $(".point-sound").click (event)->
     
     point_id = $(event.target).data('point-id')
     
@@ -29,7 +29,7 @@ $ ->
     sound_handler.play(point)
     
   
-  $(".point_example_sound").click (event)->
+  $(".point-example-sound").click (event)->
     
     point_id = $(event.target).data('point-id')
     
@@ -37,14 +37,5 @@ $ ->
     
     sound_handler.play(point, true)
     
-  #$('.content').tooltip trigger: 'hover click'
-  
-  #$('.point_sound').popover trigger: 'hover click'
-    
-  #$('.vi-tip').popover trigger: 'hover click'
-  
-    
-  $('.point_sound').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
-  
-  $('.vi-tip').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
+  $('.point-sound, .point-content, .point-example').powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
   
