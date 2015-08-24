@@ -1,319 +1,172 @@
-when:
+monkey:
   word:
-    content: when
-    split_content: 
-    meaning: khi nào, vào lúc nào
-    type: adv
+    content: monkey
+    split_content: mon.key
+    meaning: con khỉ
+    type: n
   example:
-    content: When do you eat breakfast? I eat breakfast at 6:30.
-    meaning: Bạn ăn sáng vào lúc nào? Tôi ăn sáng lúc 6:30.
+    content: What do monkeys eat? They eat bananas.
+    meaning: Những con khỉ ăn gì? Chúng ăn những trái chuối.
   question:
-    content: When ___ you eat breakfast? I eat breakfast at 6:30.
+    content: What ___ monkeys eat? They eat bananas.
     answers: do | does
     right_answer: do
-  variations: 
-
-what time: 
-  word:
-    content: what time
-    split_content: 
-    meaning: lúc mấy giờ (dùng để hỏi)
-    type: adv
-  example:
-    content: What time do you brush your teeth every morning?
-    meaning: Mỗi sáng bạn đánh răng lúc mấy giờ?
+  variations: monkeys
     
-finish:
+german:
   word:
-    content: finish
-    split_content: fi.nish 
-    meaning: hoàn thành, kết thúc
+    content: german
+    split_content: ger.man
+    meaning: tiếng Đức, người Đức
+    type: n
+  example:
+    content: What does Mary do? She teaches German.
+    meaning: Mary làm (nghề) gì? Cô ấy dạy tiếng Đức.
+  question:
+    content: What does Mary ___? She teaches German.
+    answers: do | does
+    right_answer: do
+  variations: germans
+    
+gold:
+  word:
+    content: gold
+    split_content: 
+    meaning: vàng
+    type: n
+  example:
+    content: What does Ben like? He likes gold.
+    meaning: Ben thích gì? Anh ấy thích vàng.
+  question:
+    content: What ___ Ben like? He likes gold.
+    answers: do | does
+    right_answer: does
+  variations: 
+    
+university:
+  word:
+    content: university
+    split_content: u.ni.ver.si.ty
+    meaning: trường đại học
+    type: n
+  example:
+    content: What do you study at university? I study history.
+    meaning: Bạn học gì ở trường đại học. Tôi học lịch sử.
+  question:
+    content: What do you ___ at university? I study history.
+    answers: study | studies
+    right_answer: study
+  variations: universities
+    
+want:
+  word:
+    content: want
+    split_content: 
+    meaning: muốn
     type: v
   example:
-    content: What time do you usually finish work? I usually finish work at 5:45.
-    meaning: Bạn thường kết thúc công việc lúc mấy giờ? Tôi thường kết thúc công việc lúc 5:45.
+    content: What does Mike want? He wants a candy.
+    meaning: Mike muốn gì? Nó muốn một cục kẹo.
   question:
-    content: What time do you usually ___ work? I usually finish work at 5:45.
-    answers: finish | finishes
-    right_answer: finish
-  variations: finishes | finishing | finished
-
-up:
+    content: What does Mike ___? He wants a candy.
+    answers: want | wants
+    right_answer: want
+  variations: wants | wanting | wanted
+    
+basket:
   word:
-    content: up
-    split_content: 
-    meaning: lên
-    type: adv
+    content: basket
+    split_content: bas.ket
+    meaning: cái rổ, cái giỏ, cái thúng
+    type: n
   example:
-    content: go up 
-    meaning: đi lên
+    content: a basket of flowers
+    meaning: một giỏ hoa
+  variations: baskets
+    
+basket ball:
+  word:
+    content: basket ball
+    split_content: 
+    meaning: bóng rổ (thể thao)
+    type: n
+  example:
+    content: What sports do you play? I play basket ball.
+    meaning: Bạn chơi các môn thể thao nào? Tôi chơi bóng rổ.
+  question:
+    content: What sports ___ you play? I play football and basket ball.
+    answers: do | does
+    right_answer: do
+  variations: baskets
+    
+love:
+  word:
+    content: love
+    split_content: 
+    meaning: tình yêu, tình thương
+    type: n
+  example:
+    content: true love
+    meaning: tình yêu đích thực
   variations:
     
-get up:
+child:
   word:
-    content: get up
+    content: child
     split_content: 
-    meaning: dậy (tỉnh giấc và ra khỏi giường)
-    type: exp
-  example:
-    content: What time does Ben get up? He gets up at 6:45.
-    meaning: Ben dậy lúc mấy giờ? Anh ấy dậy lúc 6:45.
-  question:
-    content: What time ___ Ben get up? He gets up at 6:45.
-    answers: do | does 
-    right_answer: does 
-  variations: gets up | getting u | got up | gotten up
-  
-get:   
-  word:
-    content: get
-    split_content: 
-    meaning: tới, đến
-    type: exp
-  example:
-    content: get to class
-    meaning: đến lớp
-    
-brother:
-  word:
-    content: brother
-    split_content: bro.ther
-    meaning: anh trai, em trai
+    meaning: đứa trẻ
     type: n
   example:
-    content: When does your brother usually get to class? At 8:00.
-    meaning: Anh của bạn thường đến lớp khi nào? Lúc 8 giờ.
+    content: What does a child need? A child needs love.
+    meaning: Một đứa trẻ cần gì? Một đứa trẻ cần tình yêu thương.
   question:
-    content: When does your brother usually ___ to class? At 8:00.
-    answers: get  | gets
-    right_answer: get
-  variations: brothers
-
-a_m:
-  word:
-    content: A.M
-    split_content: 
-    meaning: dùng trong biểu thức thời gian để chỉ thời gian từ giữa đêm đến giữa trưa
-    type: v
-  example:
-    content: at 8 o'clock A.M
-    meaning: lúc 8 giờ sáng
-
-start:
-  word:
-    content: start
-    split_content: 
-    meaning: bắt đầu
-    type: v
-  example:
-    content: When does the movie start? It starts at 8:15 A.M.
-    meaning: Phim bắt đầu vào lúc nào? Nó bắt đầu lúc 8:15 sáng.
-  question:
-    content: When ___ the movie start? It starts at 8:15 A.M.
-    answers: do | does
-    right_answer: does
-  variations: starts | starting | started
+    content: What does a child ___? A child needs love.
+    answers: need | needs
+    right_answer: need      
     
-around:
+game:
   word:
-    content: around
-    split_content: a.round
-    meaning: xung quanh
-    type: adv
-  example:
-    content: What time do you usually get home from school? I usually get home from school around 5 :00.
-    meaning: Bạn thường về nhà từ trường lúc mấy giờ? Tôi thường về nhà từ trường lúc 5:00.
-  question:
-    content: What time do you usually ___ home from school? I usually get home from school around 5 :00.
-    answers: get | gets
-    right_answer: get
-  variations: 
-    
-open:
-  word:
-    content: open
-    split_content: o.pen
-    meaning: mở
-    type: v
-  example:
-    content: When does the restaurant open? It opens at 5:30.
-    meaning: Nhà hàng mở cửa vào lúc nào? Nó mở cửa lúc 5:30.
-  question:
-    content: When ___ the restaurant open? It opens at 5:30.
-    answers: do | does
-    right_answer: does
-  variations: opens | opening | opened
-    
-leave:
-  word:
-    content: leave
+    content: game
     split_content: 
-    meaning: rời (một nơi nào)
-    type: v
-  example:
-    content: What time does the train leave? It leaves at 9:05 A.M.
-    meaning: Tàu rời (khởi hành) lúc mấy giờ? Nó rời lúc 9:05 sáng.
-  question:
-    content: What time does the train ___? It leaves at 9:05 A.M.
-    answers: leave | leaves
-    right_answer: leave
-  variations: leaves | leaving | left
-    
-wife:
-  word:
-    content: wife
-    split_content: 
-    meaning: vợ
+    meaning: trò chơi
     type: n
   example:
-    content: What time does your wife leave home in the morning? She usually leaves home at 7:15.
-    meaning: Vợ anh rời nhà lúc mấy giờ vào buổi sáng? Cô ấy thường rời nhà lúc 7:15.
+    content: What do you do on your computer? I play games.
+    meaning: Bạn làm gì trên máy tính của bạn? Tôi chơi game.
   question:
-    content: What time ___ your wife leave home in the morning? She usually leaves home at 7:15.
-    answers: do | does
-    right_answer: does
-  variations: wives
-
-ten:
-  word:
-    content: ten
-    split_content: 
-    meaning: số mười
-    type: n
-  example:
-    content: at ten o'clock
-    meaning: lúc mười giờ  
-  variations: tens 
-    
-saturday:
-  word:
-    content: Saturday
-    split_content: Sa.tur.day
-    meaning: thứ bảy
-    type: n
-  example:
-    content: on Saturday
-    meaning: vào thứ bảy
-  variations: Saturdays
-
-p_m:
-  word:
-    content: P.M
-    split_content: 
-    meaning: dùng trong biểu thức thời gian để chỉ thời gian từ giữa trưa đến giữa đêm
-    type: v
-  example:
-    content: at 8 o'clock A.M
-    meaning: lúc 8 giờ sáng
-          
-close:
-  word:
-    content: close
-    split_content: 
-    meaning: đóng
-    type: v
-  example:
-    content: When does the library close? It closes at ten o'clock P.M. on Saturday.
-    meaning: Thư viện đóng cửa vào lúc nào? Nó đóng cửa lúc 10 giờ tối thứ bảy.
-  question:
-    content: When does the library ___? It closes at ten o'clock P.M. on Saturday.
-    answers: close | closes
-    right_answer: close
-  variations: closes | closing | closed
-    
-
-wake:
-  word:
-    content: wake
-    split_content: 
-    meaning: thức
-    type: v
-  example:
-    content: When do you wake up every morning? At 8:00.
-    meaning:  Mỗi ngày bạn thức dậy khi nào? Lúc 8:00.
-  question:
-    content: When ___ you wake up every morning? At 8:00.
-    answers: do  | does
-    right_answer: do 
-  variations: wakes | woke | woken
-    
-mother:
-  word:
-    content: mother
-    split_content: mo.ther
-    meaning: mẹ
-    type: n
-  example:
-    content: What time does your mother usually eat dinner? She usually eats dinner at 7:00.
-    meaning: Mẹ của bạn thường ăn tối lúc mấy giờ? Bà ấy thường ăn tối lúc 7:00.
-  question:
-    content: What time ___ your mother usually eat dinner? She usually eats dinner at 7:00.
-    answers: do |does 
-    right_answer: does 
-  variations: mothers
-    
-grand:
-  word:
-    content: grand
-    split_content: 
-    meaning: vĩ đại, hùng vĩ
-    type: adj
-  example:
-    content: a grand landscape
-    meaning: một cảnh hùng vĩ
-    
-grand mother:
-  word:
-    content: grand mother
-    split_content: 
-    meaning: bà
-    type: n
-  example:
-    content: When does his grand mother eat lunch? She eats lunch at 11:30.
-    meaning: Bà của anh ấy ăn trưa vào lúc nào? Bà ấy ăn trưa lúc 11:30.
-  question:
-    content: When does his grand mother ___ lunch? She eats lunch at 11:30.
-    answers: eat  | eats
-    right_answer: eat 
-  variations: grand mothers
-
-class:
-  word:
-    content: class
-    split_content: 
-    meaning: buổi học
-    type: n
-  example:
-    content: English classes
-    meaning: các buổi học tiếng anh
-    
-eight:
-  word:
-    content: eight
-    split_content: 
-    meaning: tám (số đếm)
-    type: n
-  example:
-    content: What time do your English classes begin? They begin at eight o'clock P.M.
-    meaning: Các buổi học tiếng anh của bạn bắt đầu lúc mấy giờ? Chúng bắt đầu lúc 8 giờ tối.
-  question:
-    content: What time ___ your English classes begin? They begin at eight o'clock P.M.
+    content: What do you ___ on your computer? I play games.
     answers: do | does
     right_answer: do
-  variations: eights
+  variations: games    
     
-uncle:
+pig:
   word:
-    content: uncle
-    split_content: un.cle
-    meaning: chú; bác; cậu; dượng
+    content: pig
+    split_content: 
+    meaning: con lợn, con heo
     type: n
   example:
-    content: When does your uncle usually get up? He usually gets up at 6:30.
-    meaning: Chú của bạn thường thức dậy khi nào? Chú ấy thường thức thức dậy lúc 6:30.
+    content: What pets does Lisa have? She has a pig.
+    meaning: Lisa có những con thú cưng gì? Cô ấy có một con heo.
   question:
-    content: When does your uncle usually ___ up? He usually gets up at 6 :30.
-    answers: get | gets
-    right_answer: get
-  variations: uncles
+    content: What pets ___ Lisa have? She has a pig.
+    answers: do | does
+    right_answer: does
+  variations: pigs
+    
+kind:
+  word:
+    content: kind
+    split_content: 
+    meaning: loại
+    type: n
+  example:
+    content: What kinds of music do you like. I don't like music.
+    meaning: Bạn thích những loại nhạc nào. Tôi không thích nhạc.
+  question:
+    content: What kinds of music do you ___. I don't like music.
+    answers: like | likes
+    right_answer: like
+  variations: kinds
+    
     
