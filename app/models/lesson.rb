@@ -45,8 +45,8 @@ class Lesson < ActiveRecord::Base
     
   end
   
-  def highlight_new_words_in_content        
-    highlight_words_in_content find_new_words_in_content
+  def highlight_new_words_in_content    
+    highlight_words_in_content find_new_words_in_content    
   end
   
   def strip_excluded_content
@@ -119,8 +119,6 @@ class Lesson < ActiveRecord::Base
     
   end
   
-  private
-  
   def find_new_words_in_content
     
     looked_in_content = normalize_content
@@ -145,6 +143,8 @@ class Lesson < ActiveRecord::Base
     new_words.flatten.map(&:downcase).uniq{|word| word.singularize}
     
   end
+  
+  private
   
   def find_new_words_in_text(text)
     
