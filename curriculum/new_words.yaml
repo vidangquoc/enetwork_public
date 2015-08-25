@@ -1,233 +1,256 @@
-tear:
+laugh:
   word:
-    content: tear
+    content: laugh
     split_content: 
-    meaning: xé
+    meaning: cười (thành tiếng, khác với smile là cười mỉm)
     type: v
   example:
-    content: Joan is tearing her notebook.
-    meaning: Joan đang xé vở của cô ấy.
+    content: Maria and Tom are laughing.
+    meaning: Maria và Tom đang cười.
   question:
-    content: Joan is ___ her notebook.
-    answers: tear | tearing | tearring
-    right_answer: tearing
-  variations: tears | tearing | tore | torn
-    
-children:
-  word:
-    content: children
-    split_content: child.ren
-    meaning: những đứa trẻ (dạng số nhiều của child)
-    type: n
-  example:
-    content: I like children.
-    meaning: Tôi thích trẻ em.
-  variations: 
-    
-finger:
-  word:
-    content: finger
-    split_content: fing.er
-    meaning: ngón tay
-    type: n
-  example:
-    content: The children are counting their fingers.
-    meaning: Những đứa trẻ đang đếm ngón tay của chúng.
-  question:
-    content: The children are ___ their fingers.
-    answers: count | countting | counting
-    right_answer: counting
-  variations: fingers
-    
-wave:
-  word:
-    content: wave
-    split_content: 
-    meaning: vẫy
-    type: v
-  example:
-    content: Mrs. Smith is waving at Mr. Smith.
-    meaning: Bà Smith đang vẫy tay (hướng đến) ông Smith.
-  question:
-    content: Mrs. Smith is ___ at Mr. Smith.
-    answers: waving | wave | waveing
-    right_answer: waving
-  variations: waves | waving | wove | woven
-    
-catch:
-  word:
-    content: catch
-    split_content: 
-    meaning: bắt
-    type: v
-  example:
-    content: My nephew is catching a bird.
-    meaning: Cháu trai tôi đang bắt một con chim.
-  question:
-    content: My nephew is ___ a bird.
-    answers: catching | catch | catchhing
-    right_answer: catching
-  variations: catches | catching | caught
-    
-smile:
-  word:
-    content: smile
-    split_content: 
-    meaning: cười (mỉm, không thành tiếng)
-    type: v
-  example:
-    content: She is smiling at her grand mother.
-    meaning: Cô ấy đang cười với bà của cô ấy.
-  question:
-    content: She is ___ at her grand mother.
-    answers: smile | smileing | smiling
-    right_answer: smiling
-  variations: smiles | smiling | smiled
-    
-chew:
-  word:
-    content: chew
-    split_content: 
-    meaning: nhai
-    type: v
-  example:
-    content: Bob is chewing candies in class.
-    meaning: Bob đang nhai những cục kẹo trong lớp.
-  question:
-    content: Bob is ___ candies in class.
-    answers: chew | chewing | chewwing
-    right_answer: chewing
-  variations: chews | chewing | chewed
-    
-sign:
-  word:
-    content: sign
-    split_content: 
-    meaning: ký (tên)
-    type: v
-  example:
-    content: She is signing her name on the bill.
-    meaning: Cô ấy đang kí tên vào cái hóa đơn.
-  question:
-    content: She is ___ her name on the bill.
-    answers: signing | signning | sign
-    right_answer: signing
-  variations: signs | signing | signed
-    
-daydream:
-  word:
-    content: daydream
-    split_content: day.dream
-    meaning: mơ màng
-    type: v
-  example:
-    content: A lot of students are daydreaming in class.
-    meaning: Nhiều sinh viên đang mơ màng trong lớp.
-  question:
-    content: A lot of students are ___ in class.
-    answers: daydreaming | daydreamming | daydream
+    content: Maria and Tom are ___.
+    answers: laughhing | laughing | laughs
     right_answer: 
-  variations: daydreams | daydreaming | daydreamed
+  variations: laughs | laughing | laughed
     
-bite:
+snore:
   word:
-    content: bite
+    content: snore
     split_content: 
-    meaning: cắn
+    meaning: ngáy
     type: v
   example:
-    content: The babies are biting their fingers.
-    meaning: Các em bé đang cắn những ngón tay của chúng.
+    content: My grand father is snoring on his bed.
+    meaning: Ông tôi đang ngáy trên giường (của ông).
   question:
-    content: The babies are ___ their fingers.
-    answers: biteing | bite | biting
-    right_answer: 
-  variations: bites | biting | bit
+    content: My grand father is ___ on his bed.
+    answers: snores | snoreing | snoring
+    right_answer: snoring
+  variations: snores | snoring | snored
     
-sit:
+enjoy:
   word:
-    content: sit
+    content: enjoy
     split_content: 
-    meaning: ngồi
+    meaning: tận hưởng, thưởng thức
     type: v
   example:
-    content: Bob is sitting on his desk.
-    meaning: Bob đang ngồi trên bàn của anh ấy.
+    content: Tom is enjoying his chocolate.
+    meaning: Tom đang tận hưởng so-cô-la của nó.
   question:
-    content: Bob is ___ on his desk.
-    answers: sit | siting | sitting
-    right_answer: sitting
-  variations: sits | sitting | sat
+    content: Tom is ___ his chocolate.
+    answers: enjoying | enjoys | enjoyying
+    right_answer: enjoying
+  variations: enjoys | enjoying | enjoyed
     
-board:
+whistle:
   word:
-    content: board
+    content: whistle
+    split_content: whi.stle
+    meaning: huýt sáo, thổi còi
+    type: v
+  example:
+    content: Her brothers are whistling on the roof.
+    meaning: Các anh (em) trai của cô ấy đang huýt sáo trên nóc nhà.
+  question:
+    content: Her brothers are ___ on the roof.
+    answers: whistleing | whistle  | whistling
+    right_answer: whistling
+  variations: whistle | whistling | whistled
+    
+song:
+  word:
+    content: song
     split_content: 
-    meaning: bảng
+    meaning: bài hát
     type: n
   example:
-    content: drawing board
-    meaning: bảng vẽ
-  variations: boards
+    content: Bob and Jane are singing a song.
+    meaning: Bob và Jane đang hát một bài hát.
+  question:
+    content: Bob and Jane are ___ a song.
+    answers: singing | singging | sings
+    right_answer: singing
+  variations: songs
     
-draw:
+cut:
   word:
-    content: draw
+    content: cut
     split_content: 
-    meaning: vẽ
+    meaning: cắt
     type: v
   example:
-    content: The teacher is drawing a picture on the board.
-    meaning: Giáo viên đang vẽ một bức tranh lên bảng.
+    content: His wife is cutting an apple.
+    meaning: Vợ anh ấy đang cắt một quả táo.
   question:
-    content: The teacher is ___ a picture on the board.
-    answers: draws | drawing | drawwing
-    right_answer: drawing
-  variations: draws | drawing | drew | drawn
+    content: His wife is ___ an apple.
+    answers: cuts | cuting | cutting
+    right_answer: cutting
+  variations: cuts | cutting
     
-hit:
+fly:
   word:
-    content: hit
+    content: fly
     split_content: 
-    meaning: đánh, đập
+    meaning: bay
     type: v
   example:
-    content: A student is hitting his desk with his hand.
-    meaning: Một sinh viên đang lấy tay đập bàn.
+    content: A butterfly is flying around the room.
+    meaning: Một con bướm đang bay quanh phòng.
   question:
-    content: A student is ___ his desk with his hand.
-    answers: hiting | hitting | hits
-    right_answer: hitting
-  variations: hits | hitting
+    content: A butterfly is ___ around the room.
+    answers: fly | fly | fly
+    right_answer: flying
+  variations: flies | flying | flew | flown
     
-erase:
+stretch:
   word:
-    content: erase
-    split_content: e.rase
-    meaning: xoá, xoá bỏ
-    type: v
-  example:
-    content: A student is erasing the board.
-    meaning: Một sinh viên đang lau bảng.
-  question:
-    content: A student is ___ the board.
-    answers: erase | eraseing | erasing
-    right_answer: erasing
-  variations: erases | erasing | erased
-    
-clap:
-  word:
-    content: clap
+    content: stretch
     split_content: 
-    meaning: vỗ
+    meaning: căng (toàn thân hoặc một bộ phận của cơ thể)
+    type: 
+  example:
+    content: John is stretching his legs.
+    meaning: John đang căng những cái chân của anh ấy.
+  question:
+    content: John is ___ his legs.
+    answers: stretching | stretchhing | stretches
+    right_answer: stretching
+  variations: stretches | stretching | stretched 
+    
+throw:
+  word:
+    content: throw
+    split_content: 
+    meaning: ném
     type: v
   example:
-    content: Our baby is clapping his hands.
-    meaning: Bé của chúng tôi đang vỗ tay.
+    content: Ben and Jane are throwing and catching a ball.
+    meaning: Ben và Jane đang ném và bắt một trái banh.
   question:
-    content: Our baby is ___ his hands.
-    answers: claping | clapping | claps
-    right_answer: clap
-  variations: claps | clapping | clapped
+    content: Ben and Jane are ___ and catching a ball.
+    answers: throws | throwing  | throwwing
+    right_answer: throwing
+  variations: throws | throwing | threw | thrown
+    
+hum:
+  word:
+    content: hum
+    split_content: 
+    meaning: ngậm miệng hát
+    type: v
+  example:
+    content: Bob is humming a song in class.
+    meaning: Bob đang ngậm miệng hát một bài hát trong lớp.
+  question:
+    content: Bob is ___ a song in class.
+    answers: huming | humming | hums
+    right_answer: humming
+  variations: hums | humming | hummed
+    
+fix:
+  word:
+    content: fix
+    split_content: 
+    meaning: sửa
+    type: v
+  example:
+    content: The workers are fixing cars.
+    meaning: Các công nhân đang sửa những chiếc xe hơi.
+  question:
+    content: The workers are ___ cars.
+    answers: fixing | fixxing | fixes
+    right_answer: fixing
+  variations: fixess | fixing | fixed
+    
+cough:
+  word:
+    content: cough
+    split_content: 
+    meaning: ho
+    type: v
+  example:
+    content: The patients are coughing.
+    meaning: Các bệnh nhân đang ho.
+  question:
+    content: The patients are ___.
+    answers: coughging | coughing | coughs
+    right_answer: coughing
+  variations: coughs | coughing | coughed
+    
+write:
+  word:
+    content: write
+    split_content: 
+    meaning: viết
+    type: v
+  example:
+    content: The students are writing on their notebooks.
+    meaning: Các sinh viên đang viết lên những quyển vở của họ.
+  question:
+    content: The students are ___ on their notebooks.
+    answers: writeing | writes | writing 
+    right_answer: 
+  variations: writes | writing | wrote | written
+    
+ceiling:
+  word:
+    content: ceiling
+    split_content: 
+    meaning: trần (nhà...)
+    type: n
+  example:
+    content: Mary and Jane are looking at the ceiling.
+    meaning: Mary và Jane đang nhìn trần nhà.
+  question:
+    content: Mary and Jane are ____ at the ceiling.
+    answers: lookking | looks | looking
+    right_answer: looking
+  variations: ceilings
+    
+sneeze:
+  word:
+    content: sneeze
+    split_content: 
+    meaning: hắt hơi
+    type: v
+  example:
+    content: My father is sneezing in the kitchen.
+    meaning: Cha tôi đang hắt hơi trong nhà bếp.
+  question:
+    content: My father is ___ in the kitchen.
+    answers: sneezing | sneezes | sneezeing
+    right_answer: sneezing
+  variations: sneezes | sneezing | sneezed
+    
+wait:
+  word:
+    content: wait
+    split_content: 
+    meaning: chờ, đợi
+    type: v
+  example:
+    content: Miss Jane is waiting for uncle John in the park.
+    meaning: Cô Jane đang chờ chú John trong công viên.
+  question:
+    content: Miss Jane is ___ for uncle John in the park.
+    answers: waiting | waits | waitting
+    right_answer: waiting
+  variations: waits | waiting | waited
+    
+run:
+  word:
+    content: run
+    split_content: 
+    meaning: chạy
+    type: v
+  example:
+    content: My sons are running around the park.
+    meaning: Các con trai tôi đang chạy quanh công viên.
+  question:
+    content: My sons are ___ around the park.
+    answers: run | runing | running
+    right_answer: running
+  variations: runs | running
     
     
