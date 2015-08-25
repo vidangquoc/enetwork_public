@@ -1,172 +1,233 @@
-monkey:
+tear:
   word:
-    content: monkey
-    split_content: mon.key
-    meaning: con khỉ
-    type: n
-  example:
-    content: What do monkeys eat? They eat bananas.
-    meaning: Những con khỉ ăn gì? Chúng ăn những trái chuối.
-  question:
-    content: What ___ monkeys eat? They eat bananas.
-    answers: do | does
-    right_answer: do
-  variations: monkeys
-    
-german:
-  word:
-    content: german
-    split_content: ger.man
-    meaning: tiếng Đức, người Đức
-    type: n
-  example:
-    content: What does Mary do? She teaches German.
-    meaning: Mary làm (nghề) gì? Cô ấy dạy tiếng Đức.
-  question:
-    content: What does Mary ___? She teaches German.
-    answers: do | does
-    right_answer: do
-  variations: germans
-    
-gold:
-  word:
-    content: gold
+    content: tear
     split_content: 
-    meaning: vàng
-    type: n
-  example:
-    content: What does Ben like? He likes gold.
-    meaning: Ben thích gì? Anh ấy thích vàng.
-  question:
-    content: What ___ Ben like? He likes gold.
-    answers: do | does
-    right_answer: does
-  variations: 
-    
-university:
-  word:
-    content: university
-    split_content: u.ni.ver.si.ty
-    meaning: trường đại học
-    type: n
-  example:
-    content: What do you study at university? I study history.
-    meaning: Bạn học gì ở trường đại học. Tôi học lịch sử.
-  question:
-    content: What do you ___ at university? I study history.
-    answers: study | studies
-    right_answer: study
-  variations: universities
-    
-want:
-  word:
-    content: want
-    split_content: 
-    meaning: muốn
+    meaning: xé
     type: v
   example:
-    content: What does Mike want? He wants a candy.
-    meaning: Mike muốn gì? Nó muốn một cục kẹo.
+    content: Joan is tearing her notebook.
+    meaning: Joan đang xé vở của cô ấy.
   question:
-    content: What does Mike ___? He wants a candy.
-    answers: want | wants
-    right_answer: want
-  variations: wants | wanting | wanted
+    content: Joan is ___ her notebook.
+    answers: tear | tearing | tearring
+    right_answer: tearing
+  variations: tears | tearing | tore | torn
     
-basket:
+children:
   word:
-    content: basket
-    split_content: bas.ket
-    meaning: cái rổ, cái giỏ, cái thúng
+    content: children
+    split_content: child.ren
+    meaning: những đứa trẻ (dạng số nhiều của child)
     type: n
   example:
-    content: a basket of flowers
-    meaning: một giỏ hoa
-  variations: baskets
+    content: I like children.
+    meaning: Tôi thích trẻ em.
+  variations: 
     
-basket ball:
+finger:
   word:
-    content: basket ball
-    split_content: 
-    meaning: bóng rổ (thể thao)
+    content: finger
+    split_content: fing.er
+    meaning: ngón tay
     type: n
   example:
-    content: What sports do you play? I play basket ball.
-    meaning: Bạn chơi các môn thể thao nào? Tôi chơi bóng rổ.
+    content: The children are counting their fingers.
+    meaning: Những đứa trẻ đang đếm ngón tay của chúng.
   question:
-    content: What sports ___ you play? I play football and basket ball.
-    answers: do | does
-    right_answer: do
-  variations: baskets
+    content: The children are ___ their fingers.
+    answers: count | countting | counting
+    right_answer: counting
+  variations: fingers
     
-love:
+wave:
   word:
-    content: love
+    content: wave
     split_content: 
-    meaning: tình yêu, tình thương
-    type: n
+    meaning: vẫy
+    type: v
   example:
-    content: true love
-    meaning: tình yêu đích thực
-  variations:
-    
-child:
-  word:
-    content: child
-    split_content: 
-    meaning: đứa trẻ
-    type: n
-  example:
-    content: What does a child need? A child needs love.
-    meaning: Một đứa trẻ cần gì? Một đứa trẻ cần tình yêu thương.
+    content: Mrs. Smith is waving at Mr. Smith.
+    meaning: Bà Smith đang vẫy tay (hướng đến) ông Smith.
   question:
-    content: What does a child ___? A child needs love.
-    answers: need | needs
-    right_answer: need      
+    content: Mrs. Smith is ___ at Mr. Smith.
+    answers: waving | wave | waveing
+    right_answer: waving
+  variations: waves | waving | wove | woven
     
-game:
+catch:
   word:
-    content: game
+    content: catch
     split_content: 
-    meaning: trò chơi
+    meaning: bắt
+    type: v
+  example:
+    content: My nephew is catching a bird.
+    meaning: Cháu trai tôi đang bắt một con chim.
+  question:
+    content: My nephew is ___ a bird.
+    answers: catching | catch | catchhing
+    right_answer: catching
+  variations: catches | catching | caught
+    
+smile:
+  word:
+    content: smile
+    split_content: 
+    meaning: cười (mỉm, không thành tiếng)
+    type: v
+  example:
+    content: She is smiling at her grand mother.
+    meaning: Cô ấy đang cười với bà của cô ấy.
+  question:
+    content: She is ___ at her grand mother.
+    answers: smile | smileing | smiling
+    right_answer: smiling
+  variations: smiles | smiling | smiled
+    
+chew:
+  word:
+    content: chew
+    split_content: 
+    meaning: nhai
+    type: v
+  example:
+    content: Bob is chewing candies in class.
+    meaning: Bob đang nhai những cục kẹo trong lớp.
+  question:
+    content: Bob is ___ candies in class.
+    answers: chew | chewing | chewwing
+    right_answer: chewing
+  variations: chews | chewing | chewed
+    
+sign:
+  word:
+    content: sign
+    split_content: 
+    meaning: ký (tên)
+    type: v
+  example:
+    content: She is signing her name on the bill.
+    meaning: Cô ấy đang kí tên vào cái hóa đơn.
+  question:
+    content: She is ___ her name on the bill.
+    answers: signing | signning | sign
+    right_answer: signing
+  variations: signs | signing | signed
+    
+daydream:
+  word:
+    content: daydream
+    split_content: day.dream
+    meaning: mơ màng
+    type: v
+  example:
+    content: A lot of students are daydreaming in class.
+    meaning: Nhiều sinh viên đang mơ màng trong lớp.
+  question:
+    content: A lot of students are ___ in class.
+    answers: daydreaming | daydreamming | daydream
+    right_answer: 
+  variations: daydreams | daydreaming | daydreamed
+    
+bite:
+  word:
+    content: bite
+    split_content: 
+    meaning: cắn
+    type: v
+  example:
+    content: The babies are biting their fingers.
+    meaning: Các em bé đang cắn những ngón tay của chúng.
+  question:
+    content: The babies are ___ their fingers.
+    answers: biteing | bite | biting
+    right_answer: 
+  variations: bites | biting | bit
+    
+sit:
+  word:
+    content: sit
+    split_content: 
+    meaning: ngồi
+    type: v
+  example:
+    content: Bob is sitting on his desk.
+    meaning: Bob đang ngồi trên bàn của anh ấy.
+  question:
+    content: Bob is ___ on his desk.
+    answers: sit | siting | sitting
+    right_answer: sitting
+  variations: sits | sitting | sat
+    
+board:
+  word:
+    content: board
+    split_content: 
+    meaning: bảng
     type: n
   example:
-    content: What do you do on your computer? I play games.
-    meaning: Bạn làm gì trên máy tính của bạn? Tôi chơi game.
-  question:
-    content: What do you ___ on your computer? I play games.
-    answers: do | does
-    right_answer: do
-  variations: games    
+    content: drawing board
+    meaning: bảng vẽ
+  variations: boards
     
-pig:
+draw:
   word:
-    content: pig
+    content: draw
     split_content: 
-    meaning: con lợn, con heo
-    type: n
+    meaning: vẽ
+    type: v
   example:
-    content: What pets does Lisa have? She has a pig.
-    meaning: Lisa có những con thú cưng gì? Cô ấy có một con heo.
+    content: The teacher is drawing a picture on the board.
+    meaning: Giáo viên đang vẽ một bức tranh lên bảng.
   question:
-    content: What pets ___ Lisa have? She has a pig.
-    answers: do | does
-    right_answer: does
-  variations: pigs
+    content: The teacher is ___ a picture on the board.
+    answers: draws | drawing | drawwing
+    right_answer: drawing
+  variations: draws | drawing | drew | drawn
     
-kind:
+hit:
   word:
-    content: kind
+    content: hit
     split_content: 
-    meaning: loại
-    type: n
+    meaning: đánh, đập
+    type: v
   example:
-    content: What kinds of music do you like. I don't like music.
-    meaning: Bạn thích những loại nhạc nào. Tôi không thích nhạc.
+    content: A student is hitting his desk with his hand.
+    meaning: Một sinh viên đang lấy tay đập bàn.
   question:
-    content: What kinds of music do you ___. I don't like music.
-    answers: like | likes
-    right_answer: like
-  variations: kinds
+    content: A student is ___ his desk with his hand.
+    answers: hiting | hitting | hits
+    right_answer: hitting
+  variations: hits | hitting
+    
+erase:
+  word:
+    content: erase
+    split_content: e.rase
+    meaning: xoá, xoá bỏ
+    type: v
+  example:
+    content: A student is erasing the board.
+    meaning: Một sinh viên đang lau bảng.
+  question:
+    content: A student is ___ the board.
+    answers: erase | eraseing | erasing
+    right_answer: erasing
+  variations: erases | erasing | erased
+    
+clap:
+  word:
+    content: clap
+    split_content: 
+    meaning: vỗ
+    type: v
+  example:
+    content: Our baby is clapping his hands.
+    meaning: Bé của chúng tôi đang vỗ tay.
+  question:
+    content: Our baby is ___ his hands.
+    answers: claping | clapping | claps
+    right_answer: clap
+  variations: claps | clapping | clapped
     
     
