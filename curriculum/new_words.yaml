@@ -1,256 +1,268 @@
-laugh:
+down:
   word:
-    content: laugh
+    content: down
     split_content: 
-    meaning: cười (thành tiếng, khác với smile là cười mỉm)
+    meaning: xuống
+    type: adv
+  example:
+    content: The carpenter isn't standing up. He's sitting down.
+    meaning: Người thợ mộc không đang đứng lên. Ông ấy đang ngồi xuống.
+  question:
+    content: The carpenter ___ standing up. He's sitting down.
+    answers: isn't | aren't | am not
+    right_answer: isn't
+  variations: 
+    
+watch:
+  word:
+    content: watch
+    split_content: 
+    meaning: xem, quan sát
     type: v
   example:
-    content: Maria and Tom are laughing.
-    meaning: Maria và Tom đang cười.
+    content: The gardeners are talking on the phone. They aren't watching the television.
+    meaning: Những người làm vườn đang nói chuyện trên điện thoại. Họ không đang xem ti-vi.
   question:
-    content: Maria and Tom are ___.
-    answers: laughhing | laughing | laughs
-    right_answer: 
-  variations: laughs | laughing | laughed
+    content: The gardeners are talking on the phone. They ___ the television.
+    answers: aren't watching | isn't watching | aren't watches
+    right_answer: aren't watching
+  variations: watches | watching | watched
     
-snore:
+news:
   word:
-    content: snore
+    content: news
     split_content: 
-    meaning: ngáy
-    type: v
-  example:
-    content: My grand father is snoring on his bed.
-    meaning: Ông tôi đang ngáy trên giường (của ông).
-  question:
-    content: My grand father is ___ on his bed.
-    answers: snores | snoreing | snoring
-    right_answer: snoring
-  variations: snores | snoring | snored
-    
-enjoy:
-  word:
-    content: enjoy
-    split_content: 
-    meaning: tận hưởng, thưởng thức
-    type: v
-  example:
-    content: Tom is enjoying his chocolate.
-    meaning: Tom đang tận hưởng so-cô-la của nó.
-  question:
-    content: Tom is ___ his chocolate.
-    answers: enjoying | enjoys | enjoyying
-    right_answer: enjoying
-  variations: enjoys | enjoying | enjoyed
-    
-whistle:
-  word:
-    content: whistle
-    split_content: whi.stle
-    meaning: huýt sáo, thổi còi
-    type: v
-  example:
-    content: Her brothers are whistling on the roof.
-    meaning: Các anh (em) trai của cô ấy đang huýt sáo trên nóc nhà.
-  question:
-    content: Her brothers are ___ on the roof.
-    answers: whistleing | whistle  | whistling
-    right_answer: whistling
-  variations: whistle | whistling | whistled
-    
-song:
-  word:
-    content: song
-    split_content: 
-    meaning: bài hát
+    meaning: tin, tin tức
     type: n
   example:
-    content: Bob and Jane are singing a song.
-    meaning: Bob và Jane đang hát một bài hát.
+    content: The architect isn't watching the news. She's drawing a house.
+    meaning: Người kiến trúc sư không đang xem tin tức. Cô ấy đang vẽ một căn nhà.
   question:
-    content: Bob and Jane are ___ a song.
-    answers: singing | singging | sings
-    right_answer: singing
-  variations: songs
+    content: The architect ___ the news. She's drawing a house.
+    answers: aren't watching | isn't watching | aren't watches
+    right_answer: isn't watching
+  variations: 
     
-cut:
+leaflet:
   word:
-    content: cut
-    split_content: 
-    meaning: cắt
-    type: v
-  example:
-    content: His wife is cutting an apple.
-    meaning: Vợ anh ấy đang cắt một quả táo.
-  question:
-    content: His wife is ___ an apple.
-    answers: cuts | cuting | cutting
-    right_answer: cutting
-  variations: cuts | cutting
-    
-fly:
-  word:
-    content: fly
-    split_content: 
-    meaning: bay
-    type: v
-  example:
-    content: A butterfly is flying around the room.
-    meaning: Một con bướm đang bay quanh phòng.
-  question:
-    content: A butterfly is ___ around the room.
-    answers: fly | fly | fly
-    right_answer: flying
-  variations: flies | flying | flew | flown
-    
-stretch:
-  word:
-    content: stretch
-    split_content: 
-    meaning: căng (toàn thân hoặc một bộ phận của cơ thể)
+    content: leaflet
+    split_content: leaf.let
+    meaning: tờ rơi
     type: 
   example:
-    content: John is stretching his legs.
-    meaning: John đang căng những cái chân của anh ấy.
+    content: The students are reading leaflets .They aren't reading magazines.
+    meaning: Các sinh viên đang đọc những tờ rơi. Họ không đang đọc những cuốn tạp chí.
   question:
-    content: John is ___ his legs.
-    answers: stretching | stretchhing | stretches
-    right_answer: stretching
-  variations: stretches | stretching | stretched 
+    content: The students are reading leaflets .They ___ magazines.
+    answers: aren't reads | aren't reading | isn't reading
+    right_answer: aren't reading
+  variations: leaflets
     
-throw:
+sit:
   word:
-    content: throw
+    content: sit
     split_content: 
-    meaning: ném
+    meaning: đậu (chim)
     type: v
   example:
-    content: Ben and Jane are throwing and catching a ball.
-    meaning: Ben và Jane đang ném và bắt một trái banh.
-  question:
-    content: Ben and Jane are ___ and catching a ball.
-    answers: throws | throwing  | throwwing
-    right_answer: throwing
-  variations: throws | throwing | threw | thrown
+    content: An eagle is sitting on the roof.
+    meaning: Một con đại bàng đang đậu trên nóc nhà. 
+  variations: 
     
-hum:
+wire:
   word:
-    content: hum
-    split_content: 
-    meaning: ngậm miệng hát
-    type: v
-  example:
-    content: Bob is humming a song in class.
-    meaning: Bob đang ngậm miệng hát một bài hát trong lớp.
-  question:
-    content: Bob is ___ a song in class.
-    answers: huming | humming | hums
-    right_answer: humming
-  variations: hums | humming | hummed
-    
-fix:
-  word:
-    content: fix
-    split_content: 
-    meaning: sửa
-    type: v
-  example:
-    content: The workers are fixing cars.
-    meaning: Các công nhân đang sửa những chiếc xe hơi.
-  question:
-    content: The workers are ___ cars.
-    answers: fixing | fixxing | fixes
-    right_answer: fixing
-  variations: fixess | fixing | fixed
-    
-cough:
-  word:
-    content: cough
-    split_content: 
-    meaning: ho
-    type: v
-  example:
-    content: The patients are coughing.
-    meaning: Các bệnh nhân đang ho.
-  question:
-    content: The patients are ___.
-    answers: coughging | coughing | coughs
-    right_answer: coughing
-  variations: coughs | coughing | coughed
-    
-write:
-  word:
-    content: write
-    split_content: 
-    meaning: viết
-    type: v
-  example:
-    content: The students are writing on their notebooks.
-    meaning: Các sinh viên đang viết lên những quyển vở của họ.
-  question:
-    content: The students are ___ on their notebooks.
-    answers: writeing | writes | writing 
-    right_answer: 
-  variations: writes | writing | wrote | written
-    
-ceiling:
-  word:
-    content: ceiling
-    split_content: 
-    meaning: trần (nhà...)
+    content: telephone
+    split_content: te.le.phone
+    meaning: điện thoại
     type: n
   example:
-    content: Mary and Jane are looking at the ceiling.
-    meaning: Mary và Jane đang nhìn trần nhà.
-  question:
-    content: Mary and Jane are ____ at the ceiling.
-    answers: lookking | looks | looking
-    right_answer: looking
-  variations: ceilings
-    
-sneeze:
+    content: telephone wire
+    meaning: dây điện thoại
+      
+wire:
   word:
-    content: sneeze
+    content: wire
     split_content: 
-    meaning: hắt hơi
+    meaning: dây (bằng kim loại)
+    type: n
+  example:
+    content: The birds aren't flying. They're sitting on a telephone wire.
+    meaning: Những chú chim không đang bay. Chúng đang đậu trên một dây điện thoại.
+  question:
+    content: The birds ___. They're sitting on a telephone wire.
+    answers: isn't flying | aren't flies | aren't flying
+    right_answer: aren't flying
+  variations: wires
+    
+couch:
+  word:
+    content: couch
+    split_content: 
+    meaning: đi văng (ghế dài)
+    type: n
+  example:
+    content: My grand father is sleeping on the couch. He isn't sleeping on his bed.
+    meaning: Ông tôi đang ngủ trên đi văng. Ông không đang ngủ trên giường của ông.
+  question:
+    content: My grand father is sleeping on the couch. He ___ on his bed.
+    answers: isn't sleeps | aren't sleeping | isn't sleeping
+    right_answer: isn't sleeping
+  variations: couches
+    
+door:
+  word:
+    content: door
+    split_content: 
+    meaning: cửa
+    type: n
+  example:
+    content: The police officer isn't opening the door. She's closing it.
+    meaning: Cô nhân viên cảnh sát không đang mở cái cửa. Cô ấy đang đóng nó.
+  question:
+    content: The police officer ___ the door. She's closing it.
+    answers: isn't opens | isn't opening | aren't opening
+    right_answer: isn't opening
+  variations: doors
+    
+photo:
+  word:
+    content: photo
+    split_content: pho.to
+    meaning: tấm ảnh
     type: v
   example:
-    content: My father is sneezing in the kitchen.
-    meaning: Cha tôi đang hắt hơi trong nhà bếp.
-  question:
-    content: My father is ___ in the kitchen.
-    answers: sneezing | sneezes | sneezeing
-    right_answer: sneezing
-  variations: sneezes | sneezing | sneezed
+    content: take a photo
+    meaning: chụp một tấm ảnh
+  variations: photos
     
-wait:
+take a photo:
   word:
-    content: wait
+    content: take a photo
+    split_content:
+    meaning: chụp một tấm ảnh
+    type: exp
+  example:
+    content: The photographers are taking photos. They aren't drawing pictures.
+    meaning: Các nhiếp ảnh gia đang chụp những tấm ảnh. Họ không đang vẽ những bức tranh.
+  question:
+    content: The photographers are taking photos. They ___ pictures.
+    answers: aren't draws | isn't draws| aren't drawing
+    right_answer: aren't drawing
+  variations: takes a photo | taking a photo | took a photo | taken a photo | takes photos | taking photos | took photos | taken photos
+    
+hold:
+  word:
+    content: hold
     split_content: 
-    meaning: chờ, đợi
+    meaning: cầm, bồng, giữ (bằng tay)
     type: v
   example:
-    content: Miss Jane is waiting for uncle John in the park.
-    meaning: Cô Jane đang chờ chú John trong công viên.
+    content: The nurse isn't holding a cat. She is holding a baby.
+    meaning: Cô y tá không đang bồng một con mèo. Cô ấy đang bồng một em bé.
   question:
-    content: Miss Jane is ___ for uncle John in the park.
-    answers: waiting | waits | waitting
-    right_answer: waiting
-  variations: waits | waiting | waited
+    content: The nurse ___ a cat. She is holding a baby.
+    answers: isn't holding | isn't holds | aren't holds
+    right_answer: isn't holding
+  variations: holds | holding | held | holden
     
-run:
+out:
   word:
-    content: run
+    content: out
     split_content: 
-    meaning: chạy
+    meaning: ra ngoài, ở ngoài
+    type: adv
+  example:
+    content: look out the window
+    meaning: nhìn ra ngoài cửa sổ 
+  variations: 
+    
+window:
+  word:
+    content: window
+    split_content: win.dow
+    meaning: cửa sổ
+    type: n
+  example:
+    content: The dentist is looking at his patient. She isn't looking out the window.
+    meaning: Cô nha sĩ đang nhìn bệnh nhân của cô ấy. Cô ấy không đang nhìn ra ngoài cửa sổ.
+  question:
+    content: The dentist is looking at his patient. She ___ out the window.
+    answers: isn't looks | isn't looking | aren't looking
+    right_answer: isn't looking
+  variations: windows
+    
+help:
+  word:
+    content: help
+    split_content: 
+    meaning: giúp
     type: v
   example:
-    content: My sons are running around the park.
-    meaning: Các con trai tôi đang chạy quanh công viên.
+    content: The boys aren't playing games. They're helping their teacher.
+    meaning: Các cậu bé không đang chơi trò chơi. Chúng đang giúp giáo viên của chúng.
   question:
-    content: My sons are ___ around the park.
-    answers: run | runing | running
-    right_answer: running
-  variations: runs | running
+    content: The boys ___ games. They're helping their teacher.
+    answers: aren't plays | aren't playing | isn't playing
+    right_answer: aren't playing
+  variations: helps | helping | helped
     
+floor:
+  word:
+    content: floor
+    split_content: 
+    meaning: sàn (nhà, cầu...)
+    type: n
+  example:
+    content: The director is sitting on a table. He isn't sitting on the floor.
+    meaning: Giám đốc đang ngồi trên một cái bàn. Ông ấy không đang ngồi trên sàn.
+  question:
+    content: The director is sitting on a table. He ___ on the floor.
+    answers: isn't sitting | isn't sits | aren't sitting
+    right_answer: isn't sitting
+  variations: floors
     
+shoe:
+  word:
+    content: shoe
+    split_content: 
+    meaning: giày
+    type: n
+  example:
+    content: The doctor isn't wearing shoes. She's wearing sandals.
+    meaning: Bác sĩ không đang mang giày. Cô ấy đang mang dép.
+  question:
+    content: The doctor ___ shoes. She's wearing sandals.
+    answers: isn't wearing | isn't wears | aren't wears
+    right_answer: isn't wearing
+  variations: shoes
+    
+dance:
+  word:
+    content: dance
+    split_content: 
+    meaning: múa, nhảy (theo điệu nhạc)
+    type: v
+  example:
+    content: The secretaries are dancing. They aren't writing.
+    meaning: Các thư kí đang nhảy. Họ không đang viết.
+  question:
+    content: The secretaries are danceing. They ___.
+    answers: isn't writes | aren't writing | isn't writing
+    right_answer: aren't writing
+  variations: dances | dancing | danced
+    
+shake:
+  word:
+    content: shake
+    split_content: 
+    meaning: lắc (cái gì)
+    type: v
+  example:
+    content: My girlfriend isn't leaving. She's shake hands with my mother.
+    meaning: Bạn gái tôi không đang rời đi. Cô ấy đang lắc tay (bắt tay) với mẹ tôi.
+  question:
+    content: My girlfriend ___. She's shake hands with my mother.
+    answers: aren't leaving | isn't leaving | isn't leaves
+    right_answer: isn't leaving
+  variations: shakes | shaking | shook | shaken
+        
