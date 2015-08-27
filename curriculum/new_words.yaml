@@ -1,268 +1,266 @@
-down:
+answer:
   word:
-    content: down
+    content: answer
     split_content: 
-    meaning: xuống
-    type: adv
-  example:
-    content: The carpenter isn't standing up. He's sitting down.
-    meaning: Người thợ mộc không đang đứng lên. Ông ấy đang ngồi xuống.
-  question:
-    content: The carpenter ___ standing up. He's sitting down.
-    answers: isn't | aren't | am not
-    right_answer: isn't
-  variations: 
-    
-watch:
-  word:
-    content: watch
-    split_content: 
-    meaning: xem, quan sát
-    type: v
-  example:
-    content: The gardeners are talking on the phone. They aren't watching the television.
-    meaning: Những người làm vườn đang nói chuyện trên điện thoại. Họ không đang xem ti-vi.
-  question:
-    content: The gardeners are talking on the phone. They ___ the television.
-    answers: aren't watching | isn't watching | aren't watches
-    right_answer: aren't watching
-  variations: watches | watching | watched
-    
-news:
-  word:
-    content: news
-    split_content: 
-    meaning: tin, tin tức
+    meaning: trả lời
     type: n
   example:
-    content: The architect isn't watching the news. She's drawing a house.
-    meaning: Người kiến trúc sư không đang xem tin tức. Cô ấy đang vẽ một căn nhà.
+    content: Is the teacher answer questions? Yes, she is.
+    meaning: Giáo viên đang trả lời các câu hỏi phải không? Phải.
   question:
-    content: The architect ___ the news. She's drawing a house.
-    answers: aren't watching | isn't watching | aren't watches
-    right_answer: isn't watching
+    content: Is the teacher ___ questions? Yes, she is.
+    answers: answer | answers | answering | answerring
+    right_answer: answer
+  variations: answers | answering | answered
+    
+ride:
+  word:
+    content: ride
+    split_content: 
+    meaning: cưỡi
+    type: v
+  example:
+    content: Are the children riding horses? No, they aren't.
+    meaning: Bọn trẻ đang cưỡi những con ngựa phải không? Không phải.
+  question:
+    content: ___ the children ride horses? No, they aren't.
+    answers: Am | Is | Are 
+    right_answer: Are
+  variations: rides | riding | rode | ridden
+    
+together:
+  word:
+    content: together
+    split_content: 
+    meaning: cùng nhau, với nhau
+    type: adv
+  example:
+    content: Are the students speaking English together? Yes, they are.
+    meaning: Các sinh viên đang nói tiếng anh với nhau phải không? Phải.
+  question:
+    content: Are the students ___ English together? Yes, they are.
+    answers: speak | speaks | speaking | speakking
+    right_answer: speaking
+  variations: speaks | speaking | spoke | spoken
+    
+letter:
+  word:
+    content: letter
+    split_content: 
+    meaning: lá thư
+    type: n
+  example:
+    content: Is your uncle writing a letter? No, he isn't.
+    meaning: Chú của bạn đang viết một lá thư phải không? Không phải.
+  question:
+    content: ___ your uncle writing a letter? No, he isn't.
+    answers: Am | Is | AreIs
+    right_answer: 
+  variations: letters
+    
+pear:
+  word:
+    content: pear
+    split_content: 
+    meaning: quả lê
+    type: n
+  example:
+    content: Are the rabbits eating carrots? No, they're not. They're eating pears.
+    meaning: Những con thỏ đang ăn những củ cà rốt phải không? Không phải. Chúng đang những quả lê.
+  question:
+    content: Are the rabbits ___ carrots? No, they're not. They're eating pears.
+    answers: eat | eating | eatting | eats
+    right_answer: eating
+  variations: pears
+    
+mouse:
+  word:
+    content: mouse
+    split_content: 
+    meaning: con chuột
+    type: n
+  example:
+    content: Is the cat eating a mouse? No, it isn't. It's eating chocolate.
+    meaning: Con mèo đang ăn một con chuột phải không? Không phải. Nó đang ăn sô-cô-la.
+  question:
+    content: ___ the cat eating a mouse? No, it isn't. It's eating chocolate.
+    answers: Am | Is | Are
+    right_answer: Is
+  variations: mice
+    
+rest:
+  word:
+    content: rest
+    split_content: 
+    meaning: nghỉ
+    type: v
+  example:
+    content: Are the horses ___? No, they aren't. They're resting.
+    meaning: Lũ ngựa đang chạy phải không? Không phải. Chúng đang nghỉ.
+  question:
+    content: Are the horses running? No, they aren't. They're rest.
+    answers: running | runing | runs | run
+    right_answer: 
   variations: 
     
-leaflet:
+bark:
   word:
-    content: leaflet
-    split_content: leaf.let
-    meaning: tờ rơi
+    content: bark
+    split_content: 
+    meaning: sủa
     type: 
   example:
-    content: The students are reading leaflets .They aren't reading magazines.
-    meaning: Các sinh viên đang đọc những tờ rơi. Họ không đang đọc những cuốn tạp chí.
+    content: Is the dog barking? No, it isn't. It's eating.
+    meaning: Con chó đang sủa phải không? Không phải. Nó đang ăn.
   question:
-    content: The students are reading leaflets .They ___ magazines.
-    answers: aren't reads | aren't reading | isn't reading
-    right_answer: aren't reading
-  variations: leaflets
-    
-sit:
+    content: Is the dog ___? No, it isn't. It's eating.
+    answers: bark | barks | barkking | barking
+    right_answer: barking
+  variations: barks | barking | barked
+
+because:
   word:
-    content: sit
+    content: because
     split_content: 
-    meaning: đậu (chim)
-    type: v
+    meaning: vì, bởi vì
+    type: conj
   example:
-    content: An eagle is sitting on the roof.
-    meaning: Một con đại bàng đang đậu trên nóc nhà. 
-  variations: 
+    content: Because I need you.
+    meaning: Vì anh cần em.
+  variations:
     
-wire:
+why:
   word:
-    content: telephone
-    split_content: te.le.phone
-    meaning: điện thoại
-    type: n
-  example:
-    content: telephone wire
-    meaning: dây điện thoại
-      
-wire:
-  word:
-    content: wire
+    content: why
     split_content: 
-    meaning: dây (bằng kim loại)
-    type: n
-  example:
-    content: The birds aren't flying. They're sitting on a telephone wire.
-    meaning: Những chú chim không đang bay. Chúng đang đậu trên một dây điện thoại.
-  question:
-    content: The birds ___. They're sitting on a telephone wire.
-    answers: isn't flying | aren't flies | aren't flying
-    right_answer: aren't flying
-  variations: wires
-    
-couch:
-  word:
-    content: couch
-    split_content: 
-    meaning: đi văng (ghế dài)
-    type: n
-  example:
-    content: My grand father is sleeping on the couch. He isn't sleeping on his bed.
-    meaning: Ông tôi đang ngủ trên đi văng. Ông không đang ngủ trên giường của ông.
-  question:
-    content: My grand father is sleeping on the couch. He ___ on his bed.
-    answers: isn't sleeps | aren't sleeping | isn't sleeping
-    right_answer: isn't sleeping
-  variations: couches
-    
-door:
-  word:
-    content: door
-    split_content: 
-    meaning: cửa
-    type: n
-  example:
-    content: The police officer isn't opening the door. She's closing it.
-    meaning: Cô nhân viên cảnh sát không đang mở cái cửa. Cô ấy đang đóng nó.
-  question:
-    content: The police officer ___ the door. She's closing it.
-    answers: isn't opens | isn't opening | aren't opening
-    right_answer: isn't opening
-  variations: doors
-    
-photo:
-  word:
-    content: photo
-    split_content: pho.to
-    meaning: tấm ảnh
-    type: v
-  example:
-    content: take a photo
-    meaning: chụp một tấm ảnh
-  variations: photos
-    
-take a photo:
-  word:
-    content: take a photo
-    split_content:
-    meaning: chụp một tấm ảnh
-    type: exp
-  example:
-    content: The photographers are taking photos. They aren't drawing pictures.
-    meaning: Các nhiếp ảnh gia đang chụp những tấm ảnh. Họ không đang vẽ những bức tranh.
-  question:
-    content: The photographers are taking photos. They ___ pictures.
-    answers: aren't draws | isn't draws| aren't drawing
-    right_answer: aren't drawing
-  variations: takes a photo | taking a photo | took a photo | taken a photo | takes photos | taking photos | took photos | taken photos
-    
-hold:
-  word:
-    content: hold
-    split_content: 
-    meaning: cầm, bồng, giữ (bằng tay)
-    type: v
-  example:
-    content: The nurse isn't holding a cat. She is holding a baby.
-    meaning: Cô y tá không đang bồng một con mèo. Cô ấy đang bồng một em bé.
-  question:
-    content: The nurse ___ a cat. She is holding a baby.
-    answers: isn't holding | isn't holds | aren't holds
-    right_answer: isn't holding
-  variations: holds | holding | held | holden
-    
-out:
-  word:
-    content: out
-    split_content: 
-    meaning: ra ngoài, ở ngoài
+    meaning: tại sao, vì sao
     type: adv
   example:
-    content: look out the window
-    meaning: nhìn ra ngoài cửa sổ 
+    content: Why are you eating my food? Because I'm hungry.
+    meaning: Tại sao bạn đang ăn thức ăn của tôi. Vì tôi đói.
+  question:
+    content: ___ you eating my food? Because I'm hungry.
+    answers: Why are | Are why | Is why
+    right_answer: Why are
+  variations: whys
+      
+rice:
+  word:
+    content: rice
+    split_content: 
+    meaning: lúa; gạo; cơm
+    type: n
+  example:
+    content: What is the mouse eating? It's eating rice.
+    meaning: Con chuột đang ăn gì vậy? Nó đang ăn lúa.
+  question:
+    content: What is the mouse ___? It's eating rice.
+    answers: eat | eats | eating | eatting
+    right_answer: eating
+  variations: rices
+    
+bus stop:
+  word:
+    content: bus stop
+    split_content: 
+    meaning: trạm xe buýt
+    type: n
+  example:
+    content: Where are your friends going? To the bus stop.
+    meaning: Các bạn của bạn đang đi đâu vậy? Đến trạm xe buýt.
+  question:
+    content: Where ___ your friends going? To the bus stop.
+    answers: am | is | are
+    right_answer: are
+  variations: bus stops
+    
+roar:
+  word:
+    content: roar
+    split_content: 
+    meaning: gầm, rống (hổ, sư tử ...)
+    type: v
+  example:
+    content: Why is the tiger roaring? Because it's thirsty.
+    meaning: Tại sao con sư tử đang rống? Bởi vì nó khát.
+  question:
+    content: Why is the tiger roaring? Because it's thirsty.
+    answers: roar | roars | roarring | roaring
+    right_answer: roaring
+  variations: roars | roaring | roared
+    
+playground:
+  word:
+    content: playground
+    split_content: play.ground
+    meaning: sân chơi
+    type: n
+  example:
+    content: Where are the children playing? They're playing on the playground.
+    meaning: Bọn trẻ đang chơi ở đâu? Chúng đang chơi trên sân chơi.
+  question:
+    content: Where ___ the children playing? They're playing on the playground.
+    answers: am | is | are
+    right_answer: are
+  variations: playgrounds
+    
+hug:
+  word:
+    content: hug
+    split_content: 
+    meaning: ôm
+    type: v
+  example:
+    content: Why are you hugging my daughter? Because I'm cold.
+    meaning: Tại sao mày đang ôm con gái tao? Vì tôi lạnh.
+  question:
+    content: Why are you ___ my daughter. Because I love her.
+    answers: hug | hugs | hugging | huging
+    right_answer: hugging
+  variations: hugs | hugging
+    
+wine:
+  word:
+    content: wine
+    split_content: 
+    meaning: rượu
+    type: n
+  example:
+    content: What are you drinking? I'm drinking wine.
+    meaning: Bạn đang uống gì vậy? Tôi đang uống rượu.
+  question:
+    content: What ___ you drinking? I'm drinking wine.
+    answers: am | is | are
+    right_answer: are
   variations: 
     
-window:
+back:
   word:
-    content: window
-    split_content: win.dow
-    meaning: cửa sổ
+    content: back
+    split_content: 
+    meaning: đằng sau
     type: n
   example:
-    content: The dentist is looking at his patient. She isn't looking out the window.
-    meaning: Cô nha sĩ đang nhìn bệnh nhân của cô ấy. Cô ấy không đang nhìn ra ngoài cửa sổ.
+    content: Where are you sitting? In the back of the class.
+    meaning: Bạn đang ngồi đâu? Ở phía sau lớp.
   question:
-    content: The dentist is looking at his patient. She ___ out the window.
-    answers: isn't looks | isn't looking | aren't looking
-    right_answer: isn't looking
-  variations: windows
+    content: Where are you ___? In the back of the class.
+    answers: sitting | siting | sits | sit
+    right_answer: sitting
+  variations: 
     
-help:
+sentence:
   word:
-    content: help
-    split_content: 
-    meaning: giúp
-    type: v
-  example:
-    content: The boys aren't playing games. They're helping their teacher.
-    meaning: Các cậu bé không đang chơi trò chơi. Chúng đang giúp giáo viên của chúng.
-  question:
-    content: The boys ___ games. They're helping their teacher.
-    answers: aren't plays | aren't playing | isn't playing
-    right_answer: aren't playing
-  variations: helps | helping | helped
-    
-floor:
-  word:
-    content: floor
-    split_content: 
-    meaning: sàn (nhà, cầu...)
+    content: sentence
+    split_content: sen.tence
+    meaning: (ngôn ngữ học) câu
     type: n
   example:
-    content: The director is sitting on a table. He isn't sitting on the floor.
-    meaning: Giám đốc đang ngồi trên một cái bàn. Ông ấy không đang ngồi trên sàn.
+    content: What is she writing? She's writing an English sentence.
+    meaning: Cô ấy đang viết gì? Cô ấy đang viết một câu tiếng anh.
   question:
-    content: The director is sitting on a table. He ___ on the floor.
-    answers: isn't sitting | isn't sits | aren't sitting
-    right_answer: isn't sitting
-  variations: floors
+    content: What ___ she writing? She's writing an English sentence.
+    answers: am | is | are
+    right_answer: is
+  variations: sentences
     
-shoe:
-  word:
-    content: shoe
-    split_content: 
-    meaning: giày
-    type: n
-  example:
-    content: The doctor isn't wearing shoes. She's wearing sandals.
-    meaning: Bác sĩ không đang mang giày. Cô ấy đang mang dép.
-  question:
-    content: The doctor ___ shoes. She's wearing sandals.
-    answers: isn't wearing | isn't wears | aren't wears
-    right_answer: isn't wearing
-  variations: shoes
-    
-dance:
-  word:
-    content: dance
-    split_content: 
-    meaning: múa, nhảy (theo điệu nhạc)
-    type: v
-  example:
-    content: The secretaries are dancing. They aren't writing.
-    meaning: Các thư kí đang nhảy. Họ không đang viết.
-  question:
-    content: The secretaries are danceing. They ___.
-    answers: isn't writes | aren't writing | isn't writing
-    right_answer: aren't writing
-  variations: dances | dancing | danced
-    
-shake:
-  word:
-    content: shake
-    split_content: 
-    meaning: lắc (cái gì)
-    type: v
-  example:
-    content: My girlfriend isn't leaving. She's shake hands with my mother.
-    meaning: Bạn gái tôi không đang rời đi. Cô ấy đang lắc tay (bắt tay) với mẹ tôi.
-  question:
-    content: My girlfriend ___. She's shake hands with my mother.
-    answers: aren't leaving | isn't leaving | isn't leaves
-    right_answer: isn't leaving
-  variations: shakes | shaking | shook | shaken
-        
