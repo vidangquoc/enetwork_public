@@ -1,227 +1,251 @@
-right:
+dislike:
   word:
-    content: right
-    split_content: 
-    meaning: ngay (dùng để nhấn mạnh)
-    type: adv
-  example:
-    content: right now, right here
-    meaning: ngay bây giờ, ngay tại đây
-
-right now:   
-  word:
-    content: right now
-    split_content: 
-    meaning: ngay bây giờ
-    type: adv
-  example:
-    content: Ben often talks to his classmates. Right now he is talking to Mary.
-    meaning: Ben thường nói chuyện với bạn cùng lớp của nó. Ngay bây giờ nó đang nói chuyện với Mary.
-  question:
-    content: Ben often ___ to his classmates. Right now he is talking to Mary.
-    answers: talking | talks | talk
-    right_answer: talks
-  variations: 
-      
-but:
-  word:
-    content: but
-    split_content: 
-    meaning: nhưng
-    type: conj
-  example:
-    content: It rains a lot in this city, but it isn't raining right now.
-    meaning: Trời mưa nhiều ở thành phố này, nhưng bây giờ trời không đang mưa.
-  question:
-    content: It rains a lot in this city, but it ___ right now.
-    answers: isn't raining | doesn't rain | doesn't rain
-    right_answer: isn't raining
-  variations: 
-    
-vegetarian:
-  word:
-    content: vegetarian
-    split_content: ve.ge.ta.rian
-    meaning: người ăn chay
-    type: n
-  example:
-    content: My sister is a vegetarian, but she's eating chicken right now.
-    meaning: Chị tôi là một người ăn chay, nhưng ngay bây giờ chị ấy đang ăn thịt gà.
-  question:
-    content: My sister is a vegetarian, but she's ___ chicken right now.
-    answers: eating | eats | eatting
-    right_answer: 
-  variations: vegetarians 
-    
-bicycle:
-  word:
-    content: bicycle
-    split_content: bi.cy.cle
-    meaning: xe đạp
-    type: n
-  example:
-    content: My brother rarely rides his bicycle, but he's riding it now.
-    meaning: Anh trai tôi hiếm khi cưỡi xe đạp của anh ấy, nhưng bây giờ anh ấy đang cưỡi nó.
-  question:
-    content: My son rarely ___ his bicycle, but he's riding it now.
-    answers: riding | ridding | rides
-    right_answer: rides
-  variations: bicycles
-    
-guitar:
-  word:
-    content: guitar
-    split_content: gui.tar
-    meaning: đàn ghi ta
-    type: n
-  example:
-    content: Tom plays the guitar every day, but right now he's playing the piano.
-    meaning: Tom chơi đàn ghi ta mỗi ngày, nhưng ngay bây giờ anh ấy đang chơi đàn pi-a-nô
-  question:
-    content: Tom plays the guitar every day, but right now he's ___ the piano.
-    answers: playing | plays | playying
-    right_answer: 
-  variations: guitars 
-    
-cook:
-  word:
-    content: cook
-    split_content: 
-    meaning: nấu
+    content: dislike
+    split_content: dis.like
+    meaning: không thích
     type: v
   example:
-    content: My uncle cook his dinner every evening. Right now he is cooking rice and chicken.
-    meaning: Cậu tôi nấu bữa tối của mình mỗi buổi tối. Ngay bây giờ cậu đang nấu cơm và thịt gà.
+    content: What does your boss dislike? He dislikes snakes.
+    meaning: Xếp của bạn không thích gì? Ông ấy không thích những con rắn.
   question:
-    content: My uncle cooks his dinner every evening. Right now he ___ rice and chicken.
-    answers: cooks | is cooking | cookes
-    right_answer: is cooking
-  variations: cooks | cooking 
+    content: My boss ___ snakes.
+    answers: dislikes | is disliking | dislike
+    right_answer: dislikes
+  variations: dislikes | disliking | disliked
     
-volleyball:
+world:
   word:
-    content: volleyball
-    split_content: vo.lley.ball
-    meaning: bóng chuyền
-    type: 
-  example:
-    content: John usually plays volleyball. He's playing volleyball now.
-    meaning: John thường chơi bóng chuyền. Bây giờ anh ấy đang chơi bóng chuyền.
-  question:
-    content: John usually ___ volleyball. He's playing volleyball now.
-    answers: playing | plays | play
-    right_answer: plays
-  variations: 
-    
-whiskey:
-  word:
-    content: whiskey
-    split_content: whis.key
-    meaning: rượu uýt ki (một loại rượu mạnh)
+    content: world
+    split_content: 
+    meaning: thế giới
     type: n
   example:
-    content: My grand father drinks whiskey every day, but he isn't drinking whiskey right now.
-    meaning: Ông tôi uống uýt ki mỗi ngày, nhưng ngay bây giờ ông không đang uống uýt ki.
+    content: What do babies around the world dislike? They dislike vegetables.
+    meaning: Các em bé khắp thế giới không thích gì? Chúng không thích rau  củ.
   question:
-    content: My grand father drinks whiskey every day, but he ___ whiskey right now.
-    answers: isn't drinking | doesn't drink | doesn't drinks
-    right_answer: isn't drinking
-  variations: 
+    content: Babies around the world ___ vegetables.
+    answers: dislike | dislikes | is disliking
+    right_answer: dislike
+  variations: worlds
     
-pink:
+mushroom:
   word:
-    content: pink
-    split_content: 
-    meaning: màu hồng
-    type: adj
+    content: mushroom
+    split_content: mush.room
+    meaning: nấm
+    type: n
   example:
-    content: Mary wears black shoes every day, but she's wearing pink shoes right now.
-    meaning: Mary mang dày đen mỗi ngày, nhưng ngay bây giờ cô ấy đang mang giày hồng.
+    content: Mary dislikes mushrooms, but she's eating mushrooms right now.
+    meaning: Mary không thích những cây nấm, nhưng ngay bây giờ cô ấy đang ăn những cây nấm.
   question:
-    content: Mary ___ black shoes every day, but she's wearing pink shoes right now.
-    answers: is wearing | wears | is wearring
-    right_answer: wears
+    content: Mary dislikes mushrooms, but she ___ mushrooms right now.
+    answers: eats | eat | is eating
+    right_answer: is eating
+  variations: mushrooms
+    
+hate:
+  word:
+    content: hate
+    split_content: 
+    meaning: ghét
+    type: v
+  example:
+    content: What does your mother hate? She hates insects.
+    meaning: Mẹ bạn ghét gì? Bà ấy ghét những con côn trùng.
+  question:
+    content: My mother hates insects, but now she ___ an insect in her hand.
+    answers: hold | holds | is holding
+    right_answer: is holding
   variations: 
 
-break:
+a lot:
   word:
-    content: break
+    content: a lot
     split_content: 
-    meaning: sự nghỉ, sự dừng lại
-    type: n
-  example:
-    content: lunch break
-    meaning: giờ nghỉ trưa
-        
-during:
-  word:
-    content: during
-    split_content: 
-    meaning: trong, suốt (dùng cho thời gian)
-    type: prep
-  example:
-    content: My brother talks to his wife every day during his lunch break. He's talking to his wife now.
-    meaning: Anh tôi nói chuyện với vợ của anh ấy mỗi ngày trong giờ nghỉ trưa. Bây giờ anh ấy đang nói chuyện với vợ của anh ấy.
-  question:
-    content: My brother ___ to his wife every day during his lunch break. He's talking to his wife now.
-    answers: is talking | talks | talkes
-    right_answer: talks
-  variations:
-
-horror:
-  word:
-    content: horror
-    split_content: ho.rror
-    meaning: sự khiếp sợ, sự kinh hoàng
-    type: n
-  example:
-    content: Anna watches movies every day. She is watching an horror movie right now.
-    meaning: Anna xem những bộ phim mỗi ngày. Bây giờ cô ấy đang xem một bộ phim kinh dị.
-  question:
-    content: Anna watches movies every day. She ___ an horror movie right now.
-    answers: is watching | watchs | watches
-    right_answer: is watching
-  variations: 
-    
-oh:
-  word:
-    content: oh
-    split_content: 
-    meaning: ồ, ôi
-    type: interj
-  example:
-    content: oh, no.
-    meaning: ôi, không.
-  variations: 
-    
-again:
-  word:
-    content: again
-    split_content: 
-    meaning: lại, lần nữa
+    meaning: rất nhiều
     type: adv
   example:
-    content: Oh, no. It's raining again. Does it often rain in this area?
-    meaning: Ồ không. Trời lại đang mưa. Ở vùng này, trời có thường mưa không?
-  question:
-    content: Oh, no. It's ___ again. Does it often rain in this area?
-    answers: rains | rainning | raining
-    right_answer: raining
+    content: I love you a lot.
+    meaning: Anh yêu em rất nhiều.
   variations: 
-    
-niece:
+        
+pythons:
   word:
-    content: niece
-    split_content: 
-    meaning: cháu gái (con của anh, chị, em)
+    content: python
+    split_content: py.thon
+    meaning: con trăn
     type: n
   example:
-    content: My niece seldom talks on the phone, but right now she's talking on the phone.
-    meaning: Cháu gái tôi hiếm khi nói chuyện điện thoại, nhưng ngay bây giờ nó đang nói chuyện điện thoại.
+    content: Bob hates pythons a lot, but he is holding a python now.
+    meaning: Bob rất ghét những con trăn, nhưng bây giờ anh ấy đang cầm một con trăn.
   question:
-    content: My niece seldom ___ on the phone, but right now she's talking on the phone.
-    answers: talking | talks | talkes
-    right_answer: talks
-  variations: nieces
+    content: Bob ___ pythons a lot, but he is holding a python now.
+    answers: is hating | hate | hates
+    right_answer: hates
+  variations: pythons    
+
+story:
+  word:
+    content: story
+    split_content: sto.ry 
+    meaning: chuyện, câu chuyện
+    type: n
+  example:
+    content: Mary likes love stories.
+    meaning: Mary thích những câu chuyện tình yêu.
+  question:
+    content: Mary ___ love stories.
+    answers: likes | like | is liking
+    right_answer: likes
+    
+romantic:
+  word:
+    content: romantic
+    split_content: ro.man.tic
+    meaning: lãng mạn
+    type: adj
+  example:
+    content: Ben is reading a book about a romantic story. He likes the book a lot.
+    meaning: Ben đang đọc một cuốn sách về một câu chuyện lãng mạn. Anh ấy rất thích cuốn sách.
+  question:
+    content: Ben ____ a book about a romantic story. He likes the book a lot.
+    answers: reads | read | is reading
+    right_answer: likes
+  variations: 
+
+kitten:
+  word:
+    content: kitten
+    split_content: ki.tten
+    meaning: mèo con
+    type: n
+  example:
+    content: What does your sister like? She likes kittens.
+    meaning: Chị của bạn thích gì? Chị ấy thích những con mèo con.
+  question:
+    content: My sister ___ kittens.
+    answers: like | likes | is liking
+    right_answer: likes 
+  variations: kittens
+    
+love:
+  word:
+    content: love
+    split_content: 
+    meaning: yêu, thương
+    type: v
+  example:
+    content: Mrs. Cook is holding a kitten. She loves the kitten a lot.
+    meaning: Bà Cook đang bồng một con mèo con. Bà ấy rất thương con mèo.
+  question:
+    content: Mrs. Cook is holding a kitten. She ___ the kitten a lot.
+    answers: loves | love | is loving
+    right_answer: loves
+  variations: loves | loved
+    
+diamond:
+  word:
+    content: diamond
+    split_content: di.a.mond
+    meaning: kim cương
+    type: n
+  example:
+    content: What does your wife love? She loves diamond.
+    meaning: Vợ bạn yêu gì? Cô ấy yêu kim cương.
+  question:
+    content: My wife ___ diamond.
+    answers: is loving | love | loves
+    right_answer: loves
+  variations: 
+    
+hear:
+  word:
+    content: hear
+    split_content: 
+    meaning: nghe (thấy)
+    type: v
+  example:
+    content: What do you hear? I hear the birds in the trees.
+    meaning: Bạn nghe thấy gì? Tôi nghe thấy những chú chim trên những cái cây.
+  question:
+    content: I ___ the birds in the trees.
+    answers: am hearing | hear | hears
+    right_answer: hear
+  variations: hears | hearing | heard
+    
+conversation:
+  word:
+    content: conversation
+    split_content: con.ver.sa.tion
+    meaning: cuộc nói chuyện
+    type: n
+  example:
+    content: I hear their conversation, but I'm not listening to it.
+    meaning: Tôi nghe thấy cuộc nói chuyện của họ, nhưng tôi không đang (chú tâm) nghe nó.
+  question:
+    content: I hear their conversation, but I ___ to it.
+    answers: am not listening | don't listen | doesn't listen
+    right_answer: am not listening
+  variations: conversations
+    
+anything:
+  word:
+    content: anything
+    split_content: any.thing
+    meaning: bất cứ thứ gì
+    type: n
+  example:
+    content: Do you hear the music? No, I don't hear anything.
+    meaning: Bạn có nghe thấy tiếng nhạc không? Không, tôi không nghe thấy gì cả.
+  question:
+    content: Do you hear the music? No, I ___ anything.
+    answers: don't hear | am not hearing | doesn't hear
+    right_answer: don't hear
+  variations: anything
+    
+noise:
+  word:
+    content: noise
+    split_content: 
+    meaning: tiếng động; tiếng ồn
+    type: n
+  example:
+    content: Do you hear a noise outside the window? No, I don't hear anything.
+    meaning: Bạn có nghe thấy một tiếng động ngoài cửa sổ không? Không, tôi không nghe thấy gì cả.
+  question:
+    content: I ___ a noise outside the window.
+    answers: hears | am hearing | hear
+    right_answer: hear
+  variations: noises
+    
+radio:
+  word:
+    content: radio
+    split_content: ra.di.o
+    meaning: ra-đi-ô
+    type: n
+  example:
+    content: I'm listening to the radio right now, but I hear a lot of noise from outside.
+    meaning: Bây giờ tôi đang nghe ra-di-ô, nhưng tôi nghe thấy rất nhiều tiếng ồn từ bên ngoài.
+  question:
+    content: I'm listening to the radio right now, but I ___ a lot of noise from outside.
+    answers: am hearing | hear | hears
+    right_answer: hear
+  variations: radios
+    
+ocean:
+  word:
+    content: ocean
+    split_content: o.cean
+    meaning: đại dương
+    type: n
+  example:
+    content: I'm sitting on the beach now. And I hear the ocean.
+    meaning: Tôi đang ngồi trên bãi biển. Và tôi nghe thấy đại dương.
+  question:
+    content: I ___ on the beach now. I hear the ocean.
+    answers: am sitting | sit | sits
+    right_answer: am sitting
+  variations: oceans
     
     
