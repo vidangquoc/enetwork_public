@@ -135,6 +135,8 @@ check_correctness = ->
     $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
       $('#wrong_answer_tooltip').tooltip('hide')
     , 2500
+    
+    index_tracker.record_reminding()
   
   $('#provided_word_in_english').val('')
 
