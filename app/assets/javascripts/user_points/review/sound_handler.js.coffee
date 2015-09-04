@@ -1,3 +1,6 @@
+#= require 'howler-1.1.7'
+#= require 'soundmanager2-jsmin'
+
 class @SoundHandler
 
   @sounds: {}
@@ -80,7 +83,7 @@ class @SoundHandler
            
       SoundHandler.sounds['example_sound_' + point.id] = new Howl
       
-        urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3']
+        urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound?.updated_at)/1000) + '.mp3']
         
         autoplay: false
         

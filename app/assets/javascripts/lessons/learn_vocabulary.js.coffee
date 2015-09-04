@@ -1,4 +1,6 @@
+#= require jquery.powertip/jquery.powertip
 #= require user_points/review/review_tracker
+#= require ../user_points/review/sound_handler
 #= require shared/beloved
 
 'use strict'
@@ -13,6 +15,12 @@ $ ->
       
       
 initialize_point_choosing = (valid_points)->
+  
+  window.sound_handler = new SoundHandler
+    
+      sound_path: sound_path
+      
+  sound_handler.register(valid_points)
   
   $('#choose_all_points').on 'change', -> $('.choosing_point').prop 'checked', $(this).prop('checked')
     
@@ -42,19 +50,45 @@ initialize_learning = (chosen_points)->
   
   $('#learn_vocabulary_form').submit (event)-> event.preventDefault()
    
-  $('#remind_btn').tooltip
+  $('#remind_btn').powerTip
   
-    trigger: 'click manual',
+    manual: true,
     
-    title: ->
+    placement: 'nw-alt'
+    
+    fadeInTime: 0
+       
+    smartPlacement: true
+    
+  . data 'powertip', ->
+    
+    current_point = index_tracker.current_point()
+    
+    pronunciation = if current_point.pronunciation? then "/" + current_point.pronunciation + "/" else ''
+    
+    content = if current_point.split_content? && current_point.split_content != '' then current_point.split_content else current_point.content
+    
+    content + " " + pronunciation
+           
+  .click ->
+    
+    shown = $(this).data('shown') || false
+    
+    if shown
+            
+      $(this).powerTip('hide').data('shown', false)
       
-      current_point = index_tracker.current_point()
+    else          
       
-      if current_point.split_content? && current_point.split_content != '' then current_point.split_content else current_point.content
+      $(this).powerTip('show').data('shown', true)        
       
-  .click -> index_tracker.record_reminding()
+      sound_handler.play( index_tracker.current_point() )
+      
+      index_tracker.record_reminding()
   
-  .mouseout -> $('#remind_btn').tooltip('hide')
+  .mouseout ->
+    
+    $(this).powerTip('hide').data('shown', false)
   
   $('#wrong_answer_tooltip').tooltip
   
@@ -144,11 +178,13 @@ show_point = (point) ->
   
   $('#image').empty()
   
-  if point.image.url?
+  #if point.image.url?
     
-    $('#image').append( $('<img/>').attr('src', point.image.url).css({position: 'absolute', top: '0', right: '0'}) ) 
+  #  $('#image').append( $('<img/>').attr('src', point.image.url).css({position: 'absolute', top: '0', right: '0'}) )
+    
+  point_type = if point.point_type? then "<small><em>" + point.point_type + "</em></small>. " else ""
   
-  $('#word_in_vietnamese').html("<small><em>" + point.point_type + "</em></small>. " + point.meaning)
+  $('#word_in_vietnamese').html(point_type + point.meaning)
   
   $('#point_number').html( index_tracker.current_index() + 1 + '/' + index_tracker.point_count() )
 

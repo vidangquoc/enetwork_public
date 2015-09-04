@@ -1,19 +1,12 @@
 = include_javascript 'lessons/learn_vocabulary'
-= include_stylesheet 'shared/beloved'
+= include_stylesheet 'lessons/learn_vocabulary'
 
-:javascript
+= inline_javascript do
+  
+  var swf_files_path = "#{asset_path('soundmanager2.swf')}"
+  var sound_path = "#{sound_path("(sound_id)", "(version)")}"
+  var points = #{ raw render(:template => "lessons/learn_vocabulary.json")}
 
-  var points = #{@lesson.points.to_json(:include => [:main_example]).html_safe}
-
-:css
-  #poin_choosing_notice{padding-top: 6px; padding-bottom: 8px; vertical-align: middle}
-  #choose_points{margin-bottom: 0px}
-  #choose_points .list-group-item{padding-top: 3px; padding-bottom: 3px; margin: 0px; border-top-width: 0px}
-  #point_chosing_canvas .list-group-item{padding-top: 5px; padding-bottom: 5px}
-  #beloved{min-height: 400px; max-width: 580px; margin-left: -10px; overflow:hidden; display:none}  
-  #point_choosing_confirm_btn{vertical-align: middle;}
-  #wrong_answer_tooltip{position:absolute; width: 145px; height: 1px; display:block; top: 5px}
-  form div.form-group{margin-bottom: 15px}
 
 .well
 

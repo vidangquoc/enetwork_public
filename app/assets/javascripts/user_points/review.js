@@ -1,5 +1,3 @@
-//= require 'howler-1.1.7'
-//= require 'soundmanager2-jsmin'
 //= require 'twitter/bootstrap/bootstrap-tooltip'  
 //= require 'twitter/bootstrap/bootstrap-popover'
 //= require 'twitter/bootstrap/bootstrap-modal'
