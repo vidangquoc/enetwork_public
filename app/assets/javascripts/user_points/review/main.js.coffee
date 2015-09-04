@@ -13,12 +13,14 @@ class Reviewer
   review_tracker: null
   
   sound_handler: null
-  
-  examples: {}
-  
-  mode: 'spelling' #spelling, listening, speaking
-   
+    
+  modes: ['spelling', 'speaking', 'listening']
+    
+  current_mode: null
+
   constructor: ->
+    
+    @current_mode = @modes[0]
     
     @sound_handler = new SoundHandler
     
@@ -47,22 +49,22 @@ class Reviewer
     
   change_mode: ->
     
-    switch @mode
-      when 'spelling' 
-        @mode = 'listening'
-      when 'listening' 
-        @mode = 'speaking'
-      when 'speaking'  
-        @mode = 'spelling'
-        @clear_display_screen()
-        @finish_review()
-      
+    @current_mode = @next_mode()
+        
+    if @is_current_mode_first_mode()
+      @clear_display_screen()
+      @finish_review()
+    
     $('.mode').hide()
-    $('.' + @mode).show()
+    $('.' + @current_mode).show()
+  
+  next_mode: -> if @modes[@modes.indexOf(@current_mode) + 1]? then @modes[@modes.indexOf(@current_mode) + 1] else @modes[0]
+  
+  is_current_mode_first_mode: -> @current_mode == @modes[0]
     
   remind_point: ->
     
-    if @mode == 'spelling'
+    if @current_mode == 'spelling'
       $('#reminded_content').html( @split_content @current_point() ).show()
       @review_tracker.record_reminding()
     else
@@ -75,7 +77,7 @@ class Reviewer
   
   move_on_to_next_point: ->
     
-    if @mode == 'spelling'
+    if @current_mode == 'spelling'
       @check_spelling_correctness()
     else
       @display_point @review_tracker.next_point()
@@ -106,7 +108,6 @@ class Reviewer
         
     if load
       
-      #@show_progress_bar()
       @loading_start()
       
       $.postJSON( points_review_path, $('#review_form').serialize() )
@@ -244,10 +245,10 @@ class Reviewer
     
     @draw_point_on_screen @point_content_to_show(point)
     
-    @play_sound() if @mode == 'listening'
+    @play_sound() if @current_mode == 'listening'
       
       
-  play_sound: -> @sound_handler.play( @current_point(), @mode != 'spelling' )
+  play_sound: -> @sound_handler.play( @current_point(), @current_mode != 'spelling' )
   
   
   draw_point_on_screen: (point_content)->
@@ -264,9 +265,9 @@ class Reviewer
   
   point_content_to_show: (point) ->
     
-    if @mode == 'spelling'
-      point.meaning
-    else if @mode == 'speaking'
+    if @current_mode == 'spelling'
+      (if point.point_type? then "<mall><em>" + point.point_type + "</em></small>. " else "") + point.meaning
+    else if @current_mode == 'speaking'
       point.main_example.meaning
       
         

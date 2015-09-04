@@ -97,7 +97,7 @@ namespace :dev_user do
   
   desc 'Clean data for test user'
   task clean: :environment do
-    u = User.find_by email: 'dangquocvi@gmail.com'
+    u = User.find_by email: 'dangquocvi@hotmail.com'
     u.taken_tests.destroy_all
     u.user_points.destroy_all
     u.update_attribute :current_lesson_id, 1
@@ -105,7 +105,8 @@ namespace :dev_user do
   
   desc 'Create due points for test user'
   task create_due_points: :environment do
-    u = User.find_by email: 'dangquocvi@gmail.com'
+    u = User.find_by email: 'dangquocvi@hotmail.com'
+    u.add_points_of_current_lesson
     u.user_points.limit(5).update_all review_due_date: Date.today
   end
   

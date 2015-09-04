@@ -1,6 +1,7 @@
 json.id point.id
 json.sound_id point.sound_id
 json.content point.content
+json.point_type point.point_type
 json.meaning point.meaning
 
 json.sound do
