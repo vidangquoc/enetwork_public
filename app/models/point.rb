@@ -50,7 +50,7 @@ class Point < ActiveRecord::Base
     
   after_save :update_sound, :update_pronunciation, :touch_lesson
   
-  after_update :main_example_changed  
+  after_update :check_if_main_example_changed, :check_if_position_changed
   
   class << self
     
@@ -150,7 +150,7 @@ class Point < ActiveRecord::Base
   end
   handle_asynchronously :find_pronunciation  
   
-  def main_example_changed
+  def check_if_main_example_changed
        
     if main_example_id_changed?
     
@@ -160,6 +160,10 @@ class Point < ActiveRecord::Base
       
     end
     
+  end
+  
+  def check_if_position_changed
+    insert_at position if position_changed?
   end
   
   def touch_lesson
