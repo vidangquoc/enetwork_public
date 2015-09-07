@@ -1,10 +1,235 @@
-chicken:
+monday:
   word:
-    content: chicken
-    split_content: chic.ken
-    meaning: thịt gà
+    content: Monday
+    split_content: Mon.day
+    meaning: thứ hai
     type: n
   example:
-    content: Rob enjoys chicken.
-    meaning: Rob khoái thị gà.
- 
+    content: What day is it? It's Monday.
+    meaning: Hôm nay là thứ mấy. Là thứ hai.
+  question:
+    content: What ___ is it? It's Monday.
+    answers: day | date | year
+    right_answer: day
+  variations: Mondays
+    
+january:
+  word:
+    content: January
+    split_content: Ja.nua.ry
+    meaning: tháng một
+    type: n
+  example:
+    content: What month is it? It's January.
+    meaning: Tháng này là tháng mấy? Là tháng một.
+  question:
+    content: What ___ is it? It's January.
+    answers: day | month | year
+    right_answer: month
+  variations: Januaries
+    
+thousand:
+  word:
+    content: thousand
+    split_content: thou.sand
+    meaning: nghìn (số đếm)
+    type: n
+  example:
+    content: What year is it? It's 2012 (two thousand and twelve)
+    meaning: Năm nay là năm mấy? Là năm 2012.
+  question:
+    content: What ___ is it? It's 2012 (two thousand and twelve)
+    answers: day | month | year
+    right_answer: year
+  variations: 
+    
+date:
+  word:
+    content: date
+    split_content: 
+    meaning: ngày tháng
+    type: n
+  example:
+    content: What's the date today?
+    meaning: Hôm nay là ngày mấy?
+
+first:
+  word:
+    content: first
+    split_content: 
+    meaning: đầu tiên, thứ nhất
+    type: n
+  example:
+    content: What's the date today? It's January 1st.
+    meaning: Hôm nay là ngày mấy? Là ngày một tháng một.
+  question:
+    content: What's the ___ today? It's January 1st.
+    answers: day | month | year
+    right_answer: date
+  variations: 
+
+eleven:
+  word:
+    content: eleven
+    split_content: e.le.ven
+    meaning: mười một (số đếm)
+    type: n
+  example:
+    content: What time is it? It's eleven.
+    meaning: Giờ là mấy giờ? Là mười một giờ.
+  question:
+    content: What ___ is it? It's eleven.
+    answers: time | day | date
+    right_answer: time
+  variations: 
+    
+second:
+  word:
+    content: second
+    split_content: 
+    meaning: thứ hai (số thứ tự)
+    type: adj
+  example:
+    content: What's the date today? It's the 2nd of January.
+    meaning: Hôm nay là ngày mấy? Là ngày hai tháng hai.
+  question:
+    content: What's the ___ today? It's the 2nd of January.
+    answers: day | date | month
+    right_answer: date
+  variations: 
+          
+tuesday:
+  word:
+    content: Tuesday
+    split_content: Tues.day
+    meaning: thứ ba (ngày của tuần)
+    type: n
+  example:
+    content: What day is it? It's Tuesday.
+    meaning: Hôm nay là thứ mấy. Là thứ ba.
+  question:
+    content: What ___ is it? It's Tuesday.
+    answers: day | month | year
+    right_answer: day
+  variations: Tuesdays
+    
+february:
+  word:
+    content: February
+    split_content: Fe.brua.ry
+    meaning: tháng hai
+    type: n
+  example:
+    content: What's the date today? It's February 1st.
+    meaning: Hôm nay là ngày mấy? Là ngày một tháng hai.
+  question:
+    content: What's the date today? It's February ___.
+    answers: one | once | 1st
+    right_answer: 1st
+  variations: Februaries
+    
+thirteen:
+  word:
+    content: thirteen
+    split_content: thir.teen
+    meaning: mười ba (số đếm)
+    type: n
+  example:
+    content: What time is it? Nine-thirteen.
+    meaning: Bây giờ là mấy giờ? Chín giờ mười ba.
+  question:
+    content: What ___ is it? Nine-thirteen.
+    answers: date | day | time
+    right_answer: time
+  variations: 
+    
+march:
+  word:
+    content: March
+    split_content: 
+    meaning: tháng ba
+    type: n
+  example:
+    content: What month is it? March.
+    meaning: Tháng này là tháng mấy? Tháng ba.
+  question:
+    content: What ___ is it? March.
+    answers: day | month | year
+    right_answer: month
+  variations: 
+    
+sixteen:
+  word:
+    content: sixteen
+    split_content: six.teen
+    meaning: số mười sáu
+    type: n
+  example:
+    content: What time is it? It's six-sixteen.
+    meaning: Giờ là mấy giờ? Là sáu giờ mười sáu.
+  question:
+    content: What ___ is it? It's six-sixteen.
+    answers: time | day | date
+    right_answer: time
+  variations: 
+    
+wednesday:
+  word:
+    content: Wednesday
+    split_content: 
+    meaning: thứ tư (trong tuần)
+    type: n
+  example:
+    content: What day is it? Wednesday.
+    meaning: Hôm nay là thứ mấy? Thứ tư.
+  question:
+    content: What ___ is it? Wednesday.
+    answers: date | time | day
+    right_answer: day
+  variations: Wednesdays 
+    
+seventeen:
+  word:
+    content: seventeen
+    split_content: se.ven.teen
+    meaning: mười bảy (số đếm)
+    type: n
+  example:
+    content: What year is it? It's 2017.
+    meaning: Năm nay là năm mấy? Là năm 2017.
+  question:
+    content: What ___ is it? It's 2017.
+    answers: day | month | year
+    right_answer: year
+  variations: 
+    
+one:
+  word:
+    content: one
+    split_content: 
+    meaning: một (số đếm)
+    type: n
+  example:
+    content: What time is it? It's 1:00
+    meaning: Giờ là mấy giờ? Là một giờ.
+  question:
+    content: What ___ is it? It's 1:00
+    answers: time | date | day
+    right_answer: time
+  variations: 
+    
+fourteen:
+  word:
+    content: fourteen
+    split_content: four.teen
+    meaning: mười bốn (số đếm)
+    type: n
+  example:
+    content: What's the date today? The 1st of April, 2014.
+    meaning: Hôm nay là ngày mấy? Ngày một tháng tư năm 2014.
+  question:
+    content: What's the date today? The ___ of April, 2014.
+    answers: one | once | 1st
+    right_answer: 1st
+  variations:
+    
