@@ -1,131 +1,226 @@
-have class:
+chair:
   word:
-    content: have class
+    content: chair
     split_content: 
-    meaning: có giờ học, có lớp học
-    type: exp
-  example:
-    content: We have class at one o'clock.
-    meaning: Chúng tôi có giờ học vào lúc một giờ.
-  question:
-    content: We have class ___ one o'clock.
-    answers: in | at | on
-    right_answer: at
-  variations: 
-    
-appointment:
-  word:
-    content: appointment
-    split_content: a.ppoint.ment
-    meaning: cuộc hẹn
+    meaning: ghế
     type: n
   example:
-    content: I have an appointment with the doctor at 3:00.
-    meaning: Tôi có một cuộc hẹn với bác sĩ lúc ba giờ.
+    content: There is a chair in this room.
+    meaning: Có một cái ghế trong phòn này.
   question:
-    content: I have an appointment with the doctor ___ 3:00.
-    answers: in | at | on
-    right_answer: at
-  variations: appointments
+    content: There ___ a chair in this room.
+    answers: is | are
+    right_answer: is
+  variations: chairs
     
-find:
+many:
   word:
-    content: find
-    split_content:
-    meaning: tìm thấy; phát hiện
-    type: n
-  example:
-    content: Bats find their food at night.
-    meaning: Những con dơi tìm thấy thức ăn của chúng vào ban đêm.
-  question:
-    content: Bats find their food ___ night.
-    answers: in | at | on
-    right_answer: at
-  variations: finds | finding | found
-    
-birthday:
-  word:
-    content: birthday
-    split_content: birth.day
-    meaning: ngày sinh; lễ sinh nhật
-    type: n
-  example:
-    content: My birthday is in January.
-    meaning: Ngày sinh của tôi là vào tháng một.
-  question:
-    content: My birthday is ___ January.
-    answers: in | at | on
-    right_answer: in
-  variations: birthdays
-    
-when:
-  word:
-    content: when
+    content: many
     split_content: 
-    meaning: khi
-    type: conj
-  example:
-    content: When I get up in the morning.
-    meaning: Khi tôi thức dậy vào buổi sáng.
-    
-jawn:
-  word:
-    content: jawn
-    split_content: 
-    meaning: ngáp
-    type: v
-  example:
-    content: When Jack gets up in the morning, he jawns.
-    meaning: Khi Jack thức dậy vào buổi sáng, anh ấy ngáp.
-  question:
-    content: When Jack gets up ___ the morning, he jawns.
-    answers: in | at | on
-    right_answer: in
-  variations: 
-    
-instead:
-  word:
-    content: instead
-    split_content: in.stead
-    meaning: thay vào đó
-    type: adv
-  example:
-    content: Sometimes I don't do my homework in the evening. I watch TV instead.
-    meaning: Thỉnh thoảng tôi không làm bài tập vào buổi tối. Thay vào đó tôi xem ti-vi.
-  question:
-    content: Sometimes I don't do my homework ___ the evening. I watch TV instead.
-    answers: in | at | on
-    right_answer: in
-  variations: 
-    
-thursday:
-  word:
-    content: thursday
-    split_content: thurs.day
-    meaning: thứ năm (ngày trong tuần)
-    type: n
-  example:
-    content: I have class on Thursday.
-    meaning: Tôi có lớp học vào thứ năm.
-  question:
-    content: I have class ___ Thursday.
-    answers: in | at | on
-    right_answer: on
-  variations: thursdays
-    
-open:
-  word:
-    content: open
-    split_content: 
-    meaning: mở, ngỏ
+    meaning: nhiều
     type: adj
   example:
-    content: The shop is open from 6:00 a.m to 8 p.m.
-    meaning: Cửa hàng mở của từ 6 giờ sáng đến 8 giờ tối.
+    content: There are many animals in the zoo.
+    meaning: Có nhiều động vật ở trong sở thú.
   question:
-    content: The shop is open ___ 6:00 a.m to 8 p.m.
-    answers: in | at | from
-    right_answer: from
+    content: There ___ many animals in the zoo.
+    answers: is | are
+    right_answer: are
   variations: 
+    
+hero:
+  word:
+    content: hero
+    split_content: 
+    meaning: anh hùng
+    type: n
+  example:
+    content: There are many heros in the world.
+    meaning: Có nhiều anh hùng trên thế giới.
+  question:
+    content: There ___ many heros in the world.
+    answers: is | are
+    right_answer: are
+  variations: heros    
+    
+near:
+  word:
+    content: near
+    split_content: 
+    meaning: gần
+    type: prep
+  example:
+    content: There is a post office near here.
+    meaning: Có một bưu điện gần đây.
+  question:
+    content: There ___ a post office near here.
+    answers: is | are
+    right_answer: is
+  variations: 
+    
+new:
+  word:
+    content: new
+    split_content: 
+    meaning: mới
+    type: adj
+  example:
+    content: There is a new coffee shop near my house.
+    meaning: Có một tiệm cà phê mới gần nhà tôi.
+  question:
+    content: There ___ a new coffee shop near my house.
+    answers: is | are
+    right_answer: is
+  variations: newly
+    
+chalkboard:
+  word:
+    content: chalkboard
+    split_content: chalk.board
+    meaning: bảng (đặt trong phòng học ...)
+    type: 
+  example:
+    content: There is a chalkboard in the classroom.
+    meaning: Có một cái bảng trong phòng học.
+  question:
+    content: There ___ a chalkboard in the classroom.
+    answers: is | are
+    right_answer: is
+  variations: chalkboards
+    
+word:
+  word:
+    content: word
+    split_content: 
+    meaning: từ
+    type: n
+  example:
+    content: There are many new words in this lesson.
+    meaning: Có nhiều từ mới trong bài học này.
+  question:
+    content: There ___ many new words in this lesson.
+    answers: is | are
+    right_answer: are
+  variations: words
+    
+sink:
+  word:
+    content: sink
+    split_content: 
+    meaning: bồn rửa chén
+    type: n
+  example:
+    content: There is a sink in the kitchen.
+    meaning: Có một bồn rửa chén trong nhà bếp.
+  question:
+    content: There ___ a sink in the kitchen.
+    answers: is | are
+    right_answer: is
+  variations: sinks
+    
+talent:
+  word:
+    content: talent
+    split_content: ta.lent
+    meaning: tài năng
+    type: n
+  example:
+    content: There are many talents in my country.
+    meaning: Có nhiều tài năng ở trong nước tôi.
+  question:
+    content: There ___ many talents in my country.
+    answers: is | are
+    right_answer: are
+  variations: talents
+    
+pencil sharpener:
+  word:
+    content: pencil sharpener
+    split_content: pen.cil shar.pen.er
+    meaning: đồ chuốt bút chì
+    type: n
+  example:
+    content: There is a pencil sharpener on my desk.
+    meaning: Có một cái đồ chuốt bút chì trên bàn tôi.
+  question:
+    content: There ___ a pencil sharpener on my desk.
+    answers: is | are
+    right_answer: is
+  variations: pencil sharpeners
+    
+place:
+  word:
+    content: place
+    split_content: 
+    meaning: nơi, chỗ
+    type: n
+  example:
+    content: There are many interesting places in this area.
+    meaning: Có nhiều chỗ thú vị ở vùng này.
+  question:
+    content: There ___ many interesting places in this area.
+    answers: is | are
+    right_answer: are
+  variations: places
+    
+several:
+  word:
+    content: several
+    split_content: se.ve.ral
+    meaning: vài
+    type: adj
+  example:
+    content: There are several students in the classroom.
+    meaning: Có vài sinh viên ở trong phòng học.
+  question:
+    content: There ___ several students in the classroom.
+    answers: is | are
+    right_answer: are
+  variations: 
+    
+wall:
+  word:
+    content: wall
+    split_content: 
+    meaning: bức tường
+    type: n
+  example:
+    content: There is a picture on that wall.
+    meaning: Có một bức tranh trên bức tường đó.
+  question:
+    content: There ___ a picture on that wall.
+    answers: is | are
+    right_answer: is
+  variations: walls
+    
+elevator:
+  word:
+    content: elevator
+    split_content: e.le.va.tor
+    meaning: (nghĩa Mỹ) thang máy
+    type: n
+  example:
+    content: There is an elevator in my house.
+    meaning: Có một cái thang máy trong nhà tôi.
+  question:
+    content: There ___ an elevator in my house.
+    answers: is | are
+    right_answer: is 
+  variations: elevators
+    
+calendar:
+  word:
+    content: calendar
+    split_content: ca.len.dar
+    meaning: tờ lịch, cuốn lịch
+    type: n
+  example:
+    content: There is a calendar on the wall.
+    meaning: Có một tờ lịch trên bức tường.
+  question:
+    content: There ___ a calendar on the wall.
+    answers: is | are
+    right_answer: is
+  variations: calendars
     
     
