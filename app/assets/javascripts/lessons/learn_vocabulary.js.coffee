@@ -156,7 +156,7 @@ check_correctness = ->
   
   return $('#provided_word_in_english').fadeOut('fast').fadeIn('fast') if $.trim( $('#provided_word_in_english').val() ) == ''
   
-  if index_tracker.current_point().content.toLowerCase() == $.trim( $('#provided_word_in_english').val().toLowerCase() )
+  if index_tracker.current_point().content.toLowerCase() == $.trim( $('#provided_word_in_english').val().toLowerCase() ).replace(/\s+/g,' ')
     
     show_point index_tracker.next_point()
     

@@ -87,7 +87,7 @@ class Reviewer
     
     return $('#point_spelling').fadeOut('fast').fadeIn('fast') if $.trim( $('#point_spelling').val() ) == ''
   
-    if @current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase() )
+    if @current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase().replace(/\s+/g,' ') )
       
       @display_point @review_tracker.next_point()
       
