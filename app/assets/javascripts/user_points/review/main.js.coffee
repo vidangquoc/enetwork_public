@@ -65,7 +65,8 @@ class Reviewer
   remind_point: ->
     
     if @current_mode == 'spelling'
-      $('#reminded_content').html( @split_content @current_point() ).show()
+      pronunciation = if @current_point().pronunciation then " /" + @current_point().pronunciation + "/" else ""
+      $('#reminded_content').html( @split_content(@current_point()) + pronunciation ).show()
       @review_tracker.record_reminding()
     else
       $('#reminded_content').html( @current_point().main_example.content ).show()    
