@@ -1,271 +1,226 @@
-any:
+hundred:
   word:
-    content: any
+    content: hundred
+    split_content: hun.dred
+    meaning: trăm (số đếm)
+    type: n
+  example:
+    content: How many apple trees are there in your garden? One hundred.
+    meaning: Có bao nhiêu cây táo ở trong vườn bạn? Một trăm.
+  question:
+    content: How many apple trees ___ there in your garden?
+    answers: is | are
+    right_answer: are
+  variations: hundreds
+    
+twenty:
+  word:
+    content: twenty
+    split_content: twen.ty
+    meaning: hai mươi (số đếm)
+    type: n
+  example:
+    content: How many students are there in your class? There are twenty students in my class.
+    meaning: Có bao nhiêu sinh viên trong lớp bạn? Có hai mươi sinh viên trong lớp tôi.
+  question:
+    content: How many ___ are there in your class?
+    answers: students | student 
+    right_answer: students
+  variations: 
+    
+letter:
+  word:
+    content: letter
+    split_content: le.tter 
+    meaning: chữ (trong bảng chữ cái)
+    type: n
+  example:
+    content: How many letters are there in this word? There are eight letters in this word.
+    meaning: Có bao nhiêu chữ trong từ này? Có tám chữ trong từ này.
+  question:
+    content: How many ___ are there in this word?
+    answers: letter | letters
+    right_answer: letters
+  variations: letters
+    
+alphabet:
+  word:
+    content: alphabet
+    split_content: al.pha.bet
+    meaning: bảng chữ cái
+    type: n
+  example:
+    content: How many letters are there in the English alphabet? Twenty six.
+    meaning: Có bao nhiêu chữ trong bảng chữ cái tiếng Anh? Hai mươi sáu.
+  question:
+    content: How many ___ are there in the English alphabet?
+    answers: letters | letter
+    right_answer: letters
+  variations: alphabets
+    
+pool:
+  word:
+    content: pool
     split_content: 
-    meaning: nào, chút nào
+    meaning: ao, hồ (nhỏ)
+    type: n
+  example:
+    content: How many swimming pools are there in the hotel? Two.
+    meaning: Có mấy hồ bơi trong khách sạn? Hai.
+  question:
+    content: How many ___ are there in the hotel?
+    answers: swimming pool | swimming pools | swimmings pool
+    right_answer: swimming pools
+  variations: pools
+    
+cherries:
+  word:
+    content: cherry
+    split_content: che.rry
+    meaning: quả anh đào
+    type: 
+  example:
+    content: How many cherries are there in your hand? There are five cherries in my hand.
+    meaning: Có mấy quả anh đào trong tay bạn? Có năm quả anh đào trong tay tôi.
+  question:
+    content: How many ___ are there in your hand?
+    answers: cherry | cherrys | cherries 
+    right_answer: cherries 
+  variations: cherries 
+    
+chapter:
+  word:
+    content: chapter
+    split_content: chap.ter
+    meaning: chương (sách)
+    type: n
+  example:
+    content: How many chapters are there in this book? I don't know.
+    meaning: Có bao nhiêu chương trong cuốn sách này? Tôi không biết.
+  question:
+    content: How many ___ are there in this book?
+    answers: chapter | chapters | chapteres
+    right_answer: chapters
+  variations: chapters
+    
+public:
+  word:
+    content: public
+    split_content: 
+    meaning: chung, công, công cộng
     type: adj
   example:
-    content: Is there any juice in the refrigerator? Yes, there is.
-    meaning: Có chút nước ép nào trong tủ lạnh không? Có.
+    content: How many public swimming pools are there in your district? Three.
+    meaning: Có mấy bể bơi công cộng trong quận của bạn? Ba.
   question:
-    content: ___ there any juice in the refrigerator?
-    answers: Is | Are
-    right_answer: Is
+    content: How many ___ are there in your district?
+    answers: public swimming pools | public swimmings pool | public swimming pooles
+    right_answer: public swimming pools
   variations: 
     
-onion:
+lamp:
   word:
-    content: onion
-    split_content: o.ni.on
-    meaning: củ hành
-    type: n
-  example:
-    content: Are there any onions in the refrigerator? No, there aren't.
-    meaning: Có củ hành nào trong tủ lạnh không? Không, không có.
-  question:
-    content: ___ there any onions in the refrigerator?
-    answers: Is | Are
-    right_answer: Are
-  variations: onions
-    
-bottle:
-  word:
-    content: bottle
-    split_content: bo.ttle
-    meaning: chai, lọ
-    type: n
-  example:
-    content: Is there any wine in the bottle? No, there isn't.
-    meaning: Có chút rượu nào trong chai không? Không, không có.
-  question:
-    content: ___ there any wine in the bottle?
-    answers: Is | Are
-    right_answer: Is
-  variations: bottles
-    
-garden:
-  word:
-    content: garden
-    split_content: gar.den
-    meaning: vườn
-    type: n
-  example:
-    content: Are there apples in the garden? No, there aren't.
-    meaning: Có những quả táo trong vườn không? Không, không có.
-  question:
-    content: ___ there apples in the garden?
-    answers: Is | Are
-    right_answer: Are
-  variations: gardens
-    
-strawberry:
-  word:
-    content: strawberry
-    split_content: straw.be.rry
-    meaning: quả dâu tây
-    type: n
-  example:
-    content: Are there any strawberries in the garden? Yes, there are.
-    meaning: Có quả dâu nào trong vườn không? Có.
-  question:
-    content: ___ there any strawberries in the garden?
-    answers: Is |  Are
-    right_answer: Are
-  variations: strawberries
-    
-museum:
-  word:
-    content: museum
-    split_content: mu.se.um
-    meaning: viện bảo tàng
-    type: 
-  example:
-    content: Are there any museums near hear? Yes, there are.
-    meaning: Có cái viện bảo tàng nào gần đây không? Có.
-  question:
-    content: ___ there any museums near hear?
-    answers: Is | Are
-    right_answer: Are
-  variations: museums
-    
-fruit:
-  word:
-    content: fruit
+    content: lamp
     split_content: 
-    meaning: trái cây
+    meaning: đèn chụp; đèn dầu
     type: n
   example:
-    content: Is there any fruit in the fridge? Yes, there is.
-    meaning: Có chút trái cây nào trong tủ lạnh không? Có.
+    content: How many lamps are there in your room? There are four lamps in my room.
+    meaning: Có bao nhiêu đèn chụp trong phòng bạn? Có bốn đèn chụp trong phòng tôi.
   question:
-    content: ___ there any fruit in the fridge?
-    answers: Is | Are
-    right_answer: Is
-  variations: 
+    content: How many ___ are there in your room?
+    answers: lamps | lamp | lampes
+    right_answer: lamps
+  variations: lamps
     
-lake:
+bedroom:
   word:
-    content: lake
+    content: bedroom
+    split_content: bed.room
+    meaning: phòng ngủ
+    type: n
+  example:
+    content: How many bedrooms are there in your house? There are six bedrooms in my house.
+    meaning: Có bao nhiêu phòng ngủ trong nhà bạn? Có sáu phòng ngủ trong nhà tôi.
+  question:
+    content: How many ___ are there in your house?
+    answers: bedrooms | bedroomes | bedroom
+    right_answer: bedrooms
+  variations: bedrooms
+    
+bulletin board:
+  word:
+    content: bulletin board
     split_content: 
-    meaning: hồ
+    meaning: bảng thông báo
     type: n
   example:
-    content: Are there any lakes near here? No, there aren't.
-    meaning: Có cái hồ nào gần đây không? Không, không có.
+    content: How many bulletin boards are there in your school? Two.
+    meaning: Có mấy bảng thông báo trong trường bạn? Hai.
   question:
-    content: ___ there any lakes near here?
-    answers: Is | Are
-    right_answer: Are
-  variations: lakes
+    content: How many ___ are there in your school?
+    answers: bulletins board | bulletin boards | bulletin boardes
+    right_answer: bulletin boards
+  variations: bulletin boards
     
-art:
+court:
   word:
-    content: art
+    content: court
     split_content: 
-    meaning: nghệ thuật; mỹ thuật
+    meaning: (thể dục,thể thao) sân (đánh quần vợt...)
     type: n
   example:
-    content: Is there an art musium in this city? I don't know.
-    meaning: Có một cái bảo tàng mĩ thuật trong thành phố này không? Tôi không biết.
+    content: How many tennis courts are there in this area? Around four.
+    meaning: Có bao nhiêu sân quần vợi ở khu vực này? Khoảng bốn (sân).
   question:
-    content: ___ there an art musium in this city?
-    answers: Is | Are
-    right_answer: Is
-  variations: 
+    content: How many ___ are there in this area?
+    answers: tennises court | tennises courts | tennis courts
+    right_answer: tennis courts
+  variations: courts
     
-airport:
+plate:
   word:
-    content: airport
-    split_content: air.port
-    meaning: phi trường, sân bay
-    type: 
-  example:
-    content: Is there an airport near this city? Yes, there is.
-    meaning: Có một cái sân bay gần thành phố này không? Có.
-  question:
-    content: ___ there an airport near this city?
-    answers: Is | Are
-    right_answer: Is
-  variations: airports
-    
-fridge:
-  word:
-    content: fridge
+    content: plate
     split_content: 
-    meaning: tủ lạnh
+    meaning: đĩa (để đựng thức ăn)
     type: n
   example:
-    content: Are there oranges in the fridge? Yes, there are.
-    meaning: Có những quả cam trong tủ lạnh không? Có
+    content: How many plates are there on the table? There are eight plates on the table.
+    meaning: Có mấy cái đĩa trên bàn? Có tám cái đĩa trên bàn.
   question:
-    content: ___ there oranges in the fridge?
-    answers: Is | Are
-    right_answer: Are
-  variations: fridges
+    content: How many ___ are there on the table?
+    answers: plate | plates
+    right_answer: plates
+  variations: plates
     
-office:
+page:
   word:
-    content: office
-    split_content: o.ffice
-    meaning: văn phòng
-    type: n
-  example:
-    content: Are there any good restaurants around your office? No, there aren't.
-    meaning: Có nhà hàng tốt nào quanh văn phòng của bạn không? Không, không có.
-  question:
-    content: ___ there any good restaurants around your office?
-    answers: Is | Are
-    right_answer: Are
-  variations: offices
-    
-milk:
-  word:
-    content: milk
+    content: page
     split_content: 
-    meaning: sữa
+    meaning: trang (sách...)
     type: n
   example:
-    content: Is there milk in the fridge? Yes, there is.
-    meaning: Có sữa trong tủ lạnh không? Có.
+    content: How many pages are there in this notebook? Two hundred.
+    meaning: Có mấy trang trong cuốn tập này? Hai trăm.
   question:
-    content: ___ there milk in the fridge?
-    answers: Is | Are
-    right_answer: Is
-  variations: 
+    content: How many ___ are there in this notebook?
+    answers: page | pages | pagies
+    right_answer: pages
+  variations: pages
     
-spider:
+poster:
   word:
-    content: spider
-    split_content: spi.der
-    meaning: con nhện
-    type: n
-  example:
-    content: Is there a spider in the bath? No, there isn't.
-    meaning: Có một con nhện trong bồn tắm không? Không, không có.
-  question:
-    content: ___ there a spider in the bath?
-    answers: Is | Are
-    right_answer: Is
-  variations: spiders
-    
-panda:
-  word:
-    content: panda
-    split_content: pan.da
-    meaning: gấu trúc
-    type: n
-  example:
-    content: Are there pandas in the zoo? No, there aren't.
-    meaning: Có những con gấu trúc trong sở thú không? Không, không có.
-  question:
-    content: ___ there pandas in the zoo?
-    answers: Is | Are
-    right_answer: Are
-  variations: pandas
-    
-bread:
-  word:
-    content: bread
+    content: poster
     split_content: 
-    meaning: bánh mì
+    meaning: áp phích (để trang trí, quảng cáo)
     type: n
   example:
-    content: Is there any bread in the refrigerator? No, there isn't.
-    meaning: Có chút bánh mì nào trong tủ lạnh không? Không, không có.
+    content: How many posters are there in your room? There are two posters in my room.
+    meaning: Có bao nhiêu áp phích trong phòng bạn? Có hai áp phích trong phòng tôi.
   question:
-    content: ___ there any bread in the refrigerator?
-    answers: Is | Are
-    right_answer: Is
-  variations: 
-    
-mirror:
-  word:
-    content: mirror
-    split_content: mi.rror
-    meaning: gương
-    type: n
-  example:
-    content: Is there a mirror on the wall? Yes, there is.
-    meaning: Có một cái gương trên tường không? Có.
-  question:
-    content: ___ there a mirror on the wall?
-    answers: Is | Are
-    right_answer: Is
-  variations: mirrors
-    
-bag:
-  word:
-    content: bag
-    split_content: 
-    meaning: bao, túi
-    type: n
-  example:
-    content: Are there any bags? Yes, there are.
-    meaning: Có cái túi nào không? Có.
-  question:
-    content: ___ there any bags?
-    answers: Is | Are
-    right_answer: Are
-  variations: bags
+    content: How many ___ are there in your room?
+    answers: posters | poster | posteres
+    right_answer: posters
+  variations: posters
     
     
