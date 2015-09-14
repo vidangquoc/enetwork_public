@@ -36,6 +36,7 @@ class CommonWordMeaning < ActiveRecord::Base
   }
   
   belongs_to :common_word
+  belongs_to :common_word_meaning_group
   
   def specify_type()
     update_attribute :word_type, self.class.convert_type(type_name)

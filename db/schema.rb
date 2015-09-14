@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20150730061659) do
+ActiveRecord::Schema.define(version: 20150914153128) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -35,14 +35,19 @@ ActiveRecord::Schema.define(version: 20150730061659) do
     t.text   "content"
   end
 
+  create_table "common_word_meaning_groups", force: true do |t|
+    t.string "name"
+  end
+
   create_table "common_word_meanings", force: true do |t|
     t.integer "common_word_id"
     t.string  "content"
     t.string  "word_type"
     t.text    "meaning"
-    t.boolean "selected",       default: false
+    t.boolean "selected",                     default: false
     t.string  "type_name"
-    t.integer "popularity",     default: 1
+    t.integer "popularity",                   default: 1
+    t.integer "common_word_meaning_group_id"
   end
 
   create_table "common_words", force: true do |t|
@@ -177,6 +182,7 @@ ActiveRecord::Schema.define(version: 20150730061659) do
     t.text     "possible_pronunciations"
   end
 
+  add_index "points", ["content"], name: "index_points_on_content", using: :btree
   add_index "points", ["deleted_at"], name: "index_points_on_deleted_at", using: :btree
 
   create_table "questions", force: true do |t|

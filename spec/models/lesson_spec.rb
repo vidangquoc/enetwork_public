@@ -68,38 +68,38 @@ describe Lesson do
       
       it 'highlights new words' do
         @lesson.content= "existed new"
-        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <highlight>new</highlight>"
       end
       
       it 'highlights new words case-insensitively' do
         @lesson.content= "existed NeW"
-        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>NeW</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <highlight>NeW</highlight>"
       end
       
       it 'does not highlight existing words' do
         @lesson.content= "existed new"
-        expect(@lesson.highlight_new_words_in_content).not_to be include("<i><b>existed</b></i>")
+        expect(@lesson.highlight_new_words_in_content).not_to be include("<highlight>existed</highlight>")
       end
       
       it 'does not highlight words that exist in list of word variations' do
         FactoryGirl.create :word_variation, content: 'a'
         @lesson.content = 'a cat'
-        expect(@lesson.highlight_new_words_in_content).to eq "a <i><b>cat</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "a <highlight>cat</highlight>"
       end
       
       it 'hightlights new words only once' do
         @lesson.content= "existed new new"
-        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i> new"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <highlight>new</highlight> new"
       end
       
       it 'hightlights new words only once incasitively' do
         @lesson.content= "existed new New"
-        expect(@lesson.highlight_new_words_in_content).to eq "existed <i><b>new</b></i> New"
+        expect(@lesson.highlight_new_words_in_content).to eq "existed <highlight>new</highlight> New"
       end
       
       it 'does not highlight a new word within a word' do
         @lesson.content= "existed exist"
-        expect(@lesson.highlight_new_words_in_content).not_to eq "<i><b>exist</b></i>ed exist"
+        expect(@lesson.highlight_new_words_in_content).not_to eq "<highlight>exist</highlight>ed exist"
       end
       
       it 'keeps word with non-ascii characters unchanged' do
@@ -109,37 +109,37 @@ describe Lesson do
       
       it 'highlights word followed by html tags properly' do
         @lesson.content= "new</strong>"
-        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>new</b></i></strong>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<highlight>new</highlight></strong>"
       end
       
       it 'highlights word preceded by html tags properly' do
         @lesson.content= "<strong>new"
-        expect(@lesson.highlight_new_words_in_content).to eq "<strong><i><b>new</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<strong><highlight>new</highlight>"
       end
       
       it 'does not highlight html tags' do
         @lesson.content= "<strong> strong"
-        expect(@lesson.highlight_new_words_in_content).to eq "<strong> <i><b>strong</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<strong> <highlight>strong</highlight>"
       end
             
       it 'hightlights only the first occurrence of a noun despite its singular/plural form' do
         @lesson.content = "mango mangoes"
-        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>mango</b></i> mangoes"
+        expect(@lesson.highlight_new_words_in_content).to eq "<highlight>mango</highlight> mangoes"
       end
       
       it 'highlight words with dashes correctly' do
         @lesson.content = "hard-working"
-        expect(@lesson.highlight_new_words_in_content).to eq "<i><b>hard-working</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq "<highlight>hard-working</highlight>"
       end
       
       it 'exclude content in ((( and )))' do
         @lesson.content = "(((\n no highlight \n))) highlight"
-        expect(@lesson.highlight_new_words_in_content).to eq " <i><b>highlight</b></i>"
+        expect(@lesson.highlight_new_words_in_content).to eq " <highlight>highlight</highlight>"
       end
       
       it 'highlights phase in (( and ))' do
         @lesson.content = "(( existed phase ))"
-        expect(@lesson.highlight_new_words_in_content).to eq "((<i><b> existed phase </b></i>))"
+        expect(@lesson.highlight_new_words_in_content).to eq "((<highlight> existed phase </highlight>))"
       end
       
     end
