@@ -188,7 +188,7 @@ class Lesson < ActiveRecord::Base
       highlighted_content.sub!(/(^|[^A-Za-z<])(#{word})([^A-Za-z>]|$)/i, '\1<highlight>\2</highlight>\3')
     end
     
-    special_phases.each_with_index{|phase, index| highlighted_content = highlighted_content.sub(  "((#{index}))", phase.sub(/(\(\()([^\(\)]*)(\)\))/, '\1<i><b>\2</b></i>\3')  )}
+    special_phases.each_with_index{|phase, index| highlighted_content = highlighted_content.sub(  "((#{index}))", phase.sub(/(\(\()([^\(\)]*)(\)\))/, '\1<highlight>\2</highlight>\3')  )}
     
     highlighted_content
     
