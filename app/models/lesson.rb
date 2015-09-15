@@ -1,5 +1,5 @@
 class Lesson < ActiveRecord::Base
-  
+    
   acts_as_paranoid
   acts_as_list scope: :level  
     
@@ -47,6 +47,10 @@ class Lesson < ActiveRecord::Base
   
   def highlight_new_words_in_content    
     highlight_words_in_content find_new_words_in_content    
+  end
+  
+  def word_count
+    find_new_words_in_content.count
   end
   
   def strip_excluded_content
