@@ -195,7 +195,7 @@ class Lesson < ActiveRecord::Base
   end
   
   def index_to_unique_string(index)
-    index.to_s.chars.map{|char| number_to_word(char.to_i)}.join('_')
+    index.to_s.chars.map{|char| number_to_word(char.to_i)}.join('-')
   end
   
   def number_to_word(number)
