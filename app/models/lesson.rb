@@ -67,7 +67,7 @@ class Lesson < ActiveRecord::Base
                       
     new_words.each do |word|
       example = compact_content.match(/^.*#{word}.*$/i)[0].strip rescue nil
-      result.push({word: word, example: example.sub('((', '').sub('))', '').squeeze(' ').strip})
+      result.push({word: word, example: example.gsub('((', '').gsub('))', '').squeeze(' ').strip})
     end
     result
   end
