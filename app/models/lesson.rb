@@ -101,15 +101,15 @@ class Lesson < ActiveRecord::Base
             question = point.questions.build(content: word_data['question']['content'], right_answer_explanation: word_data['question']['right_answer_explanation'])
             question.save(validate: false)
             
-            word_data['question']['answers'].split('|').map(&:strip).each do |answer_content|
+            word_data['question']['answers'].to_s.split('|').map(&:strip).each do |answer_content|
               answer = question.answers.create content: answer_content
               question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
             end
           end
-          
+                    
           word_data['variations'].to_s.split('|').map(&:strip).each do |variation|
             point.variations.create content: variation
-          end
+          end         
           
         end
                 
