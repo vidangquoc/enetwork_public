@@ -1,226 +1,286 @@
-hundred:
+glass:
   word:
-    content: hundred
-    split_content: hun.dred
-    meaning: trăm (số đếm)
+    content: glass
+    split_content: 
+    meaning: cái cốc; (một) cốc
     type: n
   example:
-    content: How many apple trees are there in your garden? One hundred.
-    meaning: Có bao nhiêu cây táo ở trong vườn bạn? Một trăm.
+    content: Tony would like a glass of orange juice.
+    meaning: 
   question:
-    content: How many apple trees ___ there in your garden?
-    answers: is | are
-    right_answer: are
-  variations: hundreds
-    
-twenty:
-  word:
-    content: twenty
-    split_content: twen.ty
-    meaning: hai mươi (số đếm)
-    type: n
-  example:
-    content: How many students are there in your class? There are twenty students in my class.
-    meaning: Có bao nhiêu sinh viên trong lớp bạn? Có hai mươi sinh viên trong lớp tôi.
-  question:
-    content: How many ___ are there in your class?
-    answers: students | student 
-    right_answer: students
+    content: Tony would like a glass of orange juice.
+    answers: 
+    right_answer: 
   variations: 
     
-letter:
+thank:
   word:
-    content: letter
-    split_content: le.tter 
-    meaning: chữ (trong bảng chữ cái)
-    type: n
-  example:
-    content: How many letters are there in this word? There are eight letters in this word.
-    meaning: Có bao nhiêu chữ trong từ này? Có tám chữ trong từ này.
-  question:
-    content: How many ___ are there in this word?
-    answers: letter | letters
-    right_answer: letters
-  variations: letters
-    
-alphabet:
-  word:
-    content: alphabet
-    split_content: al.pha.bet
-    meaning: bảng chữ cái
-    type: n
-  example:
-    content: How many letters are there in the English alphabet? Twenty six.
-    meaning: Có bao nhiêu chữ trong bảng chữ cái tiếng Anh? Hai mươi sáu.
-  question:
-    content: How many ___ are there in the English alphabet?
-    answers: letters | letter
-    right_answer: letters
-  variations: alphabets
-    
-pool:
-  word:
-    content: pool
+    content: thank
     split_content: 
-    meaning: ao, hồ (nhỏ)
+    meaning: cám ơn, biết ơn
+    type: v
+  example:
+    content: Mary would like to thank you for your ((help)).
+    meaning: 
+  question:
+    content: Mary would like to thank you for your ((help)).
+    answers: 
+    right_answer: 
+  variations: 
+    
+for:
+  word:
+    content: for
+    split_content: 
+    meaning: vì, bởi vì
+    type: prep
+  example:
+    content: Mary would like to thank you for your ((help)).
+    meaning: 
+  question:
+    content: Mary would like to thank you for your ((help)).
+    answers: 
+    right_answer: 
+  variations: 
+    
+help:
+  word:
+    content: help
+    split_content: 
+    meaning: sự giúp đỡ, sự cứu giúp, sự giúp ích
     type: n
   example:
-    content: How many swimming pools are there in the hotel? Two.
-    meaning: Có mấy hồ bơi trong khách sạn? Hai.
+    content: Mary would like to thank you for your ((help)).
+    meaning: 
   question:
-    content: How many ___ are there in the hotel?
-    answers: swimming pool | swimming pools | swimmings pool
-    right_answer: swimming pools
-  variations: pools
+    content: Mary would like to thank you for your ((help)).
+    answers: 
+    right_answer: 
+  variations: 
     
-cherries:
+united:
   word:
-    content: cherry
-    split_content: che.rry
-    meaning: quả anh đào
+    content: united
+    split_content: 
+    meaning: 
     type: 
   example:
-    content: How many cherries are there in your hand? There are five cherries in my hand.
-    meaning: Có mấy quả anh đào trong tay bạn? Có năm quả anh đào trong tay tôi.
+    content: Would Robert like to visit United States? Yes, he would.
+    meaning: 
   question:
-    content: How many ___ are there in your hand?
-    answers: cherry | cherrys | cherries 
-    right_answer: cherries 
-  variations: cherries 
-    
-chapter:
-  word:
-    content: chapter
-    split_content: chap.ter
-    meaning: chương (sách)
-    type: n
-  example:
-    content: How many chapters are there in this book? I don't know.
-    meaning: Có bao nhiêu chương trong cuốn sách này? Tôi không biết.
-  question:
-    content: How many ___ are there in this book?
-    answers: chapter | chapters | chapteres
-    right_answer: chapters
-  variations: chapters
-    
-public:
-  word:
-    content: public
-    split_content: 
-    meaning: chung, công, công cộng
-    type: adj
-  example:
-    content: How many public swimming pools are there in your district? Three.
-    meaning: Có mấy bể bơi công cộng trong quận của bạn? Ba.
-  question:
-    content: How many ___ are there in your district?
-    answers: public swimming pools | public swimmings pool | public swimming pooles
-    right_answer: public swimming pools
+    content: Would Robert like to visit United States? Yes, he would.
+    answers: 
+    right_answer: 
   variations: 
     
-lamp:
+states:
   word:
-    content: lamp
+    content: states
     split_content: 
-    meaning: đèn chụp; đèn dầu
-    type: n
+    meaning: 
+    type: 
   example:
-    content: How many lamps are there in your room? There are four lamps in my room.
-    meaning: Có bao nhiêu đèn chụp trong phòng bạn? Có bốn đèn chụp trong phòng tôi.
+    content: Would Robert like to visit United States? Yes, he would.
+    meaning: 
   question:
-    content: How many ___ are there in your room?
-    answers: lamps | lamp | lampes
-    right_answer: lamps
-  variations: lamps
+    content: Would Robert like to visit United States? Yes, he would.
+    answers: 
+    right_answer: 
+  variations: 
     
-bedroom:
+kindness:
   word:
-    content: bedroom
-    split_content: bed.room
-    meaning: phòng ngủ
-    type: n
-  example:
-    content: How many bedrooms are there in your house? There are six bedrooms in my house.
-    meaning: Có bao nhiêu phòng ngủ trong nhà bạn? Có sáu phòng ngủ trong nhà tôi.
-  question:
-    content: How many ___ are there in your house?
-    answers: bedrooms | bedroomes | bedroom
-    right_answer: bedrooms
-  variations: bedrooms
-    
-bulletin board:
-  word:
-    content: bulletin board
+    content: kindness
     split_content: 
-    meaning: bảng thông báo
+    meaning: sự tử tế, sự ân cần; lòng tốt
     type: n
   example:
-    content: How many bulletin boards are there in your school? Two.
-    meaning: Có mấy bảng thông báo trong trường bạn? Hai.
+    content: I would like to thank you for your kindness.
+    meaning: 
   question:
-    content: How many ___ are there in your school?
-    answers: bulletins board | bulletin boards | bulletin boardes
-    right_answer: bulletin boards
-  variations: bulletin boards
+    content: I would like to thank you for your kindness.
+    answers: 
+    right_answer: 
+  variations: 
     
-court:
+tomato:
   word:
-    content: court
+    content: tomato
     split_content: 
-    meaning: (thể dục,thể thao) sân (đánh quần vợt...)
+    meaning: quả cà chua
     type: n
   example:
-    content: How many tennis courts are there in this area? Around four.
-    meaning: Có bao nhiêu sân quần vợi ở khu vực này? Khoảng bốn (sân).
+    content: Would you like a cup of tomato juice? Yes, I would. Thank you.
+    meaning: 
   question:
-    content: How many ___ are there in this area?
-    answers: tennises court | tennises courts | tennis courts
-    right_answer: tennis courts
-  variations: courts
+    content: Would you like a cup of tomato juice? Yes, I would. Thank you.
+    answers: 
+    right_answer: 
+  variations: 
     
-plate:
+thank you:
   word:
-    content: plate
+    content: thank you
     split_content: 
-    meaning: đĩa (để đựng thức ăn)
-    type: n
+    meaning: 
+    type: 
   example:
-    content: How many plates are there on the table? There are eight plates on the table.
-    meaning: Có mấy cái đĩa trên bàn? Có tám cái đĩa trên bàn.
+    content: Mary would like to thank you for your ((help)).
+    meaning: 
   question:
-    content: How many ___ are there on the table?
-    answers: plate | plates
-    right_answer: plates
-  variations: plates
+    content: Mary would like to thank you for your ((help)).
+    answers: 
+    right_answer: 
+  variations: 
     
-page:
+sugar:
   word:
-    content: page
+    content: sugar
     split_content: 
-    meaning: trang (sách...)
+    meaning: đường
     type: n
   example:
-    content: How many pages are there in this notebook? Two hundred.
-    meaning: Có mấy trang trong cuốn tập này? Hai trăm.
+    content: He'd like some sugar in his coffee.
+    meaning: 
   question:
-    content: How many ___ are there in this notebook?
-    answers: page | pages | pagies
-    right_answer: pages
-  variations: pages
+    content: He'd like some sugar in his coffee.
+    answers: 
+    right_answer: 
+  variations: 
     
-poster:
+chess:
   word:
-    content: poster
+    content: chess
     split_content: 
-    meaning: áp phích (để trang trí, quảng cáo)
+    meaning: 
+    type: 
+  example:
+    content: What would your brother like to do? He'd like to play chess.
+    meaning: 
+  question:
+    content: What would your brother like to do? He'd like to play chess.
+    answers: 
+    right_answer: 
+  variations: 
+    
+peach:
+  word:
+    content: peach
+    split_content: 
+    meaning: quả đào
     type: n
   example:
-    content: How many posters are there in your room? There are two posters in my room.
-    meaning: Có bao nhiêu áp phích trong phòng bạn? Có hai áp phích trong phòng tôi.
+    content: What would you like to drink? I'd like a glass of peach juice.
+    meaning: 
   question:
-    content: How many ___ are there in your room?
-    answers: posters | poster | posteres
-    right_answer: posters
-  variations: posters
+    content: What would you like to drink? I'd like a glass of peach juice.
+    answers: 
+    right_answer: 
+  variations: 
+    
+pineapple:
+  word:
+    content: pineapple
+    split_content: 
+    meaning: 
+    type: 
+  example:
+    content: Bob and Anita would like some pineapple juice.
+    meaning: 
+  question:
+    content: Bob and Anita would like some pineapple juice.
+    answers: 
+    right_answer: 
+  variations: 
+    
+ski:
+  word:
+    content: ski
+    split_content: 
+    meaning: trượt tuyết; đi xki
+    type: v
+  example:
+    content: What would Bob like to do this weekend? He'd like to go ski.
+    meaning: 
+  question:
+    content: What would Bob like to do this weekend? He'd like to go ski.
+    answers: 
+    right_answer: 
+  variations: 
+    
+salt:
+  word:
+    content: salt
+    split_content: 
+    meaning: muối
+    type: n
+  example:
+    content: They'd like some salt in their soup.
+    meaning: 
+  question:
+    content: They'd like some salt in their soup.
+    answers: 
+    right_answer: 
+  variations: 
+    
+singapore:
+  word:
+    content: singapore
+    split_content: 
+    meaning: 
+    type: 
+  example:
+    content: What country would you like to visit? I'd like to visit Singapore.
+    meaning: 
+  question:
+    content: What country would you like to visit? I'd like to visit Singapore.
+    answers: 
+    right_answer: 
+  variations: 
+    
+hospitality:
+  word:
+    content: hospitality
+    split_content: 
+    meaning: lòng mến khách
+    type: n
+  example:
+    content: My friends would like to thank you for your hospitality.
+    meaning: 
+  question:
+    content: My friends would like to thank you for your hospitality.
+    answers: 
+    right_answer: 
+  variations: 
+    
+card:
+  word:
+    content: card
+    split_content: 
+    meaning: quân bài, bài ((cũng) playing card)
+    type: n
+  example:
+    content: What would Ben and Bob like to do after class today?They'd like to play card.
+    meaning: 
+  question:
+    content: What would Ben and Bob like to do after class today?They'd like to play card.
+    answers: 
+    right_answer: 
+  variations: 
+    
+learn:
+  word:
+    content: learn
+    split_content: 
+    meaning: học, học tập
+    type: v
+  example:
+    content: What language would you like to learn? I'd like to learn English.
+    meaning: 
+  question:
+    content: What language would you like to learn? I'd like to learn English.
+    answers: 
+    right_answer: 
+  variations: 
     
     

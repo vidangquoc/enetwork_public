@@ -10,9 +10,7 @@
   + Xuất các từ mới ra tập tin
   + Hoàn thiện tập tin chứa từ mới ( kiểm tra lại nghĩa của từ với google dictionary và vdict )
   + Nhập từ mới cho bài học từ tập tin chứa từ mới
-    
-  + Kiểm tra nội dung bài học
-  + Kiểm tra dịch nghĩa của các câu trong nội dung bài học
+      
   + Kiếm tra các câu hỏi của bài học  
   + Thêm điểm ngữ pháp cho bài học
   + Kiểm tra điểm ngữ pháp của ví dụ
@@ -25,6 +23,9 @@
   + Kiểm tra dịch nghĩa của ví dụ
   + Tìm âm thanh cho các ví dụ
   + Kiểm tra âm thanh của ví dụ
+  
+  + Kiểm tra nội dung bài học
+  + Kiểm tra dịch nghĩa của các câu trong nội dung bài học
   
   
 5. Với câu hỏi điền vào chỗ trống dùng ___ (3 dấu gạch dưới).  
