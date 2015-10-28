@@ -14,7 +14,7 @@ class Reviewer
   
   sound_handler: null
     
-  modes: ['spelling', 'speaking', 'listening']
+  modes: ['spelling', 'speaking'] #listening
     
   current_mode: null
 
@@ -81,6 +81,7 @@ class Reviewer
     if @current_mode == 'spelling'
       @check_spelling_correctness()
     else
+      @play_sound()
       @display_point @review_tracker.next_point()
          
   check_spelling_correctness: ->
@@ -244,9 +245,7 @@ class Reviewer
         
     $("#current_point").attr('data-id', point.id)      
     
-    @draw_point_on_screen @point_content_to_show(point)
-    
-    @play_sound() if @current_mode == 'listening'
+    @draw_point_on_screen @point_content_to_show(point)    
       
       
   play_sound: -> @sound_handler.play( @current_point(), @current_mode != 'spelling' )
