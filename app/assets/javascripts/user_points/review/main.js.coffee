@@ -37,7 +37,7 @@ class Reviewer
     
     $('#remind_btn').on 'click',      => @remind_point()
     
-    $('#point_spelling').on 'keyup', (event) => @check_spelling_correctness() if event.which == 13
+    $('#point_spelling').on 'keyup', (event) => @check_spelling() if event.which == 13
       
     $(window).resize                => @organize_ui()
     
@@ -79,30 +79,43 @@ class Reviewer
   move_on_to_next_point: ->
     
     if @current_mode == 'spelling'
-      @check_spelling_correctness()
+      @check_spelling()
     else
       @play_sound()
       @display_point @review_tracker.next_point()
          
-  check_spelling_correctness: ->
+  check_spelling: ->
     
-    return $('#point_spelling').fadeOut('fast').fadeIn('fast') if $.trim( $('#point_spelling').val() ) == ''
-  
-    if @current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase().replace(/\s+/g,' ') )
+    if @spelling_empty()
       
       @display_point @review_tracker.next_point()
       
     else
+  
+      if @spelling_correct() 
+        
+        @play_sound()
+        @display_point @review_tracker.next_point()
+        
+      else
+        
+        @show_incorrect_spelling_tip()
       
-      clearTimeout($('#wrong_answer_tooltip').data('timeout_id')) if $('#wrong_answer_tooltip').data('timeout_id')?
-      
-      $('#wrong_answer_tooltip').tooltip('show')
-      
-      $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
-        $('#wrong_answer_tooltip').tooltip('hide')
-      , 2500
+      $('#point_spelling').val('')
     
-    $('#point_spelling').val('')
+  spelling_empty: ->  $.trim( $('#point_spelling').val() ) == ''
+  
+  spelling_correct: -> @current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase().replace(/\s+/g,' ') )
+  
+  show_incorrect_spelling_tip: ->
+    
+    clearTimeout($('#wrong_answer_tooltip').data('timeout_id')) if $('#wrong_answer_tooltip').data('timeout_id')?
+        
+    $('#wrong_answer_tooltip').tooltip('show')
+    
+    $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
+      $('#wrong_answer_tooltip').tooltip('hide')
+    , 2500
   
   load_points: ->
      
