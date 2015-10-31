@@ -86,22 +86,16 @@ class Reviewer
          
   check_spelling: ->
     
-    if @spelling_empty()
+    if @spelling_empty() || @spelling_correct() 
       
+      @play_sound()
       @display_point @review_tracker.next_point()
       
     else
-  
-      if @spelling_correct() 
-        
-        @play_sound()
-        @display_point @review_tracker.next_point()
-        
-      else
-        
-        @show_incorrect_spelling_tip()
       
-      $('#point_spelling').val('')
+      @show_incorrect_spelling_tip()
+      
+    $('#point_spelling').val('')
     
   spelling_empty: ->  $.trim( $('#point_spelling').val() ) == ''
   
