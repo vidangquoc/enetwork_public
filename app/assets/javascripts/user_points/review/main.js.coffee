@@ -33,16 +33,21 @@ class Reviewer
         
     $('#start_review').on 'click',    => @load_points()
         
-    $('#next_point').on 'click',       => @move_on_to_next_point()
+    $('#next_point').on 'click',      => @move_on_to_next_point()
     
     $('#remind_btn').on 'click',      => @remind_point()
+        
+    $(window).on 'resize',            => @organize_ui()
     
-    $('#point_spelling').on 'keyup', (event) => @check_spelling() if event.which == 13
+    .on 'load',              => @organize_ui()
+    
+    .on 'keyup',             (event) =>
       
-    $(window).resize                => @organize_ui()
-    
-    $(window).load                  => @organize_ui() 
-    
+      if event.which == 38  #arrow up
+        $('#remind_btn').click()       
+      else if event.which == 39 ||  event.which == 13 #arrow right or Enter
+        $("#next_point").click()
+            
     $('#remind_btn, #next_point').tooltip()
        
     initializeBeloved()
