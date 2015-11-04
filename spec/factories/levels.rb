@@ -4,11 +4,11 @@ FactoryGirl.define do
   
   factory :level do
     
-    sequence(:number){|n| n}
-    
     sequence(:name){|n| "Level #{n}" }
     
-    sequence(:image){|n| "level_#{n > 10 ? 10 : n}.gif" } 
+    sequence(:image){|n| "level_#{n > 10 ? 10 : n}.gif" }
+    
+    sequence(:highest_score){|n| n*10}
     
     factory :another_level do
     end

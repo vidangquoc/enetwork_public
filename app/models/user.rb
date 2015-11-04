@@ -111,10 +111,6 @@ class User < ActiveRecord::Base
     
   end
     
-  #def previous_questions
-  #  Question.joins(:point => {:lesson => :level}).where(['levels.number < ?', self.level.number])
-  #end
-       
   def password=(passwd)
     
     @password = passwd || ''
@@ -172,6 +168,7 @@ class User < ActiveRecord::Base
   def add_points_of_current_lesson
     
     added_score = 0
+    old_level = self.level
     
     if ! points_of_current_lesson_added?
       
@@ -189,11 +186,15 @@ class User < ActiveRecord::Base
             
       added_score = calculate_score_added_by_points_in_current_lesson
       
-      update_attribute :score, self.score + added_score      
+      self.score = self.score + added_score
+      
+      self.level = Level.get_level_for_score(self.score)
+      
+      save
       
     end
     
-    added_score
+    {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
     
   end
   
@@ -233,16 +234,28 @@ class User < ActiveRecord::Base
   end
   
   def process_review(review_data)
+    
+    old_level = self.level
     score_change = 0
+    
     review_data.each_pair do |point_id, reminded_times|
       user_point = user_points.detect{ |point| point.point_id == point_id.to_i }
       score_change += user_point.process_review(reminded_times.to_i)
     end
-    self.score += score_change
+    
+    self.score = self.score + score_change
+    
+    self.level = Level.get_level_for_score(self.score)
+    
     save
+    
+    {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
+      
   end
   
   private
+  
+  
   
   def calculate_score_added_by_points_in_current_lesson
     added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)
@@ -307,7 +320,7 @@ class User < ActiveRecord::Base
   end
     
   def set_level    
-    self.level = Level.order('number ASC').first
+    self.level = Level.order('highest_score ASC').first
   end
   
   def set_current_lesson

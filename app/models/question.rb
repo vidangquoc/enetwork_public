@@ -70,19 +70,19 @@ class Question < ActiveRecord::Base
     explanation
   end
   
-  def self.percent_of_test_questions_from_current_level(user)       
-    
-    case user.level.number
-      
-    when 1
-            100  
-    when 2
-            50
-    else
-            CONSTANTS['questions_for_test']['percent_from_current_level']
-    end
-    
-  end
+  #def self.percent_of_test_questions_from_current_level(user)       
+  #  
+  #  case user.level.number
+  #    
+  #  when 1
+  #          100  
+  #  when 2
+  #          50
+  #  else
+  #          CONSTANTS['questions_for_test']['percent_from_current_level']
+  #  end
+  #  
+  #end
   
   def tell_parent_point_to_update_validity
     

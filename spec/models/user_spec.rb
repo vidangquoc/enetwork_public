@@ -206,8 +206,10 @@ describe User do
       
       before :each do
         
+        @level1, @level2, @level3 = 3.Levels
         @lesson = Lesson.one.has_2_points
         @user.current_lesson = @lesson
+        @user.level = @level1
         @user.save
         
       end
@@ -262,21 +264,36 @@ describe User do
       end
       
       it "returns added score" do
-        expect(@user.add_points_of_current_lesson).to be 2
+        result = @user.add_points_of_current_lesson 
+        expect(result[:added_score]).to be 2
+      end
+      
+      it "updates user's level" do        
+        @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
+        @user.add_points_of_current_lesson
+        expect(@user.reload.level_id).to be @level3.id
+      end
+      
+      describe "level change" do
+        
+        it "returns 0 if user's level has not changed" do
+          
+          @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
+          result = @user.add_points_of_current_lesson
+          expect(result[:level_changed]).to be 0
+          
+        end
+        
+        it "returns 1 if user's level has gone up" do
+          @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
+          result = @user.add_points_of_current_lesson
+          expect(result[:level_changed]).to be 1
+        end
+        
       end
       
     end
-    
-    #describe 'previous_questions' do
-    #  
-    #  it 'should returns all questions of previous syllabuses' do              
-    #    Syllabus.create_3.has_3_lessons(:assoc).each_has_4_points(:assoc).each_has_3_questions
-    #    user_previous_question_ids = @user.previous_questions.map(&:id).sort
-    #    real_previous_question_ids = Syllabus.where(['id < ?',@user.syllabus_id]).map{|syllabus| syllabus.questions.map(&:id) }.flatten.sort                
-    #  end
-    #  
-    #end
-  
+        
     describe 'password= method' do
       
       describe 'create new user' do
@@ -701,9 +718,13 @@ describe User do
          
         (@user_point0, @user_point1, @user_point2, @user_point3, @user_point4 = @user.has_user_points(@data, :assoc)).belongs_to( @data.count.Points )
         
+        @level1, @level2, @level3 = 3.Levels
+        
+        @user.update_attribute :level_id, @level1.id
+        
       end
       
-      it 'processes review data correctly' do
+      it 'sets effective review times correctly' do
         
         review_data = {
           @user_point0.point_id => 0,
@@ -721,7 +742,7 @@ describe User do
             
       end
       
-      it "updates user's core correctly" do
+      it "updates user's core" do
         
         review_data = {
           @user_point0.point_id => 0, # + 1 score after being processed
@@ -732,6 +753,62 @@ describe User do
         }
         
         expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
+        
+      end
+      
+      it "returns score change" do
+        
+        review_data = {
+          @user_point0.point_id => 0, # + 1 score after being processed
+          @user_point1.point_id => 1, # + 1 score after being processed
+        }
+        
+        result = @user.process_review(review_data)
+        expect(result[:score_change]).to be 2
+        
+      end
+      
+      describe "level change" do
+        
+        before :each do                  
+          
+          @review_data = {
+            @user_point0.point_id => 0, # + 1 score after being processed
+            @user_point1.point_id => 1, # + 1 score after being processed          
+          }
+          
+        end
+        
+        it "updates user's level" do
+          
+          @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
+          @user.process_review(@review_data)
+          expect(@user.reload.level_id).to be @level3.id
+          
+        end
+        
+        it "returns 0 if user's level has not changed" do
+          
+          @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
+          result = @user.process_review(@review_data)
+          expect(result[:level_changed]).to be 0
+          
+        end
+        
+        it "returns 1 if user's level has gone up" do
+          @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
+          result = @user.process_review(@review_data)
+          expect(result[:level_changed]).to be 1
+        end
+        
+        it "returns -1 if user's level has gone down" do
+          @review_data = {
+            @user_point3.point_id => 3, # - 2 score after being processed
+          }
+          @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
+          result = @user.process_review(@review_data)
+          expect(result[:level_changed]).to be -1
+        end
         
       end
           

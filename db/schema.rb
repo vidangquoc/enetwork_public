@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151104030158) do
+ActiveRecord::Schema.define(version: 20151104084853) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -153,12 +153,13 @@ ActiveRecord::Schema.define(version: 20151104030158) do
 
   create_table "levels", force: true do |t|
     t.string   "name"
-    t.integer  "number"
     t.string   "image"
     t.datetime "deleted_at"
+    t.integer  "highest_score", default: 0
   end
 
   add_index "levels", ["deleted_at"], name: "index_levels_on_deleted_at", using: :btree
+  add_index "levels", ["highest_score"], name: "index_levels_on_highest_score", using: :btree
 
   create_table "points", force: true do |t|
     t.integer  "list_id"
