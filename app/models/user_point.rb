@@ -28,16 +28,19 @@ class UserPoint < ActiveRecord::Base
   #end
   
   def process_review(reminded_times)
-    update_effectively_reviewed_times(reminded_times)    
+    effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times)    
     update_review_due_date
     increase_reviewed_times
     update_last_reviewed_date
     update_reminded_times(reminded_times)
+    effectively_reviewed_times_change
   end  
   
   def update_effectively_reviewed_times(reminded_times)
     
-    if self.last_reviewed_date.nil? || self.last_reviewed_date < Date.today
+    current_effectively_reviewed_times = self.effectively_reviewed_times
+    
+    if last_reviewed_date.nil? || last_reviewed_date < Date.today
       
       if (reminded_times == 0 or reminded_times == 1)
         
@@ -54,12 +57,14 @@ class UserPoint < ActiveRecord::Base
         
       end
           
-    end      
+    end
+    
+    self.effectively_reviewed_times - current_effectively_reviewed_times
     
   end  
   
   def update_review_due_date()
-    self.review_due_date = Date.today + 2**(effectively_reviewed_times + 1)  
+    self.review_due_date = Date.today + 2**(effectively_reviewed_times + 1)
   end
   
   def increase_reviewed_times()
@@ -84,15 +89,15 @@ class UserPoint < ActiveRecord::Base
     ( !new? ) && review_due_date <= Date.today
   end   
      
-  def not_due?
-    ( !new? ) && review_due_date > Date.today && last_reviewed_date < Date.today
-  end
-  
-  def reviewed_today?
-    ( !new? ) && last_reviewed_date == Date.today
-  end
+  #def not_due?
+  #  ( !new? ) && review_due_date > Date.today && last_reviewed_date < Date.today
+  #end
+  #
+  #def reviewed_today?
+  #  ( !new? ) && last_reviewed_date == Date.today
+  #end
    
 end
 
-class InvalidPointStatus < Exception
-end
+#class InvalidPointStatus < Exception
+#end

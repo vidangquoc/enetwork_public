@@ -255,6 +255,16 @@ describe User do
         
       end
       
+      it "update user's core" do
+        @lesson.points.first.update_attribute :is_valid, false
+        @user.update_attribute :score, 100
+        expect{@user.add_points_of_current_lesson}.to change{@user.score}.by(1)
+      end
+      
+      it "returns added score" do
+        expect(@user.add_points_of_current_lesson).to be 2
+      end
+      
     end
     
     #describe 'previous_questions' do
@@ -634,6 +644,98 @@ describe User do
       end
       
     end
+    
+    describe 'calculate_score' do
+      
+      before :each do
+        
+        @data = [
+          {:effectively_reviewed_times => 0},
+          {:effectively_reviewed_times => 1},
+          {:effectively_reviewed_times => 2}
+        ]
+        
+      end
+      
+      it "calculate user's score by summing up effective review times of user points" do
+        
+        @user.has_user_points(@data)
+        
+        expect(@user.calculate_score).to be 3
+        
+      end
+      
+      it "ignores effective review times which is greater than 10" do
+        
+        @data.push({:effectively_reviewed_times => 11})
+        
+        @user.has_user_points(@data)
+        
+        expect(@user.calculate_score).to be 13
+        
+      end
+      
+      it "accepts an array of user point ids to calculate score" do
+        
+        @user_point1, @user_point2, @user_point3 = @user.has_user_points(@data, :assoc)
+        
+        expect(@user.calculate_score([@user_point1.id, @user_point2.id])).to be 1
+        
+      end
+    
+    end
+  
+    describe 'process_review' do
+      
+      before :each do
+        
+        @data = [
+          {:effectively_reviewed_times => 0},        
+          {:effectively_reviewed_times => 1},
+          {:effectively_reviewed_times => 2},
+          {:effectively_reviewed_times => 3},
+          {:effectively_reviewed_times => 4},
+          {:effectively_reviewed_times => 5},
+          {:effectively_reviewed_times => 6}
+        ]
+         
+        (@user_point0, @user_point1, @user_point2, @user_point3, @user_point4 = @user.has_user_points(@data, :assoc)).belongs_to( @data.count.Points )
+        
+      end
+      
+      it 'processes review data correctly' do
+        
+        review_data = {
+          @user_point0.point_id => 0,
+          @user_point1.point_id => 1,
+          @user_point2.point_id => 2,
+          @user_point3.point_id => 3
+        }
+        
+        @user.process_review(review_data)
+        
+        expect(@user_point0.reload.effectively_reviewed_times).to be 1
+        expect(@user_point1.reload.effectively_reviewed_times).to be 2
+        expect(@user_point2.reload.effectively_reviewed_times).to be 2
+        expect(@user_point3.reload.effectively_reviewed_times).to be 1
+            
+      end
+      
+      it "updates user's core correctly" do
+        
+        review_data = {
+          @user_point0.point_id => 0, # + 1 score after being processed
+          @user_point1.point_id => 1, # + 1 score after being processed
+          @user_point2.point_id => 2, # + 0 score after being processed
+          @user_point3.point_id => 3, # - 2 score after being processed
+          @user_point4.point_id => 4, # - 3 score after being processed
+        }
+        
+        expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
+        
+      end
+          
+    end  
         
   end
   

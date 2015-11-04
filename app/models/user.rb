@@ -171,6 +171,8 @@ class User < ActiveRecord::Base
   
   def add_points_of_current_lesson
     
+    added_score = 0
+    
     if ! points_of_current_lesson_added?
       
       built_items = []
@@ -182,9 +184,16 @@ class User < ActiveRecord::Base
           built_items.push( user_point )
         end
       end
+      
       UserPoint.import built_items
+            
+      added_score = calculate_score_added_by_points_in_current_lesson
+      
+      update_attribute :score, self.score + added_score      
       
     end
+    
+    added_score
     
   end
   
@@ -213,9 +222,32 @@ class User < ActiveRecord::Base
   
   def previous_active_lessons   
     Lesson.joins(:syllabus).where(['syllabuses.syllabus_order < ? OR (syllabuses.syllabus_order=? AND lessons.position <= ? )', current_syllabus_order, current_syllabus_order, current_lesson.position])
-  end  
+  end
+  
+  def calculate_score(ids = [])
+    query = user_points
+    if ids.any?
+      query = query.where(id: ids)
+    end    
+    query.sum("IF(effectively_reviewed_times <= 10, effectively_reviewed_times, 10)")
+  end
+  
+  def process_review(review_data)
+    score_change = 0
+    review_data.each_pair do |point_id, reminded_times|
+      user_point = user_points.detect{ |point| point.point_id == point_id.to_i }
+      score_change += user_point.process_review(reminded_times.to_i)
+    end
+    self.score += score_change
+    save
+  end
   
   private
+  
+  def calculate_score_added_by_points_in_current_lesson
+    added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)
+     calculate_score(added_user_point_ids)
+  end
   
   def current_syllabus_order
     current_lesson.syllabus.syllabus_order

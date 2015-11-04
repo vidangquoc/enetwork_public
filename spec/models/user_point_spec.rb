@@ -14,7 +14,7 @@ describe UserPoint do
     
     describe 'update_effectively_reviewed_times:' do
                  
-      describe 'if reminded_times is 0 or 1:' do
+      context 'reminded_times is 0 or 1:' do
           
         it 'increases effectively_reviewed_times by 1' do
           (0..1).each do |reminded_times|            
@@ -24,7 +24,7 @@ describe UserPoint do
         
       end
       
-      describe 'if reminded_times is 2:' do
+      context 'reminded_times is 2:' do
         
         before :each do
           @reminded_times = 2
@@ -51,7 +51,7 @@ describe UserPoint do
         
       end
       
-      describe 'if reminded_times is greater than 3:' do
+      context 'reminded_times is greater than 3:' do
         it 'sets effectively_reviewed_times to 1' do
           (3..10).each do |reminded_times|            
             @user_point.effectively_reviewed_times = 10            
@@ -60,14 +60,19 @@ describe UserPoint do
         end
       end
       
-      describe 'if last_reviewed_date is today:' do
+      context 'last_reviewed_date is today:' do
         it 'keeps effectively_reviewed_times unchange' do
           @user_point.last_reviewed_date = Date.today
           (0..10).each do |reminded_times| 
             expect { @user_point.update_effectively_reviewed_times(reminded_times) }.not_to change(@user_point, :effectively_reviewed_times)
           end
         end
-      end         
+      end
+      
+      it 'returns the change of effective review times' do
+        @user_point.effectively_reviewed_times = 5
+        expect(@user_point.update_effectively_reviewed_times(3)).to equal(-4)
+      end
       
     end
     
@@ -105,7 +110,7 @@ describe UserPoint do
       
     end
     
-    describe 'update last_reviewed_date:' do
+    describe 'update_last_reviewed_date:' do
       
       it 'sets last_reviewed_date to current day' do                
         expect { @user_point.update_last_reviewed_date }.to change(@user_point, :last_reviewed_date).to(Date.today)                    
@@ -122,6 +127,16 @@ describe UserPoint do
         allow(@user_point).to receive :update_last_reviewed_date
         allow(@user_point).to receive(:update_reminded_times).with(0)
         @user_point.process_review(0)
+      end
+      
+      it "returns the change of effective review times" do
+        
+        @user_point.update_attribute :effectively_reviewed_times, 1
+        expect(@user_point.process_review(0)).to be 1
+        
+        @user_point.update_attributes effectively_reviewed_times: 5, last_reviewed_date: Date.today - 2.days
+        expect(@user_point.process_review(3)).to equal(-4)
+        
       end
       
     end       
