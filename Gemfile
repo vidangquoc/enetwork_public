@@ -21,6 +21,7 @@ gem 'paranoia' # hide record when deleted
 gem 'recursive-open-struct'
 gem 'actionpack-page_caching'
 gem 'nokogiri'
+gem 'activerecord-session_store'
 #gem "espinita"
 
 gem 'acts_as_list'

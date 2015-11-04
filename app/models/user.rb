@@ -72,7 +72,7 @@ class User < ActiveRecord::Base
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
   
   def points_for_review(number_of_points)    
-    user_point_ids = user_points.due.sort_by(&:review_priority).first(number_of_points).map(&:id)
+    user_point_ids = user_points.due.limit(number_of_points).map(&:id)
     Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids]).shuffle
   end
   
@@ -104,16 +104,16 @@ class User < ActiveRecord::Base
     
     if ! next_lesson.nil?
       self.current_lesson = next_lesson
-      self.level_id = self.current_lesson.level_id
+      #self.level_id = self.current_lesson.level_id
       self.test_passed_date = Date.today
       self.save
     end
     
   end
     
-  def previous_questions
-    Question.joins(:point => {:lesson => :level}).where(['levels.number < ?', self.level.number])
-  end
+  #def previous_questions
+  #  Question.joins(:point => {:lesson => :level}).where(['levels.number < ?', self.level.number])
+  #end
        
   def password=(passwd)
     
@@ -189,7 +189,7 @@ class User < ActiveRecord::Base
   end
   
   def has_due_points?
-    user_points.where(["review_due_date <= ?", Date.today]).any?
+    user_points.due.any?
   end
   
   def top_friends(max=10)    
@@ -212,13 +212,13 @@ class User < ActiveRecord::Base
   end
   
   def previous_active_lessons   
-    Lesson.joins(:level).where(['levels.number < ? OR (levels.number=? AND lessons.position <= ? )', current_level_number, current_level_number, current_lesson.position])
+    Lesson.joins(:syllabus).where(['syllabuses.syllabus_order < ? OR (syllabuses.syllabus_order=? AND lessons.position <= ? )', current_syllabus_order, current_syllabus_order, current_lesson.position])
   end  
   
   private
   
-  def current_level_number
-    current_lesson.level.number
+  def current_syllabus_order
+    current_lesson.syllabus.syllabus_order
   end
   
   def current_lesson_position(args)

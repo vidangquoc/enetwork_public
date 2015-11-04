@@ -103,6 +103,8 @@ clear_stored_answers = -> $.localStorage.set("lesson_test_answers", {})
 restore_answers = ->
   
   stored_answers = get_stored_answers()
+  
+  console.log stored_answers;
     
   question_index = stored_answers['question_index'] || 0
   

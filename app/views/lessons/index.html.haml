@@ -2,7 +2,7 @@
       
   #accordion.panel-group
       
-    - @levels.each do |level, lessons|        
+    - @syllabuses.each do |syllabus, lessons|        
     
       .panel.panel-default
       
@@ -10,11 +10,11 @@
         
           %h4.panel-title
           
-            %a.accordion-toggle{"data-parent" => "#accordion", "data-toggle" => "collapse", href: "#level_#{level.id}"}
+            %a.accordion-toggle{"data-parent" => "#accordion", "data-toggle" => "collapse", href: "#syllabus_#{syllabus.id}"}
             
-              = level.name
+              = syllabus.name
               
-        .panel-collapse.collapse.level{id:"level_#{level.id}", 'data-id' => level.id }
+        .panel-collapse.collapse.syllabus{id:"syllabus_#{syllabus.id}", 'data-id' => syllabus.id }
         
           .panel-body
           

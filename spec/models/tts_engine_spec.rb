@@ -34,7 +34,7 @@ describe Network::TextToSpeech do
   
   describe 'phase_to_speech method' do
     
-    it 'returns audio string of the converted phase' do
+    pending 'returns audio string of the converted phase' do
       
       result = Network::TextToSpeech.phase_to_speech('I love you')
       expect(result).to be_a String

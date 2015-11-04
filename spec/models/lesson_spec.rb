@@ -12,7 +12,7 @@ describe Lesson do
     
     it { should validate_presence_of :content }
     
-    it { should validate_presence_of :level_id }
+    it { should validate_presence_of :syllabus_id }
     
   end
   
@@ -22,36 +22,36 @@ describe Lesson do
       
       before :each do
         
-        @level = Level.one
+        @syllabus = Syllabus.one
         
-        @lesson1, @lesson2, @lesson3 = 3.Lessons.belongs_to([@level])
+        @lesson1, @lesson2, @lesson3 = 3.Lessons.belongs_to([@syllabus])
         
         @lesson2.update_attribute :active, false
         
       end
       
-      it 'returns the next active lesson of the same level' do
+      it 'returns the next active lesson of the same syllabus' do
                              
         expect(@lesson1.next_active.id).to be @lesson3.id
         
       end
       
-      it "returns the first active lesson of the next level if the lesson is the last active lesson of it's level" do
+      it "returns the first active lesson of the next syllabus if the lesson is the last active lesson of it's syllabus" do
         
-        @lesson3.update_attribute :active, false # to make lesson 1 is the last active lesson of the @level
+        @lesson3.update_attribute :active, false # to make lesson 1 is the last active lesson of the @syllabus
          
-        @level2 = Level.one
+        @syllabus2 = Syllabus.one
        
-        3.Lessons.belongs_to([@level2])
+        3.Lessons.belongs_to([@syllabus2])
                                       
-        @first_active_lesson_of_the_second_level = @level2.lessons.active.last
-        @first_active_lesson_of_the_second_level.move_to_top
+        @first_active_lesson_of_the_second_syllabus = @syllabus2.lessons.active.last
+        @first_active_lesson_of_the_second_syllabus.move_to_top
         
-        expect(@lesson1.next_active.id).to be @first_active_lesson_of_the_second_level.id
+        expect(@lesson1.next_active.id).to be @first_active_lesson_of_the_second_syllabus.id
         
       end
       
-      it "returns nil if the lesson is the last active lesson of the last level" do
+      it "returns nil if the lesson is the last active lesson of the last syllabus" do
         
         expect(@lesson3.next_active).to be nil
         

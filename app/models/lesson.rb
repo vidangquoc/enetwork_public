@@ -1,7 +1,7 @@
 class Lesson < ActiveRecord::Base
     
   acts_as_paranoid
-  acts_as_list scope: :level  
+  acts_as_list scope: :syllabus
     
   validates :name, {
     :presence => true    
@@ -11,11 +11,11 @@ class Lesson < ActiveRecord::Base
     :presence => true
   }
   
-  validates :level_id, {
+  validates :syllabus_id, {
     :presence => true    
   }
   
-  belongs_to :level
+  belongs_to :syllabus
   belongs_to :master_lesson, class_name: 'Lesson', foreign_key: 'master_lesson_id'
   has_many :grammar_points
   has_many :right_answer_explanations
@@ -23,7 +23,7 @@ class Lesson < ActiveRecord::Base
   has_many :questions, :through => :points
   
   scope :active, -> { where ["active = ?", true] }
-  scope :within_level, ->(level_id) { where ["level_id = ?", level_id] }
+  scope :within_syllabus, ->(syllabus_id) { where ["syllabus_id = ?", syllabus_id] }
   scope :position_ascending, -> { order('position ASC') }
   scope :position_greater_than, ->(position) { where ["position > ?", position] }
   
@@ -31,13 +31,13 @@ class Lesson < ActiveRecord::Base
     
   def next_active
     
-    next_active_lesson = Lesson.active.within_level(self.level_id).position_greater_than(self.position).position_ascending.first
+    next_active_lesson = Lesson.active.within_syllabus(self.syllabus_id).position_greater_than(self.position).position_ascending.first
     
     if next_active_lesson.nil?
       
-      next_level = self.level.next
+      next_syllabus = self.syllabus.next
       
-      next_active_lesson =  next_level.first_active_lesson if !next_level.nil?
+      next_active_lesson =  next_syllabus.first_active_lesson if !next_syllabus.nil?
       
     end
     

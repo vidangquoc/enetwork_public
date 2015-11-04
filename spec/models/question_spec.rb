@@ -2,6 +2,10 @@ require 'spec_helper'
 
 describe Question do
   
+  before :each do
+    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({possible_pronunciations: [], valid_pronunciation: nil});
+  end
+  
   describe 'validations' do
     
     subject do

@@ -5,27 +5,27 @@ class UserPoint < ActiveRecord::Base
   
   scope :due, ->{where ['review_due_date <= ?', Date.today]}
     
-  def review_priority
-                 
-    if due?
-      return 1000000 + effectively_reviewed_times*1000 + reviewed_times    # priority: 1
-    end
-    
-    if new?
-      return 2000000                                                   # priority: 2
-    end
-    
-    if not_due?
-      return 3000000 + effectively_reviewed_times*1000 + reviewed_times    # priority: 3
-    end
-    
-    if reviewed_today?      
-      return 4000000 + reviewed_times    # priority: 4
-    end
-                                   
-    raise InvalidPointStatus, 'There is a point with invalid status, point status can only be new, due, not_due or reviewed_today'
-  
-  end
+  #def review_priority
+  #               
+  #  if due?
+  #    return 1000000 + effectively_reviewed_times*1000 + reviewed_times    # priority: 1
+  #  end
+  #  
+  #  if new?
+  #    return 2000000                                                   # priority: 2
+  #  end
+  #  
+  #  if not_due?
+  #    return 3000000 + effectively_reviewed_times*1000 + reviewed_times    # priority: 3
+  #  end
+  #  
+  #  if reviewed_today?      
+  #    return 4000000 + reviewed_times    # priority: 4
+  #  end
+  #                                 
+  #  raise InvalidPointStatus, 'There is a point with invalid status, point status can only be new, due, not_due or reviewed_today'
+  #
+  #end
   
   def process_review(reminded_times)
     update_effectively_reviewed_times(reminded_times)    

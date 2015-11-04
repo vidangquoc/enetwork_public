@@ -11,13 +11,17 @@ namespace :db do
       ActiveRecord::Base.transaction do
         
         Administrator.one
-        Administrator.one :factory=>:moderator
+        Administrator.one :factory=>:moderator            
         
         puts 'Finish creating admin users'
-                             
-        5.Levels.add_lessons 10.Lessons
         
-        puts 'Finish creating levels and lessons'
+        5.Levels
+        
+        puts "Finish creating levels"
+                             
+        5.Syllabuses.add_lessons 10.Lessons
+        
+        puts 'Finish creating syllabuses and lessons'
         
         Lesson.a.each_has_12_points.each_has_3_grammar_points.each_has_3_right_answer_explanations
         
@@ -71,9 +75,19 @@ namespace :db do
         
         puts 'Finish creating invitations'
                 
-        10.TakenTests.each {|test| test.update_attributes(:user_id => user.id, :lesson_id => Lesson.first.id) }
+        10.TakenTests.each {|test| test.update_attributes(:user_id => user.id, :lesson_id => Lesson.first.id, created_on: (Date.today - rand(1..10).days)) }
         
         puts 'Finish creating taken tests'
+        
+        Compliment::FROM.keys.each do |from|
+          Compliment::FOR_TASKS.keys.each do |for_task|
+            Compliment::FOR_GENDERS.keys.each do |for_gender|
+              FactoryGirl.create :compliment, from: from, for_task: for_task, for_gender: for_gender, for_correctness_level: Compliment::CORRECTNESS_LEVELS.keys.sample
+            end
+          end
+        end
+        
+        puts 'Finish creating complements'
       
       end
       

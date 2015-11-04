@@ -7,7 +7,7 @@ FactoryGirl.define do
               I don't know why you said goodbye, just let me know you didn't go forever my love.
               Please tell me why you said goodbye, just let me know you didn't go forever my love.
              CONTENT
-    level_id 0
+    syllabus_id 0
     active true
     master_lesson_id nil
   end

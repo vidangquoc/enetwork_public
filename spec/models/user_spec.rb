@@ -111,24 +111,37 @@ describe User do
     
     describe 'points_for_review' do
       
-      it 'get the right number of points' do
+      before :each do
         @user.has_10_user_points(:assoc).belongs_to(10.Points)
+      end
+      
+       it 'does not get new points' do
+        expect(@user.points_for_review(5).count).to be 0
+      end
+      
+      it 'does not get undue points' do
+        @user.user_points.update_all review_due_date: Date.tomorrow
+        expect(@user.points_for_review(5).count).to be 0
+      end
+      
+      it 'get the right number of points' do
+        @user.user_points.update_all review_due_date: Date.yesterday
         expect(@user.points_for_review(5).count).to be 5
       end
       
-      it 'gives points that need to be reviewed higher priority than new points' do
-        
-        @data = [
-          {:review_due_date => nil},
-          {:effectively_reviewed_times => 1, :review_due_date => Date.today},
-          {:effectively_reviewed_times => 1, :review_due_date => Date.yesterday}
-        ]
-        
-        @user.has_user_points( @data, :assoc ).belongs_to( @data.count.Points )
-        
-        expect(@user.points_for_review(2).map(&:id).sort).to eq @user.user_points.where(['review_due_date in (?)', [Date.today, Date.yesterday] ]).map(&:id)
-        
-      end
+      #it 'gives points that need to be reviewed higher priority than new points' do
+      #  
+      #  @data = [
+      #    {:review_due_date => nil},
+      #    {:effectively_reviewed_times => 1, :review_due_date => Date.today},
+      #    {:effectively_reviewed_times => 1, :review_due_date => Date.yesterday}
+      #  ]
+      #  
+      #  @user.has_user_points( @data, :assoc ).belongs_to( @data.count.Points )
+      #  
+      #  expect(@user.points_for_review(2).map(&:id).sort).to eq @user.user_points.where(['review_due_date in (?)', [Date.today, Date.yesterday] ]).map(&:id)
+      #  
+      #end
       
     end      
     
@@ -136,12 +149,11 @@ describe User do
       
       before :each do
         
-        @level = Level.one
-        @user.belongs_to @level        
-        @lesson1, @lesson2 = 2.Lessons.belongs_to([@level])
+        @syllabus = Syllabus.one          
+        @lesson1, @lesson2 = 2.Lessons.belongs_to([@syllabus])
         
-        @level2 = Level.one        
-        2.Lessons.belongs_to([@level2]) 
+        @syllabus2 = Syllabus.one        
+        2.Lessons.belongs_to([@syllabus2]) 
    
       end
       
@@ -154,24 +166,24 @@ describe User do
         
       end
       
-      it "updates user's level according to user's current lesson" do
-        
-        @lesson2.update_attribute :active, false
-        
-        @last_active_lesson_of_first_level = @level.lessons.active.last
-        @first_active_lesson_of_the_second_level = @level2.first_active_lesson       
-        @user.belongs_to_current_lesson @last_active_lesson_of_first_level
-        @user.advance_to_next_active_lesson
-        
-        expect(@user.current_lesson.id).to be @first_active_lesson_of_the_second_level.id
-        
-        expect(@user.level.id).to be @level2.id              
-        
-      end
+      #it "updates user's syllabus according to user's current lesson" do
+      #  
+      #  @lesson2.update_attribute :active, false
+      #  
+      #  @last_active_lesson_of_first_syllabus = @syllabus.lessons.active.last
+      #  @first_active_lesson_of_the_second_syllabus = @syllabus2.first_active_lesson       
+      #  @user.belongs_to_current_lesson @last_active_lesson_of_first_syllabus
+      #  @user.advance_to_next_active_lesson
+      #  
+      #  expect(@user.current_lesson.id).to be @first_active_lesson_of_the_second_syllabus.id
+      #  
+      #  expect(@user.syllabus.id).to be @syllabus2.id              
+      #  
+      #end
       
-      it "keeps user's current lesson intact if user's current lesson is the last lesson of the last level" do
+      it "keeps user's current lesson intact if user's current lesson is the last lesson of the last syllabus" do
         
-        @lesson = @level2.lessons.active.last
+        @lesson = @syllabus2.lessons.active.last
         @lesson.move_to_bottom
         @user.belongs_to_current_lesson @lesson    
         @user.advance_to_next_active_lesson
@@ -245,16 +257,15 @@ describe User do
       
     end
     
-    describe 'previous_questions' do
-      
-      it 'should returns all questions of previous levels' do              
-        Level.create_3.has_3_lessons(:assoc).each_has_4_points(:assoc).each_has_3_questions
-        @user.belongs_to Level.last        
-        user_previous_question_ids = @user.previous_questions.map(&:id).sort
-        real_previous_question_ids = Level.where(['id < ?',@user.level_id]).map{|level| level.questions.map(&:id) }.flatten.sort                
-      end
-      
-    end
+    #describe 'previous_questions' do
+    #  
+    #  it 'should returns all questions of previous syllabuses' do              
+    #    Syllabus.create_3.has_3_lessons(:assoc).each_has_4_points(:assoc).each_has_3_questions
+    #    user_previous_question_ids = @user.previous_questions.map(&:id).sort
+    #    real_previous_question_ids = Syllabus.where(['id < ?',@user.syllabus_id]).map{|syllabus| syllabus.questions.map(&:id) }.flatten.sort                
+    #  end
+    #  
+    #end
   
     describe 'password= method' do
       
@@ -435,12 +446,12 @@ describe User do
         expect(@user.can_take_test?).to be true
       end
       
-      it 'return true if last failed test for current level is long enough' do        
+      it 'return true if last failed test for current syllabus is long enough' do        
         @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
         expect(@user.can_take_test?).to be true
       end
       
-      it 'return :wait if last failed test for current level is not long enough' do
+      it 'return :wait if last failed test for current syllabus is not long enough' do
         @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
         expect(@user.can_take_test?).to be :wait
       end
@@ -498,7 +509,7 @@ describe User do
         
       end
       
-      it 'orders user and friends according to highest level' do
+      it 'orders user and friends according to highest syllabus' do
         
         expect(@user.top_friends.map(&:id)).to eq [@user, @friend1, @friend2, @friend3].map(&:id)
         
@@ -582,17 +593,17 @@ describe User do
       
       before :each do
         
-        25.Lessons.belongs_to 5.Levels
+        25.Lessons.belongs_to 5.Syllabuses
   
-        Level.first.update_attribute(:number, Level.last.number + 1)
+        Syllabus.first.update_attribute(:syllabus_order, Syllabus.last.syllabus_order + 1)
         
-        Level.all.each {|level| level.lessons.last.move_higher  } # change lesson position
+        Syllabus.all.each {|syllabus| syllabus.lessons.last.move_higher  } # change lesson position
           
         Lesson.first.update_attribute :active, false        
         
-        @current_level = Level.order(:number).first(3).last
+        @current_syllabus = Syllabus.order(:syllabus_order).first(3).last
         
-        current_lesson = @current_level.lessons.order(:position).first(3).last
+        current_lesson = @current_syllabus.lessons.order(:position).first(3).last
             
         @user.current_lesson = current_lesson
         
@@ -600,25 +611,25 @@ describe User do
         
       end
       
-      it 'contains all active lessons from previous level' do
+      it 'contains all active lessons from previous syllabus' do
                       
-        previous_levels = Level.where(['number < ?',  @user.current_lesson.level.number]).map(&:id)
+        previous_syllabuses = Syllabus.where(['syllabus_order < ?',  @user.current_lesson.syllabus.syllabus_order]).map(&:id)
         
-        active_lessons_from_previous_levels =  Lesson.where(['active = ? AND level_id IN (?)', true, previous_levels]).map(&:id).sort
+        active_lessons_from_previous_syllabuses =  Lesson.where(['active = ? AND syllabus_id IN (?)', true, previous_syllabuses]).map(&:id).sort
         
         previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
         
-        expect(( previous_active_lessons & active_lessons_from_previous_levels )).to eq active_lessons_from_previous_levels
+        expect(( previous_active_lessons & active_lessons_from_previous_syllabuses )).to eq active_lessons_from_previous_syllabuses
         
       end
       
-      it 'contains all previous active lessons from current level and the current lesson' do
+      it 'contains all previous active lessons from current syllabus and the current lesson' do
         
-        previous_active_lessons_from_current_level = Lesson.where(['active = ? AND level_id = ? AND position <= ?', true, @user.current_lesson.level.id, @user.current_lesson.position]).map(&:id).sort
+        previous_active_lessons_from_current_syllabus = Lesson.where(['active = ? AND syllabus_id = ? AND position <= ?', true, @user.current_lesson.syllabus.id, @user.current_lesson.position]).map(&:id).sort
         
         previous_active_lessons = @user.previous_active_lessons.map(&:id).sort
         
-        expect(( previous_active_lessons & previous_active_lessons_from_current_level )).to eq previous_active_lessons_from_current_level
+        expect(( previous_active_lessons & previous_active_lessons_from_current_syllabus )).to eq previous_active_lessons_from_current_syllabus
         
       end
       

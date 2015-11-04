@@ -8,9 +8,9 @@ class LessonsController < ApplicationController
   
   def index
     
-    lessons = current_user.previous_active_lessons.includes(:level).order('levels.number, lessons.position')
+    lessons = current_user.previous_active_lessons.includes(:syllabus).order('syllabuses.syllabus_order, lessons.position')
     
-    @levels = group_lessons_in_levels(lessons)
+    @syllabuses = group_lessons_in_syllabuses(lessons)
     
   end
 
@@ -52,23 +52,23 @@ class LessonsController < ApplicationController
     
   private
     
-  def group_lessons_in_levels(lessons)      
+  def group_lessons_in_syllabuses(lessons)
     
-    levels = []
+    syllabuses = []
     
     lessons.each  do |lesson|
       
-      group = levels.detect {|g| g[0].id == lesson.level_id }
+      group = syllabuses.detect {|g| g[0].id == lesson.syllabus_id }
       
       if group
         group[1] << lesson
       else
-        levels << [lesson.level, [lesson] ]
+        syllabuses << [lesson.syllabus, [lesson] ]
       end
       
     end
     
-    levels
+    syllabuses
     
   end
  

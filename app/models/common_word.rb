@@ -85,7 +85,9 @@ class << CommonWord
   
   def find_new_words_in_line(line)
     
-    new_words = extract_words(line)
+    words = extract_words(line)
+    
+    new_words = []
         
     words.each do |word|
       if CommonWord.find_by(content:word).nil?

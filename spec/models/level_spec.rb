@@ -28,46 +28,6 @@ describe Level do
       
     end        
     
-  end  
-  
-  describe 'methods' do
-    
-    describe 'next' do
-      
-      before :each do
-        Level.create_3
-      end
-      
-      it 'returns the next level' do
-        level = Level.first
-        expect(level.next).to eq Level.second
-      end
-      
-      it 'returns new if there is no next level' do
-        level = Level.last
-        expect(level.next).to be_nil
-      end
-      
-    end
-    
-    describe 'first_active_lesson' do
-      
-      it 'returns the first active lesson of the level' do
-      
-        level = Level.one
-        
-        @lesson1, @lesson2, @lesson3 = 3.Lessons.belongs_to([level])
-        
-        @lesson1.update_attribute :active, false
-        
-        @lesson2.move_to_bottom
-        
-        expect(level.first_active_lesson.id).to be @lesson3.id
-        
-      end
-      
-    end
-    
-  end
+  end        
   
 end
