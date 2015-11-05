@@ -38,7 +38,7 @@ class UserPoint < ActiveRecord::Base
   
   def update_effectively_reviewed_times(reminded_times)
     
-    current_effectively_reviewed_times = self.effectively_reviewed_times
+    old_effectively_reviewed_times = self.effectively_reviewed_times
     
     if last_reviewed_date.nil? || last_reviewed_date < Date.today
       
@@ -59,8 +59,18 @@ class UserPoint < ActiveRecord::Base
           
     end
     
-    self.effectively_reviewed_times - current_effectively_reviewed_times
+    score_change = if old_effectively_reviewed_times <= 10 && self.effectively_reviewed_times <=10
+      self.effectively_reviewed_times - old_effectively_reviewed_times
+    elsif old_effectively_reviewed_times > 10 && self.effectively_reviewed_times > 10
+      0
+    elsif old_effectively_reviewed_times <= 10 && self.effectively_reviewed_times > 10
+      10 - old_effectively_reviewed_times
+    elsif old_effectively_reviewed_times > 10 && self.effectively_reviewed_times <= 10
+      self.effectively_reviewed_times - 10
+    end
     
+    score_change
+        
   end  
   
   def update_review_due_date()

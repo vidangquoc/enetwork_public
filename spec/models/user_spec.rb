@@ -106,7 +106,9 @@ describe User do
   describe 'methods ' do
     
     before :each do      
-      @user = FactoryGirl.create :user
+      @user = User.one
+      @user.belongs_to Level.one
+      @user.reload
     end
     
     describe 'points_for_review' do
@@ -208,8 +210,7 @@ describe User do
         
         @level1, @level2, @level3 = 3.Levels
         @lesson = Lesson.one.has_2_points
-        @user.current_lesson = @lesson
-        @user.level = @level1
+        @user.current_lesson = @lesson        
         @user.save
         
       end
@@ -268,7 +269,8 @@ describe User do
         expect(result[:added_score]).to be 2
       end
       
-      it "updates user's level" do        
+      it "updates user's level" do
+        Log.debug @user.level.inspect
         @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
         @user.add_points_of_current_lesson
         expect(@user.reload.level_id).to be @level3.id
@@ -497,6 +499,8 @@ describe User do
       
       before :each do
         
+        @user.belongs_to Level.one
+        
         @user.belongs_to_current_lesson Lesson.one.has_3_points
               
         @user.add_points_of_current_lesson
@@ -524,19 +528,19 @@ describe User do
       before :each do
         
         3.Users
-        4.Levels
-        Level.serial_update(number: [1, 2, 3, 4])
         
-        @user    = User.first.belongs_to  Level.fourth
-        @friend1 = User.third.belongs_to  Level.third
-        @friend2 = User.fourth.belongs_to Level.second
-        @friend3 = User.second.belongs_to Level.first
+        @user, @friend1, @friend2, @friend3 = User.first, User.third, User.fourth, User.second
+        
+        @user.update_attribute :score, 10
+        @friend1.update_attribute :score, 20
+        @friend2.update_attribute :score, 30
+        @friend3.update_attribute :score, 40
                                 
         @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
         
       end
       
-      it 'orders user and friends according to highest syllabus' do
+      it 'orders user and friends according to highest score' do
         
         expect(@user.top_friends.map(&:id)).to eq [@user, @friend1, @friend2, @friend3].map(&:id)
         
@@ -544,7 +548,8 @@ describe User do
       
       it 'does not include non-friend users' do
         
-        @not_a_friend = User.one.belongs_to Level.fourth
+        @not_a_friend = User.one
+        @not_a_friend.update_attribute :score, 40
         
         expect(@user.top_friends.map(&:id).include?(@not_a_friend.id)).to be false
         
@@ -694,9 +699,9 @@ describe User do
       
       it "accepts an array of user point ids to calculate score" do
         
-        @user_point1, @user_point2, @user_point3 = @user.has_user_points(@data, :assoc)
+        @up1, @user_point2, @up3 = @user.has_user_points(@data, :assoc)
         
-        expect(@user.calculate_score([@user_point1.id, @user_point2.id])).to be 1
+        expect(@user.calculate_score([@up1.id, @user_point2.id])).to be 1
         
       end
     
@@ -713,10 +718,17 @@ describe User do
           {:effectively_reviewed_times => 3},
           {:effectively_reviewed_times => 4},
           {:effectively_reviewed_times => 5},
-          {:effectively_reviewed_times => 6}
+          {:effectively_reviewed_times => 6},
+          {:effectively_reviewed_times => 7},
+          {:effectively_reviewed_times => 8},
+          {:effectively_reviewed_times => 9},
+          {:effectively_reviewed_times => 10},
+          {:effectively_reviewed_times => 11},
+          {:effectively_reviewed_times => 12}
         ]
          
-        (@user_point0, @user_point1, @user_point2, @user_point3, @user_point4 = @user.has_user_points(@data, :assoc)).belongs_to( @data.count.Points )
+        (@up0, @up1, @user_point2, @up3, @up4, @up5, @up6, @up7, @up8, @up9, @up10, @up11, @up12 = @user.has_user_points(@data, :assoc))
+        .belongs_to( @data.count.Points )
         
         @level1, @level2, @level3 = 3.Levels
         
@@ -727,29 +739,29 @@ describe User do
       it 'sets effective review times correctly' do
         
         review_data = {
-          @user_point0.point_id => 0,
-          @user_point1.point_id => 1,
+          @up0.point_id => 0,
+          @up1.point_id => 1,
           @user_point2.point_id => 2,
-          @user_point3.point_id => 3
+          @up3.point_id => 3
         }
         
         @user.process_review(review_data)
         
-        expect(@user_point0.reload.effectively_reviewed_times).to be 1
-        expect(@user_point1.reload.effectively_reviewed_times).to be 2
+        expect(@up0.reload.effectively_reviewed_times).to be 1
+        expect(@up1.reload.effectively_reviewed_times).to be 2
         expect(@user_point2.reload.effectively_reviewed_times).to be 2
-        expect(@user_point3.reload.effectively_reviewed_times).to be 1
+        expect(@up3.reload.effectively_reviewed_times).to be 1
             
       end
       
       it "updates user's core" do
         
         review_data = {
-          @user_point0.point_id => 0, # + 1 score after being processed
-          @user_point1.point_id => 1, # + 1 score after being processed
+          @up0.point_id => 0, # + 1 score after being processed
+          @up1.point_id => 1, # + 1 score after being processed
           @user_point2.point_id => 2, # + 0 score after being processed
-          @user_point3.point_id => 3, # - 2 score after being processed
-          @user_point4.point_id => 4, # - 3 score after being processed
+          @up3.point_id => 3, # - 2 score after being processed
+          @up4.point_id => 4, # - 3 score after being processed
         }
         
         expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
@@ -759,8 +771,8 @@ describe User do
       it "returns score change" do
         
         review_data = {
-          @user_point0.point_id => 0, # + 1 score after being processed
-          @user_point1.point_id => 1, # + 1 score after being processed
+          @up0.point_id => 0, # + 1 score after being processed
+          @up1.point_id => 1, # + 1 score after being processed
         }
         
         result = @user.process_review(review_data)
@@ -773,8 +785,8 @@ describe User do
         before :each do                  
           
           @review_data = {
-            @user_point0.point_id => 0, # + 1 score after being processed
-            @user_point1.point_id => 1, # + 1 score after being processed          
+            @up0.point_id => 0, # + 1 score after being processed
+            @up1.point_id => 1, # + 1 score after being processed          
           }
           
         end
@@ -803,7 +815,7 @@ describe User do
         
         it "returns -1 if user's level has gone down" do
           @review_data = {
-            @user_point3.point_id => 3, # - 2 score after being processed
+            @up3.point_id => 3, # - 2 score after being processed
           }
           @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
           result = @user.process_review(@review_data)
@@ -827,7 +839,7 @@ describe User do
       it 'set level to the first level' do
         1.Level       
         @user.save!
-        expect(@user.level.id).to be Level.order('number ASC').first.id
+        expect(@user.level.id).to be Level.order('highest_score ASC').first.id
       end
       
       it 'set current lesson to the first lesson' do

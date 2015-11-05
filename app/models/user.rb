@@ -61,7 +61,7 @@ class User < ActiveRecord::Base
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   
-  scope :best_studying, -> { includes(:level).includes(:current_lesson).order('levels.number desc, lessons.position desc, users.test_passed_date') }
+  scope :best_studying, -> { order('score ASC') }
   scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update
@@ -254,9 +254,7 @@ class User < ActiveRecord::Base
   end
   
   private
-  
-  
-  
+    
   def calculate_score_added_by_points_in_current_lesson
     added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)
      calculate_score(added_user_point_ids)

@@ -129,13 +129,22 @@ describe UserPoint do
         @user_point.process_review(0)
       end
       
-      it "returns the change of effective review times" do
+      it "returns the change of score" do
         
         @user_point.update_attribute :effectively_reviewed_times, 1
         expect(@user_point.process_review(0)).to be 1
         
         @user_point.update_attributes effectively_reviewed_times: 5, last_reviewed_date: Date.today - 2.days
         expect(@user_point.process_review(3)).to equal(-4)
+        
+        @user_point.update_attributes effectively_reviewed_times: 11, last_reviewed_date: Date.today - 2.days
+        expect(@user_point.process_review(0)).to equal(0)
+        
+        @user_point.update_attributes effectively_reviewed_times: 10, last_reviewed_date: Date.today - 2.days
+        expect(@user_point.process_review(0)).to equal(0)
+        
+        @user_point.update_attributes effectively_reviewed_times: 11, last_reviewed_date: Date.today - 2.days
+        expect(@user_point.process_review(3)).to equal(-9)
         
       end
       
