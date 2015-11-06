@@ -61,7 +61,7 @@ class User < ActiveRecord::Base
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   
-  scope :best_studying, -> { order('score ASC') }
+  scope :best_studying, -> { order('score DESC') }
   scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update

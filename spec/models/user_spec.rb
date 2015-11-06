@@ -531,10 +531,10 @@ describe User do
         
         @user, @friend1, @friend2, @friend3 = User.first, User.third, User.fourth, User.second
         
-        @user.update_attribute :score, 10
-        @friend1.update_attribute :score, 20
-        @friend2.update_attribute :score, 30
-        @friend3.update_attribute :score, 40
+        @user.update_attribute :score, 40
+        @friend1.update_attribute :score, 30
+        @friend2.update_attribute :score, 20
+        @friend3.update_attribute :score, 10
                                 
         @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
         
