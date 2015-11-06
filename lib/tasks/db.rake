@@ -107,22 +107,37 @@ namespace :db do
   
 end
 
-namespace :dev_user do
-  
-  desc 'Clean data for test user'
-  task clean: :environment do
-    u = User.find_by email: 'dangquocvi@hotmail.com'
-    u.taken_tests.destroy_all
-    u.user_points.destroy_all
-    u.update_attribute :current_lesson_id, 1
+namespace :db do
+
+  namespace :dev do
+    
+    namespace :user do
+    
+      desc 'Clean data for test user'
+      task clean_data: :environment do
+        u = User.find_by email: 'dangquocvi@hotmail.com'
+        u.taken_tests.destroy_all
+        u.user_points.destroy_all
+        u.update_attributes current_lesson_id: 1, level: Level.order('highest_score ASC').first, score: 0
+      end
+      
+      desc 'Create due points for test user'
+      task create_due_points: :environment do
+        
+        u = User.find_by email: 'dangquocvi@hotmail.com'
+        u.add_points_of_current_lesson
+        u.user_points.limit(7).update_all review_due_date: Date.today, last_reviewed_date: Date.today - 2.days
+        
+        first_level = Level.order('highest_score ASC').first
+        u.score = first_level.highest_score - 5
+        u.level = first_level
+        u.save
+        
+      end
+      
+    end
+    
   end
-  
-  desc 'Create due points for test user'
-  task create_due_points: :environment do
-    u = User.find_by email: 'dangquocvi@hotmail.com'
-    u.add_points_of_current_lesson
-    u.user_points.limit(5).update_all review_due_date: Date.today
-  end
-  
+
 end
   

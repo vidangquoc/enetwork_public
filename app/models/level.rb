@@ -10,6 +10,20 @@ class Level < ActiveRecord::Base
     :uniqueness => {:case_sensitive => false}
   }
   
+  def around_levels   
+    [previous_level, self, next_level]
+  end
+  
+  private
+  
+  def previous_level
+    Level.where('highest_score < ?', highest_score).order('highest_score DESC').first
+  end
+  
+  def next_level
+    Level.where('highest_score > ?', highest_score).order('highest_score ASC').first
+  end
+  
 end
 
 

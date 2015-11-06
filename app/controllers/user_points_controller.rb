@@ -2,6 +2,8 @@ class UserPointsController < ApplicationController
   
   def review
     
+    @around_levels = current_user.level.around_levels
+    
     @total_points = current_user.user_points.size
     
     @total_due_points = current_user.user_points.due.size
@@ -11,14 +13,11 @@ class UserPointsController < ApplicationController
   end
   
   def process_review
-        
-    params[:reminded_times].each_pair do |id, reminded_times|
-      user_point = current_user.user_points.detect{ |point| point.point_id == id.to_i }
-      user_point.process_review(reminded_times.to_i)
-    end if !params[:reminded_times].nil?
-              
-    current_user.save!
-      
+           
+    @process_review_result = current_user.process_review(params[:reminded_times])
+    
+    @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
+    
     @number_of_due_points = current_user.user_points.due.size
     
     if @number_of_due_points == 0

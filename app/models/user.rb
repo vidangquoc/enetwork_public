@@ -103,8 +103,7 @@ class User < ActiveRecord::Base
     next_lesson = self.current_lesson.next_active
     
     if ! next_lesson.nil?
-      self.current_lesson = next_lesson
-      #self.level_id = self.current_lesson.level_id
+      self.current_lesson = next_lesson      
       self.test_passed_date = Date.today
       self.save
     end
@@ -248,6 +247,10 @@ class User < ActiveRecord::Base
     self.level = Level.get_level_for_score(self.score)
     
     save
+    
+    Log.debug(review_data)
+    
+    Log.debug score_change
     
     {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
       

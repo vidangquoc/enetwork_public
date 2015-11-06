@@ -540,7 +540,7 @@ describe User do
         
       end
       
-      it 'orders user and friends according to highest score' do
+      it 'orders user and friends according to score' do
         
         expect(@user.top_friends.map(&:id)).to eq [@user, @friend1, @friend2, @friend3].map(&:id)
         

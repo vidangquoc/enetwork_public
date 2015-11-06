@@ -42,6 +42,42 @@ header .navbar {margin: 0}
   left: 3px;  
 }
 
+#level_container{
+  position: absolute;
+  top: 0;
+  left: 3px;
+}
+
+#level_container div{
+  width: 1em;
+  height: 1em; 
+  float: left;  
+}
+
+#current_level img, #next_level img{
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+}
+
+div#level_progress{  
+  width: 10em;
+  height: 0.9em;
+  margin-top: 0.1em;
+  border: solid rgb(188, 232, 241) 1px;
+  border-radius: 4px;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;  
+}
+
+#level_progress div{
+  background-color: green;
+  border-radius: 2px;
+  -moz-border-radius: 2px;
+  -webkit-border-radius: 2px;
+  height: 100%;
+}
+
 #beloved{display: none}
 
 #bottom_navbar form.navbar-form{

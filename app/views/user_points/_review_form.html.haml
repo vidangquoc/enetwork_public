@@ -9,6 +9,8 @@
   var sound_path = "#{sound_path("(sound_id)", "(version)")}"
   var point_example_path = "#{example_point_path("(point_id)")}"  
   var points = #{ raw render(:template => "user_points/review.json") }
+  var around_levels = #{@around_levels.to_json.html_safe}
+  var current_score = #{current_user.score}
 
 = render 'shared/message_modal'
 
@@ -27,6 +29,11 @@
       %span#due_points.text-primary
         = @total_due_points
       mục
+  
+  #level_container    
+    #current_level     
+    #level_progress
+    #next_level    
     
   #review_pane
   
@@ -49,7 +56,7 @@
     
       %div.mode.spelling.form-group{style: 'position: relative'}
       
-        %input#point_spelling.form-control{autocomlete: 'off', placeholder: 'tiếng Anh'}
+        %input#point_spelling.form-control{autocomlete: 'off'}
         
         %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
       
