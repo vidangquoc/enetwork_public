@@ -10,10 +10,6 @@ class Syllabus < ActiveRecord::Base
     :presence => true    
   }
   
-  validates :syllabus_order, {
-    :presence => true,
-  }
-  
   def next
     Syllabus.where(['syllabus_order > ?', self.syllabus_order]).first
   end

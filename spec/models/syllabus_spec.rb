@@ -8,21 +8,7 @@ describe Syllabus do
       FactoryGirl.create(:syllabus)
     end      
     
-    it { should validate_presence_of(:name) }
-    
-    it { should validate_presence_of(:syllabus_order) }       
-    
-    context 'order should be greater than 0' do
-      
-      syllabus = FactoryGirl.create(:syllabus)
-      
-      (0..-10).each do |order|
-        syllabus.syllabus_order = order
-        expect(syllabus).not_to be_valid
-        expect(syllabus.errors.error_types[:syllabus_order]).to include?(:greater_than)
-      end
-      
-    end        
+    it { should validate_presence_of(:name) }          
     
   end  
   
