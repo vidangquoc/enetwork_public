@@ -246,7 +246,7 @@ class Reviewer
   
   display_current_level_image: (current_level) ->
     
-    $img = $("<img>").attr('src', '/assets/levels/' + current_level.image)
+    $img = $("<img>").attr('src', current_level.image.tiny.url)
     
     $("#current_level").empty().append($img)
   
@@ -272,7 +272,7 @@ class Reviewer
   display_next_level_image: (next_level) ->
     
     if next_level?
-      $img = $("<img>").attr('src', '/assets/levels/' + next_level.image)
+      $img = $("<img>").attr('src', next_level.image.tiny.url)
       $("#next_level").empty().append($img)
     else #current level is the highest level
       $("#next_level").hide()
