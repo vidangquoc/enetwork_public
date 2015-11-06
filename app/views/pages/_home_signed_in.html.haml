@@ -20,7 +20,7 @@
       
         - if ! current_user.level.nil?
       
-          %img{src: asset_path("levels/#{current_user.level.image}")}
+          %img{src: "#{current_user.level.image.thumb.url}"}
   
   
   .col-sm-6

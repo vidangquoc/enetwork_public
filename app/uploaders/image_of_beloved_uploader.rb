@@ -1,29 +1,9 @@
 # encoding: utf-8
 
 class ImageOfBelovedUploader < BaseUploader
- 
-  include CarrierWave::MiniMagick
-
-  # Choose what kind of storage to use for this uploader:
-  storage :file
-  # storage :fog
    
-  def store_dir
-    "system/uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
-  end
-
-  # Provide a default URL as a default if there hasn't been a file uploaded:
-  #def default_url    
-  #  ActionController::Base.helpers.asset_path("fallback/" + [version_name, "image_of_beloved.jpg"].compact.join('_'))
-  #end
-      
   process :crop_and_resize
-  
-  # Add a white list of extensions which are allowed to be uploaded. 
-  def extension_white_list
-    %w(jpg jpeg gif png)
-  end
-  
+    
   private
   
   def crop_and_resize

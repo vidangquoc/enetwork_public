@@ -10,8 +10,18 @@ class Level < ActiveRecord::Base
     :uniqueness => {:case_sensitive => false}
   }
   
+  mount_uploader :image, LevelImageUploader
+  
   def around_levels   
     [previous_level, self, next_level]
+  end
+  
+  def image_thumb_url
+    image.thumb.url
+  end
+  
+  def image_tiny_url
+    image.tiny.url
   end
   
   private
@@ -25,7 +35,6 @@ class Level < ActiveRecord::Base
   end
   
 end
-
 
 class << Level
   

@@ -247,11 +247,7 @@ class User < ActiveRecord::Base
     self.level = Level.get_level_for_score(self.score)
     
     save
-    
-    Log.debug(review_data)
-    
-    Log.debug score_change
-    
+        
     {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
       
   end
