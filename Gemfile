@@ -50,7 +50,7 @@ group :test, :development do
   gem 'cucumber-rails', :require => false  
   gem 'parallel_tests' # run cucumber features accross multi cpu cores
   gem 'rspec-rails'
-  gem 'shoulda-matchers'
+  gem 'shoulda-matchers', :require => false  
   gem 'capybara'
   gem 'selenium-webdriver'
   gem "capybara-webkit" # for runing javasript test without opening a browser
