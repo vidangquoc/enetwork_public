@@ -101,8 +101,7 @@ vi:
             highest_score:
               blank: Hãy nhập số thứ tự
               not_a_number: Số thứ tự phải là một con số
-              not_an_integer: Số thứ tự phải là số nguyên
-              taken: Số thứ tự này đã được sử dụng
+              not_an_integer: Số thứ tự phải là số nguyên              
         
         syllabus:
           attributes:
