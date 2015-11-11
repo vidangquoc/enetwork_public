@@ -50,4 +50,8 @@ Enetwork::Application.routes.draw do
   
   get 'clear_session_data' => 'sessions#clear_data'
   
+  if Rails.env.development?
+    mount MailPreview => 'mail_view'
+  end
+  
 end

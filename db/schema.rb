@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151104084853) do
+ActiveRecord::Schema.define(version: 20151109095035) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -161,6 +161,17 @@ ActiveRecord::Schema.define(version: 20151104084853) do
   add_index "levels", ["deleted_at"], name: "index_levels_on_deleted_at", using: :btree
   add_index "levels", ["highest_score"], name: "index_levels_on_highest_score", using: :btree
 
+  create_table "notifications", force: true do |t|
+    t.string   "type"
+    t.integer  "from_user_id"
+    t.integer  "to_user_id"
+    t.boolean  "is_processed", default: false
+    t.text     "data"
+    t.datetime "defer_until"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
   create_table "points", force: true do |t|
     t.integer  "list_id"
     t.integer  "lesson_id"
@@ -244,6 +255,13 @@ ActiveRecord::Schema.define(version: 20151104084853) do
     t.boolean "is_passed"
     t.boolean "finished",   default: false
     t.integer "lesson_id"
+  end
+
+  create_table "user_events", force: true do |t|
+    t.integer  "user_id"
+    t.string   "type"
+    t.text     "data"
+    t.datetime "created_at"
   end
 
   create_table "user_points", force: true do |t|

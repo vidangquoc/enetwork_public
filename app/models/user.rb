@@ -61,8 +61,8 @@ class User < ActiveRecord::Base
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   
-  scope :best_studying, -> { order('score DESC') }
-  scope :with_ids, -> (ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
+  scope :best_studying, -> { order('score DESC') }  
+  scope :with_ids, ->(ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
     
   #validate :validate_birthday, :on => :update
        
@@ -191,6 +191,12 @@ class User < ActiveRecord::Base
       
       save
       
+      detect_and_create_overcome_friend_events(added_score)
+      
+      detect_and_create_reach_new_level_event(old_level, self.level)
+      
+      create_finish_lesson_event(current_lesson.id, added_score)
+      
     end
     
     {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
@@ -247,12 +253,43 @@ class User < ActiveRecord::Base
     self.level = Level.get_level_for_score(self.score)
     
     save
+    
+    detect_and_create_overcome_friend_events(score_change)
+    
+    detect_and_create_reach_new_level_event(old_level, self.level)
+    
+    create_point_reviewed_event(score_change)
         
     {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
       
   end
-  
+    
   private
+  
+  def detect_and_create_reach_new_level_event(old_level, new_level)
+    if new_level.highest_score > old_level.highest_score
+      UserReachNewLevelEvent.create user_id: self.id, data: {new_level_id: new_level.id}
+    end
+  end
+  handle_asynchronously :detect_and_create_reach_new_level_event
+  
+  def detect_and_create_overcome_friend_events(score_change)
+    overcome_friends = friends.where(["score >= ? AND score < ?", self.score - score_change, self.score])
+    overcome_friends.each do |friend|
+      UserOvercomeFriendEvent.create user_id: self.id, data: {friend_id: friend.id}
+    end
+  end
+  handle_asynchronously :detect_and_create_overcome_friend_events
+  
+  def create_point_reviewed_event(score_change)
+    UserPointReviewedEvent.create user_id: self.id, data: {score_change: score_change}
+  end
+  handle_asynchronously :create_point_reviewed_event
+  
+  def create_finish_lesson_event(lesson_id, score_added)
+    UserFinishLessonEvent.create user_id: self.id, data: {lesson_id: lesson_id, score_added: score_added}
+  end
+  handle_asynchronously :create_finish_lesson_event
     
   def calculate_score_added_by_points_in_current_lesson
     added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)

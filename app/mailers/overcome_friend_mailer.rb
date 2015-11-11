@@ -1,0 +1,7 @@
+class OvercomeFriendMailer < ApplicationMailer
+  def notify(notification)
+    @to_user = notification.to_user
+    @from_user = notification.from_user
+    mail to: @to_user.email, subject: "#{@from_user.first_name} đã vượt qua bạn"
+  end
+end

@@ -1,6 +1,6 @@
 GIT
   remote: git@github.com:vidaica/db_context.git
-  revision: 80318a60776ab107fd46e1034ac4f26f11c17f0c
+  revision: 7d4c260706005fc54a4351df28d2d71944881e8d
   specs:
     db_context (0.0.1)
       activerecord (>= 3.2.0)
@@ -31,8 +31,8 @@ GEM
       activerecord-deprecated_finders (~> 1.0.2)
       activesupport (= 4.0.3)
       arel (~> 4.0.0)
-    activerecord-deprecated_finders (1.0.3)
-    activerecord-import (0.7.0)
+    activerecord-deprecated_finders (1.0.4)
+    activerecord-import (0.10.0)
       activerecord (>= 3.0)
     activerecord-session_store (0.1.1)
       actionpack (>= 4.0.0, < 5)
@@ -123,6 +123,9 @@ GEM
       nokogiri (~> 1.5)
       rails (>= 3, < 5)
     daemons (1.1.9)
+    daemons-rails (1.2.1)
+      daemons
+      multi_json (~> 1.0)
     database_cleaner (1.4.0)
     debug_inspector (0.0.2)
     delayed_job (4.0.0)
@@ -182,12 +185,14 @@ GEM
     mail (2.5.4)
       mime-types (~> 1.16)
       treetop (~> 1.4.8)
+    mail_view (2.0.4)
+      tilt
     method_source (0.8.2)
     mime-types (1.25.1)
     mini_magick (4.1.0)
     mini_portile (0.6.2)
     minitest (4.7.5)
-    multi_json (1.11.0)
+    multi_json (1.11.2)
     multi_test (0.1.2)
     mysql2 (0.3.18)
     net-scp (1.2.1)
@@ -306,7 +311,7 @@ GEM
       execjs
       rails (>= 3.1)
       railties (>= 3.1)
-    tzinfo (0.3.43)
+    tzinfo (0.3.45)
     uglifier (2.7.1)
       execjs (>= 0.3.0)
       json (>= 1.8.0)
@@ -342,6 +347,7 @@ DEPENDENCIES
   cucumber
   cucumber-rails
   daemons
+  daemons-rails
   database_cleaner
   db_context!
   delayed_job (= 4.0.0)
@@ -357,6 +363,7 @@ DEPENDENCIES
   launchy
   less-rails
   mail
+  mail_view (~> 2.0.4)
   method_source
   mini_magick
   mysql2

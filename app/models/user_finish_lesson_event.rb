@@ -1,0 +1,40 @@
+class UserFinishLessonEvent < UserEvent
+  
+  def process
+    
+    user = User.find(user_id)
+    new_notifications = []
+    
+    user.friends.each do |friend|
+      
+      existing_unprocessed_notification = NotificationFinishLesson.find_by(
+                                                                            from_user_id: user.id,
+                                                                            to_user_id: friend.id,
+                                                                            is_processed: false
+                                                                          )
+      if existing_unprocessed_notification.nil?
+        new_notifications.push(NotificationFinishLesson.new(
+                                                         from_user_id: user.id,
+                                                         to_user_id: friend.id, defer_until: DateTime.now + 30.minutes,
+                                                         data: {
+                                                            score_added: data[:score_added],
+                                                            lesson_id: [data[:lesson_id]]
+                                                          }
+                                                         
+                                                        )
+                              )
+        
+      else
+        existing_unprocessed_notification.data[:score_added] = existing_unprocessed_notification.data[:score_added] + data[:score_added]
+        existing_unprocessed_notification.data[:lesson_id] = existing_unprocessed_notification.data[:lesson_id] + [data[:lesson_id]] 
+        existing_unprocessed_notification.defer_until = DateTime.now + 30.minutes
+        existing_unprocessed_notification.save
+      end
+      
+    end
+    
+    NotificationFinishLesson.import new_notifications if new_notifications.any?
+    
+  end
+  
+end

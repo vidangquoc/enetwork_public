@@ -1,0 +1,23 @@
+require "spec_helper"
+
+describe UserOvercomeFriendEvent do
+  
+  describe "methods" do
+    
+    describe "process" do
+      
+      it "notifies the overcome friend about the change" do
+        
+        @user, @friend1, @friend2 = 3.Users
+        event = UserOvercomeFriendEvent.create user_id: @user.id, data: {friend_id: @friend1.id}
+        event.process
+        
+        notification = NotificationOvercomeFriend.find_by from_user_id: @user.id, to_user_id: @friend1.id
+        expect(notification).not_to be nil
+        
+      end
+    end
+    
+  end
+  
+end

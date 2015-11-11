@@ -1,5 +1,4 @@
-class InvitationMailer < ActionMailer::Base
-  default from: CONSTANTS['system_email']
+class InvitationMailer < ApplicationMailer
   
   def invite(sender, email)
     @sender = sender

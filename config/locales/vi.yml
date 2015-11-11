@@ -150,7 +150,12 @@ vi:
           attributes:
             content:
               blank: Hãy nhập nội dung
-  
+        
+        user_event:
+          attributes:
+            user_id:
+              blank: Hãy cung cấp user_id
+              
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   
   test_failed_notice: Bạn chưa vượt qua bài kiểm rồi! Hãy xem lại bài học và thử lại lúc khác nhé!

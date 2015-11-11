@@ -41,6 +41,7 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 
 # To use Jbuilder templates for JSON
 gem 'jbuilder'
+gem 'daemons-rails'
 
 # To use debugger
 # gem 'debugger'
@@ -60,6 +61,7 @@ group :test, :development do
   gem 'factory_girl_rails'
   gem 'database_cleaner'
   gem 'email_spec' # for testing email
+  gem "mail_view", "~> 2.0.4"
   gem "action_mailer_cache_delivery" # for testing emails with Selenium
   gem 'faker'
   gem "thin"# fast ruby on rails server  

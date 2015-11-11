@@ -2,6 +2,12 @@ require 'spec_helper'
 
 describe Lesson do
   
+  before :each do
+    allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(nil)
+    allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(nil)
+    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({possible_pronunciations: [], valid_pronunciation: nil});
+  end
+  
   describe 'validations' do
     
     subject do

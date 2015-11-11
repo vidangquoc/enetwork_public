@@ -1,5 +1,4 @@
-class UserMailer < ActionMailer::Base
-  default from: CONSTANTS['system_email']
+class UserMailer < ApplicationMailer
   
   def confirm_registration(user)
     @user = user
