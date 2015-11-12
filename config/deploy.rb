@@ -3,7 +3,7 @@ lock '3.1.0'
 
 set :application, 'enetwork'
 set :rails_env, 'production'
-set :ssh_options, { user: 'deployer' }
+
 
 set :delayed_job_server_role, :worker
 set :delayed_job_args, "-n 2"
@@ -11,7 +11,8 @@ set :delayed_job_args, "-n 2"
 #after 'deploy:publishing', 'delayed_job:restart'
 after 'deploy:publishing', 'deploy:restart'                                     
 namespace :deploy do                                                            
-  task :restart do                                                                                                               
+  task :restart do
+    puts "RESTARTING ..."
     invoke 'delayed_job:restart'                                                
   end                                                                           
 end
