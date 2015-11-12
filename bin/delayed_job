@@ -1,4 +1,4 @@
-
+#!/usr/bin/env /home/deployer/.rvm/rubies/ruby-2.0.0-p451/bin/ruby
 
 require File.expand_path(File.join(File.dirname(__FILE__), '..', 'config', 'environment'))
 require 'delayed/command'

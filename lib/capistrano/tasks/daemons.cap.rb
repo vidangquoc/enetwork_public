@@ -9,7 +9,7 @@ namespace :daemons do
     on roles(daemons_roles) do
       within release_path do    
         with rails_env: fetch(:rails_env) do
-          execute :'rake daemons', :stop
+          execute :rake, 'daemons:stop'
         end
       end
     end
@@ -20,7 +20,7 @@ namespace :daemons do
     on roles(daemons_roles) do
       within release_path do
         with rails_env: fetch(:rails_env) do
-          execute :'rake', 'daemons start'
+          execute :rake, 'daemons:start'
         end
       end
     end
@@ -31,7 +31,8 @@ namespace :daemons do
     on roles(daemons_roles) do
       within release_path do
         with rails_env: fetch(:rails_env) do
-          execute :'rake daemons', args, :restart
+          execute :rake, 'daemons:stop'
+          execute :rake, 'daemons:start'
         end
       end
     end

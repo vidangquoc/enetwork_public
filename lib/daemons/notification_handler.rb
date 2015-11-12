@@ -18,8 +18,6 @@ while($running) do
   
   Notification.process
   
-  Log.daemons "Finished processing notifications at #{DateTime.now}"
-    
-  sleep 360 #sleep 10 minutes
+  sleep 300 #sleep 5 minutes
   
 end

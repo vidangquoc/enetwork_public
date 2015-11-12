@@ -34,8 +34,7 @@ namespace :delayed_job do
   task :restart do
     on roles(delayed_job_roles) do
       within release_path do
-        with rails_env: fetch(:rails_env) do
-          puts "RESTARTING DELAYED JOB ..."
+        with rails_env: fetch(:rails_env) do          
           execute :'bin/delayed_job', args, :restart
         end
       end

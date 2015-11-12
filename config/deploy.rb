@@ -11,6 +11,7 @@ set :delayed_job_args, "-n 2"
 #after 'deploy:publishing', 'delayed_job:restart'
 after 'deploy:publishing', 'deploy:restart'
 after "deploy:restart", "delayed_job:restart"
+after "deploy:restart", "daemons:restart"
 after "deploy:restart", "deploy:cleanup"
 
 # Default branch is :master
