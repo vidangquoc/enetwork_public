@@ -78,8 +78,8 @@ Enetwork::Application.configure do
     address: "smtp.mailgun.org",
     port: 587,
     domain: "encake.com",
-    user_name: AppConfig[:smtp_username],
-    password: AppConfig[:smtp_password],
+    user_name: (AppConfig[:smtp_username] rescue ''),
+    password: (AppConfig[:smtp_password] rescue ''),
     openssl_verify_mode: 'none',
     enable_starttls_auto: true
   }

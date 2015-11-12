@@ -9,13 +9,8 @@ set :delayed_job_server_role, :worker
 set :delayed_job_args, "-n 2"
 
 #after 'deploy:publishing', 'delayed_job:restart'
-after 'deploy:publishing', 'deploy:restart'                                     
-namespace :deploy do                                                            
-  task :restart do
-    puts "RESTARTING ..."
-    invoke 'delayed_job:restart'                                                
-  end                                                                           
-end
+after 'deploy:publishing', 'deploy:restart'
+after "deploy:restart", "delayed_job:restart"
 after "deploy:restart", "deploy:cleanup"
 
 # Default branch is :master
