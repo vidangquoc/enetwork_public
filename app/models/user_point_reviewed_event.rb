@@ -11,18 +11,23 @@ class UserPointReviewedEvent < UserEvent
                                                                             from_user_id: user.id,
                                                                             to_user_id: friend.id,
                                                                             is_processed: false
-                                                                          )
-      Log.debug existing_unprocessed_notification.inspect
+                                                                          )      
       if existing_unprocessed_notification.nil?
         new_notifications.push(NotificationPointReviewed.new(
-                                                         from_user_id: user.id,
-                                                         to_user_id: friend.id, defer_until: DateTime.now + 30.minutes,
-                                                         data: {score_change: data[:score_change]}
+                                                          from_user_id: user.id,
+                                                          to_user_id: friend.id, defer_until: DateTime.now + 30.minutes,
+                                                          data: {
+                                                            score_change: data[:score_change],
+                                                            score_diff: user.score - friend.score,
+                                                            number_of_reviewed_items: data[:number_of_reviewed_items]
+                                                          }
                                                         )
                               )
         
       else
         existing_unprocessed_notification.data[:score_change] = existing_unprocessed_notification.data[:score_change] + data[:score_change]
+        existing_unprocessed_notification.data[:score_diff] = user.score - friend.score
+        existing_unprocessed_notification.data[:number_of_reviewed_items] = existing_unprocessed_notification.data[:number_of_reviewed_items] + data[:number_of_reviewed_items]
         existing_unprocessed_notification.defer_until = DateTime.now + 30.minutes
         existing_unprocessed_notification.save
       end

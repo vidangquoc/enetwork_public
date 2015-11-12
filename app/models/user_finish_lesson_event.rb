@@ -10,15 +10,18 @@ class UserFinishLessonEvent < UserEvent
       existing_unprocessed_notification = NotificationFinishLesson.find_by(
                                                                             from_user_id: user.id,
                                                                             to_user_id: friend.id,
-                                                                            is_processed: false
+                                                                            is_processed: false,
+                                                                            
                                                                           )
       if existing_unprocessed_notification.nil?
         new_notifications.push(NotificationFinishLesson.new(
                                                          from_user_id: user.id,
-                                                         to_user_id: friend.id, defer_until: DateTime.now + 30.minutes,
+                                                         to_user_id: friend.id,
+                                                         defer_until: DateTime.now + 30.minutes,
                                                          data: {
                                                             score_added: data[:score_added],
-                                                            lesson_id: [data[:lesson_id]]
+                                                            lesson_id: [data[:lesson_id]],
+                                                            score_diff: user.score - friend.score
                                                           }
                                                          
                                                         )
@@ -26,7 +29,8 @@ class UserFinishLessonEvent < UserEvent
         
       else
         existing_unprocessed_notification.data[:score_added] = existing_unprocessed_notification.data[:score_added] + data[:score_added]
-        existing_unprocessed_notification.data[:lesson_id] = existing_unprocessed_notification.data[:lesson_id] + [data[:lesson_id]] 
+        existing_unprocessed_notification.data[:lesson_id] = existing_unprocessed_notification.data[:lesson_id] + [data[:lesson_id]]
+        existing_unprocessed_notification.data[:score_diff] = user.score - friend.score
         existing_unprocessed_notification.defer_until = DateTime.now + 30.minutes
         existing_unprocessed_notification.save
       end

@@ -258,10 +258,14 @@ class User < ActiveRecord::Base
     
     detect_and_create_reach_new_level_event(old_level, self.level)
     
-    create_point_reviewed_event(score_change)
+    create_point_reviewed_event(score_change, review_data.count)
         
     {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
       
+  end
+  
+  def name
+    (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
     
   private
@@ -281,8 +285,8 @@ class User < ActiveRecord::Base
   end
   handle_asynchronously :detect_and_create_overcome_friend_events
   
-  def create_point_reviewed_event(score_change)
-    UserPointReviewedEvent.create user_id: self.id, data: {score_change: score_change}
+  def create_point_reviewed_event(score_change, number_of_reviewed_items)
+    UserPointReviewedEvent.create user_id: self.id, data: {score_change: score_change, number_of_reviewed_items: number_of_reviewed_items}
   end
   handle_asynchronously :create_point_reviewed_event
   

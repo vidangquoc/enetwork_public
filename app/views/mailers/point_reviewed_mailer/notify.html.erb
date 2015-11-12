@@ -1,2 +1,14 @@
-<%= @from_user.first_name %> đã ôn tập và đạt thêm <%= @score_change %> điểm. 
-Hãy <a href="http://<%= Constants.domain %>" >thi đua nào</a>.
+<%= render partial: "shared/email_button_style" %>
+
+<%= @from_user.name %> đã ôn tập <%= @number_of_reviewed_items %> mục và đạt thêm <%= @score_change %> điểm, 
+<% if @score_diff > 0 then %>
+  nới rộng khoảng cách với bạn lên <%= @score_diff %> điểm.
+<p>
+Hãy  <a class="btn" ref="http://<%= Constants.domain %>" >Rút Ngắn Khoảng Cách</a>
+</p>
+<% else %>
+  rút ngắn khoảng cách với bạn xuống còn <%= @score_diff.abs %> điểm.
+<p>
+Hãy <a class='btn' href="http://<%= Constants.domain %>" >Nới Rộng Khoảng Cách</a>
+</p>
+<% end %>

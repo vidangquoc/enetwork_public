@@ -879,6 +879,7 @@ describe User do
         event = UserPointReviewedEvent.find_by user_id: @user.id 
         expect(event).not_to be nil
         expect(event.data[:score_change]).to be 2
+        expect(event.data[:number_of_reviewed_items]).to be 2
         
       end
       
@@ -915,6 +916,17 @@ describe User do
         
       end
           
+    end
+    
+    describe "name" do      
+      it "returns middle name + first name if middle name is present" do
+        @user.update_attributes first_name: 'Vi', middle_name: 'Quoc', last_name: 'Dang'
+        expect(@user.name).to eq "Quoc Vi"
+      end
+      it "returns first name + first name if middle name is not present" do
+        @user.update_attributes first_name: 'Vi', middle_name: '', last_name: 'Dang'
+        expect(@user.name).to eq "Dang Vi"
+      end
     end
         
   end
