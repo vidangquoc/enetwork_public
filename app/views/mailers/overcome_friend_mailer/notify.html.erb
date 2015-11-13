@@ -1,2 +1,6 @@
-<%= @from_user.first_name %> đã vượt qua bạn.
-Hãy <a href="http://<%= Constants.domain %>">vượt lại</a>.
+<%= render partial: 'shared/email_button_style' %>
+
+<%= @from_user.name %> đã vượt qua bạn với khoảng cách <%= @score_diff %> điểm.
+<p>
+Hãy <a class="btn" href="http://<%= Constants.domain %>">Dành Lại Thứ Hạng</a>
+</p>

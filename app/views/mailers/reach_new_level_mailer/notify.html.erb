@@ -1,2 +1,6 @@
-<%= @from_user.first_name %> đã đạt cấp độ mới <%= @new_level.name %>. 
-Hãy <a href="http://<%= Constants.domain %>" >thi đua nào</a>.
+<%= render partial: 'shared/email_button_style' %>
+
+<%= @from_user.name %> vừa lên cấp <%= @new_level.name %>.
+<p>
+Hãy <a class="btn" href="http://<%= Constants.domain %>" >Nâng Cấp Của Bạn</a>
+</p>

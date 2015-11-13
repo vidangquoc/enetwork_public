@@ -6,6 +6,7 @@ class MailPreview < MailView
   end
   def overcome_friend_notify
     notification = Notification.new(from_user_id: User.first.id, to_user_id: User.second.id)
+    notification.data = {score_diff: 15}
     OvercomeFriendMailer.notify(notification)
   end
   def finish_lesson_notify
