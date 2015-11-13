@@ -138,6 +138,11 @@ namespace :db do
     end
     
   end
-
+    
+  desc "destroy failed delayed jobs that reach max attemps and older than one month ago"
+  task clear_failed_jobs: :environment do
+    BackgroundJob.delete_failed_jobs
+  end
+    
 end
   
