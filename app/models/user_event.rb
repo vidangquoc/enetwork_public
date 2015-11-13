@@ -14,4 +14,8 @@ class UserEvent < ActiveRecord::Base
     #child classes are expected to overide this method
   end
   
+  def event_type
+    self.class.name
+  end
+  
 end

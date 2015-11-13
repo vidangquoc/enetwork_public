@@ -1,11 +1,15 @@
 class Notification < ActiveRecord::Base
   
-  belongs_to :to_user, class_name: 'User'
-  belongs_to :from_user, class_name: 'User'
+  belongs_to :to_user, class_name: 'User', foreign_key: :to_user_id
+  belongs_to :from_user, class_name: 'User', foreign_key: :from_user_id
   serialize :data, Hash
   
   def process
     update_attribute :is_processed, true
+  end
+  
+  def event_type
+    self.class.name
   end
   
 end
