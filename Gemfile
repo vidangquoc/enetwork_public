@@ -42,6 +42,7 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 # To use Jbuilder templates for JSON
 gem 'jbuilder'
 gem 'daemons-rails'
+gem 'premailer-rails'
 
 # To use debugger
 # gem 'debugger'

@@ -5,6 +5,6 @@ class PointReviewedMailer < ApplicationMailer
     @score_change = notification.data[:score_change]
     @score_diff = notification.data[:score_diff]
     @number_of_reviewed_items = notification.data[:number_of_reviewed_items]
-    mail to: @to_user.email, subject: "#{@from_user.first_name} đã ôn tập #{@number_of_reviewed_items} mục và đạt thêm #{@score_change} điểm"
+    mail to: @to_user.email, subject: "#{@from_user.name} đã ôn tập #{@number_of_reviewed_items} mục và đạt thêm #{@score_change} điểm"
   end
 end

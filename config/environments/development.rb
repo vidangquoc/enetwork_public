@@ -27,11 +27,13 @@ Enetwork::Application.configure do
   config.eager_load = false
   
   config.serve_static_assets = true
-     
+  
+  Rails.application.routes.default_url_options[:host] = 'localhost:3000'
+       
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.perform_deliveries = true
   config.action_mailer.raise_delivery_errors = true
-
+  
   config.action_mailer.smtp_settings = {
     :address              => "smtp.gmail.com",
     :port                 => 587,
@@ -40,8 +42,20 @@ Enetwork::Application.configure do
     :password             => 'vidaica.vidaica',
     :authentication       => 'plain',
     :enable_starttls_auto => true
-  }
+  }    
   
-  Rails.application.routes.default_url_options[:host] = 'localhost:3000'
+  #action mailer
+  #config.action_mailer.default_url_options = { :host => 'encake.com' }  
+  #config.action_mailer.delivery_method = :smtp
+  #config.action_mailer.smtp_settings = {
+  #  authentication: :plain,
+  #  address: "smtp.mailgun.org",
+  #  port: 587,
+  #  domain: "encake.com",
+  #  user_name: 'postmaster@sandbox13744.mailgun.org',
+  #  password: '9pywaswdvcv4',
+  #  openssl_verify_mode: 'none',
+  #  enable_starttls_auto: true
+  #}
   
 end

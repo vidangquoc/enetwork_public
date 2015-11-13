@@ -1,6 +1,6 @@
-<%= render partial: 'shared/email_button_style' %>
+<%= stylesheet_link_tag 'emails' %>
 
 <%= @from_user.name %> đã vượt qua bạn với khoảng cách <%= @score_diff %> điểm.
-<p>
-Hãy <a class="btn" href="http://<%= Constants.domain %>">Dành Lại Thứ Hạng</a>
+<p class='btn-container'>
+  <a class="btn" href="<%= root_url %>" >Dành Lại Thứ Hạng</a>
 </p>

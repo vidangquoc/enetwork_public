@@ -1,7 +1,7 @@
 class MailPreview < MailView
   def point_reiviewed_notify
     notification = Notification.new(from_user_id: User.first.id, to_user_id: User.second.id)
-    notification.data  = {number_of_reviewed_items: 8, score_change: 5, score_diff: 1500}
+    notification.data  = {number_of_reviewed_items: 8, score_change: 5, score_diff: -1500}
     PointReviewedMailer.notify(notification)
   end
   def overcome_friend_notify
