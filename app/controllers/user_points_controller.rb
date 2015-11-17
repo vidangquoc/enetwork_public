@@ -42,6 +42,7 @@ class UserPointsController < ApplicationController
       @process_review_result = current_user.put_points_to_bag(params[:reminded_times].keys)
       @new_points_to_learn = get_new_points_to_learn
       @number_of_due_points = 0
+      @number_of_learnt_points = params[:reminded_times].keys.count
       
     end
     

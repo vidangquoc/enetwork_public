@@ -82,17 +82,15 @@ class Reviewer
                   
       $("#due_points").html(' ' + response.due_points)
       
+      $("#total_points").html( parseInt($("#total_points").html()) + response.learnt_points ) if response.learnt_points?
+      
       if response.due_points > 0
-        
-        console.log 'reviewing'
         
         @init_review response.points
         
         @stop_finish_review()
         
       else #no more points to review
-        
-        console.log 'learning'
         
         @change_mode() if @mode == 'reviewing'
         

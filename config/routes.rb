@@ -1,7 +1,7 @@
 Enetwork::Application.routes.draw do
                 
   get "compliments/one"
-  root :to => 'pages#home'      
+  root :to => 'user_points#review' #'pages#home'      
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:new, :create]
   resources :user_points, only: [:update] do

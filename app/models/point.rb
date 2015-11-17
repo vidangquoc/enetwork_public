@@ -172,3 +172,15 @@ class Point < ActiveRecord::Base
   end
     
 end
+
+class << Point
+  def find_highest_lesson_in_points(point_ids)
+    Lesson
+    .joins(:points)
+    .select("lessons.id, lessons.position")
+    .where(['points.id IN (?)', point_ids])
+    .order('lessons.position DESC')
+    .first
+    .id
+  end
+end

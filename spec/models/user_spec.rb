@@ -395,10 +395,6 @@ describe User do
       
       before :each do
         
-        #@level1, @level2, @level3 = 3.Levels
-        #@lesson = Lesson.one.has_2_points
-        #@user.current_lesson = @lesson        
-        #@user.save
         10.Points
         @point1, @point2 = Point.limit(2)
         @point_ids = [@point1.id, @point2.id]
@@ -456,6 +452,23 @@ describe User do
       it "returns added score" do
         result = @user.put_points_to_bag(@point_ids)
         expect(result[:added_score]).to be 2
+      end
+      
+      context "points put to the user's point bag have gotten from a lesson different from current lesson" do
+        
+        it "updates the user's current lesson" do
+          
+          (lesson1, current_lesson, lesson3 = 3.Lessons)
+          .belongs_to(1.Syllabus)
+          .each_has_3_points
+          @user.update_attribute :current_lesson, current_lesson
+          point_ids = @user.current_lesson.points.map(&:id) + lesson3.points.first(2).map(&:id)
+          
+          @user.put_points_to_bag(point_ids)          
+          expect(@user.reload.current_lesson.id).to be lesson3.id          
+          
+        end
+        
       end
       
       context "user's level has not changed" do

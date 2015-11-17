@@ -257,6 +257,8 @@ class User < ActiveRecord::Base
     
     self.level = Level.get_level_for_score(self.score)
     
+    self.current_lesson_id = Point.find_highest_lesson_in_points(point_ids)
+    
     save
     
     detect_and_create_overcome_friend_events(added_score)
@@ -333,7 +335,7 @@ class User < ActiveRecord::Base
   end
     
   private
-  
+    
   def detect_and_create_reach_new_level_event(old_level, new_level)
     if new_level.highest_score > old_level.highest_score
       UserReachNewLevelEvent.create user_id: self.id, data: {new_level_id: new_level.id}
