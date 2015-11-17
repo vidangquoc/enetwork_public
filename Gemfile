@@ -5,6 +5,7 @@ gem 'rails', '4.0.3'
 gem 'rubyzip', '0.9.9'
 gem 'mysql2'
 gem 'jquery-rails'
+gem 'jquery-ui-rails'
 gem 'haml-rails'
 gem 'mail'
 gem "omnicontacts"

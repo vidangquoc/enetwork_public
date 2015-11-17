@@ -12,7 +12,7 @@ json.sound do
   end
 end
 
-if(get_main_example rescue true)
+if(get_main_example rescue false)
 
   json.main_example do
   
@@ -23,7 +23,7 @@ if(get_main_example rescue true)
       json.content point.main_example.content
       json.meaning point.main_example.meaning
       
-      json.sound do |sound|
+      json.sound do
       
         if  point.main_example.sound
           json.id point.main_example.sound.id
@@ -31,10 +31,30 @@ if(get_main_example rescue true)
         end
         
       end
+      
+      json.grammar_point do
+        if point.main_example.grammar_point
+          json.lesson_id point.main_example.grammar_point.lesson_id
+        end
+      end
     
     end
     
   end
   
 end  
-  
+
+if (get_question rescue false)  
+  if point.first_valid_question
+    json.question do
+      json.id point.first_valid_question.id
+      json.content point.first_valid_question.content
+      json.right_answer_id point.first_valid_question.right_answer_id
+      json.answers point.first_valid_question.answers do |answer|
+        json.id answer.id
+        json.content answer.content
+      end
+    end
+  end
+end
+

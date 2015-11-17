@@ -11,6 +11,7 @@
   var points = #{ raw render(:template => "user_points/review.json") }
   var around_levels = #{@around_levels.to_json.html_safe}
   var current_score = #{current_user.score}
+  var mode = "#{@mode}"
 
 = render 'shared/message_modal'
 
@@ -39,30 +40,29 @@
   
     %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
     
-      %div.mode.spelling.review_title
+      %div.phase.spelling.review_title
         %i Nhập và đọc từ tiếng anh của:
+      
+      %div.phase.grammar.review_title
+        %i Hãy chọn trả lời đúng
         
-      %div.mode.listening.review_title
+      %div.phase.listening.review_title
         %i Nghe và lập lại những gì bạn nghe thấy
         
-      %div.mode.speaking.review_title
+      %div.phase.speaking.review_title
         %i Đọc câu tiếng anh tương ứng với câu sau:
         
-      %div#current_point.mode.spelling.speaking.well
+      %div#current_point.phase.spelling.grammar.speaking.well
       
-    %div#reminded_content.mode.alert.alert-warning
+    %div#reminded_content.phase.alert.alert-warning
     
     %div{style: 'margin-top: 10px'}
     
-      %div.mode.spelling.form-group{style: 'position: relative'}
+      %div.phase.spelling.form-group{style: 'position: relative'}
       
         %input#point_spelling.form-control{autocomlete: 'off'}
         
         %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
-      
-  #beloved
-  
-    = render 'shared/beloved'
       
 = content_for :footer do
 
@@ -73,7 +73,7 @@
       = form_tag points_review_path, :id => 'review_form', class: 'navbar-form navbar-left', role: 'search' do
                 
         .form-group
-          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp. ( Lưu ý: mục nào được trợ giúp nhiều sẽ được ôn thường xuyên hơn )'}
+          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp'}
           %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục'}
               
           

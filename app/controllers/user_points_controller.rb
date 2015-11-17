@@ -7,31 +7,45 @@ class UserPointsController < ApplicationController
     @total_points = current_user.user_points.size
     
     @total_due_points = current_user.user_points.due.size
-        
-    @points = current_user.points_for_review(Constants.reviewing_number_of_points) if @total_due_points > 0   
-        
+    
+    if @total_due_points > 0    
+      @points = get_points_to_review
+      @mode = 'reviewing'
+    else
+      @points = get_new_points_to_learn
+      @mode = 'learning'
+    end
+    
   end
   
   def process_review
-           
-    @process_review_result = current_user.process_review(params[:reminded_times])
     
-    @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
+    mode = params[:mode]
     
-    @number_of_due_points = current_user.user_points.due.size
-    
-    if @number_of_due_points == 0
+    if mode == 'reviewing'
       
-      @compliment = Compliment.find_compliment(
-                              for_task: 'review',
-                              for_gender: current_user.gender,
-                              from: (current_user.relationship_to_beloved.blank? ? 'system' : current_user.relationship_to_beloved )
-                            )
+      @process_review_result = current_user.process_review(params[:reminded_times])
+      @number_of_due_points = current_user.user_points.due.size
+      
+      if @number_of_due_points == 0
+      
+        @new_points_to_learn = get_new_points_to_learn
+        
+      else
+        
+        @points_to_review = get_points_to_review
+        
+      end
+    
     else
       
-      @points_to_review = current_user.points_for_review(Constants.reviewing_number_of_points)
+      @process_review_result = current_user.put_points_to_bag(params[:reminded_times].keys)
+      @new_points_to_learn = get_new_points_to_learn
+      @number_of_due_points = 0
       
     end
+    
+    @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
   
   end
   
@@ -46,10 +60,12 @@ class UserPointsController < ApplicationController
   
   private
   
-  def get_user_points(args)
-    reviewed_point_ids = params[:reminded_times].keys
-    user_points = current_user.user_points.where(['id IN (?)', reviewed_point_ids])
-    user_points
+  def get_points_to_review
+    current_user.points_for_review(Constants.reviewing_number_of_points)
+  end
+  
+  def get_new_points_to_learn
+    current_user.new_points_to_learn(Constants.reviewing_number_of_points)
   end
   
 end

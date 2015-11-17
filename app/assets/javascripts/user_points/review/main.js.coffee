@@ -4,7 +4,7 @@ $ = jQuery
 
 $ ->
    
-  reviewer = new Reviewer()
+  reviewer = new Reviewer(window.mode)
   reviewer.init_review(points)
 
     
@@ -13,14 +13,24 @@ class Reviewer
   review_tracker: null
   
   sound_handler: null
+  
+  mode: 'reviewing' # reviewing, learning
+  
+  learning_phases: ['spelling', 'grammar',  'speaking']
+   
+  reviewing_phases: ['spelling', 'speaking'] #listening
     
-  modes: ['spelling', 'speaking'] #listening
-    
-  current_mode: null
+  current_phase: null
 
-  constructor: ->
+  constructor: (mode)->
     
-    @current_mode = @modes[0]
+    @mode = mode
+    
+    @phases = if mode == 'learning' then @learning_phases else @reviewing_phases
+  
+    @current_phase = @phases[0]
+    
+    @show_current_phase()
     
     @sound_handler = new SoundHandler
     
@@ -40,12 +50,12 @@ class Reviewer
       
     $('#remind_btn, #next_point').tooltip()
         
-    initializeBeloved()
+    #initializeBeloved()
   
   
   init_review: (points) ->
         
-    @review_tracker = new ReviewTracker(points, => @change_mode() )
+    @review_tracker = new ReviewTracker(points, => @change_phase() )
     
     @register_sounds() 
     
@@ -66,25 +76,29 @@ class Reviewer
     
     @start_finish_review()      
     
-    $.postJSON( process_review_path, reminded_times: @review_tracker.reminded_times() )
+    $.postJSON( process_review_path, reminded_times: @review_tracker.reminded_times(), mode: @mode )
     
     .success (response) =>
                   
       $("#due_points").html(' ' + response.due_points)
       
-      if response.due_points > 0              
+      if response.due_points > 0
+        
+        console.log 'reviewing'
         
         @init_review response.points
         
         @stop_finish_review()
         
-      else #no more points to review              
-                
-        setCompliment(response.compliment?.content)
-      
-        @show_beloved()
+      else #no more points to review
         
-        $('#next_point').css(visibility: 'hidden')
+        console.log 'learning'
+        
+        @change_mode() if @mode == 'reviewing'
+        
+        @init_review response.new_points
+        
+        @stop_finish_review()
       
       if response.process_review_result.level_changed != 0
         
@@ -93,20 +107,34 @@ class Reviewer
       @display_level(window.around_levels, response.score)
       
                                         
-  change_mode: ->
+  change_phase: ->
     
-    @current_mode = @next_mode()
+    @current_phase = @next_phase()
         
-    if @is_current_mode_first_mode()
+    if @is_current_phase_first_phase()
       @clear_display_screen()
       @finish_review()
     
-    $('.mode').hide()
-    $('.' + @current_mode).show()
+    @show_current_phase()
+    
+  show_current_phase: ->
+    
+    $('.phase').hide()
+    $('.' + @current_phase).show()
   
-  next_mode: -> if @modes[@modes.indexOf(@current_mode) + 1]? then @modes[@modes.indexOf(@current_mode) + 1] else @modes[0]
+  next_phase: -> if @phases[@phases.indexOf(@current_phase) + 1]? then @phases[@phases.indexOf(@current_phase) + 1] else @phases[0]
   
-  is_current_mode_first_mode: -> @current_mode == @modes[0]
+  change_mode: ->
+    
+    @mode = 'learning'
+    
+    @phases = @learning_phases
+    
+    @current_phase = @phases[0]
+    
+    @show_current_phase()
+  
+  is_current_phase_first_phase: -> @current_phase == @phases[0]
   
   bind_window_keyup: ->
     
@@ -121,22 +149,31 @@ class Reviewer
     
   remind_point: ->
     
-    if @current_mode == 'spelling'
-      pronunciation = if @current_point().pronunciation then " /" + @current_point().pronunciation + "/" else ""
-      $('#reminded_content').html( @split_content(@current_point()) + pronunciation ).show()
+    if @current_phase == 'spelling'
+      pronunciation = if @current_point().pronunciation then " /" + @current_point().pronunciation + "/" else ""      
+      $('#reminded_content').html( @split_content(@current_point()) + pronunciation + @google_search_link()).show()
+      @review_tracker.record_reminding()
+    else if @current_phase == 'grammar'
+      @set_correct_grammar_answer()
       @review_tracker.record_reminding()
     else
       $('#reminded_content').html( @current_point().main_example.content ).show()    
     
-    @play_sound()
-    
+    @play_sound() if @current_phase != 'grammar'
+  
+  google_search_link: ->
+    google_search_key = if @current_point().google_search_key then @current_point().google_search_key else @current_point().content
+    link = "https://www.google.com/search?safe=active&tbm=isch&q=" + google_search_key
+    " <a class='google_search_link' target='_blank' href='" +link+ "'>(Xem hình minh họa)</a>"
     
   split_content: (point)-> if point.split_content then point.split_content else point.content
   
   move_on_to_next_point: ->
     
-    if @current_mode == 'spelling'
+    if @current_phase == 'spelling'
       @check_spelling()
+    else if @current_phase == 'grammar'
+      @check_grammar_answer()
     else
       @play_sound()
       @display_point @review_tracker.next_point()
@@ -153,6 +190,30 @@ class Reviewer
       @show_incorrect_spelling_tip()
       
     $('#point_spelling').val('')
+  
+  check_grammar_answer: ->
+    
+    @clear_grammar_error_state()  
+    
+    $chosen_radio = $('input[id^=answer_]:checked')
+    
+    if $chosen_radio.length == 0
+      $("#current_point").effect('shake')
+    else if $chosen_radio.data('id') != @current_point().question.right_answer_id
+      $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
+    else
+      @display_point @review_tracker.next_point()
+  
+  clear_grammar_error_state: ->
+    $('input[id^=answer_]').closest('li').css({backgroundColor: 'white'})
+  
+  set_correct_grammar_answer: ->
+    
+    @clear_grammar_error_state()
+    
+    $right_answer_radio = $('input[id=answer_' + @current_point().question.right_answer_id + ']')
+    $right_answer_radio.prop('checked', true)
+    $right_answer_radio.closest('li').css({backgroundColor: 'lightgreen'})
     
   spelling_empty: ->  $.trim( $('#point_spelling').val() ) == ''
   
@@ -284,10 +345,10 @@ class Reviewer
     
     @draw_point_on_screen @point_content_to_show(point)
     
-    setTimeout (-> $("#point_spelling").focus() ), 10 if @current_mode == 'spelling'
+    setTimeout (-> $("#point_spelling").focus() ), 10 if @current_phase == 'spelling'
       
       
-  play_sound: -> @sound_handler.play( @current_point(), @current_mode != 'spelling' )
+  play_sound: -> @sound_handler.play( @current_point(), @current_phase != 'spelling' )
   
   
   draw_point_on_screen: (point_content)->
@@ -295,6 +356,9 @@ class Reviewer
     $('#reminded_content').html('').hide()
         
     $("#current_point").html(point_content)
+    
+    $("#current_point input[type=radio]").on 'keyup keydown keypress', (event) -> event.preventDefault()
+      
     
     @align_review_pane_on_screen()
     
@@ -304,9 +368,21 @@ class Reviewer
   
   point_content_to_show: (point) ->
     
-    if @current_mode == 'spelling'
+    if @current_phase == 'spelling'
       (if point.point_type? then "<mall><em>" + point.point_type + "</em></small>. " else "") + point.meaning
-    else if @current_mode == 'speaking'
+    else if @current_phase == 'grammar'
+      html = "<div>" + point.question.content + "</div>"
+      html += "<ul class='list-group'>"
+      for answer in point.question.answers
+        html += "<li class='list-group-item'>"
+        html += "<input type='radio' data-id='" + answer.id + "' id = 'answer_" + answer.id + "' name='question_" + point.question.id + "_answer' />"
+        html += " <label for='answer_" + answer.id + "'>" + answer.content + "</label>"
+        html += "</li>"
+      html += "</ul>"
+      html += "<div class='lesson-link-container'>"
+      html += "<a target='_blank' href='/lessons/" + point.main_example.grammar_point.lesson_id + "'>Xem bài học</a>"
+      html += "</div>"
+    else if @current_phase == 'speaking'
       point.main_example.meaning
       
         
@@ -319,9 +395,9 @@ class Reviewer
   points: -> @review_tracker.points
       
       
-  show_beloved: -> $('#beloved').show()
+  #show_beloved: -> $('#beloved').show()
   
   
-  hide_beloved: -> $('#beloved').hide()
+  #hide_beloved: -> $('#beloved').hide()
   
     

@@ -73,7 +73,36 @@ class User < ActiveRecord::Base
   
   def points_for_review(number_of_points)    
     user_point_ids = user_points.due.limit(number_of_points).map(&:id)
-    Point.includes(:main_example).joins(:user_points).where(['user_points.id IN (?)', user_point_ids]).shuffle
+    Point
+    .includes(:sound)
+    .includes(main_example: [:sound, :grammar_point])
+    .includes(first_valid_question: :answers)
+    .joins(:user_points)
+    .where(['user_points.id IN (?)', user_point_ids])
+    .shuffle
+  end
+  
+  def new_points_to_learn(number_of_points = 10)
+    
+    current_syllabus = current_lesson.syllabus
+    
+    Point
+    .includes(:sound)
+    .includes(main_example: [:sound, :grammar_point])
+    .includes(first_valid_question: :answers)
+    .joins(lesson: :syllabus)
+    .joins("LEFT OUTER JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{self.id}")
+    .where(['user_points.point_id IS NULL']) #excludes points already be in user's bag
+    .where(['syllabuses.syllabus_order > ? OR (syllabuses.syllabus_order = ? AND lessons.position >= ?)',
+            current_syllabus.syllabus_order,
+            current_syllabus.syllabus_order,
+            current_lesson.position
+          ])
+    .where(['lessons.active = ?', true])
+    .order('syllabuses.syllabus_order ASC, lessons.position ASC, points.position ASC')
+    .limit(number_of_points)
+    .to_a
+    
   end
   
   def can_take_test?
@@ -198,6 +227,41 @@ class User < ActiveRecord::Base
       create_finish_lesson_event(current_lesson.id, added_score)
       
     end
+    
+    {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
+    
+  end
+  
+  def put_points_to_bag(point_ids = [])
+    
+    old_level = self.level
+    built_items = []
+    
+    valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
+    .where(['user_points.point_id IS NULL'])
+    .where(id: point_ids)
+    .where(['is_valid =?', true])
+    .map(&:id)
+    
+    valid_ids.each do |point_id|
+      user_point = UserPoint.new user_id: self.id, point_id: point_id
+      user_point.process_review(0)
+      built_items.push user_point
+    end
+    
+    UserPoint.import built_items
+    
+    added_score = calculate_score(valid_ids)
+      
+    self.score = self.score + added_score
+    
+    self.level = Level.get_level_for_score(self.score)
+    
+    save
+    
+    detect_and_create_overcome_friend_events(added_score)
+    
+    detect_and_create_reach_new_level_event(old_level, self.level)
     
     {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
     

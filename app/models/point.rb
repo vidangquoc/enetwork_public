@@ -32,8 +32,8 @@ class Point < ActiveRecord::Base
   
   validates :point_type, {
     :presence => true
-  } 
-    
+  }
+  
   belongs_to :lesson
   belongs_to :sound
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
@@ -45,6 +45,7 @@ class Point < ActiveRecord::Base
   has_many :variations, class_name: 'WordVariation', dependent: :destroy
   has_many :valid_questions, -> {where :is_valid => true}, :class_name => 'Question'
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
+  has_one :first_valid_question, -> {where is_valid: true}, class_name: 'Question', foreign_key: 'point_id'
   
   mount_uploader :image, PointImageUploader
     

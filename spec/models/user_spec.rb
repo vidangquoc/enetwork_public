@@ -145,7 +145,65 @@ describe User do
       #  
       #end
       
-    end      
+    end
+    
+    describe 'new_points_to_learn' do
+      
+      before :each do
+        (l1, current_lesson, l3, l4 = 4.Lessons.belongs_to(2.Syllabus))
+        .each_has_10_points
+        @user.belongs_to_current_lesson current_lesson
+      end
+      
+      it "gets new points from current lesson" do
+        expect(@user.new_points_to_learn.map(&:id) - @user.current_lesson.points.map(&:id)).to eq []
+      end
+      
+      it "returns the number of points correctly" do
+        expect(@user.new_points_to_learn(5).count).to be 5
+      end
+      
+      it "sorts the returned points according to their 'position'" do
+        new_points_to_learn = @user.new_points_to_learn
+        expect(new_points_to_learn.map(&:id)).to eq(new_points_to_learn.sort_by(&:position).map(&:id))
+      end
+      
+      it "does not return points that has already been in user's point bag" do
+        
+        point1   = @user.current_lesson.points.sample
+        point2 = @user.current_lesson.next_active.points.sample
+        @user.has_user_points([{point_id: point1.id}, {point_id: point2.id}])
+        new_points_to_learn_ids = @user.new_points_to_learn(1000).map(&:id)
+        
+        expect(new_points_to_learn_ids & [point1.id, point2.id]).to eq []
+        
+      end
+      
+      it "gets points from the next active lesson if the current lesson doesn't have enough points" do
+        
+        point_ids_in_current_lesson = @user.current_lesson.points.map(&:id)
+        point_ids_in_next_active_lesson = @user.current_lesson.next_active.points.map(&:id)
+        
+        ids_of_new_points_to_learn = @user.new_points_to_learn(15).map(&:id)
+        point_ids_chosen_from_next_active_lesson = ids_of_new_points_to_learn - point_ids_in_current_lesson
+
+        expect(ids_of_new_points_to_learn.count).to be 15
+        expect( (point_ids_chosen_from_next_active_lesson & point_ids_in_next_active_lesson).sort ).to eq point_ids_chosen_from_next_active_lesson
+        
+      end
+      
+      it "does not get points from unactive lessons" do
+        
+        next_lesson = @user.current_lesson.next_active
+        next_lesson.update_attribute :active, false
+        ids_of_new_points_to_learn = @user.new_points_to_learn(15).map(&:id)
+        
+        expect(ids_of_new_points_to_learn.count).to be 15
+        expect(ids_of_new_points_to_learn & next_lesson.points.map(&:id)).to eq []
+        
+      end
+      
+    end
     
     describe 'advance_to_next_active_lesson' do
       
@@ -319,6 +377,132 @@ describe User do
           @user.update_attribute :score, 1
           
           @user.add_points_of_current_lesson # + 2 score after being processed
+          
+        end
+        
+        it "creates 'OvercomeFriend' events do" do
+          
+          expect(UserOvercomeFriendEvent.count).to be 2
+          expect(UserOvercomeFriendEvent.all.map{|event| event.data[:friend_id]}.sort).to eq([@friend1.id, @friend2.id].sort)
+          
+        end
+        
+      end
+      
+    end
+    
+    describe "add_points" do
+      
+      before :each do
+        
+        #@level1, @level2, @level3 = 3.Levels
+        #@lesson = Lesson.one.has_2_points
+        #@user.current_lesson = @lesson        
+        #@user.save
+        10.Points
+        @point1, @point2 = Point.limit(2)
+        @point_ids = [@point1.id, @point2.id]
+        
+        @level1, @level2, @level3 = 3.Levels
+        
+      end
+      
+      it "adds points to user's point bag" do
+        
+        @user.put_points_to_bag(@point_ids)
+        
+        expect(@point_ids - @user.points.map(&:id)).to eq []
+        
+      end
+      
+      it 'considers added points to be learnt' do
+        
+        @user.put_points_to_bag(@point_ids)
+        
+        @user.user_points.each do |user_point|
+          
+          expect(user_point.effectively_reviewed_times).to be 1
+          expect(user_point.review_due_date).to eq Date.today + 4
+          expect(user_point.reviewed_times).to be 1
+          expect(user_point.last_reviewed_date).to eq Date.today
+          expect(user_point.reminded_times).to be 0
+          
+        end
+        
+      end
+      
+      it 'does not add the same point twice' do
+        
+        @user.put_points_to_bag(@point_ids)
+        @user.put_points_to_bag([@point1.id])
+        
+        expect(@user.user_points.size).to be 2
+        
+      end
+      
+      it 'does not add invalid points' do
+        
+        @point1.update_attribute :is_valid, false
+        @user.put_points_to_bag(@point_ids)
+        
+        expect(@user.user_points.map(&:point_id)).not_to include(@point1.id)
+        
+      end
+      
+      it "updates user's score" do
+        expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(2)
+      end
+      
+      it "returns added score" do
+        result = @user.put_points_to_bag(@point_ids)
+        expect(result[:added_score]).to be 2
+      end
+      
+      context "user's level has not changed" do
+        
+        it "returns 0" do
+          @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
+          result = @user.put_points_to_bag(@point_ids)
+          expect(result[:level_changed]).to be 0
+        end
+        
+      end
+      
+      context "user's level has gone up" do
+        
+        before :each do
+          @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
+          @result = @user.put_points_to_bag(@point_ids)
+        end
+        
+        it "updates user's level" do
+          expect(@user.reload.level_id).to be @level3.id
+        end
+        
+        it "returns 1" do
+          expect(@result[:level_changed]).to be 1
+        end
+        
+        it "creates a 'ReachNewLevel' event" do
+          event = UserReachNewLevelEvent.first
+          expect(event.data[:new_level_id]).to be @level3.id
+        end
+        
+      end
+      
+      context "the user overcomes friends" do
+        
+        before :each do
+          
+          @friend1, @friend2, @friend3 = 3.Users
+          @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
+          
+          @friend1.update_attribute :score, 1
+          @friend2.update_attribute :score, 2
+          @friend3.update_attribute :score, 3
+          @user.update_attribute :score, 1
+          
+          @user.put_points_to_bag(@point_ids) # + 2 score after being processed
           
         end
         

@@ -1,1 +1,1 @@
-json.array! @points, partial: 'points/point', as: :point
+json.array! @points, partial: 'points/point', as: :point, get_question: true, get_main_example: true
