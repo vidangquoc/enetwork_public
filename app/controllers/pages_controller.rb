@@ -1,9 +1,13 @@
 class PagesController < ApplicationController
   
-  skip_before_filter :authenticate
+  skip_before_filter :authenticate, except: [:top_friends]
   
   def home    
-    @top_people = current_user.top_friends(10).to_a if signed_in?
+    redirect_to points_review_path if signed_in?
+  end
+  
+  def top_friends
+    @top_people = current_user.top_friends(10)
   end
   
   def about_us
