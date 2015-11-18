@@ -20,16 +20,24 @@ class @ReviewTracker
     
   current_point: -> (point for point in @points when point.id is @point_id)[0]
     
-  next_point: -> this._next(); this.current_point()
+  next_point: ->
+    
+    previous_point = @current_point()
+    
+    @_next();
+    
+    @_next() if @current_point().id == previous_point.id #skip to next point if the current point is the previous point
+    
+    @current_point()
   
-  previous_point: -> this._previous(); this.current_point()
+  previous_point: -> @_previous(); @current_point()
   
   current_index: -> @_current_index()
     
   
   record_reminding: ->
     
-    point_id = this._current()
+    point_id = @_current()
                    
     @reminded_points[@turn.toString()] = [] if @turn.toString() not of @reminded_points    
         
@@ -73,9 +81,9 @@ class @ReviewTracker
                                   
       for i in [index...@points.length]
       
-        ( index = i; break ) if @points[i].id in this.active_ids()
+        ( index = i; break ) if @points[i].id in @active_ids()
                 
-      if  index < @points.length && @points[index].id in this.active_ids()
+      if  index < @points.length && @points[index].id in @active_ids()
       
         break
         
@@ -87,24 +95,24 @@ class @ReviewTracker
     
     @point_id = @points[index].id       
     
-    this._current()               
+    @_current()               
   
         
   _previous: ->
   
-    index = current_index = this._current_index()       
+    index = current_index = @_current_index()       
     
     while index > 0         
       
       index -= 1
       
-      break if @points[index].id in this.active_ids()
+      break if @points[index].id in @active_ids()
                                 
-    index = current_index if @points[index].id not in this.active_ids()
+    index = current_index if @points[index].id not in @active_ids()
               
     @point_id = @points[index].id
     
-    this._current();
+    @_current();
     
         
   _current: -> @point_id
