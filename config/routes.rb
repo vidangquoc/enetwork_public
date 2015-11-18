@@ -30,6 +30,7 @@ Enetwork::Application.routes.draw do
   resources :articles, only: :show
     
   get 'about_us' => 'pages#about_us'
+  get 'top_friends' => 'pages#top_friends'
   match 'points_review' =>  'user_points#review', via: [:get, :post]
   match 'process_review' => 'user_points#process_review', via: [:get, :post]
   get 'remind_confirmation' => "pages#remind_confirmation"

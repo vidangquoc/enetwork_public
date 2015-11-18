@@ -7,7 +7,7 @@ class PagesController < ApplicationController
   end
   
   def top_friends
-    @top_people = current_user.top_friends(10)
+    @top_friends = current_user.top_friends(10)
   end
   
   def about_us
