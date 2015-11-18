@@ -14,6 +14,7 @@ describe NotificationFinishLesson do
                                                         data: {
                                                           lesson_id: [1,2],
                                                           score_added: 25,
+                                                          score_diff: 1700
                                                         }
                                                       )
       end
@@ -26,7 +27,7 @@ describe NotificationFinishLesson do
         @notification.process
         last_email = ActionMailer::Base.deliveries.last
         expect(last_email.to).to eq [@to_user.email]
-        expect(last_email.body).to match('25')
+        expect(last_email.html_part.body).to match('25')
       end
       
     end

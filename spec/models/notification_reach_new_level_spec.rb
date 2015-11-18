@@ -24,7 +24,7 @@ describe NotificationReachNewLevel do
         @notification.process
         last_email = ActionMailer::Base.deliveries.last
         expect(last_email.to).to eq [@to_user.email]
-        expect(last_email.body).to match(@level2.name)
+        expect(last_email.html_part.body).to match(@level2.name)
       end
       
     end

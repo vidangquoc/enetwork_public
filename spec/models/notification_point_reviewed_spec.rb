@@ -11,7 +11,7 @@ describe NotificationPointReviewed do
         @notification = NotificationPointReviewed.create(
                                                         from_user_id: @from_user.id,
                                                         to_user_id: @to_user.id,
-                                                        data: {score_change: 5}
+                                                        data: {score_change: 5, score_diff: 1000}
                                                       )
       end
       
@@ -23,7 +23,7 @@ describe NotificationPointReviewed do
         @notification.process
         last_email = ActionMailer::Base.deliveries.last
         expect(last_email.to).to eq [@to_user.email]
-        expect(last_email.body).to match('5')
+        expect(last_email.html_part.body).to match('5')
       end
       
     end

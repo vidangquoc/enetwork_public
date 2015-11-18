@@ -395,7 +395,8 @@ describe User do
       
       before :each do
         
-        10.Points
+        10.Points.belongs_to(2.Lessons)
+        @user.update_attribute :current_lesson, Lesson.first
         @point1, @point2 = Point.limit(2)
         @point_ids = [@point1.id, @point2.id]
         
