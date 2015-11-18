@@ -226,21 +226,6 @@ describe User do
         
       end
       
-      #it "updates user's syllabus according to user's current lesson" do
-      #  
-      #  @lesson2.update_attribute :active, false
-      #  
-      #  @last_active_lesson_of_first_syllabus = @syllabus.lessons.active.last
-      #  @first_active_lesson_of_the_second_syllabus = @syllabus2.first_active_lesson       
-      #  @user.belongs_to_current_lesson @last_active_lesson_of_first_syllabus
-      #  @user.advance_to_next_active_lesson
-      #  
-      #  expect(@user.current_lesson.id).to be @first_active_lesson_of_the_second_syllabus.id
-      #  
-      #  expect(@user.syllabus.id).to be @syllabus2.id              
-      #  
-      #end
-      
       it "keeps user's current lesson intact if user's current lesson is the last lesson of the last syllabus" do
         
         @lesson = @syllabus2.lessons.active.last
@@ -332,6 +317,11 @@ describe User do
         @user.add_points_of_current_lesson
         expect(@user.reload.level_id).to be @level3.id
       end
+      
+      it "creates a 'FinishLesson' action" do
+        @user.add_points_of_current_lesson 
+        expect(UserFinishLessonAction.count).to be 1
+      end
     
       context "user's level has not changed" do
         it "returns 0" do
@@ -352,46 +342,11 @@ describe User do
           expect(@result[:level_changed]).to be 1
         end
         
-        it "creates a 'ReachNewLevel' event" do
-          event = UserReachNewLevelEvent.first
-          expect(event.data[:new_level_id]).to be @level3.id
-        end
-        
-      end
-      
-      it "creates a 'FinishLesson' event" do
-        @user.add_points_of_current_lesson
-        expect(UserFinishLessonEvent.count).to be 1
-      end
-      
-      context "the user overcomes friends" do
-        
-        before :each do
-          
-          @friend1, @friend2, @friend3 = 3.Users
-          @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
-          
-          @friend1.update_attribute :score, 1
-          @friend2.update_attribute :score, 2
-          @friend3.update_attribute :score, 3
-          @user.update_attribute :score, 1
-          
-          @user.add_points_of_current_lesson # + 2 score after being processed
-          
-        end
-        
-        it "creates 'OvercomeFriend' events do" do
-          
-          expect(UserOvercomeFriendEvent.count).to be 2
-          expect(UserOvercomeFriendEvent.all.map{|event| event.data[:friend_id]}.sort).to eq([@friend1.id, @friend2.id].sort)
-          
-        end
-        
       end
       
     end
     
-    describe "add_points" do
+    describe "put_points_to_bag" do
       
       before :each do
         
@@ -497,37 +452,12 @@ describe User do
           expect(@result[:level_changed]).to be 1
         end
         
-        it "creates a 'ReachNewLevel' event" do
-          event = UserReachNewLevelEvent.first
-          expect(event.data[:new_level_id]).to be @level3.id
-        end
-        
       end
       
-      context "the user overcomes friends" do
-        
-        before :each do
-          
-          @friend1, @friend2, @friend3 = 3.Users
-          @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
-          
-          @friend1.update_attribute :score, 1
-          @friend2.update_attribute :score, 2
-          @friend3.update_attribute :score, 3
-          @user.update_attribute :score, 1
-          
-          @user.put_points_to_bag(@point_ids) # + 2 score after being processed
-          
-        end
-        
-        it "creates 'OvercomeFriend' events do" do
-          
-          expect(UserOvercomeFriendEvent.count).to be 2
-          expect(UserOvercomeFriendEvent.all.map{|event| event.data[:friend_id]}.sort).to eq([@friend1.id, @friend2.id].sort)
-          
-        end
-        
-      end
+      it "creates a 'ReviewPoint' action" do
+        @user.put_points_to_bag(@point_ids)
+        expect(UserReviewPointAction.count).to be 1
+      end          
       
     end
         
@@ -1041,11 +971,6 @@ describe User do
             expect(@result[:level_changed]).to be 1
           end
           
-          it "creates a 'ReachNewLevel' event" do
-            event = UserReachNewLevelEvent.first
-            expect(event.data[:new_level_id]).to be @level3.id
-          end
-          
         end
         
         it "returns 0 if user's level has not changed" do
@@ -1062,22 +987,6 @@ describe User do
           result = @user.process_review(@review_data)
           expect(result[:level_changed]).to equal(-1)
         end
-        
-      end
-      
-      it "creates a 'PointReviewed' event" do
-        
-        review_data = {
-          @up0.point_id => 0, # + 1 score after being processed
-          @up1.point_id => 1, # + 1 score after being processed
-        }
-        
-        @user.process_review(review_data)
-        
-        event = UserPointReviewedEvent.find_by user_id: @user.id 
-        expect(event).not_to be nil
-        expect(event.data[:score_change]).to be 2
-        expect(event.data[:number_of_reviewed_items]).to be 2
         
       end
       
@@ -1104,13 +1013,23 @@ describe User do
         
         it "creates 'OvercomeFriend' events do" do
           
-          expect(UserOvercomeFriendEvent.count).to be 2
+          pending "Handle overcome friend events"
+          #expect(UserOvercomeFriendEvent.count).to be 2
           
-        end
+        end            
         
-        it "provides newly created events with necessary data" do
-          expect(UserOvercomeFriendEvent.all.map{|event| event.data[:friend_id]}.sort).to eq([@friend1.id, @friend2.id].sort)
-        end
+      end
+      
+      it "creates a 'ReviewPoint' action" do
+        
+        review_data = {
+          @up0.point_id => 0, # + 1 score after being processed
+          @up1.point_id => 1, # + 1 score after being processed          
+        }
+        
+        @user.process_review(review_data)
+        
+        expect(UserReviewPointAction.count).to be 1
         
       end
           

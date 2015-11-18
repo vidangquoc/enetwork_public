@@ -79,7 +79,8 @@ describe UserPointReviewedEvent do
           
         context "The existing notification hasn't been processed" do
           
-          it "does not create a new notification" do            
+          it "does not create a new notification" do
+            Log.debug @existing_notification.inspect
             @event.process
             expect(NotificationPointReviewed.where(from_user_id: @user.id, to_user_id: @friend1.id).count).to eq 1
           end

@@ -15,7 +15,7 @@ describe UserPointReviewedEvent do
         @event = UserFinishLessonEvent.new
         @event.user_id = @user.id
         @event.data[:lesson_id] = 1
-        @event.data[:score_added] = 5
+        @event.data[:score_change] = 5
         
       end
       
@@ -33,7 +33,7 @@ describe UserPointReviewedEvent do
       it "provides the notifications with neccessary data" do
         @event.process
         notification = NotificationFinishLesson.find_by(from_user_id: @user.id, to_user_id: @friend1.id)
-        expect(notification.data[:score_added]).to be 5
+        expect(notification.data[:score_change]).to be 5
         expect(notification.data[:lesson_id]).to eq [1]
       end
       
@@ -66,7 +66,7 @@ describe UserPointReviewedEvent do
             from_user_id: @user.id,
             to_user_id: @friend1.id,
             defer_until: @existing_notification_defer_until,
-            data: {score_added: 5, lesson_id: [1], score_diff: 7}
+            data: {score_change: 5, lesson_id: [1], score_diff: 7}
           })
           
         end
@@ -78,7 +78,7 @@ describe UserPointReviewedEvent do
             expect(NotificationFinishLesson.where(from_user_id: @user.id, to_user_id: @friend1.id).count).to eq 1
           end
           
-          it "updates 'lesson_id', 'score_added', 'score_diff' and 'defer_until' of the existing notification" do
+          it "updates 'lesson_id', 'score_change', 'score_diff' and 'defer_until' of the existing notification" do
             
             @event.data[:lesson_id] = 2
             @event.process
@@ -87,7 +87,7 @@ describe UserPointReviewedEvent do
             
             expect(@existing_notification.defer_until.to_i).to be > (now + 30.minutes).to_i - 1
             expect(@existing_notification.defer_until.to_i).to be < (now + 30.minutes).to_i + 1
-            expect(@existing_notification.data[:score_added]).to be 10
+            expect(@existing_notification.data[:score_change]).to be 10
             expect(@existing_notification.data[:lesson_id]).to eq [1, 2]            
             
           end

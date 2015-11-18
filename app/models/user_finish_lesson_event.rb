@@ -19,8 +19,8 @@ class UserFinishLessonEvent < UserEvent
                                                          to_user_id: friend.id,
                                                          defer_until: DateTime.now + 30.minutes,
                                                          data: {
-                                                            score_added: data[:score_added],
-                                                            lesson_id: [data[:lesson_id]],
+                                                            score_change: data.fetch(:score_change),
+                                                            lesson_id: [data.fetch(:lesson_id)],
                                                             score_diff: user.score - friend.score
                                                           }
                                                          
@@ -28,8 +28,8 @@ class UserFinishLessonEvent < UserEvent
                               )
         
       else
-        existing_unprocessed_notification.data[:score_added] = existing_unprocessed_notification.data[:score_added] + data[:score_added]
-        existing_unprocessed_notification.data[:lesson_id] = existing_unprocessed_notification.data[:lesson_id] + [data[:lesson_id]]
+        existing_unprocessed_notification.data[:score_change] += data.fetch(:score_change)
+        existing_unprocessed_notification.data[:lesson_id] += [data.fetch(:lesson_id)]
         existing_unprocessed_notification.data[:score_diff] = user.score - friend.score
         existing_unprocessed_notification.defer_until = DateTime.now + 30.minutes
         existing_unprocessed_notification.save

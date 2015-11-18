@@ -11,7 +11,11 @@ describe NotificationPointReviewed do
         @notification = NotificationPointReviewed.create(
                                                         from_user_id: @from_user.id,
                                                         to_user_id: @to_user.id,
-                                                        data: {score_change: 5, score_diff: 1000}
+                                                        data: {
+                                                          score_change: 5,
+                                                          score_diff: 1000,
+                                                          number_of_reviewed_items: 5
+                                                        }
                                                       )
       end
       

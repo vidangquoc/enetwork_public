@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151109095035) do
+ActiveRecord::Schema.define(version: 20151118064511) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -255,6 +255,13 @@ ActiveRecord::Schema.define(version: 20151109095035) do
     t.boolean "is_passed"
     t.boolean "finished",   default: false
     t.integer "lesson_id"
+  end
+
+  create_table "user_actions", force: true do |t|
+    t.integer "user_id"
+    t.text    "data"
+    t.boolean "is_processed"
+    t.string  "type"
   end
 
   create_table "user_events", force: true do |t|

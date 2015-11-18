@@ -220,13 +220,17 @@ class User < ActiveRecord::Base
       
       save
       
-      detect_and_create_overcome_friend_events(added_score)
-      
-      detect_and_create_reach_new_level_event(old_level, self.level)
-      
-      create_finish_lesson_event(current_lesson.id, added_score)
-      
     end
+    
+    UserFinishLessonAction.create(
+                                  user_id: self.id,
+                                  data:{
+                                      old_level_id: old_level.id,
+                                      new_level_id: self.level.id,
+                                      score_change: added_score,
+                                      lesson_id: current_lesson.id
+                                    }
+                                  )
     
     {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
     
@@ -261,9 +265,15 @@ class User < ActiveRecord::Base
     
     save
     
-    detect_and_create_overcome_friend_events(added_score)
-    
-    detect_and_create_reach_new_level_event(old_level, self.level)
+    UserReviewPointAction.create(
+                                  user_id: self.id,
+                                  data:{
+                                      old_level_id: old_level.id,
+                                      new_level_id: self.level.id,
+                                      score_change: added_score,
+                                      number_of_reviewed_items: valid_ids.count
+                                    }
+                                  )
     
     {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
     
@@ -320,11 +330,15 @@ class User < ActiveRecord::Base
     
     save
     
-    detect_and_create_overcome_friend_events(score_change)
-    
-    detect_and_create_reach_new_level_event(old_level, self.level)
-    
-    create_point_reviewed_event(score_change, review_data.count)
+    UserReviewPointAction.create(
+                                  user_id: self.id,
+                                  data:{
+                                      old_level_id: old_level.id,
+                                      new_level_id: self.level.id,
+                                      score_change: score_change,
+                                      number_of_reviewed_items: review_data.length
+                                    }
+                                  )
         
     {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
       
@@ -335,31 +349,6 @@ class User < ActiveRecord::Base
   end
     
   private
-    
-  def detect_and_create_reach_new_level_event(old_level, new_level)
-    if new_level.highest_score > old_level.highest_score
-      UserReachNewLevelEvent.create user_id: self.id, data: {new_level_id: new_level.id}
-    end
-  end
-  handle_asynchronously :detect_and_create_reach_new_level_event
-  
-  def detect_and_create_overcome_friend_events(score_change)
-    overcome_friends = friends.where(["score >= ? AND score < ?", self.score - score_change, self.score])
-    overcome_friends.each do |friend|
-      UserOvercomeFriendEvent.create user_id: self.id, data: {friend_id: friend.id}
-    end
-  end
-  handle_asynchronously :detect_and_create_overcome_friend_events
-  
-  def create_point_reviewed_event(score_change, number_of_reviewed_items)
-    UserPointReviewedEvent.create user_id: self.id, data: {score_change: score_change, number_of_reviewed_items: number_of_reviewed_items}
-  end
-  handle_asynchronously :create_point_reviewed_event
-  
-  def create_finish_lesson_event(lesson_id, score_added)
-    UserFinishLessonEvent.create user_id: self.id, data: {lesson_id: lesson_id, score_added: score_added}
-  end
-  handle_asynchronously :create_finish_lesson_event
     
   def calculate_score_added_by_points_in_current_lesson
     added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)

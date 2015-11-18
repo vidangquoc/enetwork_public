@@ -1,0 +1,22 @@
+class UserReviewPointAction < UserAction
+  
+  def process
+    create_point_reviewed_event
+    super
+  end
+  
+  private
+  
+  def create_point_reviewed_event
+    score_change = data.fetch(:score_change)
+    number_of_reviewed_items = data.fetch(:number_of_reviewed_items)
+    UserPointReviewedEvent.create(
+                                  user_id: user.id,
+                                  data: {
+                                    score_change: score_change,
+                                    number_of_reviewed_items: number_of_reviewed_items
+                                  }
+                                )
+  end
+  
+end

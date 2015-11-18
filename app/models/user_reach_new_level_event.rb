@@ -10,7 +10,7 @@ class UserReachNewLevelEvent < UserEvent
                                                        from_user_id: user.id,
                                                        to_user_id: friend.id,
                                                        data: {
-                                                          new_level_id: data[:new_level_id]
+                                                          new_level_id: data.fetch(:new_level_id)
                                                         }
                                                       )
                             )

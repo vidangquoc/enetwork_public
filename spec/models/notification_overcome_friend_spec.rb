@@ -10,7 +10,10 @@ describe NotificationOvercomeFriend do
         @from_user, @to_user = 2.Users
         @notification = NotificationOvercomeFriend.create(
                                                         from_user_id: @from_user.id,
-                                                        to_user_id: @to_user.id
+                                                        to_user_id: @to_user.id,
+                                                        data: {
+                                                          score_diff: 10
+                                                        }
                                                       )
       end
       

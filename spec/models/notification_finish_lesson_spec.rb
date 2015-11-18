@@ -13,7 +13,7 @@ describe NotificationFinishLesson do
                                                         to_user_id: @to_user.id,
                                                         data: {
                                                           lesson_id: [1,2],
-                                                          score_added: 25,
+                                                          score_change: 25,
                                                           score_diff: 1700
                                                         }
                                                       )
