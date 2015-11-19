@@ -1,6 +1,5 @@
 class OvercomeFriendMailer < ApplicationMailer
   def notify(notification)
-    Log.debug notification.data.inspect
     @to_user = notification.to_user
     @from_user = notification.from_user
     @score_diff = notification.data.fetch(:score_diff)

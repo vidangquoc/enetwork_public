@@ -198,19 +198,23 @@ class User < ActiveRecord::Base
     
     old_level = self.level
     
-    added_score, = get_valid_points_and_put_to_bag(current_lesson.points.map(&:id))
+    added_score, = find_valid_points_and_put_to_bag(current_lesson.points.map(&:id))
     
-    UserFinishLessonAction.create(
-                                  user_id: self.id,
-                                  data:{
-                                      old_level_id: old_level.id,
-                                      new_level_id: self.level.id,
-                                      score_change: added_score,
-                                      lesson_id: current_lesson.id
-                                    }
-                                  )
+    action = UserFinishLessonAction.create(
+                                            user_id: self.id,
+                                            data:{
+                                                old_level_id: old_level.id,
+                                                new_level_id: self.level.id,
+                                                score_change: added_score,
+                                                lesson_id: current_lesson.id
+                                              }
+                                          )
     
-    {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
+    {
+      added_score: added_score,
+      level_changed: self.level.highest_score <=> old_level.highest_score,
+      overcome_friends: action.overcome_friends
+    }
     
   end
   
@@ -218,19 +222,23 @@ class User < ActiveRecord::Base
     
     old_level = self.level
     
-    added_score, valid_ids = get_valid_points_and_put_to_bag(point_ids)
+    added_score, valid_ids = find_valid_points_and_put_to_bag(point_ids)
     
-    UserReviewPointAction.create(
-                                  user_id: self.id,
-                                  data:{
-                                      old_level_id: old_level.id,
-                                      new_level_id: self.level.id,
-                                      score_change: added_score,
-                                      number_of_reviewed_items: valid_ids.count
-                                    }
-                                  )
+    action = UserReviewPointAction.create(
+                                            user_id: self.id,
+                                            data:{
+                                                old_level_id: old_level.id,
+                                                new_level_id: self.level.id,
+                                                score_change: added_score,
+                                                number_of_reviewed_items: valid_ids.count
+                                              }
+                                          )
     
-    {added_score: added_score, level_changed: self.level.highest_score <=> old_level.highest_score}
+    {
+      added_score: added_score,
+      level_changed: self.level.highest_score <=> old_level.highest_score,
+      overcome_friends: action.overcome_friends
+    }
     
   end
   
@@ -285,17 +293,21 @@ class User < ActiveRecord::Base
     
     save
     
-    UserReviewPointAction.create(
-                                  user_id: self.id,
-                                  data:{
-                                      old_level_id: old_level.id,
-                                      new_level_id: self.level.id,
-                                      score_change: score_change,
-                                      number_of_reviewed_items: review_data.length
-                                    }
-                                  )
+    action = UserReviewPointAction.create(
+                                            user_id: self.id,
+                                            data:{
+                                                old_level_id: old_level.id,
+                                                new_level_id: self.level.id,
+                                                score_change: score_change,
+                                                number_of_reviewed_items: review_data.length
+                                              }
+                                          )
         
-    {score_change: score_change, level_changed: self.level.highest_score <=> old_level.highest_score}
+    {
+      score_change: score_change,
+      level_changed: self.level.highest_score <=> old_level.highest_score,
+      overcome_friends: action.overcome_friends
+    }
       
   end
   
@@ -305,7 +317,7 @@ class User < ActiveRecord::Base
     
   private
   
-  def get_valid_points_and_put_to_bag(point_ids)
+  def find_valid_points_and_put_to_bag(point_ids)
     
     built_items = []
     

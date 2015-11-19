@@ -357,6 +357,30 @@ describe User do
         
       end
       
+      it "provides necessary data for notifications to be sent correctly" do
+        
+        (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
+        [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
+        @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
+        @user.update_attributes(score: 1, level: @level1)
+        
+        result = @user.add_points_of_current_lesson # + 2 score after being processed
+        
+        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        
+        #check notifications are created correctly
+        expect(NotificationFinishLesson.count).to be > 1
+        expect(NotificationOvercomeFriend.count).to be > 1
+        expect(NotificationReachNewLevel.count).to be > 1
+        
+        expect { # test if notifications are sent correctly
+          NotificationFinishLesson.all.map(&:process)
+          NotificationOvercomeFriend.all.map(&:process)
+          NotificationReachNewLevel.all.map(&:process)
+        }.not_to raise_exception
+        
+      end
+      
     end
     
     describe "put_points_to_bag" do
@@ -470,7 +494,31 @@ describe User do
       it "creates a 'ReviewPoint' action" do
         @user.put_points_to_bag(@point_ids)
         expect(UserReviewPointAction.count).to be 1
-      end          
+      end
+      
+      it "provides necessary data for notifications to be sent correctly" do
+        
+        (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
+        [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
+        @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
+        @user.update_attributes(score: 1, level: @level1)
+        
+        result = @user.put_points_to_bag(@point_ids) # + 2 score after being processed
+        
+        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        
+        #check notifications are created correctly
+        expect(NotificationPointReviewed.count).to be > 1
+        expect(NotificationOvercomeFriend.count).to be > 1
+        expect(NotificationReachNewLevel.count).to be > 1
+        
+        expect { # test if notifications are sent correctly
+          NotificationFinishLesson.all.map(&:process)
+          NotificationOvercomeFriend.all.map(&:process)
+          NotificationReachNewLevel.all.map(&:process)
+        }.not_to raise_exception
+        
+      end
       
     end
         
@@ -1003,37 +1051,7 @@ describe User do
           expect(result[:level_changed]).to equal(-1)
         end
         
-      end
-      
-      context "the user overcomes friends" do
-        
-        before :each do
-          
-          @friend1, @friend2, @friend3 = 3.Users
-          @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
-          
-          @friend1.update_attribute :score, 1
-          @friend2.update_attribute :score, 2
-          @friend3.update_attribute :score, 3
-          @user.update_attribute :score, 1
-          
-          review_data = {
-            @up0.point_id => 0, # + 1 score after being processed
-            @up1.point_id => 1, # + 1 score after being processed
-          }
-          
-          @user.process_review(review_data)
-          
-        end
-        
-        it "creates 'OvercomeFriend' events do" do
-          
-          pending "Handle overcome friend events"
-          #expect(UserOvercomeFriendEvent.count).to be 2
-          
-        end            
-        
-      end
+      end          
       
       it "creates a 'ReviewPoint' action" do
         
@@ -1045,6 +1063,35 @@ describe User do
         @user.process_review(review_data)
         
         expect(UserReviewPointAction.count).to be 1
+        
+      end
+      
+      it "provides necessary data for notifications to be sent correctly" do
+        
+        (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
+        [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
+        @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
+        @user.update_attributes(score: 1, level: @level1)
+        
+        review_data = {
+          @up0.point_id => 0, # + 1 score after being processed
+          @up1.point_id => 1, # + 1 score after being processed          
+        }
+        
+        result = @user.process_review(review_data)
+        
+        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        
+        #check notifications are created correctly
+        expect(NotificationPointReviewed.count).to be > 1
+        expect(NotificationOvercomeFriend.count).to be > 1
+        expect(NotificationReachNewLevel.count).to be > 1
+        
+        expect { # test if notifications are sent correctly
+          NotificationFinishLesson.all.map(&:process)
+          NotificationOvercomeFriend.all.map(&:process)
+          NotificationReachNewLevel.all.map(&:process)
+        }.not_to raise_exception
         
       end
           

@@ -258,10 +258,10 @@ ActiveRecord::Schema.define(version: 20151118064511) do
   end
 
   create_table "user_actions", force: true do |t|
-    t.integer "user_id"
-    t.text    "data"
-    t.boolean "is_processed"
-    t.string  "type"
+    t.integer  "user_id"
+    t.string   "type"
+    t.text     "data"
+    t.datetime "created_at"
   end
 
   create_table "user_events", force: true do |t|

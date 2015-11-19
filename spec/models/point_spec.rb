@@ -123,7 +123,7 @@ describe Point do
       it "returns id of the highest lesson in points" do
         (lesson1, lesson2, lesson3 = 3.Lessons).serial_update(position: [1,2,3]).has_10_points
         point_ids = [lesson1.points.sample, lesson3.points.sample].map(&:id)
-        expect(Point.find_highest_lesson_in_points(point_ids)).to be lesson3.id
+        expect(Point.find_highest_lesson_in_points(point_ids).id).to be lesson3.id
       end
       
     end

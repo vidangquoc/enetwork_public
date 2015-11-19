@@ -10,6 +10,15 @@ class UserAction < ActiveRecord::Base
     detect_and_create_reach_new_level_event
     detect_and_create_overcome_friend_events
   end
+  handle_asynchronously :process
+  
+  def overcome_friends
+    find_overcome_friends
+  end
+  
+  def action_type
+    self.class.name
+  end
   
   private
   
@@ -27,15 +36,14 @@ class UserAction < ActiveRecord::Base
   end
   
   def detect_and_create_overcome_friend_events
-    
-    score_change = data.fetch(:score_change)
-    
-    overcome_friends = user.friends.where(["score >= ? AND score < ?", user.score - score_change, user.score])
-    
-    overcome_friends.each do |friend|
+    find_overcome_friends.each do |friend|
       UserOvercomeFriendEvent.create user_id: user.id, data: {friend_id: friend.id, score_diff: user.score - friend.score}
     end
-    
-  end  
+  end
+  
+  def find_overcome_friends
+    score_change = data.fetch(:score_change)
+    user.friends.where(["score >= ? AND score < ?", user.score - score_change, user.score]).to_a
+  end
   
 end
