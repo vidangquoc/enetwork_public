@@ -3,7 +3,7 @@ class PagesController < ApplicationController
   skip_before_filter :authenticate, except: [:top_friends]
   
   def home    
-    redirect_to points_review_path if signed_in?
+    redirect_to practice_path if signed_in?
   end
   
   def top_friends

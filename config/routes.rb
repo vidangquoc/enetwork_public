@@ -32,6 +32,7 @@ Enetwork::Application.routes.draw do
   get 'about_us' => 'pages#about_us'
   get 'top_friends' => 'pages#top_friends'
   match 'points_review' =>  'user_points#review', via: [:get, :post]
+  get 'practice' =>  'user_points#review' # a nicer url for points_reivew
   match 'process_review' => 'user_points#process_review', via: [:get, :post]
   get 'remind_confirmation' => "pages#remind_confirmation"
   get 'signin' => 'sessions#new'
