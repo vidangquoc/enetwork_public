@@ -99,6 +99,7 @@ class User < ActiveRecord::Base
             current_lesson.position
           ])
     .where(['lessons.active = ?', true])
+    .where(['points.is_valid = ?', true])
     .order('syllabuses.syllabus_order ASC, lessons.position ASC, points.position ASC')
     .limit(number_of_points)
     .to_a
@@ -195,32 +196,9 @@ class User < ActiveRecord::Base
   
   def add_points_of_current_lesson
     
-    added_score = 0
     old_level = self.level
     
-    if ! points_of_current_lesson_added?
-      
-      built_items = []
-     
-      current_lesson.points.each do |point|
-        if point.is_valid?
-          user_point = UserPoint.new user_id: self.id, point_id: point.id
-          user_point.process_review(0)
-          built_items.push( user_point )
-        end
-      end
-      
-      UserPoint.import built_items
-            
-      added_score = calculate_score_added_by_points_in_current_lesson
-      
-      self.score = self.score + added_score
-      
-      self.level = Level.get_level_for_score(self.score)
-      
-      save
-      
-    end
+    added_score, = get_valid_points_and_put_to_bag(current_lesson.points.map(&:id))
     
     UserFinishLessonAction.create(
                                   user_id: self.id,
@@ -239,31 +217,8 @@ class User < ActiveRecord::Base
   def put_points_to_bag(point_ids = [])
     
     old_level = self.level
-    built_items = []
     
-    valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
-    .where(['user_points.point_id IS NULL'])
-    .where(id: point_ids)
-    .where(['is_valid =?', true])
-    .map(&:id)
-    
-    valid_ids.each do |point_id|
-      user_point = UserPoint.new user_id: self.id, point_id: point_id
-      user_point.process_review(0)
-      built_items.push user_point
-    end
-    
-    UserPoint.import built_items
-    
-    added_score = calculate_score(valid_ids)
-      
-    self.score = self.score + added_score
-    
-    self.level = Level.get_level_for_score(self.score)
-    
-    self.current_lesson_id = Point.find_highest_lesson_in_points(point_ids)
-    
-    save
+    added_score, valid_ids = get_valid_points_and_put_to_bag(point_ids)
     
     UserReviewPointAction.create(
                                   user_id: self.id,
@@ -306,11 +261,11 @@ class User < ActiveRecord::Base
     Lesson.joins(:syllabus).where(['syllabuses.syllabus_order < ? OR (syllabuses.syllabus_order=? AND lessons.position <= ? )', current_syllabus_order, current_syllabus_order, current_lesson.position])
   end
   
-  def calculate_score(ids = [])
+  def calculate_score(point_ids = [])
     query = user_points
-    if ids.any?
-      query = query.where(id: ids)
-    end    
+    if point_ids.any?
+      query = query.where(point_id: point_ids)
+    end
     query.sum("IF(effectively_reviewed_times <= 10, effectively_reviewed_times, 10)")
   end
   
@@ -349,10 +304,37 @@ class User < ActiveRecord::Base
   end
     
   private
+  
+  def get_valid_points_and_put_to_bag(point_ids)
     
-  def calculate_score_added_by_points_in_current_lesson
-    added_user_point_ids = user_points.where(point_id: current_lesson.points.map(&:id)).map(&:id)
-     calculate_score(added_user_point_ids)
+    built_items = []
+    
+    valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
+    .where(['user_points.point_id IS NULL'])
+    .where(id: point_ids)
+    .where(['is_valid =?', true])
+    .map(&:id)
+      
+    valid_ids.each do |point_id|
+      user_point = UserPoint.new user_id: self.id, point_id: point_id
+      user_point.process_review(0)
+      built_items.push user_point
+    end
+    
+    UserPoint.import built_items
+    
+    added_score = calculate_score(valid_ids)
+      
+    self.score = self.score + added_score
+    
+    self.level = Level.get_level_for_score(self.score)
+    
+    self.current_lesson = Point.find_highest_lesson_in_points(valid_ids) || self.current_lesson
+    
+    save
+    
+    [added_score, valid_ids]
+    
   end
   
   def current_syllabus_order

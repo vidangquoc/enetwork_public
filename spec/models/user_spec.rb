@@ -122,12 +122,12 @@ describe User do
       end
       
       it 'does not get undue points' do
-        @user.user_points.update_all review_due_date: Date.tomorrow
+        @user.user_points.update_all review_due_date: DateTime.now.tomorrow.to_date # do not user Date.tomorrow here, there is a subtle bug with it
         expect(@user.points_for_review(5).count).to be 0
       end
       
       it 'get the right number of points' do
-        @user.user_points.update_all review_due_date: Date.yesterday
+        @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
         expect(@user.points_for_review(5).count).to be 5
       end
       
@@ -200,6 +200,16 @@ describe User do
         
         expect(ids_of_new_points_to_learn.count).to be 15
         expect(ids_of_new_points_to_learn & next_lesson.points.map(&:id)).to eq []
+        
+      end
+      
+      it "does not get invalid points" do
+        
+        invalid_point = @user.current_lesson.points.sample
+        invalid_point.update_attribute :is_valid, false
+        ids_of_new_points_to_learn = @user.new_points_to_learn(100).map(&:id)
+        
+        expect(ids_of_new_points_to_learn).not_to include(invalid_point.id)
         
       end
       
@@ -282,12 +292,15 @@ describe User do
         
       end
       
-      it 'does not add points of the same lesson twice' do
+      it 'does not add points that have already been added' do
         
-        @user.add_points_of_current_lesson
+        added_point = @user.current_lesson.points.sample
+        
+        @user.has_user_points([{point_id: added_point.id}])
+                
         @user.add_points_of_current_lesson
         
-        expect(@user.user_points.size).to be @lesson.points.size
+        expect(@user.user_points.where(point_id: added_point).count).to be 1
         
       end
       
@@ -836,10 +849,12 @@ describe User do
       
       before :each do
         
+        @point1, @point2, @point3 = 3.Points
+        
         @data = [
-          {:effectively_reviewed_times => 0},
-          {:effectively_reviewed_times => 1},
-          {:effectively_reviewed_times => 2}
+          {:effectively_reviewed_times => 0, point_id: @point1.id},
+          {:effectively_reviewed_times => 1, point_id: @point2.id},
+          {:effectively_reviewed_times => 2, point_id: @point3.id}
         ]
         
       end
@@ -862,11 +877,11 @@ describe User do
         
       end
       
-      it "accepts an array of user point ids to calculate score" do
+      it "accepts an array of point ids to calculate score" do
         
-        @up1, @user_point2, @up3 = @user.has_user_points(@data, :assoc)
+        @user.has_user_points(@data, :assoc)
         
-        expect(@user.calculate_score([@up1.id, @user_point2.id])).to be 1
+        expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
         
       end
     

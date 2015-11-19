@@ -180,7 +180,6 @@ class << Point
     .select("lessons.id, lessons.position")
     .where(['points.id IN (?)', point_ids])
     .order('lessons.position DESC')
-    .first
-    .id
+    .first    
   end
 end
