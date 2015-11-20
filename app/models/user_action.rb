@@ -28,6 +28,7 @@ class UserAction < ActiveRecord::Base
   def pass_friend_teaser_to_notifications
     notifications.each do |notification|
       if notification.instance_of?(NotificationOvercomeFriend) && notification.data[:teaser_id].nil?
+        notification.defer_until = DateTime.now
         notification.data[:teaser_id] = self.data[:teaser_id]
         notification.save
       end

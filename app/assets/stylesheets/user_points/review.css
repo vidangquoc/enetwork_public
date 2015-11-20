@@ -149,3 +149,17 @@ div#level_progress{
 .google_search_link{
   font-size: small
 }
+
+#teasersModal .well{
+  margin-bottom: 0;
+}
+
+#teasersModal .list-group{
+  margin-bottom: 0
+}
+
+#teasersModal .modal-footer{
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

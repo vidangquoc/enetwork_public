@@ -6,47 +6,14 @@ $ ->
    
   reviewer = new Reviewer(window.mode)
   reviewer.init_review(points)
-  
-  $('#overcomeFriendsModal').modal('show')
-  
-  $('#teaseOvercomeFriendAgreeButton').on 'click', ->
-    
-    submit_teaser()
-    
-    $('#overcomeFriendsModal').modal('hide')
-    
-  friend_names = ['Quoc Vi', 'Nhu Cam', 'Tung Lam']
-    
-  action_id = 7
-  
-  show_friend_teaser_modal(friend_names, action_id)
-
-show_friend_teaser_modal = (friend_names, action_id)->
-  
-  $('#friendNames').html(friend_names.join(','))
-  
-  $('#actionId').val(action_id)
-  
-  $('#overcomeFriendsModal').modal('show')
-
-submit_teaser =->
-  
-  update_teaser_path = window.update_teaser_path.replace( '(action_id)', $('#actionId').val() )
-                                                         
-  teaser_id = $("input[name=selected_teaser_id]:checked").val()
-  
-  $.postJSON( update_teaser_path, teaser_id: teaser_id )
-    
-  .success (response) ->
-    
-    console.log 'ok'
-  
     
 class Reviewer
   
   review_tracker: null
   
   sound_handler: null
+  
+  teaser_updater: null
   
   mode: 'reviewing' # reviewing, learning
   
@@ -66,6 +33,8 @@ class Reviewer
     
     @show_current_phase()
     
+    @teaser_updater = new TeaserUpdater()
+    
     @sound_handler = new SoundHandler
     
       sound_path: sound_path  
@@ -83,9 +52,6 @@ class Reviewer
     .on 'load',              => @organize_ui()
       
     $('#remind_btn, #next_point').tooltip()
-        
-    #initializeBeloved()
-  
   
   init_review: (points) ->
         
@@ -132,9 +98,17 @@ class Reviewer
         
         @stop_finish_review()
       
-      if response.process_review_result.level_changed != 0
+      process_result = response.process_review_result
+      
+      if process_result.level_changed != 0
         
         window.around_levels = response.around_levels 
+      
+      if process_result.overcome_friends.length > 0
+        
+        @unbind_window_keyup()
+        
+        @teaser_updater.show(process_result.overcome_friends, process_result.action_id, @bind_window_keyup)
       
       @display_level(window.around_levels, response.score)
       
@@ -285,8 +259,6 @@ class Reviewer
     $("#current_point").html('')
     
     $('#review_pane').hide()
-    
-    $('#beloved').hide()
   
                 
   start_finish_review: ->
@@ -391,7 +363,6 @@ class Reviewer
     
     $("#current_point input[type=radio]").on 'keyup keydown keypress', (event) -> event.preventDefault()
       
-    
     @align_review_pane_on_screen()
     
   
@@ -427,9 +398,36 @@ class Reviewer
   points: -> @review_tracker.points
       
       
-  #show_beloved: -> $('#beloved').show()
+class TeaserUpdater
   
+  callback: null
   
-  #hide_beloved: -> $('#beloved').hide()
-  
+  constructor: ->
     
+    $('#teaserSubmitButton').on 'click', =>
+    
+      @submit()
+    
+      $('#teasersModal').modal('hide')
+    
+  show: (friend_names, action_id, callback)->
+    
+    @callback = callback
+    
+    $('#friendNames').html(friend_names.join(','))
+  
+    $('#actionId').val(action_id)
+  
+    $('#teasersModal').modal('show')
+  
+  submit: ->
+    
+    @callback() if @callback?
+    
+    update_teaser_path = window.update_teaser_path.replace( '(action_id)', $('#actionId').val() )
+                                                         
+    teaser_id = $("input[name=selected_teaser_id]:checked").val()
+  
+    $.postJSON( update_teaser_path, teaser_id: teaser_id )
+    
+        

@@ -84,6 +84,8 @@ class User < ActiveRecord::Base
   
   def new_points_to_learn(number_of_points = 10)
     
+    current_lesson.reload #this line is here to prevent a strange error (current_lesson contains only id and position attributes)
+    
     current_syllabus = current_lesson.syllabus
     
     Point
@@ -213,7 +215,8 @@ class User < ActiveRecord::Base
     {
       added_score: added_score,
       level_changed: self.level.highest_score <=> old_level.highest_score,
-      overcome_friends: action.overcome_friends
+      overcome_friends: action.overcome_friends.map(&:name),
+      action_id: action.id
     }
     
   end
@@ -237,7 +240,8 @@ class User < ActiveRecord::Base
     {
       added_score: added_score,
       level_changed: self.level.highest_score <=> old_level.highest_score,
-      overcome_friends: action.overcome_friends
+      overcome_friends: action.overcome_friends.map(&:name),
+      action_id: action.id
     }
     
   end
@@ -306,7 +310,8 @@ class User < ActiveRecord::Base
     {
       score_change: score_change,
       level_changed: self.level.highest_score <=> old_level.highest_score,
-      overcome_friends: action.overcome_friends
+      overcome_friends: action.overcome_friends.map(&:name),
+      action_id: action.id
     }
       
   end

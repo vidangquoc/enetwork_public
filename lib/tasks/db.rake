@@ -137,6 +137,8 @@ namespace :db do
         u.level = first_level
         u.save
         
+        u.friends.first(2).serial_update score: [u.score + 1, u.score + 10]
+        
       end
       
     end

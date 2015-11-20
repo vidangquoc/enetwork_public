@@ -80,21 +80,21 @@
 = inline_javascript do
   var update_teaser_path = "#{user_action_update_teaser_path("(action_id)")}"
   
-#overcomeFriendsModal.modal.fade{"aria-labelledby" => "overcomeFriendsModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+#teasersModal.modal.fade{"aria-labelledby" => "teasersModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
   .modal-dialog{:role => "document"}
     .modal-content
       .modal-body
         .well
-          Bạn vượt qua <strong id="friendNames"> Quốc Vĩ, Tùng Lâm, Như Cẩm, Thu Hoài</strong>. Chọc quê bằng cách.
-        
+          Bạn vượt qua <strong id="friendNames"></strong>. Chọc quê bằng cách.
         %ul.list-group
           %input{type: 'hidden', id:'actionId'}
-          - FriendTeaser.where(is_active:true).each do |teaser|
+          - FriendTeaser.where(is_active:true).limit(5).order('selected_times DESC').each_with_index do |teaser, index|
             %li.list-group-item
-              %input{type: 'radio', value: teaser.id, name: 'selected_teaser_id'}
-              = teaser.teasing_phase
+              %input{type: 'radio', value: teaser.id, id: "teaser_#{teaser.id}", name: 'selected_teaser_id', checked: (true if index == 0)}
+              %label{for: "teaser_#{teaser.id}"}
+                = teaser.teasing_phase
             
       .modal-footer{style: 'text-align: center'}
-        %button.btn.btn-primary{type: "button", id: 'teaseOvercomeFriendAgreeButton'} Đồng ý
+        %button.btn.btn-primary{type: "button", id: 'teaserSubmitButton'} Đồng ý
         
         

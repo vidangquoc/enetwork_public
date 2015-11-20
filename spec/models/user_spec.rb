@@ -331,9 +331,10 @@ describe User do
         expect(@user.reload.level_id).to be @level3.id
       end
       
-      it "creates a 'FinishLesson' action" do
-        @user.add_points_of_current_lesson 
+      it "creates a 'FinishLesson' action and returns the action id" do
+        result = @user.add_points_of_current_lesson 
         expect(UserFinishLessonAction.count).to be 1
+        expect(result[:action_id]).not_to be nil
       end
     
       context "user's level has not changed" do
@@ -366,7 +367,7 @@ describe User do
         
         result = @user.add_points_of_current_lesson # + 2 score after being processed
         
-        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
         
         #check notifications are created correctly
         expect(NotificationFinishLesson.count).to be > 1
@@ -491,9 +492,10 @@ describe User do
         
       end
       
-      it "creates a 'ReviewPoint' action" do
-        @user.put_points_to_bag(@point_ids)
+      it "creates a 'ReviewPoint' action and returns the action id" do
+        result = @user.put_points_to_bag(@point_ids)
         expect(UserReviewPointAction.count).to be 1
+        expect(result[:action_id]).not_to be nil
       end
       
       it "provides necessary data for notifications to be sent correctly" do
@@ -505,7 +507,7 @@ describe User do
         
         result = @user.put_points_to_bag(@point_ids) # + 2 score after being processed
         
-        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
         
         #check notifications are created correctly
         expect(NotificationPointReviewed.count).to be > 1
@@ -1053,16 +1055,17 @@ describe User do
         
       end          
       
-      it "creates a 'ReviewPoint' action" do
+      it "creates a 'ReviewPoint' action and returns the action id" do
         
         review_data = {
           @up0.point_id => 0, # + 1 score after being processed
           @up1.point_id => 1, # + 1 score after being processed          
         }
         
-        @user.process_review(review_data)
+        result = @user.process_review(review_data)
         
         expect(UserReviewPointAction.count).to be 1
+        expect(result[:action_id]).not_to be nil
         
       end
       
@@ -1080,7 +1083,7 @@ describe User do
         
         result = @user.process_review(review_data)
         
-        expect(result[:overcome_friends].map(&:id).sort).to eq [@friend1.id, @friend2.id].sort
+        expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
         
         #check notifications are created correctly
         expect(NotificationPointReviewed.count).to be > 1

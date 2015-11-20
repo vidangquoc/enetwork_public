@@ -54,8 +54,8 @@ describe UserPointReviewedEvent do
         now = DateTime.now
         defered_time = NotificationPointReviewed.find_by(from_user_id: @user.id, to_user_id: @friend1).defer_until
         
-        expect(defered_time.to_i).to be > (now + 30.minutes).to_i - 1
-        expect(defered_time.to_i).to be < (now + 30.minutes).to_i + 1
+        expect(defered_time.to_i).to be > (now + 30.minutes).to_i - 3
+        expect(defered_time.to_i).to be < (now + 30.minutes).to_i + 3
         
       end
       
@@ -91,8 +91,8 @@ describe UserPointReviewedEvent do
             @existing_notification.reload
             now = DateTime.now
             
-            expect(@existing_notification.defer_until.to_i).to be > (now + 30.minutes).to_i - 1
-            expect(@existing_notification.defer_until.to_i).to be < (now + 30.minutes).to_i + 1
+            expect(@existing_notification.defer_until.to_i).to be > (now + 30.minutes).to_i - 3
+            expect(@existing_notification.defer_until.to_i).to be < (now + 30.minutes).to_i + 3
             expect(@existing_notification.data[:score_change]).to be 11 # 6 + 5
             expect(@existing_notification.data[:number_of_reviewed_items]).to be 15 # 8 + 7
             expect(@existing_notification.from_event_id).to be @event.id

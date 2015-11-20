@@ -131,6 +131,24 @@ describe UserAction do
         
       end
       
+      it "sets 'defer_until' of notifications to present" do
+        
+        notification = NotificationOvercomeFriend.first
+        notification.defer_until = 5.minutes.from_now
+        notification.save
+        
+        @user_action.data[:teaser_id] = 1
+        
+        @user_action.pass_friend_teaser_to_notifications
+        
+        now = DateTime.now
+        defered_time = notification.reload.defer_until
+        
+        expect(defered_time.to_i).to be > now.to_i - 3
+        expect(defered_time.to_i).to be < now.to_i + 3
+        
+      end
+      
     end
     
   end
