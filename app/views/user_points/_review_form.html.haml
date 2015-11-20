@@ -76,7 +76,7 @@
           %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp'}
           %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục'}
               
-/ Modal
+/Teaser Model
 = inline_javascript do
   var update_teaser_path = "#{user_action_update_teaser_path("(action_id)")}"
   
@@ -98,3 +98,16 @@
         %button.btn.btn-primary{type: "button", id: 'teaserSubmitButton'} Đồng ý
         
         
+#newLevelModal.modal.fade{"aria-labelledby" => "teasersModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+  .modal-dialog{:role => "document"}
+    .modal-content
+      .modal-body
+        .well
+          Tuyệt! Bạn đã lên cấp <strong id="newLevelName">Thạch Anh Tím</strong>
+        %div{style: 'text-align: center'}
+          %img{id: "newLevelImage"}
+            
+      .modal-footer{style: 'text-align: center'}
+        %button.btn.btn-primary{type: "button", id: 'newLevelDismissButton'} Đóng
+        
+                

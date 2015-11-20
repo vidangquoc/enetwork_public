@@ -6,7 +6,7 @@ $ ->
    
   reviewer = new Reviewer(window.mode)
   reviewer.init_review(points)
-    
+
 class Reviewer
   
   review_tracker: null
@@ -14,6 +14,8 @@ class Reviewer
   sound_handler: null
   
   teaser_updater: null
+  
+  level_shower: null
   
   mode: 'reviewing' # reviewing, learning
   
@@ -34,6 +36,8 @@ class Reviewer
     @show_current_phase()
     
     @teaser_updater = new TeaserUpdater()
+    
+    @level_shower = new LevelShower()
     
     @sound_handler = new SoundHandler
     
@@ -102,13 +106,15 @@ class Reviewer
       
       if process_result.level_changed != 0
         
-        window.around_levels = response.around_levels 
+        window.around_levels = response.around_levels
+        
+      if process_result.level_changed == 1 # user reaches new level
+        
+        @level_shower.show(response.around_levels[2], @unbind_window_keyup, @bind_window_keyup)
       
-      if process_result.overcome_friends.length > 0
+      else if process_result.overcome_friends.length > 0 # user overcomes friends
         
-        @unbind_window_keyup()
-        
-        @teaser_updater.show(process_result.overcome_friends, process_result.action_id, @bind_window_keyup)
+        @teaser_updater.show(process_result.overcome_friends, process_result.action_id, @unbind_window_keyup, @bind_window_keyup)
       
       @display_level(window.around_levels, response.score)
       
@@ -400,29 +406,29 @@ class Reviewer
       
 class TeaserUpdater
   
-  callback: null
-  
   constructor: ->
     
     $('#teaserSubmitButton').on 'click', =>
-    
+      
+      $('#teasersModal').modal('hide')
+      
       @submit()
     
-      $('#teasersModal').modal('hide')
+  show: (friend_names, action_id, after_show_callback, before_hide_callback)->
     
-  show: (friend_names, action_id, callback)->
-    
-    @callback = callback
+    if before_hide_callback?
+      
+      $('#teasersModal').off('hide.bs.modal').on('hide.bs.modal', before_hide_callback)
     
     $('#friendNames').html(friend_names.join(','))
   
     $('#actionId').val(action_id)
   
     $('#teasersModal').modal('show')
+    
+    after_show_callback() if after_show_callback?
   
   submit: ->
-    
-    @callback() if @callback?
     
     update_teaser_path = window.update_teaser_path.replace( '(action_id)', $('#actionId').val() )
                                                          
@@ -430,4 +436,25 @@ class TeaserUpdater
   
     $.postJSON( update_teaser_path, teaser_id: teaser_id )
     
-        
+
+class LevelShower
+
+  constructor: ->
+    
+    $('#newLevelDismissButton').on 'click', =>
+      
+      $('#newLevelModal').modal('hide')
+      
+  
+  show: (level, after_show_callback, before_hide_callback) ->
+    
+    if before_hide_callback?
+      
+      $('#newLevelModal').off('hide.bs.modal').on('hide.bs.modal', before_hide_callback)
+    
+    $("#newLevelImage").attr('src', level.image.large.url )
+          
+    $('#newLevelModal').modal('show')
+    
+    after_show_callback() if after_show_callback?
+                
