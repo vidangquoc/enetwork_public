@@ -28,6 +28,9 @@ Enetwork::Application.routes.draw do
   #resources :sounds, only: [:show]  
   resources :logs, only: :create
   resources :articles, only: :show
+  resources :user_actions, only: [] do
+    post :update_teaser
+  end
     
   get 'about_us' => 'pages#about_us'
   get 'top_friends' => 'pages#top_friends'

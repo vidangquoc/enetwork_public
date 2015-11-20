@@ -32,10 +32,11 @@ describe UserPointReviewedEvent do
       
       it "provides the notifications with neccessary data" do
         
-        @event.process
+        @event.save #this will call #process method
         notification = NotificationPointReviewed.find_by(from_user_id: @user.id, to_user_id: @friend1.id)
         expect(notification.data[:score_change]).to be 5
         expect(notification.data[:number_of_reviewed_items]).to be 7
+        expect(notification.from_event_id).to be @event.id
         
       end
       
@@ -84,9 +85,9 @@ describe UserPointReviewedEvent do
             expect(NotificationPointReviewed.where(from_user_id: @user.id, to_user_id: @friend1.id).count).to eq 1
           end
           
-          it "updates 'score_change', 'number_of_reivewed_items' and 'defer_until' of the existing notification" do
+          it "updates the existing notification" do 
             
-            @event.process
+            @event.save #this will call #process method
             @existing_notification.reload
             now = DateTime.now
             
@@ -94,6 +95,7 @@ describe UserPointReviewedEvent do
             expect(@existing_notification.defer_until.to_i).to be < (now + 30.minutes).to_i + 1
             expect(@existing_notification.data[:score_change]).to be 11 # 6 + 5
             expect(@existing_notification.data[:number_of_reviewed_items]).to be 15 # 8 + 7
+            expect(@existing_notification.from_event_id).to be @event.id
             
           end
           

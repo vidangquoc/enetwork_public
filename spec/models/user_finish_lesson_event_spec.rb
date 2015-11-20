@@ -35,6 +35,7 @@ describe UserPointReviewedEvent do
         notification = NotificationFinishLesson.find_by(from_user_id: @user.id, to_user_id: @friend1.id)
         expect(notification.data[:score_change]).to be 5
         expect(notification.data[:lesson_id]).to eq [1]
+        expect(notification.from_event_id).to be @event.id
       end
       
       it "provides score differences between the user and friends" do
@@ -65,6 +66,7 @@ describe UserPointReviewedEvent do
           @existing_notification = NotificationFinishLesson.create({
             from_user_id: @user.id,
             to_user_id: @friend1.id,
+            from_event_id: 0,
             defer_until: @existing_notification_defer_until,
             data: {score_change: 5, lesson_id: [1], score_diff: 7}
           })
@@ -78,17 +80,18 @@ describe UserPointReviewedEvent do
             expect(NotificationFinishLesson.where(from_user_id: @user.id, to_user_id: @friend1.id).count).to eq 1
           end
           
-          it "updates 'lesson_id', 'score_change', 'score_diff' and 'defer_until' of the existing notification" do
+          it "updates the existing notification" do
             
             @event.data[:lesson_id] = 2
-            @event.process
+            @event.save #this will call #process method
             @existing_notification.reload
             now = DateTime.now
             
             expect(@existing_notification.defer_until.to_i).to be > (now + 30.minutes).to_i - 1
             expect(@existing_notification.defer_until.to_i).to be < (now + 30.minutes).to_i + 1
             expect(@existing_notification.data[:score_change]).to be 10
-            expect(@existing_notification.data[:lesson_id]).to eq [1, 2]            
+            expect(@existing_notification.data[:lesson_id]).to eq [1, 2]
+            expect(@existing_notification.from_event_id).to be @event.id
             
           end
           

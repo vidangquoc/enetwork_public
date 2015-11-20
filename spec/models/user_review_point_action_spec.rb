@@ -31,7 +31,7 @@ describe UserReviewPointAction do
         @user_action.save # will call #process method
         
         event = UserPointReviewedEvent.find_by user_id: @user.id
-        expect(event).not_to be nil
+        expect(event.from_action_id).to be @user_action.id
         expect(event.data[:score_change]).to be 2
         expect(event.data[:number_of_reviewed_items]).to be 2
         

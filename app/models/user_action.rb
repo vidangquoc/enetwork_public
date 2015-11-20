@@ -4,11 +4,16 @@ class UserAction < ActiveRecord::Base
   
   belongs_to :user
   
+  has_many :events, class_name: 'UserEvent', foreign_key: :from_action_id
+  
+  has_many :notifications, through: :events
+  
   after_create :process
   
   def process
     detect_and_create_reach_new_level_event
     detect_and_create_overcome_friend_events
+    pass_friend_teaser_to_notifications if self.data[:teaser_id]
   end
   handle_asynchronously :process
   
@@ -20,6 +25,15 @@ class UserAction < ActiveRecord::Base
     self.class.name
   end
   
+  def pass_friend_teaser_to_notifications
+    notifications.each do |notification|
+      if notification.instance_of?(NotificationOvercomeFriend) && notification.data[:teaser_id].nil?
+        notification.data[:teaser_id] = self.data[:teaser_id]
+        notification.save
+      end
+    end
+  end
+  
   private
   
   def detect_and_create_reach_new_level_event
@@ -29,7 +43,7 @@ class UserAction < ActiveRecord::Base
     
     if new_level.highest_score > old_level.highest_score
       
-      UserReachNewLevelEvent.create user_id: user_id, data: {new_level_id: new_level.id}
+      UserReachNewLevelEvent.create user_id: user_id, from_action_id: self.id, data: {new_level_id: new_level.id}
       
     end
     
@@ -37,7 +51,7 @@ class UserAction < ActiveRecord::Base
   
   def detect_and_create_overcome_friend_events
     find_overcome_friends.each do |friend|
-      UserOvercomeFriendEvent.create user_id: user.id, data: {friend_id: friend.id, score_diff: user.score - friend.score}
+      UserOvercomeFriendEvent.create user_id: user.id, from_action_id: self.id, data: {friend_id: friend.id, score_diff: user.score - friend.score}
     end
   end
   

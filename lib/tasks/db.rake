@@ -88,6 +88,10 @@ namespace :db do
         end
         
         puts 'Finish creating complements'
+        
+        10.FriendTeasers
+        
+        puts 'Finish creating friend teasers'
       
       end
       

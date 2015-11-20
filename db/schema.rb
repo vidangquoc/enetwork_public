@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151118064511) do
+ActiveRecord::Schema.define(version: 20151119150435) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -111,6 +111,12 @@ ActiveRecord::Schema.define(version: 20151118064511) do
 
   add_index "examples", ["deleted_at"], name: "index_examples_on_deleted_at", using: :btree
 
+  create_table "friend_teasers", force: true do |t|
+    t.string  "teasing_phase"
+    t.boolean "is_active"
+    t.integer "selected_times"
+  end
+
   create_table "friendships", force: true do |t|
     t.integer  "user_id"
     t.integer  "friend_id"
@@ -165,11 +171,12 @@ ActiveRecord::Schema.define(version: 20151118064511) do
     t.string   "type"
     t.integer  "from_user_id"
     t.integer  "to_user_id"
-    t.boolean  "is_processed", default: false
+    t.boolean  "is_processed",  default: false
     t.text     "data"
     t.datetime "defer_until"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.integer  "from_event_id"
   end
 
   create_table "points", force: true do |t|
@@ -269,6 +276,7 @@ ActiveRecord::Schema.define(version: 20151118064511) do
     t.string   "type"
     t.text     "data"
     t.datetime "created_at"
+    t.integer  "from_action_id"
   end
 
   create_table "user_points", force: true do |t|

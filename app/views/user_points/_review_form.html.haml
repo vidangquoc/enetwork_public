@@ -76,4 +76,25 @@
           %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp'}
           %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục'}
               
-          
+/ Modal
+= inline_javascript do
+  var update_teaser_path = "#{user_action_update_teaser_path("(action_id)")}"
+  
+#overcomeFriendsModal.modal.fade{"aria-labelledby" => "overcomeFriendsModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+  .modal-dialog{:role => "document"}
+    .modal-content
+      .modal-body
+        .well
+          Bạn vượt qua <strong id="friendNames"> Quốc Vĩ, Tùng Lâm, Như Cẩm, Thu Hoài</strong>. Chọc quê bằng cách.
+        
+        %ul.list-group
+          %input{type: 'hidden', id:'actionId'}
+          - FriendTeaser.where(is_active:true).each do |teaser|
+            %li.list-group-item
+              %input{type: 'radio', value: teaser.id, name: 'selected_teaser_id'}
+              = teaser.teasing_phase
+            
+      .modal-footer{style: 'text-align: center'}
+        %button.btn.btn-primary{type: "button", id: 'teaseOvercomeFriendAgreeButton'} Đồng ý
+        
+        

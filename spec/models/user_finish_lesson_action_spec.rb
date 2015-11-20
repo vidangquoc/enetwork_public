@@ -25,9 +25,13 @@ describe UserFinishLessonAction do
       end
         
       it "creates a 'FinishLesson' event" do
-        @user_action.data = @user_action.data.merge({lesson_id: Lesson.one.id, score_change: 2})
+        @lesson = Lesson.one
+        @user_action.data = @user_action.data.merge({lesson_id: @lesson.id, score_change: 2})
         @user_action.save # will call #process method
-        expect(UserFinishLessonEvent.count).to be 1
+        event = UserFinishLessonEvent.first
+        expect(event.from_action_id).to be @user_action.id
+        expect(event.data[:score_change]).to be 2
+        expect(event.data[:lesson_id]).to be @lesson.id
       end
       
     end

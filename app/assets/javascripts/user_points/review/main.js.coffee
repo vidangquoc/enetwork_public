@@ -6,7 +6,41 @@ $ ->
    
   reviewer = new Reviewer(window.mode)
   reviewer.init_review(points)
+  
+  $('#overcomeFriendsModal').modal('show')
+  
+  $('#teaseOvercomeFriendAgreeButton').on 'click', ->
+    
+    submit_teaser()
+    
+    $('#overcomeFriendsModal').modal('hide')
+    
+  friend_names = ['Quoc Vi', 'Nhu Cam', 'Tung Lam']
+    
+  action_id = 7
+  
+  show_friend_teaser_modal(friend_names, action_id)
 
+show_friend_teaser_modal = (friend_names, action_id)->
+  
+  $('#friendNames').html(friend_names.join(','))
+  
+  $('#actionId').val(action_id)
+  
+  $('#overcomeFriendsModal').modal('show')
+
+submit_teaser =->
+  
+  update_teaser_path = window.update_teaser_path.replace( '(action_id)', $('#actionId').val() )
+                                                         
+  teaser_id = $("input[name=selected_teaser_id]:checked").val()
+  
+  $.postJSON( update_teaser_path, teaser_id: teaser_id )
+    
+  .success (response) ->
+    
+    console.log 'ok'
+  
     
 class Reviewer
   

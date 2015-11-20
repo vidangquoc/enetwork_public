@@ -12,6 +12,7 @@ class UserReviewPointAction < UserAction
     number_of_reviewed_items = data.fetch(:number_of_reviewed_items)
     UserPointReviewedEvent.create(
                                   user_id: user.id,
+                                  from_action_id: self.id,
                                   data: {
                                     score_change: score_change,
                                     number_of_reviewed_items: number_of_reviewed_items

@@ -8,6 +8,8 @@ class UserEvent < ActiveRecord::Base
   
   belongs_to :user
   
+  has_many :notifications, foreign_key: :from_event_id
+  
   after_create :process
   
   def process

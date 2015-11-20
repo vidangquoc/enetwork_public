@@ -9,13 +9,14 @@ class UserPointReviewedEvent < UserEvent
       
       existing_unprocessed_notification = NotificationPointReviewed.find_by(
                                                                             from_user_id: user.id,
-                                                                            to_user_id: friend.id,
+                                                                            to_user_id: friend.id,                                                                            
                                                                             is_processed: false
                                                                           )      
       if existing_unprocessed_notification.nil?
         new_notifications.push(NotificationPointReviewed.new(
                                                           from_user_id: user.id,
                                                           to_user_id: friend.id,
+                                                          from_event_id: self.id,
                                                           defer_until: DateTime.now + 30.minutes,
                                                           data: {
                                                             score_change: data.fetch(:score_change),
@@ -26,6 +27,7 @@ class UserPointReviewedEvent < UserEvent
                               )
         
       else
+        existing_unprocessed_notification.from_event_id = self.id
         existing_unprocessed_notification.data[:score_change]   += data.fetch(:score_change)
         existing_unprocessed_notification.data[:score_diff]     = user.score - friend.score
         existing_unprocessed_notification.data[:number_of_reviewed_items] += data.fetch(:number_of_reviewed_items)

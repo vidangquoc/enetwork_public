@@ -30,9 +30,10 @@ describe UserReachNewLevelEvent do
       end
       
       it "provides the notifications with neccessary data" do
-        @event.process
+        @event.save #this will ca the #process method
         notification = NotificationReachNewLevel.find_by(from_user_id: @user.id, to_user_id: @friend1)
         expect(notification.data[:new_level_id]).to be 2
+        expect(notification.from_event_id).to be @event.id
       end
             
     end
