@@ -52,4 +52,11 @@ $ ->
     
   $(document).ajaxStop -> $('body').addClass('ajax-completed')
     
-  
+  window.onerror = (message, script_url, line_number) ->
+    
+    $.ajax
+      url: '/logs/log_javascript_error'
+      type: 'post'
+      dataType: "json"
+      async: true
+      data: {message: message, script_url: script_url, line_number: line_number, page_url: window.location.href}

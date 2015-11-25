@@ -26,7 +26,9 @@ Enetwork::Application.routes.draw do
     get :example, on: :member
   end
   #resources :sounds, only: [:show]  
-  resources :logs, only: :create
+  resources :logs, only: :create do
+    post :log_javascript_error, on: :collection
+  end
   resources :articles, only: :show
   resources :user_actions, only: [] do
     post :update_teaser
