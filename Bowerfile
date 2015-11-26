@@ -1,0 +1,7 @@
+asset 'angular'
+#asset 'angular-route'
+asset 'angular-ui-router'
+asset 'bootstrap-sass-official'
+asset 'angular-flash'
+asset 'angular-resource'
+asset 'angular-devise'

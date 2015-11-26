@@ -47,14 +47,22 @@ GEM
     acts_as_list (0.6.0)
       activerecord (>= 3.0)
     addressable (2.3.7)
+    angular-rails-templates (0.2.0)
+      railties (>= 3.1)
+      sprockets (~> 2)
+      tilt
+    angular_rails_csrf (1.0.4)
+      rails (>= 3, < 5)
     arel (4.0.2)
     awesome_print (1.2.0)
+    bcrypt (3.1.9)
     better_errors (2.1.1)
       coderay (>= 1.0.0)
       erubis (>= 2.6.6)
       rack (>= 0.9.0)
     binding_of_caller (0.7.2)
       debug_inspector (>= 0.0.1)
+    bower-rails (0.10.0)
     brakeman (3.0.1)
       erubis (~> 2.6)
       fastercsv (~> 1.5)
@@ -135,6 +143,13 @@ GEM
     delayed_job_active_record (4.0.3)
       activerecord (>= 3.0, < 5.0)
       delayed_job (>= 3.0, < 4.1)
+    devise (3.4.1)
+      bcrypt (~> 3.0)
+      orm_adapter (~> 0.1)
+      railties (>= 3.2.6, < 5)
+      responders
+      thread_safe (~> 0.1)
+      warden (~> 1.2.3)
     diff-lcs (1.2.5)
     email_spec (1.6.0)
       launchy (~> 2.1)
@@ -208,6 +223,7 @@ GEM
     omnicontacts (0.3.5)
       json
       rack
+    orm_adapter (0.5.0)
     parallel (1.4.1)
     parallel_tests (1.3.1)
       parallel
@@ -225,7 +241,7 @@ GEM
     premailer-rails (1.8.2)
       actionmailer (>= 3, < 5)
       premailer (~> 1.7, >= 1.7.9)
-    rack (1.5.2)
+    rack (1.5.5)
     rack-test (0.6.3)
       rack (>= 1.0)
     rails (4.0.3)
@@ -244,6 +260,8 @@ GEM
     rake (10.4.2)
     recursive-open-struct (0.6.3)
     ref (1.0.5)
+    responders (1.1.1)
+      railties (>= 3.2, < 4.2)
     rspec-core (3.2.1)
       rspec-support (~> 3.2.0)
     rspec-expectations (3.2.0)
@@ -327,6 +345,8 @@ GEM
       execjs (>= 0.3.0)
       json (>= 1.8.0)
     uniform_notifier (1.7.0)
+    warden (1.2.3)
+      rack (>= 1.0)
     websocket (1.0.7)
     websocket-driver (0.3.4)
     xpath (2.0.0)
@@ -341,9 +361,12 @@ DEPENDENCIES
   activerecord-import
   activerecord-session_store
   acts_as_list
+  angular-rails-templates
+  angular_rails_csrf
   awesome_print
   better_errors
   binding_of_caller
+  bower-rails
   brakeman
   bullet
   cancan
@@ -363,6 +386,7 @@ DEPENDENCIES
   db_context!
   delayed_job (= 4.0.0)
   delayed_job_active_record
+  devise
   email_spec
   execjs
   factory_girl_rails
@@ -396,6 +420,7 @@ DEPENDENCIES
   spork-rails
   spring
   spring-commands-rspec
+  sprockets (= 2.12.3)
   therubyracer
   thin
   twitter-bootstrap-rails

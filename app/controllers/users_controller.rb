@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:new, :create, :confirm_registration]    
+  skip_before_filter :authenticate, :only => [:new, :create, :create_one, :confirm_registration]    
 
   # GET /users/new
   def new
@@ -18,6 +18,20 @@ class UsersController < ApplicationController
     else     
       flash_error @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar])
       render 'new'
+    end    
+    
+    
+  end
+  
+  def create_one
+    
+    @user = User.new(user_params)
+    
+    if @user.save        
+      UserMailer.delay.confirm_registration(@user)#.deliver
+      render json: {}
+    else     
+      render json: @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar]), status: :unprocessable_entity 
     end    
     
     

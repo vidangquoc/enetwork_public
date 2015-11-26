@@ -1,14 +1,19 @@
 Enetwork::Application.routes.draw do
                 
   get "compliments/one"
-  root :to => 'pages#home'      
+  #root :to => 'pages#home'
+  root :to => "one_page#index"
   resources :friend_ships, only: [:create, :destroy]
-  resources :users, only: [:new, :create]
+  resources :users, only: [:new, :create] do
+    post :create_one, on: :collection
+  end
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]
     get :make_points_due, on: :collection
   end
-  resources :sessions, only: [:new, :create, :destroy]
+  resources :sessions, only: [:new, :create, :destroy] do
+    post :create_new, on: :collection
+  end
   resources :invitations, only: [:new, :create] do
     get :test_layout_for_new, on: :collection
   end
@@ -25,7 +30,6 @@ Enetwork::Application.routes.draw do
   resources :points, only: [] do
     get :example, on: :member
   end
-  #resources :sounds, only: [:show]  
   resources :logs, only: :create do
     post :log_javascript_error, on: :collection
   end
@@ -45,7 +49,7 @@ Enetwork::Application.routes.draw do
   get 'invite' => 'invitations#start'
   match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]
   match '/contacts/:importer/callback' => 'invitations#new', :as => :contacts_callback, via: [:get, :post]
-  match 'signout' => 'sessions#destroy', via: [:put, :get]
+  match 'signout' => 'sessions#destroy', via: [:put, :get, :delete]
   get 'signup' => 'users#new'
   get 'basic_information' => 'users#basic_information'
   match 'update_basic_information' => 'users#update_basic_information', via: [:put, :patch]

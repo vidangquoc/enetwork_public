@@ -44,6 +44,11 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 gem 'jbuilder'
 gem 'daemons-rails'
 gem 'premailer-rails'
+gem 'bower-rails'
+gem 'angular-rails-templates'
+gem 'sprockets', '2.12.3'
+gem 'devise'
+gem 'angular_rails_csrf'
 
 # To use debugger
 # gem 'debugger'

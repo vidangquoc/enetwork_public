@@ -1,0 +1,10 @@
+//= require jquery
+//= require jquery_ujs
+//= require angular/angular
+//= require angular-devise
+//= require angular-resource
+//= require angular-rails-templates
+//= require angular-ui-router
+//= require angular-route/angular-route
+//= require modules/angular-flash-custom
+//= require one_page_app/main.js

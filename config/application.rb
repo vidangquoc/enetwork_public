@@ -67,16 +67,18 @@ module Enetwork
       "#{html_tag}".html_safe 
     }
     
+    config.assets.paths << Rails.root.join("vendor","assets","bower_components")
+    config.assets.paths << Rails.root.join("vendor","assets","bower_components","bootstrap-sass-official","assets","fonts")
+    config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
+    
     # includes all .css .js files in app/assets
     config.assets.precompile << Proc.new do |path|
       if path =~ /\.(css|js)\z/
         full_path = Rails.application.assets.resolve(path).to_path
         app_assets_path = Rails.root.join('app', 'assets').to_path
         if full_path.starts_with? app_assets_path
-          #puts "including asset: " + full_path
           true
         else
-          #puts "excluding asset: " + full_path
           false
         end
       else
