@@ -210,7 +210,7 @@ class Reviewer
     
     if $chosen_radio.length == 0
       $("#current_point").effect('shake')
-    else if @right_answer_exist() && $chosen_radio.data('id') != @current_point().question.right_answer_id
+    else if @answer_exist() && $chosen_radio.data('id') != @current_point().question.right_answer_id
       $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
     else
       @display_point @review_tracker.next_point()
@@ -227,7 +227,7 @@ class Reviewer
     $right_answer_radio.closest('li').css({backgroundColor: 'lightgreen'})
     
   right_answer_exist: ->
-    if $('input[id=answer_' + @current_point().question.right_answer_id + ']').length == 0
+    if $('input[id=answer_' + @current_point().question.right_answer_id + ']').length == 1
       true
     else
       Enetwork.send_error_message("No right answer exist for point #" + @current_point().id)
