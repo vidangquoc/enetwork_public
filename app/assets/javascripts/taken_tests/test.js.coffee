@@ -104,8 +104,6 @@ restore_answers = ->
   
   stored_answers = get_stored_answers()
   
-  console.log stored_answers;
-    
   question_index = stored_answers['question_index'] || 0
   
   set_question_index(question_index)

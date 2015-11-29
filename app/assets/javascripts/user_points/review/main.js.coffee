@@ -209,9 +209,18 @@ class Reviewer
     
     $chosen_radio = $('input[id^=answer_]:checked')
     
+    console.log "chosen: " + $chosen_radio.length
+    console.log "chosen_id: " + $chosen_radio.data('id')
+    console.log "current point:"
+    console.log @current_point()
+    console.log "question:"
+    console.log @current_point().question
+    console.log "right answer id:"
+    console.log @current_point().question.right_answer_id
+      
     if $chosen_radio.length == 0
       $("#current_point").effect('shake')
-    else if $chosen_radio.data('id') != @current_point().question.right_answer_id
+    else if $chosen_radio.data('id') != @current_point().question.right_answer_id      
       $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
     else
       @display_point @review_tracker.next_point()
@@ -389,7 +398,8 @@ class Reviewer
         html += "</li>"
       html += "</ul>"
       html += "<div class='lesson-link-container'>"
-      html += "<a target='_blank' href='/lessons/" + point.main_example.grammar_point.lesson_id + "'>Xem bài học</a>"
+      if point.main_example?.grammar_point?.lesson_id?
+        html += "<a target='_blank' href='/lessons/" + point.main_example.grammar_point.lesson_id + "'>Xem bài học</a>"
       html += "</div>"
     else if @current_phase == 'speaking'
       point.main_example.meaning
