@@ -188,6 +188,8 @@ class Reviewer
     else
       @play_sound()
       @display_point @review_tracker.next_point()
+    
+    @detect_invalid_current_point()  
          
   check_spelling: ->
     
@@ -232,8 +234,39 @@ class Reviewer
     else
       Enetwork.send_error_message("No right answer exist for point #" + @current_point().id)
       false
+  
+  detect_invalid_current_point: ->
     
+    message = ""
     
+    current_point = @current_point()
+    
+    if ! current_point?
+      message += "Current point is undefined or null"
+    else
+      
+      if ! current_point.sound?
+        message += " no sound."
+      
+      if ! current_point.main_example?
+        message += " no main example."
+      else if ! current_point.main_example.sound?
+        message += " main example has no sound"
+      
+      if ! current_point.question?
+        message += " no question."
+      else
+        if current_point.question.answers.length <= 1
+          message += " question has less than two answers."        
+        if ! current_point.question.right_answer_id?
+          message += " question has no specified answer"
+        
+    if message != ""
+      
+      message = "Invalid point {id: "  + current_point?.id +  ", content: " + current_point?.content + "}." + message
+      
+      Enetwork.send_error_message(message)
+      
   spelling_empty: ->  $.trim( $('#point_spelling').val() ) == ''
   
   spelling_correct: -> @current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase().replace(/\s+/g,' ') )
