@@ -181,7 +181,6 @@ class Reviewer
   split_content: (point)-> if point.split_content then point.split_content else point.content
   
   move_on_to_next_point: ->
-    
     if @current_phase == 'spelling'
       @check_spelling()
     else if @current_phase == 'grammar'
@@ -209,18 +208,9 @@ class Reviewer
     
     $chosen_radio = $('input[id^=answer_]:checked')
     
-    console.log "chosen: " + $chosen_radio.length
-    console.log "chosen_id: " + $chosen_radio.data('id')
-    console.log "current point:"
-    console.log @current_point()
-    console.log "question:"
-    console.log @current_point().question
-    console.log "right answer id:"
-    console.log @current_point().question.right_answer_id
-      
     if $chosen_radio.length == 0
       $("#current_point").effect('shake')
-    else if $chosen_radio.data('id') != @current_point().question.right_answer_id      
+    else if @right_answer_exist() && $chosen_radio.data('id') != @current_point().question.right_answer_id
       $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
     else
       @display_point @review_tracker.next_point()
@@ -235,6 +225,14 @@ class Reviewer
     $right_answer_radio = $('input[id=answer_' + @current_point().question.right_answer_id + ']')
     $right_answer_radio.prop('checked', true)
     $right_answer_radio.closest('li').css({backgroundColor: 'lightgreen'})
+    
+  right_answer_exist: ->
+    if $('input[id=answer_' + @current_point().question.right_answer_id + ']').length == 0
+      true
+    else
+      Enetwork.send_error_message("No right answer exist for point #" + @current_point().id)
+      false
+    
     
   spelling_empty: ->  $.trim( $('#point_spelling').val() ) == ''
   
