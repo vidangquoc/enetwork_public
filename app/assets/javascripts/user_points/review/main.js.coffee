@@ -210,7 +210,7 @@ class Reviewer
     
     if $chosen_radio.length == 0
       $("#current_point").effect('shake')
-    else if @answer_exist() && $chosen_radio.data('id') != @current_point().question.right_answer_id
+    else if @right_answer_exist() && $chosen_radio.data('id') != @current_point().question.right_answer_id
       $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
     else
       @display_point @review_tracker.next_point()
