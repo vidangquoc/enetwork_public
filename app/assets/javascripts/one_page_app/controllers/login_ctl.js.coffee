@@ -4,11 +4,12 @@ app.controller 'LoginCtl', ['$scope', '$location', 'Auth', 'flash', ($scope, $lo
     go_home() if Auth.isAuthenticated()
     
   $scope.login = ->
+    
+    flash.dismiss()
+    
     Auth.login($scope.user)
     .then( -> go_home())
-    .then( (response) ->
-      console.log "nothing"
-    ,(error) ->
+    .then( (->),(error) ->
       flash.error = error.data[0]
     )
   

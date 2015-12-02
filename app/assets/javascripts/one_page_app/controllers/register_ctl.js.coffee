@@ -1,13 +1,18 @@
-app.controller 'RegisterCtl', ['$scope', '$location', 'Auth', 'flash', ($scope, $location, Auth, flash) ->
+app.controller 'RegisterCtl', ['$scope', '$location', 'flash', 'Upload', ($scope, $location, flash, Upload) ->
   
   $scope.user = {last_name: ''}
   
-  $scope.register = ->
-    Auth.register($scope.user)
-    .then( ->
+  $scope.register = ()->
+    
+    flash.dismiss(':all')
+    
+    Upload.upload({
+      url: "users/create_one",
+      data: user: $scope.user
+    }).then( ->
       $location.path('/confirm_registration')
     , (error)->
-      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
+      flash.to('create_user_error').error = error.data.message if error.status = 422 #Unprocessable Entity
     )
     
 ]

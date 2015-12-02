@@ -1,0 +1,104 @@
+%input{type:"hidden", "ng-init" => "points_review_path = '#{points_review_path}'"}
+%input{type:"hidden", "ng-init" => "process_review_path = '#{process_review_path}'"}
+%input{type:"hidden", "ng-init" => "swf_files_path = '#{asset_path("soundmanager2.swf")}'"}
+%input{type:"hidden", "ng-init" => "sound_path = '#{sound_path("(sound_id)", "(version)")}'"}
+%input{type:"hidden", "ng-init" => "point_example_path = '#{example_point_path("(point_id)")}'"}
+
+
+#display_screen.well{style: 'display:block'}
+
+  #number_of_points_container
+    %h5
+      Tổng    
+      %span#total_points.text-primary
+      mục,          
+      cần ôn
+      %span#due_points.text-primary
+        = @total_due_points
+      mục
+  
+  #level_container    
+    #current_level     
+    #level_progress
+    #next_level    
+  
+  #level_container2
+    .current_level     
+    .level_progress
+    .next_level
+    
+  #review_pane
+  
+    %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
+    
+      %div.phase.spelling.review_title
+        %i Nhập và đọc từ tiếng anh của:
+      
+      %div.phase.grammar.review_title
+        %i Hãy chọn câu trả lời đúng
+        
+      %div.phase.listening.review_title
+        %i Nghe và lập lại những gì bạn nghe thấy
+        
+      %div.phase.speaking.review_title
+        %i Đọc câu tiếng anh tương ứng với câu sau:
+        
+      %div#current_point.phase.spelling.grammar.speaking.well
+      
+    %div#reminded_content.phase.alert.alert-warning
+    
+    %div{style: 'margin-top: 10px'}
+    
+      %div.phase.spelling.form-group{style: 'position: relative'}
+      
+        %input#point_spelling.form-control{autocomlete: 'off'}
+        
+        %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
+      
+
+#bottom_navbar.navbar-inverse.navbar-fixed-bottom
+  
+  .container
+               
+    = form_tag points_review_path, :id => 'review_form', class: 'navbar-form navbar-left', role: 'search' do
+              
+      .form-group
+        %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp', 'ng-click' => 'remind_point()'}
+        %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục', 'ng-click' => 'move_on_to_next_point()'}
+            
+            
+/Teaser Model
+= inline_javascript do
+  var update_teaser_path = "#{user_action_update_teaser_path("(action_id)")}"
+  
+#teasersModal.modal.fade{"aria-labelledby" => "teasersModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+  .modal-dialog{:role => "document"}
+    .modal-content
+      .modal-body
+        .well
+          Bạn vượt qua <strong id="friendNames"></strong>. Chọc quê bằng cách.
+        %ul.list-group
+          %input{type: 'hidden', id:'actionId'}
+          - FriendTeaser.where(is_active:true).limit(5).order('selected_times DESC').each_with_index do |teaser, index|
+            %li.list-group-item
+              %input{type: 'radio', value: teaser.id, id: "teaser_#{teaser.id}", name: 'selected_teaser_id', checked: (true if index == 0)}
+              %label{for: "teaser_#{teaser.id}"}
+                = teaser.teasing_phase
+            
+      .modal-footer{style: 'text-align: center'}
+        %button.btn.btn-primary{type: "button", id: 'teaserSubmitButton'} Đồng ý
+        
+        
+#newLevelModal.modal.fade{"aria-labelledby" => "teasersModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+  .modal-dialog{:role => "document"}
+    .modal-content
+      .modal-body
+        .well
+          Tuyệt! Bạn đã lên cấp <strong id="newLevelName"></strong>
+        %div{style: 'text-align: center'}
+          %img{id: "newLevelImage"}
+            
+      .modal-footer{style: 'text-align: center'}
+        %button.btn.btn-primary{type: "button", id: 'newLevelDismissButton'} Đóng
+        
+                

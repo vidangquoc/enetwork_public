@@ -18,6 +18,24 @@ class UserPointsController < ApplicationController
     
   end
   
+  def init_review
+    
+    @around_levels = current_user.level.around_levels
+    
+    @number_of_learnt_points = current_user.user_points.size
+    
+    @number_of_due_points = current_user.user_points.due.size
+    
+    if @number_of_due_points > 0    
+      @points = get_points_to_review
+      @mode = 'reviewing'
+    else
+      @points = get_new_points_to_learn
+      @mode = 'learning'
+    end
+    
+  end
+  
   def process_review
     
     mode = params[:mode]

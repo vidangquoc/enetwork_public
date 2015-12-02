@@ -1,10 +1,11 @@
 window.app = angular.module('app',[
-  'templates',
   'ngRoute',
   'angular-flash.service',
   'angular-flash.flash-alert-directive',
   'ngResource',
-  'Devise'
+  'Devise',
+  'ngFileUpload',
+  'door3.css'
 ])
 
 app.controller('LessonsController', ->)

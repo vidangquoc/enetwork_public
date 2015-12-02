@@ -10,6 +10,7 @@ Enetwork::Application.routes.draw do
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]
     get :make_points_due, on: :collection
+    get :init_review, on: :collection
   end
   resources :sessions, only: [:new, :create, :destroy] do
     post :create_new, on: :collection

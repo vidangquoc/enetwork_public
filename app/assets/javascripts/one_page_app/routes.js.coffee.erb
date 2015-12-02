@@ -2,15 +2,19 @@ app.config([ '$routeProvider', ($routeProvider)->
         
     $routeProvider
       .when('/',
-        templateUrl: "templates/index.html"
+        templateUrl: "index"
         controller: 'LessonsController'
       ).when('/login',
-        templateUrl: "templates/login.html"
+        templateUrl: "login"
         controller: 'LoginCtl'
       ).when('/register',
-        templateUrl: "templates/register.html"
+        templateUrl: "register"
         controller: 'RegisterCtl'
       ).when('/confirm_registration',
-        templateUrl: "templates/confirm_registration.html"
+        templateUrl: "confirm_registration"
+      ).when('/review',
+        templateUrl: "review"
+        controller: 'ReviewCtl'
+        css: '<%= asset_path("user_points/review.css") %>'
       )
 ])

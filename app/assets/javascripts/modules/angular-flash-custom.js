@@ -9,11 +9,13 @@
     'use strict';
 
     var subscriberCount = 0;
+    var dismissSubscriberCount = 0;
 
     var Flash = function (options) {
         var _options = angular.extend({
             id: null,
             subscribers: {},
+            dismissSubscribers: {},
             classnames: {
                 error: [],
                 warn: [],
@@ -66,6 +68,19 @@
                 _error_next = null
             }
         }
+        
+        this.subscribe_dismiss = function(subscriber, id){
+            dismissSubscriberCount += 1;
+            _options.dismissSubscribers[dismissSubscriberCount] = {
+                cb: subscriber,
+                id: id
+            };
+            return dismissSubscriberCount;
+        }
+        
+        this.unsubscribe_dismiss = function (handle) {
+            delete _options.dismissSubscribers[handle];
+        };
 
         this.subscribe = function (subscriber, type, id) {
             subscriberCount += 1;
@@ -86,6 +101,16 @@
             options.id = id;
             return new Flash(options);
         };
+        
+        this.dismiss = function(id){
+            angular.forEach(_options.dismissSubscribers, function (subscriber) {
+                var matchesId = (!_options.id && !subscriber.id) || subscriber.id === _options.id || id == ":all";
+                if (matchesId) {
+                    subscriber.cb();
+                }
+            });
+            
+        }
         
         Object.defineProperty(this, 'next', {
             get: function () {
@@ -229,7 +254,7 @@
         return {
             scope: true,
             link: function ($scope, element, attr) {
-                var timeoutHandle, subscribeHandle;
+                var timeoutHandle, subscribeHandle, dismissSubscribeHandle;
 
                 $scope.flash = {};
 
@@ -237,13 +262,14 @@
                     removeAlertClasses();
                     if (!isBlank(attr.activeClass)) {
                         element.removeClass(attr.activeClass);
-                        element.css({display: 'none'});
+                        element.hide();
                     }
                 };
 
                 $scope.$on('$destroy', function () {
                     flash.clean();
                     flash.unsubscribe(subscribeHandle);
+                    flash.unsubscribe_dismiss(dismissSubscribeHandle)
                 });
 
                 function removeAlertClasses() {
@@ -269,7 +295,7 @@
                         element.addClass(attr.activeClass);
                     }
                     
-                    element.css({display: 'block'});
+                    element.show();
 
                     if (!message) {
                         $scope.hide();
@@ -283,6 +309,8 @@
                 }
 
                 subscribeHandle = flash.subscribe(show, attr.flashAlert, attr.id);
+                
+                dismissSubscribeHandle = flash.subscribe_dismiss($scope.hide, attr.id)
 
                 /**
                  * Fixes timing issues: display the last flash message sent before this directive subscribed.

@@ -129,6 +129,8 @@ namespace :db do
       task create_due_points: :environment do
         
         u = User.find_by email: 'dangquocvi@hotmail.com'
+        u.user_points.destroy_all
+        u.update_attribute :current_lesson_id, Lesson.first.id
         u.add_points_of_current_lesson
         u.user_points.update_all effectively_reviewed_times: 1, review_due_date: Date.today + 20.days, last_reviewed_date: Date.today - 2.days
         u.user_points.limit(2).update_all effectively_reviewed_times: 1, review_due_date: Date.today, last_reviewed_date: Date.today - 2.days

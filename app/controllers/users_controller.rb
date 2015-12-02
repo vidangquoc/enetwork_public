@@ -27,7 +27,7 @@ class UsersController < ApplicationController
     
     @user = User.new(user_params)
     
-    if @user.save        
+    if @user.save
       UserMailer.delay.confirm_registration(@user)#.deliver
       render json: {}
     else     
