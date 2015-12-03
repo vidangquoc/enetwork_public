@@ -23,14 +23,13 @@
     <!-- Size should be 32 x 32 pixels -->
     <%#= favicon_link_tag 'images/favicon.ico', :rel => 'shortcut icon' %>
 		<%= stylesheet_link_tag "application_onepage", :media => "all" %>
-  </head>
-  <body>
-		<%= yield %>
-    <!-- Placed at the end of the document so the pages load faster -->
 		<!-- Le HTML5 shim, for IE6-8 support of HTML elements -->
     <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.6.1/html5shiv.js" type="text/javascript"></script>
     <![endif]-->
     <%= javascript_include_tag "application_onepage" %>
+  </head>
+  <body>
+		<%= yield %>
   </body>
 </html>

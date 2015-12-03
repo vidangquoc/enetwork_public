@@ -1,0 +1,8 @@
+#level_container  
+  #current_level
+    %img{"ng-src" => '{{current_level.image.tiny.url}}'}
+  #level_progress
+    %div{style: 'width:{{progress_percent}}%'}
+  #next_level
+    %img{"ng-show" => "next_level", "ng-src" => '{{next_level.image.tiny.url}}'}
+  

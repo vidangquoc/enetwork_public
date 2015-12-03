@@ -79,7 +79,11 @@ a.btn-large-font, button.btn-large-font{
   border-top-right-radius: 0;
 }
 
-
 #create_user_error.alert{
   padding: 6px;
+}
+
+
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
 }

@@ -1,0 +1,22 @@
+app.directive 'fullPage', [ ->
+  
+    restrict: 'A', # only activate on element attribute
+    
+    link: (scope, element) ->
+      
+      resize_to_full = ->
+        
+        top_navbar = $('#top_navbar').height()
+    
+        bottom_navbar = $('#bottom_navbar').height()
+      
+        body = $('body').height()
+      
+        element.css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
+      
+      resize_to_full()
+        
+      $(window).on 'resize.enetwork load.enetwork', resize_to_full
+      
+      scope.$on "$destroy", -> $(window).off('resize.enetwork load.enetwork')
+]

@@ -1,10 +1,14 @@
-app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'soundHandler', ($timeout, $scope, $http, reviewTracker, soundHandler) ->
- 
-  learning_phases = ['spelling', 'grammar',  'speaking']
+app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'soundHandler', 'invalidPointDetector', ($scope, $http, $timeout, reviewTracker, soundHandler, invalidPointDetector) ->
+  
+  window.scope = $scope
+  
+  $scope.spelling = ''
+  
+  learning_phases = ['spelling', 'grammar', 'speaking']
   
   reviewing_phases = ['spelling', 'speaking'] #listening
   
-  mode = phases = current_phase = around_levels = current_score = null;
+  mode = phases = around_levels = current_score = null;
   
   #@teaser_updater = new TeaserUpdater()
   
@@ -18,11 +22,7 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
       
       swf_files_path: $scope.swf_files_path
       
-    $(window).on 'resize load',            organize_ui
-      
     #$('#remind_btn, #next_point').tooltip()
-    
-    organize_ui()
     
     $http.get('/user_points/init_review').then (response)->
       
@@ -30,20 +30,16 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
       
       phases = if mode == 'learning' then learning_phases else reviewing_phases
 
-      current_phase = phases[0]
-    
-      around_levels = response.data.around_levels
-    
-      display_level(around_levels, response.data.score)
+      $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
       
-      $("#due_points").html(' ' + response.data.due_points)
+      $scope.due_points = response.data.due_points
       
-      $("#total_points").html(' ' + response.data.total_points)
+      $scope.total_points = response.data.total_points
+      
+      $scope.current_phase = phases[0]
       
       init_review(response.data.points)
       
-      show_current_phase()
-    
   init_review = (points) ->
     
     reviewTracker.reset(points, change_phase)
@@ -52,7 +48,7 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
     
     display_point current_point()
     
-    $('#review_pane').css('display', 'inline-block')
+    $scope.review_active = true
     
     bind_window_keyup()
 
@@ -60,37 +56,37 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
   
     return if no_points()
     
-    start_finish_review()      
+    $scope.review_active = false
+    
+    unbind_window_keyup()
     
     $http.post( $scope.process_review_path, reminded_times: reviewTracker.reminded_times(), mode: mode )
     
     .then (response) =>
       
       response = response.data
+      
+      $scope.due_points = response.due_points
+      
+      $scope.total_points += response.learnt_points if response.learnt_points?
                   
-      $("#due_points").html(' ' + response.due_points)
-      
-      $("#total_points").html( parseInt($("#total_points").html()) + response.learnt_points ) if response.learnt_points?
-      
       if response.due_points > 0
         
         init_review response.points
-        
-        stop_finish_review()
         
       else #no more points to review
         
         change_mode() if mode == 'reviewing'
         
         init_review response.new_points
-        
-        stop_finish_review()
       
+      $scope.review_active = true
+        
       process_result = response.process_review_result
       
       if process_result.level_changed != 0
         
-        around_levels = response.around_levels
+        $scope.level_data.around_levels = response.around_levels
         
       #if process_result.level_changed == 1 # user reaches new level
         
@@ -100,63 +96,29 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
         
         #@teaser_updater.show(process_result.overcome_friends, process_result.action_id, @unbind_window_keyup, @bind_window_keyup)
       
-      display_level(around_levels, response.score)
+      $scope.level_data.current_score = response.score
       
-      $scope.mode = mode
-  
-  start_finish_review =->
-    
-    $('#next_point').btn_loading()
-    
-    $('#remind_btn').hide()
-    
-    unbind_window_keyup()
-   
-  stop_finish_review =->
-    
-    $('#next_point').btn_normal()
-    
-    $('#remind_btn').show()
-    
   change_mode =->
     
     mode = 'learning'
     
     phases = learning_phases
     
-    current_phase = phases[0]
-    
-    show_current_phase()
-    
-  organize_ui = ->
-  
-    resize_display_screen()
-    
-    align_review_pane_on_screen()
-    
-  resize_display_screen = ->
-    
-    top_navbar = $('#top_navbar').height()
-    
-    bottom_navbar = $('#bottom_navbar').height()
-    
-    body = $('body').height()
-    
-    $('#display_screen').css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
-  
-  align_review_pane_on_screen = -> $("#review_pane").css('margin-top', ( $("#display_screen").height() - $("#review_pane").height() )/2  )  
+    $scope.current_phase = phases[0]
     
   $scope.move_on_to_next_point = ->
     
-    if current_phase == 'spelling'
+    $scope.show_reminding = false
+    
+    if $scope.current_phase == 'spelling'
       check_spelling()
-    else if @current_phase == 'grammar'
+    else if $scope.current_phase == 'grammar'
       check_grammar_answer()
-    else
+    else if $scope.current_phase == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
     
-    detect_invalid_current_point()  
+    invalidPointDetector.detect current_point()
   
   check_spelling =->
     
@@ -167,13 +129,13 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
       
     else
       
-      @show_incorrect_spelling_tip()
+      $('#point_spelling').effect('shake')
       
-    $('#point_spelling').val('')
+    $scope.spelling = ''
   
-  spelling_empty =->  $.trim( $('#point_spelling').val() ) == ''
+  spelling_empty =->  $scope.spelling == ''
   
-  spelling_correct =-> current_point().content.toLowerCase() == $.trim( $('#point_spelling').val().toLowerCase().replace(/\s+/g,' ') )
+  spelling_correct =-> current_point().content.toLowerCase() == $scope.spelling.toLowerCase().replace(/\s+/g,' ')
   
   current_point =-> reviewTracker.current_point()
   
@@ -185,7 +147,7 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
     
     if $chosen_radio.length == 0
       $("#current_point").effect('shake')
-    else if right_answer_exist() && $chosen_radio.data('id') != current_point().question.right_answer_id
+    else if right_answer_exist() && $chosen_radio.data('answer-id') != current_point().question.right_answer_id
       $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
     else
       display_point reviewTracker.next_point()
@@ -208,60 +170,19 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
       Enetwork.send_error_message("No right answer exist for point #" + current_point().id)
       false
   
-  detect_invalid_current_point =->
-    
-    message = ""
-    
-    point = current_point()
-    
-    if ! point?
-      message += "Current point is undefined or null"
-    else
-      
-      if ! point.sound?
-        message += " no sound."
-      
-      if ! point.main_example?
-        message += " no main example."
-      else if ! point.main_example.sound?
-        message += " main example has no sound"
-      
-      if ! point.question?
-        message += " no question."
-      else
-        if point.question.answers.length <= 1
-          message += " question has less than two answers."        
-        if ! point.question.right_answer_id?
-          message += " question has no specified answer"
-        
-    if message != ""
-      
-      message = "Invalid point {id: "  + point?.id +  ", content: " + point?.content + "}." + message
-      
-      Enetwork.send_error_message(message)
-  
-  show_current_phase = ->
-    
-    $('.phase').hide()
-    $('.' + current_phase).show()
-    
-    $scope.current_phase = current_phase
-  
-  play_sound =-> soundHandler.play( current_point(), current_phase != 'spelling' )
+  play_sound =-> soundHandler.play( current_point(), $scope.current_phase != 'spelling' )
   
   change_phase =->
     
-    current_phase = next_phase()
+    $scope.current_phase = next_phase()
     
     if is_current_phase_first_phase()
-      clear_display_screen()
-      finish_review()
+      
+      finish_review() 
     
-    show_current_phase()
+  next_phase =-> if phases[phases.indexOf($scope.current_phase) + 1]? then phases[phases.indexOf($scope.current_phase) + 1] else phases[0]
   
-  next_phase =-> if phases[phases.indexOf(current_phase) + 1]? then phases[phases.indexOf(current_phase) + 1] else phases[0]
-  
-  is_current_phase_first_phase =-> current_phase == phases[0]
+  is_current_phase_first_phase =-> $scope.current_phase == phases[0]
   
   bind_window_keyup =->
     
@@ -278,124 +199,31 @@ app.controller 'ReviewCtl', ['$timeout', '$scope', '$http', 'reviewTracker', 'so
   
   $scope.remind_point =->
     
-    if current_phase == 'spelling'
-      pronunciation = if current_point().pronunciation then " /" + current_point().pronunciation + "/" else ""      
-      $('#reminded_content').html( split_content(current_point()) + pronunciation + google_search_link()).show()
+    if $scope.current_phase == 'spelling'
       reviewTracker.record_reminding()
-    else if current_phase == 'grammar'
+    else if $scope.current_phase == 'grammar'
       set_correct_grammar_answer()
       reviewTracker.record_reminding()
-    else
-      $('#reminded_content').html( current_point().main_example.content ).show()    
     
-    play_sound() if current_phase != 'grammar'
-  
-  google_search_link =->
-    google_search_key = if current_point().google_search_key then current_point().google_search_key else current_point().content
-    link = "https://www.google.com/search?safe=active&tbm=isch&q=" + google_search_key
-    " <a class='google_search_link' target='_blank' href='" + link + "'>(Xem hình minh họa)</a>"
-  
-  split_content = (point)-> if point.split_content then point.split_content else point.content
+    $scope.show_reminding = true
     
-  clear_display_screen =->
-       
-    $("#current_point").html('')
-    
-    $('#review_pane').hide()
+    play_sound() if $scope.current_phase != 'grammar'
   
   register_sounds =->
   
     return if no_points()
     
-    soundHandler.register( points() )
+    soundHandler.register( reviewTracker.points )
   
-  points =-> reviewTracker.points
-  
-  no_points =-> points().length == 0
+  no_points =-> reviewTracker.points.length == 0
   
   display_point = (point) ->
+    
+    $scope.current_point = point
         
-    $("#current_point").attr('data-id', point.id)      
-    
-    draw_point_on_screen point_content_to_show(point)
-    
-    setTimeout (-> $("#point_spelling").focus() ), 10 if current_phase == 'spelling'
+    $timeout ->
+      $("#current_point input[type=radio]").off('keyup keydown keypress').on 'keyup keydown keypress', (event) -> event.preventDefault()
   
-  draw_point_on_screen = (point_content)->
-    
-    $('#reminded_content').html('').hide()
-        
-    $("#current_point").html(point_content)
-    
-    $("#current_point input[type=radio]").on 'keyup keydown keypress', (event) -> event.preventDefault()
-      
-    align_review_pane_on_screen()
-      
-  align_review_pane_on_screen =-> $("#review_pane").css('margin-top', ( $("#display_screen").height() - $("#review_pane").height() )/2  )
-  
-  point_content_to_show =(point) ->
-    
-    if current_phase == 'spelling'
-      (if point.point_type? then "<mall><em>" + point.point_type + "</em></small>. " else "") + point.meaning
-    else if current_phase == 'grammar'
-      html = "<div>" + point.question.content + "</div>"
-      html += "<ul class='list-group'>"
-      for answer in point.question.answers
-        html += "<li class='list-group-item'>"
-        html += "<input type='radio' data-id='" + answer.id + "' id = 'answer_" + answer.id + "' name='question_" + point.question.id + "_answer' />"
-        html += " <label for='answer_" + answer.id + "'>" + answer.content + "</label>"
-        html += "</li>"
-      html += "</ul>"
-      html += "<div class='lesson-link-container'>"
-      if point.main_example?.grammar_point?.lesson_id?
-        html += "<a target='_blank' href='/lessons/" + point.main_example.grammar_point.lesson_id + "'>Xem bài học</a>"
-      html += "</div>"
-    else if current_phase == 'speaking'
-      point.main_example.meaning
-  
-  display_level =(around_levels, score) ->
-    
-    previous_level = around_levels[0]
-    current_level = around_levels[1]
-    next_level = around_levels[2]
-    
-    display_current_level_image(current_level)
-    
-    display_current_level_progress(previous_level, current_level, score)
-    
-    display_next_level_image(next_level)
-  
-  display_current_level_image =(current_level) ->
-    
-    $img = $("<img>").attr('src', current_level.image.tiny.url)
-    
-    $("#current_level").empty().append($img)
-  
-  display_current_level_progress =(previous_level, current_level, score) ->
-    
-    progress_percent = 0
-    
-    if(!previous_level?) #current level is the lowest level
-      progress_percent = (score/current_level.highest_score)*100
-    
-    else
-      current_level_score = current_level.highest_score - previous_level.highest_score
-      score_gained_in_current_level = score- previous_level.highest_score
-      progress_percent = (score_gained_in_current_level/current_level_score)*100
-                
-    progress_percent = 99 if progress_percent > 100 #current score exceeds the highest score of the highest level
-        
-    $progress = $("<div>").css({width: progress_percent + '%'})
-    $("#level_progress").empty().append($progress)
-  
-  display_next_level_image =(next_level) ->
-    
-    if next_level?
-      $img = $("<img>").attr('src', next_level.image.tiny.url)
-      $("#next_level").empty().append($img)
-    else #current level is the highest level
-      $("#next_level").hide()
-    
   $timeout -> init_page()
     
 ]
