@@ -1,19 +1,27 @@
-app.directive 'windowKeyup', [ ->
-  
-    restrict: 'E', # only activate on element
-    
+app.directive 'windowKeyup', ->
+    restrict: 'E'
+    replace: true
     scope:
-      arrow_up: '&'
-    
+      up_arrow: '&upArrow'
+      right_arrow: '&rightArrow'
+      enter: '&'
+      enabled: '='
     link: (scope, element, attrs) ->
       
       $(window).on 'keyup.enetwork', (event) ->
-
-        scope.arrow_up() if event.which == 38 && attrs.arrowUp
         
-        scope.$parent.$eval(attrs.arrowRight) if event.which == 39 && attrs.arrowRight?
+        if scope.enabled
+        
+          if event.which == 38 && attrs.upArrow
+            
+            scope.$apply(scope.up_arrow)
           
-        scope.$parent.$eval(attrs.enter) if event.which == 13 && attrs.enter?
+          if event.which == 39 && attrs.rightArrow?
+            
+            scope.$apply(scope.right_arrow)
+            
+          if event.which == 13 && attrs.enter?
+            
+            scope.$apply(scope.enter)
       
       scope.$on "$destroy", -> $(window).off('keyup.enetwork')
-]

@@ -3,4 +3,7 @@ class OnePageController < ApplicationController
   def index
     render layout: 'application_onepage', template: 'one_page/layout'
   end
+  def angular
+    render layout: false
+  end
 end

@@ -1,6 +1,7 @@
 //= require jquery
 //= require jquery-ui/effect-shake
-//= equire jquery_ujs
+//= require twitter/bootstrap/bootstrap
+//= require 'twitter/bootstrap/bootstrap-modal'
 //= require enetwork
 //= require angular/angular
 //= require angular-devise
@@ -8,8 +9,6 @@
 //= require ng-file-upload-shim
 //= require ng-file-upload
 //= require angular-css
-//= equire angular-rails-templates
-//= require angular-ui-router
 //= require angular-route/angular-route
 //= require modules/angular-flash-custom
 //= require one_page_app/main.js

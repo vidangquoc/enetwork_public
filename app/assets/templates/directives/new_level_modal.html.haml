@@ -1,0 +1,13 @@
+#newLevelModal.modal.fade{"aria-labelledby" => "teasersModalLabel", :role => "dialog", :tabindex => "-1", style: 'display:none'}
+  .modal-dialog{:role => "document"}
+    .modal-content
+      .modal-body
+        .well
+          Tuyệt! Bạn đã lên cấp <strong>{{new_level.name}}</strong>
+        %div{style: 'text-align: center'}
+          %img{"ng-src" => '{{new_level.image.large.url}}'}
+            
+      .modal-footer{style: 'text-align: center'}
+        %button.btn.btn-primary{type: "button", "ng-click" => 'close_modal()'} Đóng
+        
+                

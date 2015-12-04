@@ -8,4 +8,6 @@ window.app = angular.module('app',[
   'door3.css'
 ])
 
+
+
 app.controller('LessonsController', ->)

@@ -136,7 +136,7 @@ namespace :db do
         u.user_points.limit(2).update_all effectively_reviewed_times: 1, review_due_date: Date.today, last_reviewed_date: Date.today - 2.days
         
         first_level = Level.order('highest_score ASC').first
-        u.score = first_level.highest_score - 5
+        u.score = first_level.highest_score - 3
         u.level = first_level
         u.save
         

@@ -1,7 +1,5 @@
 app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'soundHandler', 'invalidPointDetector', ($scope, $http, $timeout, reviewTracker, soundHandler, invalidPointDetector) ->
-  
-  window.scope = $scope
-  
+    
   $scope.spelling = ''
   
   learning_phases = ['spelling', 'grammar', 'speaking']
@@ -9,10 +7,6 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   reviewing_phases = ['spelling', 'speaking'] #listening
   
   mode = phases = around_levels = current_score = null;
-  
-  #@teaser_updater = new TeaserUpdater()
-  
-  #@level_shower = new LevelShower()
   
   init_page = ->
     
@@ -22,8 +16,6 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
       
       swf_files_path: $scope.swf_files_path
       
-    #$('#remind_btn, #next_point').tooltip()
-    
     $http.get('/user_points/init_review').then (response)->
       
       mode = response.data.mode
@@ -50,7 +42,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     $scope.review_active = true
     
-    bind_window_keyup()
+    $scope.enable_window_keyup()
 
   finish_review =->
   
@@ -58,7 +50,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     $scope.review_active = false
     
-    unbind_window_keyup()
+    $scope.disable_window_keyup()
     
     $http.post( $scope.process_review_path, reminded_times: reviewTracker.reminded_times(), mode: mode )
     
@@ -76,7 +68,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
         
       else #no more points to review
         
-        change_mode() if mode == 'reviewing'
+        switch_to_learning_mode() if mode == 'reviewing'
         
         init_review response.new_points
       
@@ -88,17 +80,25 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
         
         $scope.level_data.around_levels = response.around_levels
         
-      #if process_result.level_changed == 1 # user reaches new level
+      if process_result.level_changed == 1 # user reaches new level
         
-        #@level_shower.show(response.around_levels[2], @unbind_window_keyup, @bind_window_keyup)
-      
-      #else if process_result.overcome_friends.length > 0 # user overcomes friends
+        $scope.new_level = response.around_levels[2]
         
-        #@teaser_updater.show(process_result.overcome_friends, process_result.action_id, @unbind_window_keyup, @bind_window_keyup)
+        $scope.show_new_level()
       
+      else if process_result.overcome_friends.length > 0 # user overcomes friends
+        
+        $scope.teaser_data = {action_id: process_result.action_id, friend_names: process_result.overcome_friends}
+        
+        $scope.show_teaser_updater()
+        
       $scope.level_data.current_score = response.score
-      
-  change_mode =->
+  
+  $scope.show_teaser_updater = -> $scope.teaser_updater_shown = true
+  
+  $scope.show_new_level = -> $scope.new_level_shown = true
+  
+  switch_to_learning_mode =->
     
     mode = 'learning'
     
@@ -141,27 +141,37 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   
   check_grammar_answer  =->
     
-    clear_grammar_error_state()  
+    clear_grammar_answer_statuses()  
     
-    $chosen_radio = $('input[id^=answer_]:checked')
-    
-    if $chosen_radio.length == 0
+    if ! $scope.chosen_answer_id?
+      
       $("#current_point").effect('shake')
-    else if right_answer_exist() && $chosen_radio.data('answer-id') != current_point().question.right_answer_id
-      $chosen_radio.closest('li').css({backgroundColor: 'lightpink'}).effect('shake')
+      
+    else if right_answer_exist() && parseInt($scope.chosen_answer_id, 10) != current_point().question.right_answer_id
+      
+      find_answer($scope.chosen_answer_id).wrong_status = true
+      $('input[id^=answer_]:checked').closest('li').effect('shake')
+      
     else
+      
       display_point reviewTracker.next_point()
   
-  clear_grammar_error_state =->
-    $('input[id^=answer_]').closest('li').css({backgroundColor: 'white'})
+  find_answer = (answer_id) ->
+    
+    (answer for answer in $scope.current_point.question.answers  when answer.id is parseInt(answer_id, 10))[0]
+  
+  clear_grammar_answer_statuses =->
+    
+    (answer for answer in $scope.current_point.question.answers  when answer.wrong_status is true)[0]?.wrong_status = false
+    (answer for answer in $scope.current_point.question.answers  when answer.right_status is true)[0]?.right_status = false
   
   set_correct_grammar_answer =->
     
-    clear_grammar_error_state()
+    clear_grammar_answer_statuses()
     
-    $right_answer_radio = $('input[id=answer_' + current_point().question.right_answer_id + ']')
-    $right_answer_radio.prop('checked', true)
-    $right_answer_radio.closest('li').css({backgroundColor: 'lightgreen'})
+    $scope.chosen_answer_id = $scope.current_point.question.right_answer_id
+    
+    find_answer($scope.current_point.question.right_answer_id).right_status = true
     
   right_answer_exist =->
     if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
@@ -184,31 +194,26 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   
   is_current_phase_first_phase =-> $scope.current_phase == phases[0]
   
-  bind_window_keyup =->
+  $scope.enable_window_keyup =-> $scope.window_keyup_enabled = true
     
-    unbind_window_keyup() #prevent duplicate binding
-    
-    $(window).on 'keyup.enetwork', (event) ->
-      
-      if event.which == 38  #arrow up
-        $('#remind_btn').click()       
-      else if event.which == 39 ||  event.which == 13 #arrow right or Enter
-        $("#next_point").click()
-        
-  unbind_window_keyup =-> $(window).off('keyup.enetwork')   
+  $scope.disable_window_keyup =-> $scope.window_keyup_enabled = false 
   
   $scope.remind_point =->
     
     if $scope.current_phase == 'spelling'
+      
       reviewTracker.record_reminding()
+      
+      $scope.show_reminding = true
+      
     else if $scope.current_phase == 'grammar'
+      
       set_correct_grammar_answer()
+      
       reviewTracker.record_reminding()
-    
-    $scope.show_reminding = true
     
     play_sound() if $scope.current_phase != 'grammar'
-  
+    
   register_sounds =->
   
     return if no_points()
@@ -219,11 +224,11 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   
   display_point = (point) ->
     
+    $scope.chosen_answer_id = null
+    
     $scope.current_point = point
-        
-    $timeout ->
-      $("#current_point input[type=radio]").off('keyup keydown keypress').on 'keyup keydown keypress', (event) -> event.preventDefault()
   
+  #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used
   $timeout -> init_page()
     
 ]

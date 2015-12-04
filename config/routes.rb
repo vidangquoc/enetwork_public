@@ -1,8 +1,10 @@
 Enetwork::Application.routes.draw do
-                
+  
+  get "one_page/angular"              
   get "compliments/one"
   #root :to => 'pages#home'
   root :to => "one_page#index"
+  #root :to => "one_page#angular"
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:new, :create] do
     post :create_one, on: :collection

@@ -105,6 +105,14 @@ div#level_progress{
   margin: 0
 }
 
+#current_point li.list-group-item.wrong_status{
+  background-color: lightpink
+}
+
+#current_point li.list-group-item.right_status{
+  background-color: lightgreen
+}
+
 #wrong_answer_tooltip{
   position:absolute;
   width: 145px;

@@ -2,14 +2,13 @@ app.directive 'showLevel', [ ->
   
     restrict: 'E'
     templateUrl: 'directives/show_level'
+    replace: true
     scope:
       data: '='
     
     link: (scope, element, attrs) ->
       
-      scope.watcher = scope.$watch 'data', (-> update_level()), true
-      
-      scope.$on '$destroy', -> scope.watcher() # unwatch
+      scope.$watch 'data', (-> update_level()), true
       
       update_level = ->
         
