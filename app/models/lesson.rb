@@ -45,19 +45,23 @@ class Lesson < ActiveRecord::Base
     
   end
   
+  def process_content_for_show
+    
+    self.content = master_lesson.content if !master_lesson.nil?
+    
+    strip_excluded_content
+    
+    tooltipize_content
+    
+  end
+  
   def highlight_new_words_in_content    
     highlight_words_in_content find_new_words_in_content    
   end
   
   def word_count
     find_new_words_in_content.count
-  end
-  
-  def strip_excluded_content
-        
-    strip_content_within(content, '[[[', ']]]')
-    
-  end
+  end  
   
   def extract_new_words_and_examples_from_content
     result = []
@@ -149,6 +153,32 @@ class Lesson < ActiveRecord::Base
   end
   
   private
+  
+  def strip_excluded_content
+        
+    self.content = strip_content_within(self.content, '[[[', ']]]')
+    
+  end
+  
+  def tooltipize_content
+    
+    tooltipized_content = content
+    
+    open_index = close_index = 0
+    
+    while open_index and close_index
+      open_index = tooltipized_content.index('[[')
+      close_index = tooltipized_content.index(']]')
+      if open_index and close_index
+        tooltip_title = ActionView::Base.full_sanitizer.sanitize(tooltipized_content[open_index + 2, close_index - open_index- 2])
+        tooltip = "<a class='btn btn-xs btn-info vi-tip' data-toggle='tooltip' data-placement='top' data-trigger='click hover' data-content='#{tooltip_title}' x-tooltip >vi</a>"
+        tooltipized_content[open_index, close_index - open_index + 2] = tooltip
+      end
+    end
+    
+    self.content = tooltipized_content
+    
+  end
   
   def find_new_words_in_text(text)
     

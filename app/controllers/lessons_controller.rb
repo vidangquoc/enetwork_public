@@ -22,6 +22,14 @@ class LessonsController < ApplicationController
     
     @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
     
+    respond_to do |format|
+      format.html
+      format.json{
+        @lesson.process_content_for_show
+        render json: @lesson
+      }
+    end
+    
   end
   
   def vocabulary
