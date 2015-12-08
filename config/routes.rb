@@ -8,6 +8,7 @@ Enetwork::Application.routes.draw do
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:new, :create] do
     post :create_one, on: :collection
+    get :friends, on: :collection
   end
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]

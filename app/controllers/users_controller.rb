@@ -97,7 +97,11 @@ class UsersController < ApplicationController
       render json: current_user.errors, status: :unprocessable_entity
     end
   end
-
+  
+  def friends
+    render json: current_user.top_friends(10)
+  end
+  
   private
   
   def user_params

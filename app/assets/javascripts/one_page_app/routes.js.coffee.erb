@@ -20,5 +20,9 @@ app.config([ '$routeProvider', ($routeProvider)->
         templateUrl: "lessons/show"
         controller: 'LessonShowCtl'
         css: '<%= asset_path("lessons/show_public") %>'
+      ).when('/friends',
+        templateUrl: "friends"
+        controller: 'FriendsCtl'
+        css: '<%= asset_path("pages/top_friends") %>'
       )
 ])

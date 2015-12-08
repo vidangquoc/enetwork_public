@@ -1,0 +1,40 @@
+= content_for :extra_stylesheets do
+
+  = stylesheet_link_tag 'pages/top_friends'
+
+.well
+
+  .col-sm-12
+    
+    .panel.panel-primary#top_friends_panel
+    
+      .panel-heading
+      
+        %h3.panel-title
+                  
+          %span.badge.info{'ng-show' => 'friends.length > 1'}
+          
+            = link_to "Mời  bạn", invite_path      
+                   
+      .panel-body
+           
+        #top_friends{'ng-show' => 'friends.length > 1'}
+      
+          .top_person{'ng-repeat' => "friend in friends"}
+                                                        
+            /%span.badge.order= index+1
+            
+            %span.badge.order
+              {{friend.score}}
+            
+            %span.badge.name
+              {{friend.name}}
+            
+            %img{'ng-src' => '{{friend.avatar.thumb.url}}'}
+              
+        #no_friends{'ng-show' => 'friends.length <= 1'}
+          
+          Chưa có bạn
+                    
+          = link_to "Mời bạn", invite_path, class: 'btn btn-primary'
+                        
