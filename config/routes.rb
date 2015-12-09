@@ -8,8 +8,11 @@ Enetwork::Application.routes.draw do
   #root :to => "one_page#angular"
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:new, :create] do
-    post :create_one, on: :collection
-    get :friends, on: :collection
+    collection do
+      get :friends
+      post :create_one
+      post :update_profile
+    end
   end
   resources :user_points, only: [:update] do
     match :review, on: :collection, via: [:get, :post]

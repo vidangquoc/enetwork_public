@@ -65,6 +65,14 @@ class UsersController < ApplicationController
     
   end
   
+  def update_profile
+    if current_user.update_attributes(user_update_params)      
+      render json: {current_user: current_user.reload, message: t('users.basic_information.update_success')}
+    else     
+      render json: {message: current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender, :avatar]).message}, status: :unprocessable_entity
+    end
+  end
+  
   def upload_image_of_beloved
     if request.patch? or request.put?     
       if current_user.update_attributes(image_of_beloved_params)

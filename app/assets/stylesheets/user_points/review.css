@@ -14,7 +14,7 @@ header .navbar {margin: 0}
 
 #progress_indicator{width: 0%}
 
-#main_container .row{margin: 0px; padding: 0px}
+#main_content{padding: 0px 0px}
 
 #display_screen {
   padding: 0;

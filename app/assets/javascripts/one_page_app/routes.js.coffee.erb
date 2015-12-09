@@ -2,8 +2,13 @@ app.config([ '$routeProvider', ($routeProvider)->
         
     $routeProvider
       .when('/',
-        templateUrl: "index"
-        controller: 'LessonsController'
+        templateUrl: "review"
+        controller: 'ReviewCtl'
+        css: '<%= asset_path("user_points/review.css") %>'
+      ).when('/review',
+        templateUrl: "review"
+        controller: 'ReviewCtl'
+        css: '<%= asset_path("user_points/review.css") %>'
       ).when('/login',
         templateUrl: "login"
         controller: 'LoginCtl'
@@ -12,10 +17,6 @@ app.config([ '$routeProvider', ($routeProvider)->
         controller: 'RegisterCtl'
       ).when('/confirm_registration',
         templateUrl: "confirm_registration"
-      ).when('/review',
-        templateUrl: "review"
-        controller: 'ReviewCtl'
-        css: '<%= asset_path("user_points/review.css") %>'
       ).when('/lessons/:lesson_id',
         templateUrl: "lessons/show"
         controller: 'LessonShowCtl'
@@ -27,5 +28,11 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/syllabuses',
         templateUrl: "syllabuses"
         controller: 'SyllabusesCtl'
+      ).when('/profile',
+        templateUrl: "profile"
+        controller: 'ProfileCtl'
+      ).when('/test',
+        templateUrl: "test"
+        controller: 'TestCtl'
       )
 ])

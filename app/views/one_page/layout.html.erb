@@ -1,20 +1,18 @@
-<div ng-app="app">
+<div ng-app="app" class="container-fluid" id = 'main_container'>
   
-  <div class="container-fluid" id = 'main_container'>
-    
-    <div ng-include="'nav/_nav'"></div>
-    
-    <div class="flash row">
-      <div flash-alert duration="0" active-class="alert" class="col-md-6 col-md-offset-3 col-sm-12">
-        <button type="button" class="close" ng-click="hide()">&times;</button>
-        <span class="alert-message">{{flash.message}}</span>
-      </div>
+  <div ng-include="'nav/_nav'"></div>
+  
+  <div id="main_flash" class="flash row">
+    <div flash-alert duration="0" active-class="alert" class="col-sm-12">
+      <button type="button" class="close" ng-click="hide()">&times;</button>
+      <span class="alert-message">{{flash.message}}</span>
     </div>
-    
-    <div ng-view class="row view-frame animate-view">
+  </div>
+  
+  <div class="row">
+    <div id="main_content" ng-view class='col-xs-12 view-frame animate-view'>
       
     </div>
-    
   </div>
   
   <% template_file_paths.each_pair do |relative_path, full_path| %>
