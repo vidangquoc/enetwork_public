@@ -24,5 +24,8 @@ app.config([ '$routeProvider', ($routeProvider)->
         templateUrl: "friends"
         controller: 'FriendsCtl'
         css: '<%= asset_path("pages/top_friends") %>'
+      ).when('/syllabuses',
+        templateUrl: "syllabuses"
+        controller: 'SyllabusesCtl'
       )
 ])

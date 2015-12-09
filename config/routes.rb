@@ -1,5 +1,6 @@
 Enetwork::Application.routes.draw do
   
+  get "syllabuses/index"
   get "one_page/angular"              
   get "compliments/one"
   #root :to => 'pages#home'
@@ -41,6 +42,7 @@ Enetwork::Application.routes.draw do
   resources :user_actions, only: [] do
     post :update_teaser
   end
+  resources :syllabuses, only: :index
     
   get 'about_us' => 'pages#about_us'
   get 'top_friends' => 'pages#top_friends'
