@@ -1,139 +1,73 @@
 class InvitationsController < ApplicationController
         
-  def start
-    
-    email_importer = Invitation.get_email_importer(current_user.email)    
-    if email_importer.nil?
-      redirect_to direct_invite_path  
-    else
-      redirect_to "/contacts/#{email_importer}"
-    end
-        
+  def importer
+    render json: {importer: Invitation.get_email_importer(current_user.email)}
   end
   
-  def new
+  def importer_callback
                  
     contact_emails          = request.env['omnicontacts.contacts'].collect{ |contact| contact[:email] }
     friend_emails           = current_user.pick_out_emails_of_friends( contact_emails )
     available_emails        = Invitation.exclude_invalid_emails(contact_emails - friend_emails)
-    @available_emails_hash  = Hash[ (1..available_emails.length).to_a.zip available_emails ]
+    available_good_emails   = Invitation.pick_out_good_emails(available_emails)
+    @available_good_emails_hash  = Hash[ (1..available_good_emails.length).to_a.zip available_good_emails ]
           
-    if( @available_emails_hash.any? )
-      store_avaliable_emails_to_session(@available_emails_hash)
+    if( @available_good_emails_hash.any? )
+      store_avaliable_good_emails_to_session(@available_good_emails_hash)
+      redirect_to '#invite_friends_confirmation'
     else
-      redirect_to direct_invite_path      
+      redirect_to '#invite_friends_directly'
     end
                  
   end
   
-  def test_layout_for_new
-    
-    emails = [
-      
-              'laogia@gia.com',
-              'hoaima@gia.com',               
-              'cambui@gia.com',
-              'danglam@gia.com',
-              'cuongdang@gia.com',              
-              'cambuicambuicambuicambuigia@gia.com',
-               'laogia@gia.com',
-              'hoaima@gia.com',               
-              'cambui@gia.com',
-              'danglam@gia.com',
-              'cuongdang@gia.com',              
-              'cambuicambuicambuicambuigia@gia.com',
-              'laogia@gia.com',
-              'hoaima@gia.com',               
-              'cambui@gia.com',
-              'danglam@gia.com',
-              'cuongdang@gia.com',              
-              'cambuicambuicambuicambuigia@gia.com',
-              'laogia@gia.com',
-              'hoaima@gia.com',               
-              'cambui@gia.com',
-              'danglam@gia.com',
-              'cuongdang@gia.com',              
-              'cambuicambuicambuicambuigia@gia.com',
-              'laogia@gia.com',
-              'hoaima@gia.com',               
-              'cambui@gia.com',
-              'danglam@gia.com',
-              'cuongdang@gia.com',              
-              'cambuicambuicambuicambuigia@gia.com',              
-            ]
-    
-      @available_emails_hash = Hash[ (1..emails.length).to_a.zip emails ]
-    
-    render 'new'
-    
-  end
-  
-  def create   
-    selected_emails = get_available_emails_from_session.map { |key, email| email if params[:flags][key.to_s] == '1' }.compact   
-    send_invitations_to selected_emails
-    flash_invitations_sent
-    redirect_to root_path
-  end
-  
-  def direct_invite
-    if request.post?
-      
-      flash_email_addresses_required and return if invited_emails_blank?
-             
-      send_invitations_to valid_emails
-      
-      if no_invalid_emails?
-        flash_invitations_sent
-        redirect_to root_path
-      else
-        @invalid_emails = invalid_emails
-        flash_invalid_email_addresses
-      end
-      
-    end
-  end
-    
-  
-  private
-  
-  def flash_invitations_sent
-    flash[:info] = wrap_message_with_tag(t('invitations.direct_invite.invitations_sent'), 'span', 'invitations_sent')
-  end
-  
-  def flash_invalid_email_addresses
-    flash.now[:error] = wrap_message_with_tag(t('invitations.direct_invite.invalid_email_addresses'), 'span', 'invalid_email_addresses')
-  end
-  
-  def flash_email_addresses_required
-    flash.now[:error] = wrap_message_with_tag(t('invitations.direct_invite.email_addresses_required'), 'span', 'email_addresses_required')
-  end
-  
-  def invited_emails_blank?
-    params[:invited_emails].blank?
+  def stored_emails
+    render json: get_available_good_emails_from_session.map{|key, email| {email: email} }
   end  
   
-  def no_invalid_emails?
-    not invalid_emails.any?
+  def send_invitations   
+    send_invitations_to params[:emails] if params[:emails].any?
+    render json: {message: t('invitations.direct_invite.invitations_sent')}
   end
   
-  def valid_emails    
-    Invitation.get_valid_emails( params[:invited_emails] )
+  def send_direct_invitations
+    
+    if params[:invited_emails].to_s.strip.blank?
+      render json: {message: t('invitations.direct_invite.email_addresses_required')}, status: :unprocessable_entity
+      return
+    end
+    
+    invited_emails = Invitation.parse_emails(params[:invited_emails].to_s )
+    
+    valid_emails = Invitation.exclude_invalid_emails( invited_emails )
+    
+    invalid_emails = invited_emails - valid_emails
+    
+    send_invitations_to valid_emails
+    
+    message = invalid_emails.any? ? t('invitations.direct_invite.invalid_email_addresses') : t('invitations.direct_invite.invitations_sent')
+    
+    render json: {message: message, invalid_emails: invalid_emails}
+    
   end
   
-  def invalid_emails
-    Invitation.get_invalid_emails( params[:invited_emails] )
+  def get_contacts_fail
+    AppLog.create log_type: 'GetContactsFailure', message: "Message: #{params[:error_message]}, Importer: #{params[:importer]}"
+    render text: "Failed to get contacts"
   end
+    
+  private
   
   def send_invitations_to(emails)   
     current_user.send_invitations_to(emails)
   end  
   
-  def store_avaliable_emails_to_session(contacts)    
+  def store_avaliable_good_emails_to_session(contacts)    
     session["contacts"] = contacts
   end
   
-  def get_available_emails_from_session
-    session["contacts"] || nil
+  def get_available_good_emails_from_session
+    session["contacts"] || []
   end
   
 end

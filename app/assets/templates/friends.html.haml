@@ -6,7 +6,7 @@
               
       %span.badge.info{'ng-show' => 'friends.length > 1'}
       
-        = link_to "Mời  bạn", invite_path      
+        %a{href: '#invite_friends'} Mời bạn
                
   .panel-body
        
@@ -26,5 +26,5 @@
       
       Chưa có bạn
                 
-      = link_to "Mời bạn", invite_path, class: 'btn btn-primary'
+      %a.btn.btn-primary{href: '#invite_friends'} Mời bạn
                     

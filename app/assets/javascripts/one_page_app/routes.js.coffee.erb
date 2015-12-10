@@ -34,5 +34,17 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/test',
         templateUrl: "test"
         controller: 'TestCtl'
+      ).when('/invite_friends',
+        templateUrl: "invite_friends"
+        controller: 'InviteFriendsCtl'
+      ).when('/invite_friends_confirmation',
+        templateUrl: "confirm_friend_invitations"
+        controller: 'ConfirmFriendInvitationsCtl'
+        css: '<%= asset_path("invitations/new") %>'
+      ).when('/invite_friends_directly',
+        templateUrl: "invite_friends_directly"
+        controller: 'InviteFriendsDirectlyCtl'
+        css: '<%= asset_path("bootstrap-tokenfield") %>'
       )
 ])
+

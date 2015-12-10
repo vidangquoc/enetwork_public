@@ -17,11 +17,11 @@ class LogsController < ApplicationController
   
   def log_javascript_error
     
-    JavascriptError.create(
-      message: params[:message],
-      page_url: params[:page_url],
-      script_url: params[:script_url],
-      line_number: params[:line_number]
+    message = "Message: #{params[:message]}, URL: #{params[:page_url]}, Script Url: #{params[:script_url]}, Line Number: #{params[:line_number]}"
+    
+    AppLog.create(
+      log_type: 'Javascript',
+      message: message
     )
     
     render json: :ok

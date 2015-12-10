@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151125145929) do
+ActiveRecord::Schema.define(version: 20151209085052) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -29,6 +29,12 @@ ActiveRecord::Schema.define(version: 20151125145929) do
   end
 
   add_index "answers", ["deleted_at"], name: "index_answers_on_deleted_at", using: :btree
+
+  create_table "app_logs", force: true do |t|
+    t.string   "log_type"
+    t.text     "message"
+    t.datetime "created_at"
+  end
 
   create_table "articles", force: true do |t|
     t.string "title"
@@ -141,14 +147,6 @@ ActiveRecord::Schema.define(version: 20151125145929) do
   end
 
   add_index "invitations", ["sender_id"], name: "index_invitations_on_sender_id", using: :btree
-
-  create_table "javascript_errors", force: true do |t|
-    t.string   "message"
-    t.string   "page_url"
-    t.string   "script_url"
-    t.string   "line_number"
-    t.datetime "created_at"
-  end
 
   create_table "lessons", force: true do |t|
     t.string   "name"

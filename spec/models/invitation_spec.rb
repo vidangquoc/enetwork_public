@@ -53,37 +53,51 @@ describe Invitation do
                          "      "  << @invalid3 << ", "
                         ].join("")
       end
-    
-      describe 'get_valid_emails method' do               
-                       
-        it 'should return an array of valid emails' do                                 
-          expect(Invitation.get_valid_emails(@emails_string)).to eq [@valid1, @valid2, @valid3]
-        end
-        
-        it 'should return and empty array if there is no valid emails' do          
-          expect(Invitation.get_valid_emails( [@invalid1, @invalid2, @invalid3].join(",") )).to eq []
-          expect(Invitation.get_valid_emails('')).to eq []
-        end
-        
-      end
-      
-      describe 'get_invalid_emails method' do
-        
-        it 'should return an array of invalid emails' do                         
-          expect(Invitation.get_invalid_emails(@emails_string)).to eq [@invalid1, @invalid2, @invalid3]
-        end
-        
-        it 'should return and empty array if there is no invalid emails' do          
-          expect(Invitation.get_invalid_emails( [@valid1, @valid2, @valid3].join(",") )).to eq []
-          expect(Invitation.get_invalid_emails('')).to eq []
-        end
-        
-      end
-      
+          
       describe 'exclude_invalid_emails' do
         
         it 'should exclude invalid emails' do                                 
           expect(Invitation.exclude_invalid_emails([@valid1, @valid2, @valid3, @invalid1, @invalid2, @invalid3])).to eq [@valid1, @valid2, @valid3]
+        end
+        
+      end
+      
+      describe 'pick_out_good_emails' do
+        
+        it "retuns emails that match regular expressions defined for good emails" do
+          
+          good_emails = %w{vidaica@gmail.com abc@yahoo.com example@hotmail.com}
+          
+          bad_emails = %w{abc@bad.com abc@wrong.com abc.domain@com}
+          
+          returned_emails = Invitation.pick_out_good_emails( (good_emails + bad_emails).shuffle )
+          
+          returned_emails.each do |returned_email|
+            expect(good_emails).to include(returned_email)
+          end
+          
+          returned_emails.each do |returned_email|
+            expect(bad_emails).not_to include(returned_email)
+          end
+          
+        end
+        
+      end
+      
+      describe 'parse_emails' do
+        
+        it "retuns emails" do
+          
+          emails = %w{vidaica@gmail.com abc@yahoo.com example@hotmail.com vidaica}
+          
+          emails_string = emails.join("   \n   \n  ")
+          
+          returned_emails = Invitation.parse_emails( emails_string )
+          
+          returned_emails.each do |returned_email|
+            expect(emails).to include(returned_email)
+          end
+          
         end
         
       end

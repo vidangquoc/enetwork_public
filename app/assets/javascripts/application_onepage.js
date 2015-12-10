@@ -1,8 +1,9 @@
 //= require jquery
 //= require jquery-ui/effect-shake
+//= require jquery.powertip/jquery.powertip
 //= require twitter/bootstrap/bootstrap
 //= require twitter/bootstrap/bootstrap-modal
-//= require jquery.powertip/jquery.powertip
+//= equire bootstrap-tokenfield
 //= require enetwork
 //= require angular/angular
 //= require angular-devise
