@@ -89,7 +89,7 @@
       
         .col-sm-6.col-sm-offset-3
         
-          %button.btn.btn-primary{:type => "submit"} Cập nhật
+          %button.btn.btn-primary{:type => "submit", 'x-show-spinner' => 'updating'} Cập nhật
           
           %span#update_profile_message{"active-class" => "alert", :duration => "0", "flash-alert" => true, class: 'inline-alert'}
           

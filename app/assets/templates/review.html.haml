@@ -104,8 +104,8 @@
               
       .form-group
         %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
-        %a#next_point.btn.btn-lg.btn-primary.btn-large-font.icon-arrow-right{title: 'Tiếp tục', "ng-class" => "{'icon-spinner': !review_active}",'ng-click' => 'move_on_to_next_point()'}
-
+        %a#next_point.btn.btn-lg.btn-primary.btn-large-font{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'move_on_to_next_point()'}
+          %i.icon-arrow-right
 
 /Teaser Model
 %teaser_update_modal{ "data" => 'teaser_data',

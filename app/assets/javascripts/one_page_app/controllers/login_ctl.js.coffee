@@ -5,11 +5,14 @@ app.controller 'LoginCtl', ['$scope', '$location', 'Auth', 'flash', ($scope, $lo
     
   $scope.login = ->
     
+    $scope.logging = true
     flash.dismiss()
     
     Auth.login($scope.user)
-    .then( -> go_home())
+    .then ->
+      go_home()
     .then( (->),(error) ->
+      $scope.logging = false
       flash.error = error.data[0]
     )
   

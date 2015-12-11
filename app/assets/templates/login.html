@@ -1,4 +1,4 @@
-<form ng-submit="login()" class='form-signin'>
+<form class='form-signin' ng-submit='login()'>
   <input  ng-model="user.email" type="email" class="form-control" placeholder="Emai hoặc bí danh" autofocus="autofocus" />
   <input ng-model="user.password" type="password" class="form-control" placeholder="Mật khẩu"  />
     <!--
@@ -7,5 +7,5 @@
         Remember me
       </label>
     -->
-  <input class="btn btn-lg btn-primary btn-block" type="submit" value="Đăng nhập" />
+  <button  type='submit' x-show-spinner='logging' class="btn btn-lg btn-primary btn-block" >Đăng nhập</button>
 </form>

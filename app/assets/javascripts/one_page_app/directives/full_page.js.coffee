@@ -1,10 +1,12 @@
-app.directive 'fullPage', [ ->
+app.directive 'fullPage', [ '$timeout', ($timeout)->
   
     restrict: 'A', # only activate on element attribute
     
     link: (scope, element) ->
       
       resize_to_full = ->
+        
+        console.log 'resized'
         
         top_navbar = $('#top_navbar').height()
     
@@ -14,7 +16,7 @@ app.directive 'fullPage', [ ->
       
         element.css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
       
-      resize_to_full()
+      $timeout resize_to_full, 200
         
       $(window).on 'resize.enetwork load.enetwork', resize_to_full
       

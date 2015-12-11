@@ -9,6 +9,7 @@
     "angular-devise": "latest",
     "ng-file-upload-shim": "latest",
     "ng-file-upload": "latest",
-    "angular-css": "latest"
+    "angular-css": "latest",
+    "css-spinners": "latest"
   }
 }

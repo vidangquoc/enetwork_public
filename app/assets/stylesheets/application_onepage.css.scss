@@ -8,8 +8,8 @@
  * You're free to add application-wide styles to this file and they'll appear at the top of the
  * compiled file, but it's generally better to create a new file per style scope.
  *
- *= require_self
  *= require bootstrap_and_overrides
+ *= require_self
  */
 
 .container-fluid {
@@ -63,9 +63,11 @@ span.required {
 a.btn-large-font, button.btn-large-font{
   font-size: 30px;
   padding-bottom: 4px;
-  padding-top: 4px; 
+  padding-top: 4px;
+  height: auto;
+  width: auto;
+  line-height: 0;
 }
-
 
 .form-signin {
   max-width: 330px;
