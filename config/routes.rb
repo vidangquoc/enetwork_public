@@ -9,6 +9,7 @@ Enetwork::Application.routes.draw do
   resources :users, only: [:new, :create] do
     collection do
       get :friends
+      post :confirm_registration
       post :create_one
       post :update_profile
     end
@@ -59,7 +60,7 @@ Enetwork::Application.routes.draw do
   match 'process_review' => 'user_points#process_review', via: [:get, :post]
   #get 'remind_confirmation' => "pages#remind_confirmation"
   get 'signin' => 'sessions#new'
-  get 'confirm_registration' => "users#confirm_registration"
+  #get 'confirm_registration' => "users#confirm_registration"
   #get 'invite' => 'invitations#start'
   #match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]
   match '/contacts/:importer/callback' => 'invitations#importer_callback', :as => :contacts_callback, via: [:get, :post]

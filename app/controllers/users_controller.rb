@@ -38,32 +38,32 @@ class UsersController < ApplicationController
   end
   
   def confirm_registration
-    @user = User.find_by_email params[:email]    
+    @user = User.find_by_email params[:email]
     if not @user.nil?
-      @user.confirm_registration params[:confirmation_hash]
-      if @user.is_status_active?
+      if @user.confirm_registration params[:confirmation_hash]
         sign_in @user
+        render json: {user:  @user.reload, message: t('confirm_registration.success')}
+      else
+        render json: {message: t('confirm_registration.invalid_confirmation_hash')}, status: :unprocessable_entity        
       end
     else
-      #TODO: tell user email not existed
+      render json: {message: t('confirm_registration.email_not_exist')}, status: :unprocessable_entity
     end
-    redirect_to root_path
-       
   end
   
-  def basic_information  
-  end
+  #def basic_information  
+  #end
   
-  def update_basic_information    
-    if current_user.update_attributes(user_update_params)      
-      flash_update_successfully
-      redirect_to basic_information_path
-    else     
-      flash_error current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender, :avatar])
-      render 'basic_information'
-    end
-    
-  end
+  #def update_basic_information    
+  #  if current_user.update_attributes(user_update_params)      
+  #    flash_update_successfully
+  #    redirect_to basic_information_path
+  #  else     
+  #    flash_error current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender, :avatar])
+  #    render 'basic_information'
+  #  end
+  #  
+  #end
   
   def update_profile
     if current_user.update_attributes(user_update_params)      

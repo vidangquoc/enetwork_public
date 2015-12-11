@@ -185,6 +185,9 @@ class User < ActiveRecord::Base
     if confirmation_hash_valid?(hash)
       activate
       add_as_friend_of_inviter
+      true
+    else
+      false
     end
   end
   

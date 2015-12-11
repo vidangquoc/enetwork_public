@@ -15,8 +15,8 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/register',
         templateUrl: "register"
         controller: 'RegisterCtl'
-      ).when('/confirm_registration',
-        templateUrl: "confirm_registration"
+      ).when('/remind_confirming_registration',
+        templateUrl: "remind_confirming_registration"
       ).when('/lessons/:lesson_id',
         templateUrl: "lessons/show"
         controller: 'LessonShowCtl'
@@ -40,11 +40,9 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/invite_friends_confirmation',
         templateUrl: "confirm_friend_invitations"
         controller: 'ConfirmFriendInvitationsCtl'
-        css: '<%= asset_path("invitations/new") %>'
-      ).when('/invite_friends_directly',
-        templateUrl: "invite_friends_directly"
-        controller: 'InviteFriendsDirectlyCtl'
-        css: '<%= asset_path("bootstrap-tokenfield") %>'
+      ).when('/confirm_registration',
+        templateUrl: "confirm_registration"
+        controller: 'ConfirmRegistrationCtl'
       )
 ])
 

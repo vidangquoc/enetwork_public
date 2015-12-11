@@ -10,7 +10,7 @@ app.controller 'RegisterCtl', ['$scope', '$location', 'flash', 'Upload', ($scope
       url: "users/create_one",
       data: user: $scope.user
     }).then( ->
-      $location.path('/confirm_registration')
+      $location.path('/remind_confirming_registration')
     , (error)->
       flash.to('create_user_error').error = error.data.message if error.status = 422 #Unprocessable Entity
     )

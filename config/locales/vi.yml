@@ -172,4 +172,7 @@ vi:
       email_addresses_required: "Hãy nhập địa chỉ email"
       invalid_email_addresses: "Một số địa chỉ email không hợp lệ, hãy kiểm tra lại"
       
-      
+  confirm_registration:
+    success: Kích hoạt tài khoản thành công.
+    email_not_exist: Kích hoạt tài khoản thất bại. Không tìm thấy địa chỉ email trong hệ thống.
+    invalid_confirmation_hash: Kích hoạt tài khoản thất bại. Mã kích hoạt không hợp lệ.

@@ -2,8 +2,6 @@ app.controller 'ConfirmFriendInvitationsCtl', ['$scope', '$http', '$location', '
   
   $http.get('invitations/stored_emails').then (response) ->
     
-    console.log response
-    
     if response.data? && response.data.length > 0
     
       $scope.emails = response.data

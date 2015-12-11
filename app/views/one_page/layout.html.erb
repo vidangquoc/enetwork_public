@@ -1,13 +1,13 @@
 <div ng-app="app" class="container-fluid" id = 'main_container'>
   
-  <div ng-include="'nav/_nav'"></div>
-  
   <div id="main_flash" class="flash row">
     <div flash-alert duration="0" active-class="alert" class="col-sm-12">
       <button type="button" class="close" ng-click="hide()">&times;</button>
       <span class="alert-message">{{flash.message}}</span>
     </div>
   </div>
+  
+  <div ng-include="'nav/_nav'"></div>
   
   <div class="row">
     <div id="main_content" ng-view class='col-xs-12 view-frame animate-view'>

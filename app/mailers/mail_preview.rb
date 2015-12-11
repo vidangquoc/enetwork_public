@@ -20,4 +20,7 @@ class MailPreview < MailView
     notification.data = {new_level_id: 2}
     ReachNewLevelMailer.notify(notification)
   end
+  def confirm_registration
+    UserMailer.confirm_registration(User.first)
+  end
 end
