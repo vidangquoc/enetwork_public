@@ -1,7 +1,23 @@
 app.config([ '$routeProvider', ($routeProvider)->
+
+    originalWhen = $routeProvider.when
+
+    $routeProvider.when = (path, route) ->
+      
+      route.resolve || route.resolve = {}
+      
+      angular.extend(route.resolve, {
+        authenticate : ['gateKeeper', (gateKeeper) ->
+            gateKeeper.check()
+        ]
+      })
+      
+      originalWhen.call($routeProvider, path, route)
         
     $routeProvider
-      .when('/',
+      .otherwise(
+        redirectTo: '/'
+      ).when('/',
         templateUrl: "review"
         controller: 'ReviewCtl'
         css: '<%= asset_path("user_points/review.css") %>'
@@ -9,14 +25,6 @@ app.config([ '$routeProvider', ($routeProvider)->
         templateUrl: "review"
         controller: 'ReviewCtl'
         css: '<%= asset_path("user_points/review.css") %>'
-      ).when('/login',
-        templateUrl: "login"
-        controller: 'LoginCtl'
-      ).when('/register',
-        templateUrl: "register"
-        controller: 'RegisterCtl'
-      ).when('/remind_confirming_registration',
-        templateUrl: "remind_confirming_registration"
       ).when('/lessons/:lesson_id',
         templateUrl: "lessons/show"
         controller: 'LessonShowCtl'
@@ -31,18 +39,31 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/profile',
         templateUrl: "profile"
         controller: 'ProfileCtl'
-      ).when('/test',
-        templateUrl: "test"
-        controller: 'TestCtl'
       ).when('/invite_friends',
         templateUrl: "invite_friends"
         controller: 'InviteFriendsCtl'
       ).when('/invite_friends_confirmation',
         templateUrl: "confirm_friend_invitations"
         controller: 'ConfirmFriendInvitationsCtl'
+      ).when('/test',
+        templateUrl: "test"
+        controller: 'TestCtl'
+        allow_anonymous: true
+      ).when('/login',
+        templateUrl: "login"
+        controller: 'LoginCtl'
+        allow_anonymous: true
+      ).when('/register',
+        templateUrl: "register"
+        controller: 'RegisterCtl'
+        allow_anonymous: true
+      ).when('/remind_confirming_registration',
+        templateUrl: "remind_confirming_registration"
+        allow_anonymous: true
       ).when('/confirm_registration',
         templateUrl: "confirm_registration"
         controller: 'ConfirmRegistrationCtl'
+        allow_anonymous: true
       )
 ])
 

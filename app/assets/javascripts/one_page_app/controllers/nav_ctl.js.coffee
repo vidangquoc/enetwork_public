@@ -1,4 +1,4 @@
-app.controller('NavCtrl', ['$scope', '$routeParams', 'Auth', 'flash', '$timeout', ($scope, $routeParams, Auth, flash, $timeout) ->
+app.controller('NavCtrl', ['$scope', '$rootScope', '$location', 'Auth', ($scope, $rootScope, $location, Auth) ->
   
   $scope.signedIn = Auth.isAuthenticated;
   
@@ -16,15 +16,6 @@ app.controller('NavCtrl', ['$scope', '$routeParams', 'Auth', 'flash', '$timeout'
 
   $scope.$on 'devise:logout', (e, user)->
     $scope.user = {};
-    
-  $timeout ->
-    
-    if $routeParams.flash_message?
-      
-      flash_type = $routeParams.flash_type || 'info'
-      
-      flash[flash_type] = $routeParams.flash_message
-    
-  , 1000
-    
+    $location.path('/login')
+  
 ]);
