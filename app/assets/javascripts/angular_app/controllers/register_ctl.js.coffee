@@ -8,7 +8,7 @@ app.controller 'RegisterCtl', ['$scope', '$location', 'flash', 'Upload', ($scope
     flash.dismiss(':all')
     
     Upload.upload({
-      url: "users/create_one",
+      url: "users",
       data: user: $scope.user
     }).then( ->
       $location.path('/remind_confirming_registration')

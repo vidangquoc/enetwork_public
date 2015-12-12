@@ -1,34 +1,13 @@
 class UsersController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:new, :create, :create_one, :confirm_registration]    
-
-  # GET /users/new
-  def new
-    @user = User.new  
-  end
-
-  # POST /users
-  def create
-    
-    @user = User.new(user_params)
-    
-    if @user.save        
-      UserMailer.confirm_registration(@user).deliver
-      redirect_to remind_confirmation_path        
-    else     
-      flash_error @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar])
-      render 'new'
-    end    
-    
-    
-  end
+  skip_before_filter :authenticate, :only => [:create, :confirm_registration]    
   
-  def create_one
+  def create
 
     @user = User.new(user_params)
     
     if @user.save
-      UserMailer.delay.confirm_registration(@user)#.deliver
+      UserMailer.confirm_registration(@user).deliver
       render json: {}
     else     
       render json: @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar]), status: :unprocessable_entity 
@@ -50,21 +29,7 @@ class UsersController < ApplicationController
       render json: {message: t('confirm_registration.email_not_exist')}, status: :unprocessable_entity
     end
   end
-  
-  #def basic_information  
-  #end
-  
-  #def update_basic_information    
-  #  if current_user.update_attributes(user_update_params)      
-  #    flash_update_successfully
-  #    redirect_to basic_information_path
-  #  else     
-  #    flash_error current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender, :avatar])
-  #    render 'basic_information'
-  #  end
-  #  
-  #end
-  
+    
   def update_profile
     if current_user.update_attributes(user_update_params)      
       render json: {current_user: current_user.reload, message: t('users.basic_information.update_success')}
@@ -119,16 +84,7 @@ class UsersController < ApplicationController
   def user_update_params
     params.require(:user).permit(:first_name, :middle_name, :last_name, :nickname, :password, :password_confirmation, :gender, :avatar)
   end
-  
-  def flash_update_successfully
-    flash[:info] = wrap_message_with_tag(t('users.basic_information.update_success'), 'span', 'update_basic_information_success')
-  end
-  
-  def flash_error(error)
-    elem_id = error.on_attribute == :avatar ? "avatar_error" : "#{error.on_attribute}_#{error.type}_error"
-    flash.now[:error] = wrap_message_with_tag(error.message, 'span', elem_id )
-  end
-  
+    
   def image_of_beloved_params
     params.require(:user).permit(:relationship_to_beloved, :image_of_beloved, :image_of_beloved_cropping_data => [:x, :y, :width, :height])
   end

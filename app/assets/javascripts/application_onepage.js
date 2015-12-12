@@ -13,4 +13,4 @@
 //= require angular-css
 //= require angular-route/angular-route
 //= require modules/angular-flash-custom
-//= require one_page_app/main.js
+//= require angular_app/main.js

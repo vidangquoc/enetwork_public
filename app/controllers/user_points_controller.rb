@@ -1,23 +1,5 @@
 class UserPointsController < ApplicationController
-  
-  def review
     
-    @around_levels = current_user.level.around_levels
-    
-    @total_points = current_user.user_points.size
-    
-    @total_due_points = current_user.user_points.due.size
-    
-    if @total_due_points > 0    
-      @points = get_points_to_review
-      @mode = 'reviewing'
-    else
-      @points = get_new_points_to_learn
-      @mode = 'learning'
-    end
-    
-  end
-  
   def init_review
     
     @around_levels = current_user.level.around_levels

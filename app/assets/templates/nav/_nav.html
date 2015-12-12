@@ -14,19 +14,19 @@
 		<div id="navbar-main" class="navbar-collapse collapse">
 			
 			<ul class="nav navbar-nav" ng-show="signedIn()">				
-				<li><a href="#/syllabuses">Bài học</a></li>
+				<!--<li><a href="#/syllabuses">Bài học</a></li>-->
         <li><a href="#/friends">Bạn bè</a></li>
         <li><a href="#/profile">Cá nhân</a></li>
 			</ul>
 			
 			<ul ng-show="signedIn()" class="nav navbar-nav navbar-right">
-        <li ><a href="#/">{{ user.first_name }}</a></li>
-				<li ng-show="signedIn()"><a href="#" ng-click="logout()">Log Out</a></li>
+        <!--<li ><a href="#/">{{ user.first_name }}</a></li>-->
+				<li ng-show="signedIn()"><a href="#" ng-click="logout()">Đăng Xuất</a></li>
 			</ul>
       
       <ul ng-show="!signedIn()" class="nav navbar-nav navbar-right">
-				<li><a href="#/login">Log In</a></li>
-        <li><a href="#/register">Register</a></li>
+				<li><a href="#/login">Đăng Nhập</a></li>
+        <li><a href="#/register">Đăng Kí</a></li>
 			</ul>
 			
 		</div>

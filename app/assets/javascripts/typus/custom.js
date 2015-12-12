@@ -1,1 +1,0 @@
-//= require jquery-migrate-1.0.0

@@ -5,9 +5,9 @@ app.config(['flashProvider', 'AuthProvider', (flashProvider, AuthProvider)->
     flashProvider.infoClassnames.push("alert-info")
     flashProvider.successClassnames.push("alert-success")
     
-    AuthProvider.loginPath('sessions/create_new')
+    AuthProvider.loginPath('sessions')
     AuthProvider.logoutPath('sessions/detroy')
-    AuthProvider.registerPath('users/create_one')
+    AuthProvider.registerPath('users/create')
     
 ])
 
