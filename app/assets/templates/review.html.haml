@@ -1,8 +1,4 @@
-%input{type:"hidden", "ng-init" => "points_review_path = '#{points_review_path}'"}
-%input{type:"hidden", "ng-init" => "process_review_path = '#{process_review_path}'"}
 %input{type:"hidden", "ng-init" => "swf_files_path = '#{asset_path("soundmanager2.swf")}'"}
-%input{type:"hidden", "ng-init" => "sound_path = '#{sound_path("(sound_id)", "(version)")}'"}
-%input{type:"hidden", "ng-init" => "point_example_path = '#{example_point_path("(point_id)")}'"}
 
 %window_keyup{enabled: 'window_keyup_enabled', "x-up-arrow" => "remind_point()", "x-right-arrow" => "move_on_to_next_point()", "x-enter" => "move_on_to_next_point()"}
 
@@ -100,7 +96,7 @@
   
   .container
                
-    = form_tag points_review_path, :id => 'review_form', class: 'navbar-form navbar-left', role: 'search' do
+    %form.navbar-form.navbar-left{role: 'search'}
               
       .form-group
         %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}

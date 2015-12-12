@@ -1,10 +1,11 @@
 Enetwork::Application.routes.draw do
   
-  get "syllabuses/index"
+  #get "syllabuses/index"
   get "one_page/angular"              
-  get "compliments/one"
+  #get "compliments/one"
   #root :to => 'pages#home'
   root :to => "one_page#index"
+  resources :syllabuses, only: [:index]
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:new, :create] do
     collection do
@@ -14,11 +15,13 @@ Enetwork::Application.routes.draw do
       post :update_profile
     end
   end
-  resources :user_points, only: [:update] do
-    match :review, on: :collection, via: [:get, :post]
-    get :make_points_due, on: :collection
-    get :init_review, on: :collection
-  end
+  #resources :points, only: [:update] do
+  #  collection do
+  #    match :review, via: [:get, :post]
+  #    get :make_points_due
+  #    get :init_review
+  #  end
+  #end
   resources :sessions, only: [:new, :create, :destroy] do
     post :create_new, on: :collection
   end
@@ -41,9 +44,9 @@ Enetwork::Application.routes.draw do
       get :points
     end
   end
-  resources :points, only: [] do
-    get :example, on: :member
-  end
+  #resources :points, only: [] do
+  #  get :example
+  #end
   resources :logs, only: :create do
     post :log_javascript_error, on: :collection
   end
@@ -51,15 +54,20 @@ Enetwork::Application.routes.draw do
   resources :user_actions, only: [] do
     post :update_teaser
   end
-  resources :syllabuses, only: :index
+  resources :user_points do
+    collection do
+      get :init_review
+      post :process_review
+    end
+  end
     
   get 'about_us' => 'pages#about_us'
   #get 'top_friends' => 'pages#top_friends'
-  match 'points_review' =>  'user_points#review', via: [:get, :post]
+  #match 'points_review' =>  'user_points#review', via: [:get, :post]
   #get 'practice' =>  'user_points#review' # a nicer url for points_reivew
-  match 'process_review' => 'user_points#process_review', via: [:get, :post]
+  #match 'process_review' => 'user_points#process_review', via: [:get, :post]
   #get 'remind_confirmation' => "pages#remind_confirmation"
-  get 'signin' => 'sessions#new'
+  #get 'signin' => 'sessions#new'
   #get 'confirm_registration' => "users#confirm_registration"
   #get 'invite' => 'invitations#start'
   #match 'direct_invite' => 'invitations#direct_invite', via: [:get, :post]

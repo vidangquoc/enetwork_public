@@ -12,7 +12,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     soundHandler.setup
     
-      sound_path: $scope.sound_path  
+      sound_path: '/sounds/(sound_id)/(version)'  
       
       swf_files_path: $scope.swf_files_path
       
@@ -52,7 +52,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     $scope.disable_window_keyup()
     
-    $http.post( $scope.process_review_path, reminded_times: reviewTracker.reminded_times(), mode: mode )
+    $http.post( '/user_points/process_review', reminded_times: reviewTracker.reminded_times(), mode: mode )
     
     .then (response) =>
       
