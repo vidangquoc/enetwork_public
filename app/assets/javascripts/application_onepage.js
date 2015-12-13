@@ -4,7 +4,6 @@
 //= require twitter/bootstrap/bootstrap
 //= require twitter/bootstrap/bootstrap-modal
 //= equire bootstrap-tokenfield
-//= require enetwork
 //= require angular/angular
 //= require angular-devise
 //= require angular-resource

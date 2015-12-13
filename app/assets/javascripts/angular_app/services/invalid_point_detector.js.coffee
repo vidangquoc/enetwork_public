@@ -1,6 +1,6 @@
 'use strict'
 
-app.factory 'invalidPointDetector', ->
+app.factory 'invalidPointDetector', ['serverLogger', (serverLogger) ->
   
   class InvalidPointDetector
     
@@ -32,7 +32,9 @@ app.factory 'invalidPointDetector', ->
         
         message = "Invalid point {id: "  + point?.id +  ", content: " + point?.content + "}." + message
         
-        Enetwork.send_error_message(message)
+        serverLogger.log(message)
   
   
   new InvalidPointDetector()
+  
+]  

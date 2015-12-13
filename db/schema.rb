@@ -32,7 +32,7 @@ ActiveRecord::Schema.define(version: 20151209085052) do
 
   create_table "app_logs", force: true do |t|
     t.string   "log_type"
-    t.text     "message"
+    t.text     "content"
     t.datetime "created_at"
   end
 
