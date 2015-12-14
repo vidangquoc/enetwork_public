@@ -111,6 +111,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     $scope.show_reminding = false
     
     if $scope.current_phase == 'spelling'
+      console.log "start spelling"
       check_spelling()
     else if $scope.current_phase == 'grammar'
       check_grammar_answer()
@@ -121,7 +122,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     invalidPointDetector.detect current_point()
   
   check_spelling =->
-    
+        
     if spelling_empty() || spelling_correct() 
       
       play_sound()

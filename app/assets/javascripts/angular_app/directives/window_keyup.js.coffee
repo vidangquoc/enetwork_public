@@ -8,7 +8,7 @@ app.directive 'windowKeyup', ->
       enabled: '='
     link: (scope, element, attrs) ->
       
-      $(window).on 'keyup.enetwork', (event) ->
+      $(window).off('keyup.enetwork').on 'keyup.enetwork', (event) ->
         
         if scope.enabled
         
