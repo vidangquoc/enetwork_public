@@ -1,4 +1,4 @@
-app.directive 'dynamic', ($compile) ->
+app.directive 'dynamic',[ '$compile', ($compile) ->
   
     restrict: 'A'
     
@@ -12,3 +12,4 @@ app.directive 'dynamic', ($compile) ->
         
         $compile(element.contents()) scope
 
+]

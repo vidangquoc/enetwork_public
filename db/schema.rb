@@ -13,6 +13,22 @@
 
 ActiveRecord::Schema.define(version: 20151209085052) do
 
+  create_table "admin_users", force: true do |t|
+    t.string   "first_name",       default: "",    null: false
+    t.string   "last_name",        default: "",    null: false
+    t.string   "role",                             null: false
+    t.string   "email",                            null: false
+    t.boolean  "status",           default: false
+    t.string   "token",                            null: false
+    t.string   "salt",                             null: false
+    t.string   "crypted_password",                 null: false
+    t.string   "preferences"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  add_index "admin_users", ["email"], name: "index_admin_users_on_email", unique: true, using: :btree
+
   create_table "administrators", force: true do |t|
     t.string   "email"
     t.string   "hashed_password"
@@ -39,6 +55,13 @@ ActiveRecord::Schema.define(version: 20151209085052) do
   create_table "articles", force: true do |t|
     t.string "title"
     t.text   "content"
+  end
+
+  create_table "categories", force: true do |t|
+    t.string   "name"
+    t.integer  "position"
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
 
   create_table "common_word_meaning_groups", force: true do |t|
@@ -172,6 +195,14 @@ ActiveRecord::Schema.define(version: 20151209085052) do
 
   add_index "levels", ["deleted_at"], name: "index_levels_on_deleted_at", using: :btree
   add_index "levels", ["highest_score"], name: "index_levels_on_highest_score", using: :btree
+
+  create_table "lists", force: true do |t|
+    t.string   "name"
+    t.boolean  "is_standard"
+    t.integer  "list_order"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "notifications", force: true do |t|
     t.string   "type"

@@ -6,8 +6,6 @@ app.directive 'fullPage', [ '$timeout', ($timeout)->
       
       resize_to_full = ->
         
-        console.log 'resized'
-        
         top_navbar = $('#top_navbar').height()
     
         bottom_navbar = $('#bottom_navbar').height()

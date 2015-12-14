@@ -1,4 +1,4 @@
-app.config ($provide) ->
+app.config [ '$provide', ($provide) ->
   
   $provide.decorator '$exceptionHandler', [ '$delegate', '$injector', ($delegate, $injector) ->
     
@@ -14,3 +14,5 @@ app.config ($provide) ->
         
         $delegate exception, cause
   ]
+  
+]  
