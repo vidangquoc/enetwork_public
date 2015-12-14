@@ -67,6 +67,9 @@ app.config([ '$routeProvider', ($routeProvider)->
         templateUrl: "confirm_registration"
         controller: 'ConfirmRegistrationCtl'
         allow_anonymous: true
+      ).when('/about_us',
+        templateUrl: "about_us"
+        allow_anonymous: true
       )
 ])
 

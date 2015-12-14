@@ -23,6 +23,10 @@
         <!--<li ><a href="#/">{{ user.first_name }}</a></li>-->
 				<li ng-show="signedIn()"><a href="#" ng-click="logout()">Đăng Xuất</a></li>
 			</ul>
+			
+			<ul class="nav navbar-nav" ng-show="!signedIn()">				
+        <li><a href="#/about_us">Giới thiệu</a></li>
+			</ul>
       
       <ul ng-show="!signedIn()" class="nav navbar-nav navbar-right">
 				<li><a href="#/login">Đăng Nhập</a></li>
