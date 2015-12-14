@@ -19,8 +19,6 @@ app.directive 'showLevel', [ ->
           next_level = scope.data.around_levels[2]
           current_score = scope.data.current_score
           
-          console.log scope.data
-        
           scope.current_level = current_level
         
           scope.next_level = next_level

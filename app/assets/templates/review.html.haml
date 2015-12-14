@@ -58,7 +58,7 @@
                 {{answer.content}}
                 
           %div.lesson-link-container
-            %a{target: "_blank", href: "/lessons/{{current_point.main_example.grammar_point.lesson_id}}"}
+            %a{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
               Xem bài học
         
         %div{"ng-show" => "current_phase == 'speaking'"}

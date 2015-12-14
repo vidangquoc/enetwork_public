@@ -14,8 +14,8 @@ app.directive 'fullPage', [ '$timeout', ($timeout)->
       
         element.css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
       
-      $timeout resize_to_full, 200
-        
+      scope.$on "$routeChangeSuccess", -> $timeout(resize_to_full, 200)
+      
       $(window).on 'resize.enetwork load.enetwork', resize_to_full
       
       scope.$on "$destroy", -> $(window).off('resize.enetwork load.enetwork')

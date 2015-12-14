@@ -1,4 +1,4 @@
-app.controller('NavCtrl', ['$scope', '$rootScope', '$location', 'Auth', ($scope, $rootScope, $location, Auth) ->
+app.controller('NavCtrl', ['$scope', '$rootScope', '$location', '$window', 'Auth', ($scope, $rootScope, $location, $window, Auth) ->
   
   $scope.signedIn = Auth.isAuthenticated;
   
@@ -17,5 +17,11 @@ app.controller('NavCtrl', ['$scope', '$rootScope', '$location', 'Auth', ($scope,
   $scope.$on 'devise:logout', (e, user)->
     $scope.user = {};
     $location.path('/login')
+  
+  $scope.$on '$routeChangeSuccess', ->
+    
+    $rootScope.show_back = $location.search().show_back? && $location.search().show_back
+    
+  $scope.go_back = -> $window.history.back();
   
 ]);

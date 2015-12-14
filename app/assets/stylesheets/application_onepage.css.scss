@@ -98,6 +98,14 @@ span.inline-alert, span.inline-alert{
   padding: 6px;
 }
 
+#back_button{
+  display: inline-block;
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+}
 
 [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
   display: none !important;

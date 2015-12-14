@@ -1,40 +1,52 @@
-<div class="navbar navbar-inverse navbar-fixed-top" id='top_navbar' ng-controller="NavCtrl">
+<div class='container-fluid' ng-controller="NavCtrl">
 	
-	<div class="container-fluid">
+	<div class='row'>
 		
-		<div class="navbar-header">
-      <a class="navbar-brand" href="#/"><i class='icon icon-home' id='home_icon'></i></a>
-			<button data-target="#navbar-main" data-toggle="collapse" type="button" class="navbar-toggle collapsed">
-				<span class="icon-bar"></span>
-				<span class="icon-bar"></span>
-				<span class="icon-bar"></span>
-			</button>
-		</div>
+		<a  id='back_button' ng-show="show_back" ng-click="go_back()" class='btn btn-lg btn-primary btn-large-font'>
+			<i class='icon-arrow-left'></i>
+		</a>
+
+		<div class="navbar navbar-inverse navbar-fixed-top" id='top_navbar' ng-show="!show_back" >
+			
+			<div class="container-fluid" >
 				
-		<div id="navbar-main" class="navbar-collapse collapse">
-			
-			<ul class="nav navbar-nav" ng-show="signedIn()">				
-				<!--<li><a href="#/syllabuses">Bài học</a></li>-->
-        <li><a href="#/friends">Bạn bè</a></li>
-        <li><a href="#/profile">Cá nhân</a></li>
-			</ul>
-			
-			<ul ng-show="signedIn()" class="nav navbar-nav navbar-right">
-        <!--<li ><a href="#/">{{ user.first_name }}</a></li>-->
-				<li ng-show="signedIn()"><a href="#" ng-click="logout()">Đăng Xuất</a></li>
-			</ul>
-			
-			<ul class="nav navbar-nav" ng-show="!signedIn()">				
-        <li><a href="#/about_us">Giới thiệu</a></li>
-			</ul>
-      
-      <ul ng-show="!signedIn()" class="nav navbar-nav navbar-right">
-				<li><a href="#/login">Đăng Nhập</a></li>
-        <li><a href="#/register">Đăng Kí</a></li>
-			</ul>
-			
+				<div class="navbar-header">
+					<a class="navbar-brand" href="#/"><i class='icon icon-home' id='home_icon'></i></a>
+					<button data-target="#navbar-main" data-toggle="collapse" type="button" class="navbar-toggle collapsed">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+				</div>
+						
+				<div id="navbar-main" class="navbar-collapse collapse">
+					
+					<ul class="nav navbar-nav" ng-show="signedIn()">				
+						<!--<li><a href="#/syllabuses">Bài học</a></li>-->
+						<li><a href="#/friends">Bạn bè</a></li>
+						<li><a href="#/profile">Cá nhân</a></li>
+					</ul>
+					
+					<ul ng-show="signedIn()" class="nav navbar-nav navbar-right">
+						<!--<li ><a href="#/">{{ user.first_name }}</a></li>-->
+						<li ng-show="signedIn()"><a href="#" ng-click="logout()">Đăng Xuất</a></li>
+					</ul>
+					
+					<ul class="nav navbar-nav" ng-show="!signedIn()">				
+						<li><a href="#/about_us">Giới thiệu</a></li>
+					</ul>
+					
+					<ul ng-show="!signedIn()" class="nav navbar-nav navbar-right">
+						<li><a href="#/login">Đăng Nhập</a></li>
+						<li><a href="#/register">Đăng Kí</a></li>
+					</ul>
+					
+				</div>
+				
+			</div>
+				
 		</div>
 		
 	</div>
-		
+
 </div>
