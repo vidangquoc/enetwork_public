@@ -23,7 +23,7 @@ Enetwork::Application.routes.draw do
       get :test_layout_for_new
     end
   end
-  resources :lessons, only:[:index]  do
+  resources :lessons, only:[:index, :show]  do
     member do
       get :vocabulary
       get :learn_vocabulary

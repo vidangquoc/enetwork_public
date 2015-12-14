@@ -27,7 +27,11 @@ app.config([ '$routeProvider', ($routeProvider)->
         controller: 'ReviewCtl'
         css: '<%= asset_path("user_points/review.css") %>'
       ).when('/lessons/:lesson_id',
-        templateUrl: "lessons/show"
+        templateUrl: "lesson"
+        controller: 'LessonShowCtl'
+        css: '<%= asset_path("lessons/show_public") %>'
+      ).when('/articles/:lesson_id',
+        templateUrl: "lesson"
         controller: 'LessonShowCtl'
         css: '<%= asset_path("lessons/show_public") %>'
       ).when('/friends',
@@ -49,9 +53,6 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/invite_friends_confirmation',
         templateUrl: "confirm_friend_invitations"
         controller: 'ConfirmFriendInvitationsCtl'
-      ).when('/articles/:article_id',
-        templateUrl: "article"
-        controller: 'ArticleCtl'
       )
       
     #For anonymous pages
