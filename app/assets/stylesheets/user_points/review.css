@@ -69,6 +69,12 @@ div#level_progress{
   -webkit-border-radius: 4px;  
 }
 
+div#current_score{
+  height: 0.9em;
+  padding-left: 0.3em;
+  font-size: 0.8em;
+}
+
 #level_progress div{
   background-color: green;
   border-radius: 2px;
