@@ -13,9 +13,10 @@ class InvitationsController < ApplicationController
     @available_good_emails_hash  = Hash[ (1..available_good_emails.length).to_a.zip available_good_emails ]
           
     if( @available_good_emails_hash.any? )
-      store_avaliable_good_emails_to_session(@available_good_emails_hash)
+      store_available_good_emails_to_session(@available_good_emails_hash)
       redirect_to '#invite_friends_confirmation'
     else
+      clear_available_good_emails_from_session
       redirect_to '#invite_friends_directly'
     end
                  
@@ -52,8 +53,9 @@ class InvitationsController < ApplicationController
   end
   
   def get_contacts_fail
-    AppLog.create log_type: 'GetContactsFailure', message: "Message: #{params[:error_message]}, Importer: #{params[:importer]}"
-    render text: "Failed to get contacts"
+    AppLog.create log_type: 'GetContactsFailure', content: "Message: #{params[:error_message]}, Importer: #{params[:importer]}"
+    clear_available_good_emails_from_session
+    redirect_to '#invite_friends_directly'
   end
     
   private
@@ -62,12 +64,16 @@ class InvitationsController < ApplicationController
     current_user.send_invitations_to(emails)
   end  
   
-  def store_avaliable_good_emails_to_session(contacts)    
+  def store_available_good_emails_to_session(contacts)    
     session["contacts"] = contacts
   end
   
   def get_available_good_emails_from_session
     session["contacts"] || []
+  end
+  
+  def clear_available_good_emails_from_session
+    session["contacts"] = nil
   end
   
 end

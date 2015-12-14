@@ -42,6 +42,9 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/invite_friends',
         templateUrl: "invite_friends"
         controller: 'InviteFriendsCtl'
+      ).when('/invite_friends_directly',
+        templateUrl: "invite_friends_directly"
+        controller: 'InviteFriendsDirectlyCtl'
       ).when('/invite_friends_confirmation',
         templateUrl: "confirm_friend_invitations"
         controller: 'ConfirmFriendInvitationsCtl'
