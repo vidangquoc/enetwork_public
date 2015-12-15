@@ -83,13 +83,13 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
                   
       if response.due_points > 0
         
-        init_review response.points
+        init_review(points: response.points)
         
       else #no more points to review
         
         switch_to_learning_mode() if mode == 'reviewing'
         
-        init_review response.new_points
+        init_review(points: response.new_points)
       
       $scope.review_active = true
         
