@@ -32,7 +32,7 @@
       %div.review_title{"ng-show" => "current_phase == 'speaking'"}
         %i Đọc câu tiếng anh tương ứng với câu sau:
         
-      %div#current_point.well{"ng-show" => "current_phase == 'spelling' || current_phase == 'grammar' || current_phase == 'speaking'", 'ng-focus' => 'hide_nav_bar()'}
+      %div#current_point.well{"ng-show" => "current_phase == 'spelling' || current_phase == 'grammar' || current_phase == 'speaking'"}
       
         %div{"ng-show" => "current_phase == 'spelling'"}
           %smal{"ng-show" => "'current_point.point_type'"}
@@ -44,7 +44,7 @@
         
           %div
             {{current_point.question.content}}
-          
+            
           %ul.list-group
             %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.right_status, 'wrong_status': answer.wrong_status}"}
               %label
@@ -53,7 +53,6 @@
                   'name' => 'chosen_anser_id',
                   'value' => '{{answer.id}}',
                   id: "answer_{{answer.id}}",
-                  'ng-checked' => 'answer.is_right',
                   "x-prevent-defaults"=>"keydown.enetwork keyup.enetwork keypress.enetwork"}
                 {{answer.content}}
                 
@@ -105,17 +104,19 @@
       %form.navbar-form.navbar-left{role: 'search'}
                 
         .form-group
-          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning.icon-question{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
+          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
+            %i.icon-question
           %a#next_point.btn.btn-lg.btn-primary.btn-large-font{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'move_on_to_next_point()'}
             %i.icon-arrow-right
           
-/Teaser Model
+/Teaser Modal
 %teaser_update_modal{ "data" => 'teaser_data',
                       "visible" => "teaser_updater_shown",
                       "x-after-show" => "disable_window_keyup()",
                       "x-before-hide" => 'enable_window_keyup()',
                       "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}
 
+/New Level Modal
 %new_level_modal{ "new_level" => 'new_level',
                   "visible" => "new_level_shown",
                   "x-after-show" => "disable_window_keyup()",

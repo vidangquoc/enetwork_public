@@ -6,17 +6,16 @@ app.directive 'fullPage', [ '$timeout', ($timeout)->
       
       resize_to_full = ->
         
-        #top_navbar = $('#top_navbar').height()
-        
         top_navbar = parseInt( $('#main_container').css('padding-top'), 10 )
     
-        bottom_navbar = $('#bottom_navbar').height()
+        viewport_height = $(window).height()
       
-        body = $('body').height()
+        element.css( height: viewport_height - top_navbar).show()
       
-        element.css( height: body - (top_navbar + bottom_navbar) - 6, marginTop: 3 ).show()
-      
-      scope.$on "$routeChangeSuccess", -> $timeout(resize_to_full, 500)
+      scope.$on "$routeChangeSuccess", -> 
+        $timeout(resize_to_full, 200)
+        $timeout(resize_to_full, 800)
+        $timeout(resize_to_full, 2000)
       
       $(window).on 'resize.enetwork load.enetwork', ->
         

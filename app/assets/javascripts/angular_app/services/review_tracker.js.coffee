@@ -4,20 +4,24 @@ app.factory 'reviewTracker', ->
   
   class ReviewTracker
     
-    reset: (points,end_turn)->
+    reset: (data,end_turn)->
       
-      @points = points
+      @points = data.points
+                
+      @turn = data.turn || 1
+    
+      @big_turn = data.big_turn || 1
+      
+      @reminded_points = data.reminded_points || {}
+      
+      @point_id = data.point_id || (if @points[0]? then @points[0].id else null)
       
       @end_turn = end_turn || null
       
-      @turn = 1
-    
-      @big_turn = 1
+    data: ->
       
-      @reminded_points = {}
-      
-      @point_id = if @points[0]? then @points[0].id else null
-      
+      {points: @points, turn: @turn, big_turn: @big_turn, reminded_points: @reminded_points, point_id: @point_id}
+          
     current_point: -> (point for point in @points when point.id is @point_id)[0]
       
     next_point: ->
@@ -120,4 +124,4 @@ app.factory 'reviewTracker', ->
     
     _current_index: -> (index for point, index in @points when point.id is @point_id)[0]
   
-  new ReviewTracker    
+  new ReviewTracker()

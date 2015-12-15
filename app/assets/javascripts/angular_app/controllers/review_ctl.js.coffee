@@ -1,5 +1,14 @@
-app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'soundHandler', 'invalidPointDetector', ($scope, $http, $timeout, reviewTracker, soundHandler, invalidPointDetector) ->
+app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
     
+  $http           = $injector.get('$http')
+  $timeout        = $injector.get('$timeout')
+  $filter         = $injector.get('$filter')
+  reviewTracker   = $injector.get('reviewTracker')
+  soundHandler    = $injector.get('soundHandler')
+  serverLogger    = $injector.get('serverLogger')
+  localStorageService   = $injector.get('localStorageService')
+  invalidPointDetector  = $injector.get('invalidPointDetector')  
+  
   $scope.spelling = ''
   
   learning_phases = ['spelling', 'grammar', 'speaking']
@@ -15,9 +24,19 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
       sound_path: '/sounds/(sound_id)/(version)'  
       
       swf_files_path: $scope.swf_files_path
+    
+    if review_data_available_in_local_storage()
+        
+      restore_review_data_from_local_storage()
+            
+    else
       
+      load_review_data_from_server()
+        
+  load_review_data_from_server = ->
+    
     $http.get('/user_points/init_review').then (response)->
-      
+        
       mode = response.data.mode
       
       phases = if mode == 'learning' then learning_phases else reviewing_phases
@@ -30,19 +49,19 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
       
       $scope.current_phase = phases[0]
       
-      init_review(response.data.points)
+      init_review({points: response.data.points})
       
-  init_review = (points) ->
+  init_review = (data, display_current_point = true) ->
     
-    reviewTracker.reset(points, change_phase)
+    reviewTracker.reset(data, change_phase)
     
-    register_sounds() 
-    
-    display_point current_point()
-    
+    register_sounds()
+          
     $scope.review_active = true
     
     $scope.enable_window_keyup()
+    
+    display_point current_point() if display_current_point
 
   finish_review =->
   
@@ -98,10 +117,6 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   
   $scope.show_new_level = -> $scope.new_level_shown = true
   
-  #$scope.show_nav_bar = -> $rootScope.nav_bar_visible = true
-  
-  #$scope.hide_nav_bar = -> $rootScope.nav_bar_visible = false
-  
   switch_to_learning_mode =->
     
     mode = 'learning'
@@ -121,6 +136,8 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     else if $scope.current_phase == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
+    
+    store_review_data_to_local_storage()
     
     $scope.hide_nav_bar()
     
@@ -183,7 +200,7 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
       true
     else
-      Enetwork.send_error_message("No right answer exist for point #" + current_point().id)
+      serverLogger.log("No right answer exist for point #" + current_point().id)
       false
   
   play_sound =-> soundHandler.play( current_point(), $scope.current_phase != 'spelling' )
@@ -220,6 +237,8 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     play_sound() if $scope.current_phase != 'grammar'
     
+    store_review_data_to_local_storage()
+    
   register_sounds =->
   
     return if no_points()
@@ -234,6 +253,60 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     
     $scope.current_point = point
   
+  store_review_data_to_local_storage = ->
+    
+    localStorageService.set('review_data_valid_date', format_date new Date() )
+    
+    localStorageService.set('mode', mode)
+      
+    localStorageService.set('phases', phases)
+    
+    localStorageService.set('level_data', $scope.level_data)
+
+    localStorageService.set('due_points', $scope.due_points)
+    
+    localStorageService.set('total_points', $scope.total_points)
+    
+    localStorageService.set('current_phase', $scope.current_phase)
+    
+    localStorageService.set('current_point', $scope.current_point)
+    
+    localStorageService.set('chosen_answer_id', $scope.chosen_answer_id)
+    
+    localStorageService.set('show_reminding', $scope.show_reminding)
+    
+    localStorageService.set('review_data', reviewTracker.data())
+    
+  restore_review_data_from_local_storage = ->  
+    
+    mode = localStorageService.get('mode')
+      
+    phases = localStorageService.get('phases')
+    
+    $scope.level_data = localStorageService.get('level_data')
+
+    $scope.due_points = localStorageService.get('due_points')
+    
+    $scope.total_points = localStorageService.get('total_points')
+    
+    $scope.current_phase = localStorageService.get('current_phase')
+    
+    $scope.current_point = localStorageService.get('current_point')
+    
+    $scope.chosen_answer_id = localStorageService.get('chosen_answer_id')
+    
+    $scope.show_reminding = localStorageService.get('show_reminding')
+    
+    init_review(localStorageService.get('review_data'), false)
+    
+  review_data_available_in_local_storage = ->
+    
+    valid_date = localStorageService.get('review_data_valid_date')
+    
+    valid_date? && valid_date == format_date( new Date() )
+    
+  format_date = (date)-> $filter('date')(date, 'MM/dd/yyyy')
+    
   #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used
   $timeout -> init_page()
     

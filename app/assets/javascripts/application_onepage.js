@@ -10,6 +10,7 @@
 //= require angular-resource
 //= require ng-file-upload-shim
 //= require ng-file-upload
+//= require angular-local-storage/dist/angular-local-storage
 //= require angular-css
 //= require angular-route/angular-route
 //= require modules/angular-flash-custom

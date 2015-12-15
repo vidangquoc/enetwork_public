@@ -11,6 +11,7 @@
     "ng-file-upload": "latest",
     "angular-css": "latest",
     "css-spinners": "latest",
-    "bootstrap-autohidingnavbar": "latest"
+    "bootstrap-autohidingnavbar": "latest",
+    "angular-local-storage": "latest"
   }
 }

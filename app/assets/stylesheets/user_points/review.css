@@ -43,7 +43,7 @@ header .navbar {margin: 0}
 
 #level_container{
   position: absolute;
-  top: 0;
+  top: 5px;
   left: 3px;
 }
 
@@ -172,7 +172,7 @@ div#current_score{
 #bottom_btns{
   display: inline-block;
   position: absolute;
-  bottom: 0px;
+  bottom: 3px;
   left: 50%;
   -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);
