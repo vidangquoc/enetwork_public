@@ -10,6 +10,7 @@
     "ng-file-upload-shim": "latest",
     "ng-file-upload": "latest",
     "angular-css": "latest",
-    "css-spinners": "latest"
+    "css-spinners": "latest",
+    "bootstrap-autohidingnavbar": "latest"
   }
 }

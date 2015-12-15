@@ -17,11 +17,12 @@ app.controller('NavCtrl', ['$scope', '$rootScope', '$location', '$window', 'Auth
   $scope.$on 'devise:logout', (e, user)->
     $scope.user = {};
     $location.path('/login')
+    
   
-  $scope.$on '$routeChangeSuccess', ->
-    
-    $rootScope.show_back = $location.search().show_back? && $location.search().show_back
-    
-  $scope.go_back = -> $window.history.back();
+  $rootScope.nav_bar_visible = true
+  
+  $rootScope.show_nav_bar =-> $rootScope.nav_bar_visible = true
+  
+  $rootScope.hide_nav_bar =-> $rootScope.nav_bar_visible = false
   
 ]);

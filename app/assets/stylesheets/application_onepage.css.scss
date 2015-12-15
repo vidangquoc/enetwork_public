@@ -101,7 +101,25 @@ span.inline-alert, span.inline-alert{
 #back_button{
   display: inline-block;
   position: absolute;
-  top: 1px;
+  bottom: 1px;
+  left: 50%;
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+}
+
+#show_nav_trigger{
+  width:  60px;
+  height: 30px;
+  background-color: lightgray;
+  display: inline-block;
+  cursor: pointer;
+  z-index: 1000;
+  position: absolute;
+  border-radius: 0px 0px 30px 30px;
+  -moz-border-radius: 0px 0px 30px 30px;
+  -webkit-border-radius: 0px 0px 30px 30px;
+  border: 0px solid #000000;
+  top: 0px;
   left: 50%;
   -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);

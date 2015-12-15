@@ -1,6 +1,7 @@
 //= require jquery
 //= require jquery-ui/effect-shake
 //= require jquery.powertip/jquery.powertip
+//= require bootstrap-autohidingnavbar/dist/jquery.bootstrap-autohidingnavbar.min.js
 //= require twitter/bootstrap/bootstrap
 //= require twitter/bootstrap/bootstrap-modal
 //= equire bootstrap-tokenfield

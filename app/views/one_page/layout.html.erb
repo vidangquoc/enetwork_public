@@ -1,25 +1,69 @@
-<div ng-app="app" class="container-fluid" id = 'main_container'>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title><%= content_for?(:title) ? yield(:title) : "Encake" %></title>
+    <%= csrf_meta_tags %>    
+    <!-- For third-generation iPad with high-resolution Retina display: -->
+    <!-- Size should be 144 x 144 pixels -->
+    <%#= favicon_link_tag 'images/apple-touch-icon-144x144-precomposed.png', :rel => 'apple-touch-icon-precomposed', :type => 'image/png', :sizes => '144x144' %>
+    <!-- For iPhone with high-resolution Retina display: -->
+    <!-- Size should be 114 x 114 pixels -->
+    <%#= favicon_link_tag 'images/apple-touch-icon-114x114-precomposed.png', :rel => 'apple-touch-icon-precomposed', :type => 'image/png', :sizes => '114x114' %>
+    <!-- For first- and second-generation iPad: -->
+    <!-- Size should be 72 x 72 pixels -->
+    <%#= favicon_link_tag 'images/apple-touch-icon-72x72-precomposed.png', :rel => 'apple-touch-icon-precomposed', :type => 'image/png', :sizes => '72x72' %>
+    <!-- For non-Retina iPhone, iPod Touch, and Android 2.1+ devices: -->
+    <!-- Size should be 57 x 57 pixels -->
+    <%#= favicon_link_tag 'images/apple-touch-icon-precomposed.png', :rel => 'apple-touch-icon-precomposed', :type => 'image/png' %>
+    <!-- For all other devices -->
+    <!-- Size should be 32 x 32 pixels -->
+    <%#= favicon_link_tag 'images/favicon.ico', :rel => 'shortcut icon' %>
+		<%= stylesheet_link_tag "application_onepage", :media => "all" %>
+		<!-- Le HTML5 shim, for IE6-8 support of HTML elements -->
+    <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.6.1/html5shiv.js" type="text/javascript"></script>
+    <![endif]-->
+    <%= javascript_include_tag "application_onepage" %>
+  </head>
   
-  <div id="main_flash" class="flash row">
-    <div flash-alert duration="0" active-class="alert" class="col-sm-12">
-      <button type="button" class="close" ng-click="hide()">&times;</button>
-      <span class="alert-message">{{flash.message}}</span>
-    </div>
-  </div>
-  
-  <div ng-include="'_nav'"></div>
-  
-  <div class="row">
-    <div id="main_content" ng-view class='col-xs-12 view-frame animate-view'>
+  <body ng-app="app" >
+    
+		<div class="container-fluid" id = 'main_container'>
+      
+      <div ng-include="'_nav'"></div>
+      
+      <div id="main_flash" class="flash row">
+        <div flash-alert duration="0" active-class="alert" class="col-sm-12">
+          <button type="button" class="close" ng-click="hide()">&times;</button>
+          <span class="alert-message">{{flash.message}}</span>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div id="main_content" ng-view class='col-xs-12 view-frame animate-view'></div>
+      </div>
       
     </div>
-  </div>
+    
+    <div ng-controller="BackButtonCtrl" >
+      <a  ng-show='show_back' ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
+        <i class='icon-arrow-left'></i>
+      </a>
+    </div>
+    
+    <% template_file_paths.each_pair do |relative_path, full_path| %>
+      <script type="text/ng-template" id="<%= relative_path %>">
+        <%= render file: full_path %>
+      </script>
+    <% end %>
+    
+  </body>
   
-  <% template_file_paths.each_pair do |relative_path, full_path| %>
-    <script type="text/ng-template" id="<%= relative_path %>">
-      <%= render file: full_path %>
-    </script>
-  <% end %>
+</html>
 
-</div>
+
 

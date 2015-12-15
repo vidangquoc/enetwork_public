@@ -98,6 +98,10 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
   
   $scope.show_new_level = -> $scope.new_level_shown = true
   
+  #$scope.show_nav_bar = -> $rootScope.nav_bar_visible = true
+  
+  #$scope.hide_nav_bar = -> $rootScope.nav_bar_visible = false
+  
   switch_to_learning_mode =->
     
     mode = 'learning'
@@ -111,7 +115,6 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
     $scope.show_reminding = false
     
     if $scope.current_phase == 'spelling'
-      console.log "start spelling"
       check_spelling()
     else if $scope.current_phase == 'grammar'
       check_grammar_answer()
@@ -119,10 +122,12 @@ app.controller 'ReviewCtl', ['$scope', '$http', '$timeout', 'reviewTracker', 'so
       play_sound()
       display_point reviewTracker.next_point()
     
+    $scope.hide_nav_bar()
+    
     invalidPointDetector.detect current_point()
   
   check_spelling =->
-        
+    
     if spelling_empty() || spelling_correct() 
       
       play_sound()
