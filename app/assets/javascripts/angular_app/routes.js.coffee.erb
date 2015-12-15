@@ -44,6 +44,7 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/profile',
         templateUrl: "profile"
         controller: 'ProfileCtl'
+        css: '<%= asset_path("users/profile.css") %>'
       ).when('/invite_friends',
         templateUrl: "invite_friends"
         controller: 'InviteFriendsCtl'
@@ -63,10 +64,12 @@ app.config([ '$routeProvider', ($routeProvider)->
       ).when('/login',
         templateUrl: "login"
         controller: 'LoginCtl'
+        css: '<%= asset_path("sessions/login.css") %>'
         allow_anonymous: true
       ).when('/register',
         templateUrl: "register"
         controller: 'RegisterCtl'
+        css: '<%= asset_path("users/profile.css") %>'
         allow_anonymous: true
       ).when('/remind_confirming_registration',
         templateUrl: "remind_confirming_registration"
