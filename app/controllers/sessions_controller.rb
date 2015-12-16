@@ -39,10 +39,7 @@ class SessionsController < ApplicationController
   
   def destroy
     sign_out
-    respond_to do |format|
-      format.html{redirect_to root_path}
-      format.json { render json: current_user}
-    end
+    render json: current_user
   end
   
   def clear_data

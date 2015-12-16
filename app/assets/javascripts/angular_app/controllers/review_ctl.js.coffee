@@ -10,6 +10,8 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   deviceDetector  = $injector.get('deviceDetector')
   localStorageService   = $injector.get('localStorageService')
   invalidPointDetector  = $injector.get('invalidPointDetector')
+
+  localStorageService.clearAll()
   
   $scope.spelling = ''
   

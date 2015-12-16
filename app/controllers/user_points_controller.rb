@@ -16,6 +16,8 @@ class UserPointsController < ApplicationController
       @mode = 'learning'
     end
     
+    render template: "user_points/init_review.json"
+    
   end
   
   def process_review
@@ -47,6 +49,8 @@ class UserPointsController < ApplicationController
     end
     
     @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
+    
+    render template: "user_points/process_review.json"
   
   end
   
