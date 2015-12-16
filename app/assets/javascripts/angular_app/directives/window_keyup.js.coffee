@@ -18,8 +18,6 @@ app.directive 'windowKeyup', [ ->
         
         if ( !last_fired? || (event.which != last_key_code) || (now - last_fired > 500) ) && scope.enabled
           
-          diff = now - last_fired
-          
           fired = false
         
           if event.which == 38 && attrs.upArrow

@@ -228,17 +228,15 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.remind_point =->
     
-    if $scope.current_phase == 'spelling'
-      
-      reviewTracker.record_reminding()
+    if $scope.current_phase == 'spelling' || $scope.current_phase == 'speaking'
       
       $scope.show_reminding = true
       
     else if $scope.current_phase == 'grammar'
       
       set_correct_grammar_answer()
-      
-      reviewTracker.record_reminding()
+    
+    reviewTracker.record_reminding()
     
     play_sound() if $scope.current_phase != 'grammar'
     

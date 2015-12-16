@@ -28,9 +28,11 @@ app.factory 'reviewTracker', ->
       
       previous_point = @current_point()
       
+      previous_big_turn = @big_turn
+      
       @_next();
       
-      @_next() if @current_point().id == previous_point.id #skip to next point if the current point is the previous point
+      @_next() if @current_point().id == previous_point.id && @big_turn == previous_big_turn #skip to next point if the current point is the previous point in the same big turn
       
       @current_point()
     
