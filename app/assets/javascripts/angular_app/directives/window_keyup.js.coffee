@@ -1,4 +1,4 @@
-app.directive 'windowKeyup', ['$timeout', ($timeout)->
+app.directive 'windowKeyup', [ ->
     restrict: 'E'
     replace: true
     scope:
@@ -8,31 +8,47 @@ app.directive 'windowKeyup', ['$timeout', ($timeout)->
       enabled: '='
     link: (scope, element, attrs) ->
       
-      timeout_id = null
+      last_fired = null
+      
+      last_key_code = null
       
       $(window).off('keyup.enetwork').on 'keyup.enetwork', (event) ->
         
-        $timeout.cancel(timeout_id) if timeout_id?
+        now = time_in_milliseconds()
         
-        #put the execution in a timeout to handle a bug of the event gets fired twice in some circumstances
-        timeout_id = $timeout ->
+        if ( !last_fired? || (event.which != last_key_code) || (now - last_fired > 500) ) && scope.enabled
           
-          if scope.enabled
+          diff = now - last_fired
           
-            if event.which == 38 && attrs.upArrow
-              
-              scope.$apply(scope.up_arrow)
+          fired = false
+        
+          if event.which == 38 && attrs.upArrow
             
-            if event.which == 39 && attrs.rightArrow?
-              
-              scope.$apply(scope.right_arrow)
-              
-            if event.which == 13 && attrs.enter?
-              
-              scope.$apply(scope.enter)
-        
-        , 100
+            scope.$apply(scope.up_arrow)
+            
+            fired = true
+          
+          if event.which == 39 && attrs.rightArrow?
+            
+            scope.$apply(scope.right_arrow)
+            
+            fired = true
+            
+          if event.which == 13 && attrs.enter?
+            
+            scope.$apply(scope.enter)
+            
+            fired = true
+            
+          if fired
+            
+            last_fired = time_in_milliseconds()
+            
+            last_key_code = event.which
+          
         
       scope.$on "$destroy", -> $(window).off('keyup.enetwork')
+      
+      time_in_milliseconds = ->  (new Date()).getTime()
 
 ]
