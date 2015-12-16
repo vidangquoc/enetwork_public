@@ -13,5 +13,7 @@
 //= require angular-local-storage/dist/angular-local-storage
 //= require angular-css
 //= require angular-route/angular-route
+//= require re-tree/re-tree
+//= require ng-device-detector/ng-device-detector
 //= require modules/angular-flash-custom
 //= require angular_app/main.js

@@ -6,8 +6,9 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
+  deviceDetector  = $injector.get('deviceDetector')
   localStorageService   = $injector.get('localStorageService')
-  invalidPointDetector  = $injector.get('invalidPointDetector')  
+  invalidPointDetector  = $injector.get('invalidPointDetector')
   
   $scope.spelling = ''
   

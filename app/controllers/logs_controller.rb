@@ -4,7 +4,8 @@ class LogsController < ApplicationController
     
     AppLog.create(
       log_type: params[:type],
-      content: params[:content]
+      content: params[:content],
+      device: params[:device]
     )
     
     render json: :ok

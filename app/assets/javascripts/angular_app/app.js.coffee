@@ -6,5 +6,6 @@ window.app = angular.module('app',[
   'Devise',
   'ngFileUpload',
   'door3.css',
-  'LocalStorageModule'
+  'LocalStorageModule',
+  'ng.deviceDetector'
 ])

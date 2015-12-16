@@ -12,6 +12,7 @@
     "angular-css": "latest",
     "css-spinners": "latest",
     "bootstrap-autohidingnavbar": "latest",
-    "angular-local-storage": "latest"
+    "angular-local-storage": "latest",
+    "ng-device-detector": "latest"
   }
 }

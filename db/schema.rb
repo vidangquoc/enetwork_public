@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151214080615) do
+ActiveRecord::Schema.define(version: 20151216032631) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -34,6 +34,7 @@ ActiveRecord::Schema.define(version: 20151214080615) do
     t.string   "log_type"
     t.text     "content"
     t.datetime "created_at"
+    t.text     "device"
   end
 
   create_table "articles", force: true do |t|
