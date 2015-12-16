@@ -3,7 +3,6 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   $http           = $injector.get('$http')
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
-  $rootScope      = $injector.get('$rootScope')
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
@@ -11,11 +10,9 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   localStorageService   = $injector.get('localStorageService')
   invalidPointDetector  = $injector.get('invalidPointDetector')
 
-  localStorageService.clearAll()
-  
   $scope.spelling = ''
   
-  local_storage_supported = $rootScope.local_storage_supported = localStorageService.isSupported
+  local_storage_supported = localStorageService.isSupported
   
   serverLogger.log("Local Storage is not supported") if ! local_storage_supported
   
