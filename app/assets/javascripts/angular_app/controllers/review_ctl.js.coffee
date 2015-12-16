@@ -3,6 +3,7 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   $http           = $injector.get('$http')
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
+  $rootScope      = $injector.get('$rootScope')
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
@@ -11,6 +12,10 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   invalidPointDetector  = $injector.get('invalidPointDetector')
   
   $scope.spelling = ''
+  
+  local_storage_supported = $rootScope.local_storage_supported = localStorageService.isSupported
+  
+  serverLogger.log("Local Storage is not supported") if ! local_storage_supported
   
   learning_phases = ['spelling', 'grammar', 'speaking']
   
@@ -256,55 +261,59 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
   
   store_review_data_to_local_storage = ->
     
-    localStorageService.set('review_data_valid_date', format_date new Date() )
-    
-    localStorageService.set('mode', mode)
+    if local_storage_supported
       
-    localStorageService.set('phases', phases)
-    
-    localStorageService.set('level_data', $scope.level_data)
-
-    localStorageService.set('due_points', $scope.due_points)
-    
-    localStorageService.set('total_points', $scope.total_points)
-    
-    localStorageService.set('current_phase', $scope.current_phase)
-    
-    localStorageService.set('current_point', $scope.current_point)
-    
-    localStorageService.set('chosen_answer_id', $scope.chosen_answer_id)
-    
-    localStorageService.set('show_reminding', $scope.show_reminding)
-    
-    localStorageService.set('review_data', reviewTracker.data())
+      localStorageService.set('review_data_valid_date', format_date new Date() )
+      
+      localStorageService.set('mode', mode)
+        
+      localStorageService.set('phases', phases)
+      
+      localStorageService.set('level_data', $scope.level_data)
+  
+      localStorageService.set('due_points', $scope.due_points)
+      
+      localStorageService.set('total_points', $scope.total_points)
+      
+      localStorageService.set('current_phase', $scope.current_phase)
+      
+      localStorageService.set('current_point', $scope.current_point)
+      
+      localStorageService.set('chosen_answer_id', $scope.chosen_answer_id)
+      
+      localStorageService.set('show_reminding', $scope.show_reminding)
+      
+      localStorageService.set('review_data', reviewTracker.data())
     
   restore_review_data_from_local_storage = ->  
     
-    mode = localStorageService.get('mode')
+    if local_storage_supported
+    
+      mode = localStorageService.get('mode')
+        
+      phases = localStorageService.get('phases')
       
-    phases = localStorageService.get('phases')
-    
-    $scope.level_data = localStorageService.get('level_data')
-
-    $scope.due_points = localStorageService.get('due_points')
-    
-    $scope.total_points = localStorageService.get('total_points')
-    
-    $scope.current_phase = localStorageService.get('current_phase')
-    
-    $scope.current_point = localStorageService.get('current_point')
-    
-    $scope.chosen_answer_id = localStorageService.get('chosen_answer_id')
-    
-    $scope.show_reminding = localStorageService.get('show_reminding')
-    
-    init_review(localStorageService.get('review_data'), false)
+      $scope.level_data = localStorageService.get('level_data')
+  
+      $scope.due_points = localStorageService.get('due_points')
+      
+      $scope.total_points = localStorageService.get('total_points')
+      
+      $scope.current_phase = localStorageService.get('current_phase')
+      
+      $scope.current_point = localStorageService.get('current_point')
+      
+      $scope.chosen_answer_id = localStorageService.get('chosen_answer_id')
+      
+      $scope.show_reminding = localStorageService.get('show_reminding')
+      
+      init_review(localStorageService.get('review_data'), false)
     
   review_data_available_in_local_storage = ->
     
     valid_date = localStorageService.get('review_data_valid_date')
     
-    valid_date? && valid_date == format_date( new Date() )
+    local_storage_supported && valid_date? && valid_date == format_date( new Date() )
     
   format_date = (date)-> $filter('date')(date, 'MM/dd/yyyy')
     
