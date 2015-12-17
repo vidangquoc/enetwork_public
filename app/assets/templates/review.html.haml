@@ -70,8 +70,7 @@
         %span
           {{current_point.split_content || current_point.content}}
           
-        %span{"ng-show" => "current_point.pronunciation"}
-          /{{current_point.pronunciation}}/
+        %span{"ng-show" => "current_point.pronunciation"} /{{current_point.pronunciation}}/
         
         %a.google_search_link{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
           
@@ -96,19 +95,7 @@
   %a#next_point.btn.btn-lg.btn-primary.btn-large-font{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'move_on_to_next_point()'}
     %i.icon-arrow-right
 
-/        
-  #bottom_navbar.navbar-inverse.navbar-fixed-bottom
-    
-    .container
-                 
-      %form.navbar-form.navbar-left{role: 'search'}
-                
-        .form-group
-          %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
-            %i.icon-question
-          %a#next_point.btn.btn-lg.btn-primary.btn-large-font{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'move_on_to_next_point()'}
-            %i.icon-arrow-right
-          
+ 
 /Teaser Modal
 %teaser_update_modal{ "data" => 'teaser_data',
                       "visible" => "teaser_updater_shown",
