@@ -1,5 +1,6 @@
 Enetwork::Application.routes.draw do
   
+  get "friend_teasers/index"
   get "one_page/angular"              
   #get "compliments/one"
   #root :to => 'pages#home'
@@ -46,6 +47,7 @@ Enetwork::Application.routes.draw do
       post :process_review
     end
   end
+  resources :friend_teasers, only: [:index]
     
   get 'about_us' => 'pages#about_us'
   match '/contacts/:importer/callback' => 'invitations#importer_callback', :as => :contacts_callback, via: [:get, :post]

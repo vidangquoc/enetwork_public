@@ -78,11 +78,11 @@ class UsersController < ApplicationController
   private
   
   def user_params
-    params.require(:user).permit(:first_name, :middle_name, :last_name, :email, :nickname, :password, :password_confirmation, :gender, :avatar)
+    params.require(:user).permit(:first_name, :middle_name, :last_name, :email, :password, :password_confirmation, :gender, :avatar)
   end
   
   def user_update_params
-    params.require(:user).permit(:first_name, :middle_name, :last_name, :nickname, :password, :password_confirmation, :gender, :avatar)
+    params.require(:user).permit(:first_name, :middle_name, :last_name, :password, :password_confirmation, :gender, :avatar)
   end
     
   def image_of_beloved_params
