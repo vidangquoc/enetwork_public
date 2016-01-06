@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20151216032631) do
+ActiveRecord::Schema.define(version: 20160106073704) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -211,6 +211,14 @@ ActiveRecord::Schema.define(version: 20151216032631) do
 
   add_index "points", ["content"], name: "index_points_on_content", using: :btree
   add_index "points", ["deleted_at"], name: "index_points_on_deleted_at", using: :btree
+
+  create_table "push_notifications", force: true do |t|
+    t.integer  "to_user_id"
+    t.string   "message"
+    t.boolean  "sent",       default: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "questions", force: true do |t|
     t.integer  "point_id"
