@@ -155,6 +155,30 @@ vi:
           attributes:
             user_id:
               blank: Hãy cung cấp user_id
+        
+        device_key:
+          attributes:
+            user_id:
+              blank: Hãy cung cấp user_id
+            platform:
+              blank: Hãy cung cấp platform
+              inclusion: Platform không hợp lệ
+            key:
+              blank: Hãy cung cấp key
+              taken: Key này đã được sử dụng
+        
+        push_notification:
+          attributes:
+            to_user_id:
+              blank: Hãy cung cấp to_user_id
+            message:
+              blank: Hãy cung cấp message
+            to_device_key:
+              blank: Hãy cung cấp to_device_key
+            platform:
+              blank: Hãy cung cấp platform
+            
+              
               
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   

@@ -6,12 +6,33 @@ class Notification < ActiveRecord::Base
   
   def process
     update_attribute :is_processed, true
+    send_email
+    create_push_notifications
   end
   
   def event_type
     self.class.name
   end
   
+  protected
+  
+  def create_push_notifications
+    
+    to_user.device_keys.each do |device_key|
+      PushNotification.create build_push_notification(device_key)
+    end
+    
+  end
+  
+  def build_push_notification(device_key)
+    #Child classes are expected to overide this method to provide the appropriate message
+    {to_user_id: to_user.id, to_device_key: device_key.key, platform: device_key.platform}
+  end
+  
+  def send_email
+    #Child classes are expected to overide this method to send email to user
+  end
+    
 end
 
 class << Notification

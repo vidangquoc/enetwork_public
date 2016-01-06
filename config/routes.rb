@@ -48,6 +48,7 @@ Enetwork::Application.routes.draw do
     end
   end
   resources :friend_teasers, only: [:index]
+  resources :device_keys, only: [:create]
     
   get 'about_us' => 'pages#about_us'
   match '/contacts/:importer/callback' => 'invitations#importer_callback', :as => :contacts_callback, via: [:get, :post]

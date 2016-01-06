@@ -60,6 +60,8 @@ class User < ActiveRecord::Base
   has_many :points, :through => :user_points
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
+  #
+  has_many :device_keys
   
   scope :best_studying, -> { order('score DESC') }  
   scope :with_ids, ->(ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }

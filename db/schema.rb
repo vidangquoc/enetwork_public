@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160106073704) do
+ActiveRecord::Schema.define(version: 20160106074937) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -89,6 +89,14 @@ ActiveRecord::Schema.define(version: 20160106073704) do
   end
 
   add_index "delayed_jobs", ["priority", "run_at"], name: "delayed_jobs_priority", using: :btree
+
+  create_table "device_keys", force: true do |t|
+    t.integer  "user_id"
+    t.string   "key"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string   "platform"
+  end
 
   create_table "espinita_audits", force: true do |t|
     t.integer  "auditable_id"
@@ -215,9 +223,11 @@ ActiveRecord::Schema.define(version: 20160106073704) do
   create_table "push_notifications", force: true do |t|
     t.integer  "to_user_id"
     t.string   "message"
-    t.boolean  "sent",       default: false
+    t.boolean  "sent",          default: false
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "to_device_key"
+    t.string   "platform"
   end
 
   create_table "questions", force: true do |t|

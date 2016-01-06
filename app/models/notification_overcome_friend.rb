@@ -1,6 +1,21 @@
 class NotificationOvercomeFriend < Notification
-  def process
+  
+  private
+  
+  def send_email
     OvercomeFriendMailer.delay.notify(self)
-    super
   end
+  
+  def build_push_notification(device_key)
+    
+    teaser = FriendTeaser.find_by id: data[:teaser_id]
+    
+    message = "Cấp báo!  #{from_user.first_name} đã vượt qua bạn"
+    
+    message += " và '#{teaser.teasing_phase}' bạn" if !teaser.nil?
+    
+    super.merge({message: message})
+    
+  end
+  
 end

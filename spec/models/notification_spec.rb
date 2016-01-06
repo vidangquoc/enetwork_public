@@ -4,12 +4,43 @@ describe Notification do
   
   describe "methods" do
     
+    before :each do
+      2.Levels
+      @from_user, @to_user = 2.Users
+      @notification = Notification.create(
+                                            from_user_id: @from_user.id,
+                                            to_user_id: @to_user.id,
+                                          )
+      
+      @notification2 = Notification.create(
+                                            from_user_id: @from_user.id,
+                                            to_user_id: @to_user.id,
+                                          )
+      
+    end
+    
     describe "process" do
+      
       it "updates is_processed flag to true" do
-        notification = Notification.one
-        notification.process
-        expect(notification.is_processed?).to be true
+        @notification.process
+        expect(@notification.is_processed?).to be true
       end
+      
+      it "creates push_notifications" do
+        
+        2.Levels
+        @from_user, @to_user = 2.Users
+        @notification = Notification.create(
+                                              from_user_id: @from_user.id,
+                                              to_user_id: @to_user.id,
+                                            )
+        
+        3.DeviceKeys.belongs_to [@to_user]
+        @notification.process
+        expect(PushNotification.count).to be 3
+        
+      end
+      
     end
     
     describe "Class#process" do
@@ -20,32 +51,27 @@ describe Notification do
       end
       
       it "processes loaded notifications" do
-        @noti1, @noti2 = 2.Notifications
         Notification.process
-        expect(@noti1.reload.is_processed?).to be true
-        expect(@noti2.reload.is_processed?).to be true
+        expect(@notification.reload.is_processed?).to be true
+        expect(@notification2.reload.is_processed?).to be true
       end
       
     end
     
     describe "Class#get_notifications_to_process" do
-      
-      before :each do
-        @noti1, @noti2 = 2.Notifications        
-      end
-      
+            
       it "gets un-processed notifications" do
-        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@noti1, @noti2].map(&:id))
+        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@notification, @notification2].map(&:id))
       end
       
       it "does not get processed notifications" do
-        @noti2.update_attribute :is_processed, true
-        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@noti1.id])
+        @notification2.update_attribute :is_processed, true
+        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@notification.id])
       end
       
       it "does not get notifications that are still deferred" do
-        @noti2.update_attribute :defer_until, DateTime.now + 1.hour
-        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@noti1.id])
+        @notification2.update_attribute :defer_until, DateTime.now + 1.hour
+        expect(Notification.get_notifications_to_process.map(&:id)).to eq([@notification.id])
       end
       
     end

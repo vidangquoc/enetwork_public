@@ -16,15 +16,21 @@ describe NotificationOvercomeFriend do
                                                         }
                                                       )
       end
-      
-      it "updates 'is_processed'" do
-        expect{@notification.process}.to change{@notification.is_processed}.from(false).to(true)
-      end
-      
+            
       it "sends notification email to receiver" do
         @notification.process
         last_email = ActionMailer::Base.deliveries.last
         expect(last_email.to).to eq [@to_user.email]
+      end
+      
+      it "privides push_notifications with messages" do
+        
+        3.DeviceKeys.belongs_to [@to_user]
+        @notification.data[:teaser_id] = FriendTeaser.one.id
+        
+        @notification.process
+        expect(PushNotification.all.map {|notif| notif.message.blank? }.uniq).to eq [false]
+        
       end
       
     end
