@@ -242,6 +242,7 @@ GEM
       actionmailer (>= 3, < 5)
       premailer (~> 1.7, >= 1.7.9)
     rack (1.5.5)
+    rack-cors (0.4.0)
     rack-test (0.6.3)
       rack (>= 1.0)
     rails (4.0.3)
@@ -409,6 +410,7 @@ DEPENDENCIES
   paranoia
   poltergeist
   premailer-rails
+  rack-cors
   rails (= 4.0.3)
   recursive-open-struct
   rspec-rails

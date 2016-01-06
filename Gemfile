@@ -23,6 +23,7 @@ gem 'recursive-open-struct'
 gem 'actionpack-page_caching'
 gem 'nokogiri'
 gem 'activerecord-session_store'
+gem 'rack-cors'
 #gem "espinita"
 
 gem 'acts_as_list'
