@@ -25,6 +25,7 @@ gem 'nokogiri'
 gem 'activerecord-session_store'
 gem 'rack-cors'
 #gem "espinita"
+gem 'rpush'
 
 gem 'acts_as_list'
 gem "cancan"

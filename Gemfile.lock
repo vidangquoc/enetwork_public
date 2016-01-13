@@ -53,6 +53,7 @@ GEM
       tilt
     angular_rails_csrf (1.0.4)
       rails (>= 3, < 5)
+    ansi (1.5.0)
     arel (4.0.2)
     awesome_print (1.2.0)
     bcrypt (3.1.9)
@@ -215,6 +216,7 @@ GEM
     multi_json (1.11.2)
     multi_test (0.1.2)
     mysql2 (0.3.18)
+    net-http-persistent (2.9.4)
     net-scp (1.2.1)
       net-ssh (>= 2.6.5)
     net-ssh (2.9.2)
@@ -263,6 +265,13 @@ GEM
     ref (1.0.5)
     responders (1.1.1)
       railties (>= 3.2, < 4.2)
+    rpush (2.5.0)
+      activesupport
+      ansi
+      multi_json (~> 1.0)
+      net-http-persistent
+      railties
+      thor (>= 0.18.1, < 2.0)
     rspec-core (3.2.1)
       rspec-support (~> 3.2.0)
     rspec-expectations (3.2.0)
@@ -413,6 +422,7 @@ DEPENDENCIES
   rack-cors
   rails (= 4.0.3)
   recursive-open-struct
+  rpush
   rspec-rails
   rubyzip (= 0.9.9)
   sass-rails
