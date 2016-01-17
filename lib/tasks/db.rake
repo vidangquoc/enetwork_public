@@ -152,6 +152,11 @@ namespace :db do
   task clear_failed_jobs: :environment do
     BackgroundJob.delete_failed_jobs
   end
+  
+  desc "Clear application log table"
+  task clear_app_logs: :environment do
+    AppLog.delete_all
+  end
     
 end
   
