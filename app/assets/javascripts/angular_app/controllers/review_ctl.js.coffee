@@ -67,6 +67,8 @@ app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
     $scope.enable_window_keyup()
     
     display_point current_point() if display_current_point
+    
+    store_review_data_to_local_storage()
 
   finish_review =->
   
