@@ -69,6 +69,13 @@ class UserPoint < ActiveRecord::Base
       self.effectively_reviewed_times - 10
     end
     
+    if score_change > 7
+      Log.bug("Score change: #{score_change}")
+      Log.bug("Reminded times: #{reminded_times}")
+      Log.bug("old_effectively_reviewed_times: #{old_effectively_reviewed_times}")
+      Log.bug(self.inspect)
+    end
+    
     score_change
         
   end  

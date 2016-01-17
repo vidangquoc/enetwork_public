@@ -311,6 +311,8 @@ class User < ActiveRecord::Base
                                                 number_of_reviewed_items: review_data.length
                                               }
                                           )
+    
+    Log.bug(review_data) if review_data.length > 7
         
     {
       score_change: score_change,
