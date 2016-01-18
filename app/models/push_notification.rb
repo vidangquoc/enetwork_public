@@ -1,5 +1,7 @@
 class PushNotification < ActiveRecord::Base
   
+  serialize :to_device_keys, Array
+    
   validates :to_user_id, {
     presence: true
   }
@@ -8,7 +10,7 @@ class PushNotification < ActiveRecord::Base
     presence: true
   }
   
-  validates :to_device_key, {
+  validates :to_device_keys, {
     presence: true
   }
   
@@ -25,7 +27,7 @@ class PushNotification < ActiveRecord::Base
     if platform == 'android'
       Rpush::Gcm::Notification.create(
         app: Rpush::Gcm::App.find_by_name("android"),
-        registration_ids: [self.to_device_key],
+        registration_ids: self.to_device_keys,
         data: {
             title: '',
             message: self.message,

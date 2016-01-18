@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160113075147) do
+ActiveRecord::Schema.define(version: 20160118085342) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -223,10 +223,10 @@ ActiveRecord::Schema.define(version: 20160113075147) do
   create_table "push_notifications", force: true do |t|
     t.integer  "to_user_id"
     t.string   "message"
-    t.boolean  "sent",          default: false
+    t.boolean  "sent",           default: false
     t.datetime "created_at"
     t.datetime "updated_at"
-    t.string   "to_device_key"
+    t.text     "to_device_keys"
     t.string   "platform"
   end
 

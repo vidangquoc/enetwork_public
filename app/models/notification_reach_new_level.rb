@@ -6,7 +6,7 @@ class NotificationReachNewLevel < Notification
     ReachNewLevelMailer.delay.notify(self)
   end
   
-  def build_push_notification(device_key)
+  def build_push_notification(to_platform, to_device_keys)
     
     new_level = Level.find_by(id: data.fetch(:new_level_id))
     

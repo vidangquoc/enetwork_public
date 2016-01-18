@@ -37,9 +37,10 @@ describe Notification do
                                               to_user_id: @to_user.id,
                                             )
         
-        3.DeviceKeys.belongs_to [@to_user]
+        device_keys = 3.DeviceKeys.belongs_to [@to_user]
         @notification.process
         expect(PushNotification.count).to be 1
+        expect(PushNotification.first.to_device_keys.sort).to eq device_keys.map(&:key).sort
         
       end
       

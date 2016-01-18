@@ -13,7 +13,7 @@ describe PushNotification do
     
     it { should validate_presence_of(:message) }
     
-    it { should validate_presence_of(:to_device_key) }
+    it { should validate_presence_of(:to_device_keys) }
     
     it { should validate_presence_of(:platform) }
     

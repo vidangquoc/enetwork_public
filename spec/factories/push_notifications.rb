@@ -4,7 +4,7 @@ FactoryGirl.define do
     message "This is a message"
     sent false
     platform 'android'
-    to_device_key 'A_DEVICE_KEY'
+    to_device_keys ['ABC', 'DEF']
   end
 
 end

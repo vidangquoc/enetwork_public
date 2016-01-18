@@ -6,7 +6,7 @@ class NotificationOvercomeFriend < Notification
     OvercomeFriendMailer.delay.notify(self)
   end
   
-  def build_push_notification(device_key)
+  def build_push_notification(to_platform, to_device_keys)
     
     teaser = FriendTeaser.find_by id: data[:teaser_id]
     

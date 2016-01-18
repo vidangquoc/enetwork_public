@@ -173,7 +173,7 @@ vi:
               blank: Hãy cung cấp to_user_id
             message:
               blank: Hãy cung cấp message
-            to_device_key:
+            to_device_keys:
               blank: Hãy cung cấp to_device_key
             platform:
               blank: Hãy cung cấp platform

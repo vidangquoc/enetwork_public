@@ -6,7 +6,7 @@ class NotificationPointReviewed < Notification
     PointReviewedMailer.delay.notify(self)
   end
   
-  def build_push_notification(device_key)
+  def build_push_notification(to_platform, to_device_keys)
     
     score_change = data.fetch(:score_change)
     
