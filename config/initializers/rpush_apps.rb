@@ -1,1 +1,0 @@
-PushNotification.create_rpush_app_for_android

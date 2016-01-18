@@ -36,5 +36,16 @@ namespace :rpush do
       end
     end
   end
+  
+  desc 'Create (or update) apps'
+  task :create_apps do
+    on roles(rpush_roles) do
+      within release_path do    
+        with rails_env: fetch(:rails_env) do
+          execute :rake, "db:rpush:create_apps"
+        end
+      end
+    end
+  end
 
 end
