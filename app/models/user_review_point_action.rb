@@ -5,6 +5,8 @@ class UserReviewPointAction < UserAction
     super
   end
   
+  handle_asynchronously :process
+  
   private
   
   def create_point_reviewed_event

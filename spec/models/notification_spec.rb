@@ -28,6 +28,8 @@ describe Notification do
       
       it "creates push_notifications" do
         
+        stub_rpush_apps
+        
         2.Levels
         @from_user, @to_user = 2.Users
         @notification = Notification.create(
@@ -37,7 +39,7 @@ describe Notification do
         
         3.DeviceKeys.belongs_to [@to_user]
         @notification.process
-        expect(PushNotification.count).to be 3
+        expect(PushNotification.count).to be 1
         
       end
       

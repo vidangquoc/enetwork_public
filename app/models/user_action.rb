@@ -14,8 +14,7 @@ class UserAction < ActiveRecord::Base
     detect_and_create_reach_new_level_event
     detect_and_create_overcome_friend_events
     pass_friend_teaser_to_notifications if self.data[:teaser_id]
-  end
-  handle_asynchronously :process
+  end  
   
   def overcome_friends
     find_overcome_friends

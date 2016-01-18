@@ -37,5 +37,14 @@ allowed_time_per_question: 30
 
 allowed_to_retake_test_after: 1
 
+push_notification_key:
+  production:
+    android: AIzaSyDd0WNA1-PQPMLER0v0iPQZr75OkTYuGaw
+  development:
+    android: AIzaSyDd0WNA1-PQPMLER0v0iPQZr75OkTYuGaw
+  test:
+    android: AIzaSyDd0WNA1-PQPMLER0v0iPQZr75OkTYuGaw
+    
+
 
 

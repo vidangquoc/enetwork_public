@@ -304,12 +304,16 @@ describe Lesson do
     end
     
     
-    describe 'strip_excluded_content' do
-      it 'strips content between [[[ and ]]]' do
-        @lesson = Lesson.one
-        @lesson.content = "The [[[ striped content]]] is here"
-        expect(@lesson.strip_excluded_content).to eq "The  is here"
-      end
+    #describe 'strip_excluded_content' do
+    #  it 'strips content between [[[ and ]]]' do
+    #    @lesson = Lesson.one
+    #    @lesson.content = "The [[[ striped content]]] is here"
+    #    expect(@lesson.strip_excluded_content).to eq "The  is here"
+    #  end
+    #end
+    
+    describe 'process_content_for_show' do
+      pending 'Test for method process_content_for_show'
     end
     
   end

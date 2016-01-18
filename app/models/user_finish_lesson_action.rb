@@ -5,6 +5,8 @@ class UserFinishLessonAction < UserAction
     super
   end
   
+  handle_asynchronously :process
+  
   private
   
   def create_finish_lesson_event()

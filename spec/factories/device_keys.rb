@@ -1,7 +1,9 @@
 FactoryGirl.define do
   factory :device_key do
     user_id 1
-    key "A_DEVICE_KEY"
+    sequence :key do |n|
+      "device_key_#{n}"
+    end
     platform "android"
   end
 

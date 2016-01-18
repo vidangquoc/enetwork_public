@@ -25,6 +25,8 @@ describe NotificationOvercomeFriend do
       
       it "privides push_notifications with messages" do
         
+        stub_rpush_apps()
+        
         3.DeviceKeys.belongs_to [@to_user]
         @notification.data[:teaser_id] = FriendTeaser.one.id
         

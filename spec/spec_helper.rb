@@ -96,3 +96,6 @@ Spork.each_run do
   require 'factory_girl_rails'
 end
 
+def stub_rpush_apps
+  allow(Rpush::Gcm::App).to receive(:find_by_name).with('android').and_return(PushNotification.create_rpush_app_for_android)
+end

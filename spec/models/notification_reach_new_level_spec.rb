@@ -24,6 +24,9 @@ describe NotificationReachNewLevel do
       end
       
       it "privides push_notifications with messages" do
+        
+        stub_rpush_apps()
+        
         3.DeviceKeys.belongs_to [@to_user]
         @notification.process
         expect(PushNotification.all.map {|notif| notif.message.blank? }.uniq).to eq [false]

@@ -24,10 +24,9 @@ class User < ActiveRecord::Base
     :confirmation => {on: :update},
     :if => ->{ self.new_record? or self.password.present? }
   }
-  #validates :gender, {
-  #  :presence => true,
-  #  :inclusion => {:in => GENDERS }
-  #}
+  validates :gender, { 
+    :inclusion => {:in => GENDERS, allow_blank: true}
+  }
   validates :first_name, {
     :presence => true   
   }

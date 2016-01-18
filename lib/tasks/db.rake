@@ -146,6 +146,24 @@ namespace :db do
       
     end
     
+    desc 'Clear user_event-related data'
+    task clear_user_events_data: :environment do
+      UserAction.delete_all
+      UserEvent.delete_all
+      Notification.delete_all
+      PushNotification.delete_all
+      Rpush::Gcm::Notification.delete_all
+    end
+    
+    desc 'Show user event stats'
+    task show_user_events_stats: :environment do
+      puts "user actions: #{UserAction.count}"
+      puts "user events: #{UserEvent.count}"
+      puts "notifications: #{Notification.count}"
+      puts "push notifications: #{PushNotification.count}"
+      puts "rpush notifications: #{Rpush::Gcm::Notification.count}"
+    end
+    
   end
     
   desc "destroy failed delayed jobs that reach max attemps and older than one month ago"

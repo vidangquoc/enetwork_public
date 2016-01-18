@@ -17,16 +17,15 @@ class Notification < ActiveRecord::Base
   protected
   
   def create_push_notifications
-    
     to_user.device_keys.each do |device_key|
-      PushNotification.create build_push_notification(device_key)
+      PushNotification.create! build_push_notification(device_key)
     end
     
   end
   
   def build_push_notification(device_key)
     #Child classes are expected to overide this method to provide the appropriate message
-    {to_user_id: to_user.id, to_device_key: device_key.key, platform: device_key.platform}
+    {to_user_id: to_user.id, to_device_key: device_key.key, platform: device_key.platform, message: 'hi'}
   end
   
   def send_email
