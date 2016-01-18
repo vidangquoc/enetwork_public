@@ -4,7 +4,7 @@ namespace :daemons do
     fetch(:delayed_job_server_role, :app)
   end
 
-  desc 'Stop the delayed_job process'
+  desc 'Stop daemons'
   task :stop do
     on roles(daemons_roles) do
       within release_path do    
@@ -15,7 +15,7 @@ namespace :daemons do
     end
   end
 
-  desc 'Start the delayed_job process'
+  desc 'Start daemons'
   task :start do
     on roles(daemons_roles) do
       within release_path do
@@ -26,7 +26,7 @@ namespace :daemons do
     end
   end
 
-  desc 'Restart the delayed_job process'
+  desc 'Restart daemons'
   task :restart do
     on roles(daemons_roles) do
       within release_path do
