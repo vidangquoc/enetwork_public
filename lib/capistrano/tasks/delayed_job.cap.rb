@@ -41,15 +41,5 @@ namespace :delayed_job do
     end
   end
   
-  desc 'Delete failed delayed jobs'
-  task :clear_failed_jobs do
-    on roles(delayed_job_roles) do
-      within release_path do
-        with rails_env: fetch(:rails_env) do          
-          execute :rake, "db:clear_failed_jobs"
-        end
-      end
-    end
-  end
-
+  
 end
