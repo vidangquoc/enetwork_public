@@ -51,6 +51,7 @@ gem 'angular-rails-templates'
 gem 'sprockets', '2.12.3'
 gem 'devise'
 gem 'angular_rails_csrf'
+gem "mail_view", "~> 2.0.4"
 
 # To use debugger
 # gem 'debugger'
@@ -69,8 +70,7 @@ group :test, :development do
   gem 'spork-rails'
   gem 'factory_girl_rails'
   gem 'database_cleaner'
-  gem 'email_spec' # for testing email
-  gem "mail_view", "~> 2.0.4"
+  gem 'email_spec' # for testing email  
   gem "action_mailer_cache_delivery" # for testing emails with Selenium
   gem 'faker'
   gem "thin"# fast ruby on rails server  
