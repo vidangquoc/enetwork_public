@@ -9,7 +9,7 @@ namespace :rpush do
     on roles(rpush_roles) do
       within release_path do    
         with rails_env: fetch(:rails_env) do
-          execute :rpush, :stop
+          execute :bundle, :exec, 'bin/rpush', :stop
         end
       end
     end
@@ -20,7 +20,7 @@ namespace :rpush do
     on roles(rpush_roles) do
       within release_path do    
         with rails_env: fetch(:rails_env) do
-          execute :rpush, :start
+          execute :bundle, :exec, 'bin/rpush', :start
         end
       end
     end
@@ -31,7 +31,9 @@ namespace :rpush do
     on roles(rpush_roles) do
       within release_path do    
         with rails_env: fetch(:rails_env) do
-          execute :rpush, :restart
+          execute :bundle, :exec, 'bin/rpush', :start
+          execute :bundle, :exec, 'bin/rpush', :stop
+          execute :bundle, :exec, 'bin/rpush', :start
         end
       end
     end

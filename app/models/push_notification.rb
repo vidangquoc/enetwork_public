@@ -45,6 +45,12 @@ end
 
 class << PushNotification
   
+  def create_rpush_apps
+    create_rpush_app_for_android
+  end
+  
+  private
+  
   def create_rpush_app_for_android
     
     app = Rpush::Gcm::App.find_by(name: 'android') || Rpush::Gcm::App.new(name: 'android')
