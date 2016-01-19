@@ -38,13 +38,13 @@ class String
   def parse_number_of_units_from_now(matches)      
     number = matches[1].to_i
     unit = matches[2]
-    number.send(unit).from_now.to_date
+    Date.today + number.send(unit)
   end
   
   def parse_number_of_units_ago(matches)
     number = matches[1].to_i
     unit = matches[2]
-    number.send(unit).ago.to_date
+    Date.today - number.send(unit)
   end  
   
   def parse_the_day_after_tomorrow(matches)
