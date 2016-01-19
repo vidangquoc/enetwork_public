@@ -21,3 +21,16 @@ class DeviceKey < ActiveRecord::Base
   }
   
 end
+
+class << DeviceKey
+  
+  def change_key(platform, old_key, new_key)
+    device_key = find_by(platform: platform, key: old_key)
+    device_key.update_attribute :key, new_key if ! device_key.nil?
+  end
+  
+  def delete_key(platform, key)
+    where(platform: platform, key: key).destroy_all
+  end
+  
+end
