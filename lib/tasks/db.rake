@@ -180,7 +180,7 @@ namespace :db do
     
     desc "Create rpush apps"
     task create_apps: :environment do
-      PushNotification.create_rpush_app_for_android
+      PushNotification.create_rpush_apps
     end
     
   end

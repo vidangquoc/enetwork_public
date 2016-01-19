@@ -25,7 +25,7 @@ describe PushNotification do
       
       it 'create corresponding rpush notification' do
         
-        PushNotification.create_rpush_app_for_android
+        PushNotification.create_rpush_apps
         
         push_notification = FactoryGirl.build :push_notification
         push_notification.platform = 'android'
