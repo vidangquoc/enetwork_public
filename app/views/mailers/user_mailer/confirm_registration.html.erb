@@ -1,15 +1,9 @@
-Chào bạn,
+Chào <%= @user.first_name.blank? ? 'bạn' : @user.first_name %>
 <br/>
 <br/>
-Cảm ơn bạn đã đăng kí với encake.com. Hãy nhấn vào liên kết dưới đây để kích hoạt tài khoản.
+Cảm ơn bạn đã đăng kí với encake.com. Sau đây là thông tin tài khoản của bạn :<br><br/>
+<strong>Tên đăng nhập:</strong> <%= @user.email %><br/>
+<strong>Mật khẩu:</strong> <%= @user.password %>
 <br/>
 <br/>
-<a href="<%= @confirm_url %>" ><%= @confirm_url %></a>
-<br/>
-<br/>
-<b>Lưu ý:</b> Nếu liên kết trên không nhấn được, bạn hãy dán nó trực tiếp vào thanh địa chỉ của trình duyệt.
-<br>
-<br>
-<b>Sau khi kích hoạt tài khoản bạn có thể đăng nhập với thông tin sau:</b><br><br/>
-Tên đăng nhập: <%= @user.email %><br/>
-Mật khẩu: <%= @user.password %>
+Bạn có thể đổi lại mật khẩu sau khi đăng nhập.

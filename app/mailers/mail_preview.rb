@@ -21,6 +21,8 @@ class MailPreview < MailView
     ReachNewLevelMailer.notify(notification)
   end
   def confirm_registration
-    UserMailer.confirm_registration(User.first)
+    user = User.first
+    user.generate_password
+    UserMailer.confirm_registration(user)
   end
 end
