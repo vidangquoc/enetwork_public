@@ -16,21 +16,7 @@ class UsersController < ApplicationController
     end    
     
     
-  end
-  
-  def confirm_registration
-    @user = User.find_by_email params[:email]
-    if not @user.nil?
-      if @user.confirm_registration params[:confirmation_hash]
-        sign_in @user
-        render json: {user:  @user.reload, message: t('confirm_registration.success')}
-      else
-        render json: {message: t('confirm_registration.invalid_confirmation_hash')}, status: :unprocessable_entity        
-      end
-    else
-      render json: {message: t('confirm_registration.email_not_exist')}, status: :unprocessable_entity
-    end
-  end
+  end  
     
   def update_profile
     if current_user.update_attributes(user_update_params)      

@@ -17,13 +17,14 @@ class SessionsController < ApplicationController
         user = User.authenticate(username,password)
       
         if !user.nil?
-          if user.is_status_active?
-            sign_in user
-            render json: current_user and return
-          else
-            user.errors.add :base, :not_activated
-            render json: user.errors[:base], status: :unauthorized and return
+          
+          sign_in user
+        
+          if not user.is_status_active?
+            user.activate          
           end
+          
+          render json: current_user and return
           
         end
         
