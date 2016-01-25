@@ -1,5 +1,3 @@
-#= require howler-1.1.7
-#= require soundmanager2-jsmin
 #= require ../user_points/review/sound_handler
 #= require ./content
 

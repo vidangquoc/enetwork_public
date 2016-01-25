@@ -1,5 +1,5 @@
-#= require 'howler-1.1.7'
-#= require 'soundmanager2-jsmin'
+#= require 'howler'
+#= require soundmanager2/script/soundmanager2
 
 class @SoundHandler
 
