@@ -14,7 +14,7 @@ gem 'delayed_job_active_record'
 gem "daemons"
 gem 'activerecord-import' # for bulk database insertion
 gem 'json'
-gem 'soundmanager2-rails' # for playing audio on web
+#gem 'soundmanager2-rails' # for playing audio on web
 gem "twitter-bootstrap-rails"
 gem 'mini_magick'
 gem 'carrierwave'

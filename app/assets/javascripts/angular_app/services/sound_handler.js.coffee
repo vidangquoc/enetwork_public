@@ -1,7 +1,3 @@
-#= require 'howler-1.1.7'
-#= require 'soundmanager2-jsmin'
-'use strict'
-
 app.factory 'soundHandler', ->
   
   class SoundHandler

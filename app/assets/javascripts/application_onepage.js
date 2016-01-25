@@ -4,6 +4,8 @@
 //= require bootstrap-autohidingnavbar/dist/jquery.bootstrap-autohidingnavbar.min.js
 //= require twitter/bootstrap/bootstrap
 //= require twitter/bootstrap/bootstrap-modal
+//= require soundmanager2/script/soundmanager2
+//= require howler/howler
 //= equire bootstrap-tokenfield
 //= require angular/angular
 //= require angular-devise
