@@ -1110,6 +1110,20 @@ describe User do
         expect(@user.name).to eq "Dang Vi"
       end
     end
+    
+    describe 'generate_password' do
+      
+      it 'generates a password that starts with 3 letters and ends with 3 digits' do
+        
+        @user.generate_password
+        
+        expect(@user.password.length).to be 6
+        
+        expect(@user.password).to match(/[a-z]{3}[0-9]{3}/)
+        
+      end
+      
+    end
         
   end
   

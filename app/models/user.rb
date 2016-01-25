@@ -22,8 +22,9 @@ class User < ActiveRecord::Base
     :length => {:minimum => 5, :maximum => 100},
     :format => {:with =>/\A[\x00-\x7F]*\z/ },
     :confirmation => {on: :update},
-    :if => ->{ self.new_record? or self.password.present? }
+    :if => ->(o){o.new_record? or o.password.present? }
   }
+  
   validates :gender, { 
     :inclusion => {:in => GENDERS, allow_blank: true}
   }
@@ -325,7 +326,11 @@ class User < ActiveRecord::Base
   def name
     (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
-    
+  
+  def generate_password
+    self.password = ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
+  end
+  
   private
   
   def find_valid_points_and_put_to_bag(point_ids)

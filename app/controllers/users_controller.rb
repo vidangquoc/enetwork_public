@@ -6,6 +6,8 @@ class UsersController < ApplicationController
 
     @user = User.new(user_params)
     
+    @user.generate_password
+    
     if @user.save
       UserMailer.confirm_registration(@user).deliver
       render json: {}
