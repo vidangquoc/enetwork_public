@@ -310,7 +310,6 @@ GEM
     sexp_processor (4.5.0)
     shoulda-matchers (2.8.0)
       activesupport (>= 3.0.0)
-    soundmanager2-rails (2.97.20140901)
     spork (1.0.0rc4)
     spork-rails (4.0.0)
       rails (>= 3.0.0, < 5)
@@ -428,7 +427,6 @@ DEPENDENCIES
   sass-rails
   selenium-webdriver
   shoulda-matchers
-  soundmanager2-rails
   spork-rails
   spring
   spring-commands-rspec
