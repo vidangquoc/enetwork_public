@@ -11,10 +11,24 @@ app.controller 'RegisterCtl', ['$scope', '$location', 'flash', 'Upload', ($scope
       url: "users",
       data: user: $scope.user
     }).then( ->
-      $location.path('/remind_confirming_registration')
+      
+      flash.next.info = 'Đăng kí thành công, thông tin tài khoản đã được gửi đến email của bạn.'
+      
+      $location.path('/login').search(email: $scope.user.email)
+      
+      reset()
+      
     , (error)->
+      
       $scope.registering = false
-      flash.to('create_user_error').error = error.data.message if error.status = 422 #Unprocessable Entity
+      
+      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
+      
     )
+  
+  reset = ()->
     
+    $scope.registering = false
+    
+    $scope.user = {last_name: ''}  
 ]
