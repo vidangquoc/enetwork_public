@@ -45,6 +45,8 @@ Enetwork::Application.routes.draw do
     collection do
       get :init_review
       post :process_review
+      post :load_reviewing_points
+      get :load_reviewing_points
     end
   end
   resources :friend_teasers, only: [:index]

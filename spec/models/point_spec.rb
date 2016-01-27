@@ -128,6 +128,30 @@ describe Point do
       
     end
     
+    describe 'Class#get_by_ids' do
+      
+      before :each do
+        @p1, @p2, @p3, @p4 = 4.Points
+      end
+      
+      it 'loads the right points' do
+        
+        points = Point.get_by_ids([@p1.id, @p3.id])
+        
+        expect(points.map(&:id)).to eq [@p1.id, @p3.id]
+        
+      end
+      
+      it 'returns points in the correct order' do
+        
+        points = Point.get_by_ids([@p4.id, @p2.id, @p3.id, @p1.id])
+        
+        expect(points.map(&:id)).to eq [@p4.id, @p2.id, @p3.id, @p1.id]
+        
+      end
+      
+    end
+    
   end
   
   describe 'callbacks' do

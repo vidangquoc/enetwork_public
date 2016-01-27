@@ -20,7 +20,9 @@ app.factory 'reviewTracker', ->
       
     data: ->
       
-      {points: @points, turn: @turn, big_turn: @big_turn, reminded_points: @reminded_points, point_id: @point_id}
+      point_ids = (point.id for point in @points)
+      
+      {point_ids: point_ids, turn: @turn, big_turn: @big_turn, reminded_points: @reminded_points, point_id: @point_id}
           
     current_point: -> (point for point in @points when point.id is @point_id)[0]
       

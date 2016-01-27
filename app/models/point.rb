@@ -174,6 +174,7 @@ class Point < ActiveRecord::Base
 end
 
 class << Point
+  
   def find_highest_lesson_in_points(point_ids)
     Lesson
     .joins(:points)
@@ -182,4 +183,9 @@ class << Point
     .order('lessons.position DESC')
     .first    
   end
+  
+  def get_by_ids(ids)
+    Point.where(id:ids).sort_by{|point| ids.index(point.id)}
+  end
+  
 end

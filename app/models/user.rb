@@ -331,6 +331,10 @@ class User < ActiveRecord::Base
     self.password = ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
   end
   
+  def undue_points_exists_in?(point_ids)
+    user_points.undue.where(point_id: point_ids).any?
+  end
+  
   private
   
   def find_valid_points_and_put_to_bag(point_ids)

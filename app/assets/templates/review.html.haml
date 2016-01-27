@@ -20,36 +20,36 @@
     
     %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
     
-      %div.review_title{"ng-show" => "current_phase == 'spelling'"}
+      %div.review_title{"ng-show" => "states.current_phase == 'spelling'"}
         %i Nhập và đọc từ tiếng anh của:
       
-      %div.review_title{"ng-show" => "current_phase == 'grammar'"}
+      %div.review_title{"ng-show" => "states.current_phase == 'grammar'"}
         %i Hãy chọn câu trả lời đúng
         
-      %div.review_title{"ng-show" => "current_phase == 'listening'"}
+      %div.review_title{"ng-show" => "states.current_phase == 'listening'"}
         %i Nghe và lập lại những gì bạn nghe thấy
         
-      %div.review_title{"ng-show" => "current_phase == 'speaking'"}
+      %div.review_title{"ng-show" => "states.current_phase == 'speaking'"}
         %i Đọc câu tiếng anh tương ứng với câu sau:
         
-      %div#current_point.well{"ng-show" => "current_phase == 'spelling' || current_phase == 'grammar' || current_phase == 'speaking'"}
+      %div#current_point.well{"ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'"}
       
-        %div{"ng-show" => "current_phase == 'spelling'"}
+        %div{"ng-show" => "states.current_phase == 'spelling'"}
           %smal{"ng-show" => "'current_point.point_type'"}
             %em
               {{current_point.point_type}}.
           {{current_point.meaning}}
               
-        %div{"ng-show" => "current_phase == 'grammar'"}
+        %div{"ng-show" => "states.current_phase == 'grammar'"}
         
           %div
             {{current_point.question.content}}
             
           %ul.list-group
-            %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.right_status, 'wrong_status': answer.wrong_status}"}
+            %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.id == $parent.states.answer_with_right_status_id, 'wrong_status': answer.id == $parent.states.answer_with_wrong_status_id}"}
               %label
                 %input{type: 'radio',
-                  'ng-model' => '$parent.chosen_answer_id',
+                  'ng-model' => '$parent.states.chosen_answer_id',
                   'name' => 'chosen_anser_id',
                   'value' => '{{answer.id}}',
                   id: "answer_{{answer.id}}",
@@ -60,12 +60,12 @@
             %a{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
               Xem bài học
         
-        %div{"ng-show" => "current_phase == 'speaking'"}
+        %div{"ng-show" => "states.current_phase == 'speaking'"}
           {{current_point.main_example.meaning}}
     
-    %div#reminded_content.alert.alert-warning{'ng-show' => 'show_reminding'}
+    %div#reminded_content.alert.alert-warning{'ng-show' => 'states.show_reminding'}
     
-      %div{"ng-show" => "current_phase == 'spelling'"}
+      %div{"ng-show" => "states.current_phase == 'spelling'"}
         
         %span
           {{current_point.split_content || current_point.content}}
@@ -77,11 +77,11 @@
           %small
             (Xem hình minh họa)
         
-      %div{"ng-show" => "current_phase == 'speaking'"}
+      %div{"ng-show" => "states.current_phase == 'speaking'"}
         
         {{current_point.main_example.content}}
       
-    %div{style: 'margin-top: 10px', "ng-show" => "current_phase == 'spelling'"}
+    %div{style: 'margin-top: 10px', "ng-show" => "states.current_phase == 'spelling'"}
     
       %div.form-group{style: 'position: relative'}
       

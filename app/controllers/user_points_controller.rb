@@ -53,6 +53,30 @@ class UserPointsController < ApplicationController
     render template: "user_points/process_review.json"
   
   end
+
+  def load_reviewing_points
+    
+    point_ids = params[:point_ids]
+    
+    if ! current_user.undue_points_exists_in?(point_ids)
+    
+      @around_levels = current_user.reload.level.around_levels
+      
+      @number_of_learnt_points = current_user.user_points.size
+      
+      @number_of_due_points = current_user.user_points.due.size
+  
+      @points = Point.get_by_ids(point_ids)
+      
+      render template: "user_points/load_reviewing_points.json"
+      
+    else
+      
+      render json: {}, status: :conflict 
+      
+    end
+    
+  end
   
   def make_points_due
     if current_user.email == "laogiangongan@yahoo.com.vn"
@@ -61,7 +85,7 @@ class UserPointsController < ApplicationController
     else
       render text: "Not a valid test user"
     end
-  end
+  end  
   
   private
   
