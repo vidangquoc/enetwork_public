@@ -19,3 +19,4 @@
 /config/live_database.yml
 *.sql
 .env
+**/.sass-cache/

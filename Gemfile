@@ -14,8 +14,6 @@ gem 'delayed_job_active_record'
 gem "daemons"
 gem 'activerecord-import' # for bulk database insertion
 gem 'json'
-#gem 'soundmanager2-rails' # for playing audio on web
-gem "twitter-bootstrap-rails"
 gem 'mini_magick'
 gem 'carrierwave'
 gem 'paranoia' # hide record when deleted
@@ -24,12 +22,11 @@ gem 'actionpack-page_caching'
 gem 'nokogiri'
 gem 'activerecord-session_store'
 gem 'rack-cors'
-#gem "espinita"
 gem 'rpush'
+gem 'font-awesome-sass', '~> 4.5.0'
 
 gem 'acts_as_list'
 gem "cancan"
-#gem 'to_words'
 
 gem 'sass-rails'
 gem 'coffee-rails'
