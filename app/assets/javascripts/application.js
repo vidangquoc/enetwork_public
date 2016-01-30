@@ -12,6 +12,6 @@
 //
 //= require jquery
 //= require jquery_ujs
-//= require twitter/bootstrap/bootstrap.min
-//= require twitter/bootstrap/bootstrap-alert
+//= equire twitter/bootstrap/bootstrap.min
+//= equire twitter/bootstrap/bootstrap-alert
 //= require enetwork

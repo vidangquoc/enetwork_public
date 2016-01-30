@@ -9,8 +9,6 @@
     "angular-devise": "latest",
     "ng-file-upload-shim": "latest",
     "ng-file-upload": "latest",
-    "angular-css": "latest",
-    "css-spinners": "latest",
     "bootstrap-autohidingnavbar": "latest",
     "angular-local-storage": "latest",
     "ng-device-detector": "latest",

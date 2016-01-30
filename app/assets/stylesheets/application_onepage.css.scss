@@ -9,69 +9,11 @@
  * compiled file, but it's generally better to create a new file per style scope.
  *
  *= require bootstrap_and_overrides
- *= require_self
+ *= require onepage_common
+ *= require user_points/review.css
+ *= require lessons/show_public
+ *= require pages/friends
+ *= require users/profile
+ *= require sessions/login
  */
-
-[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
-  display: none !important;
-}
-
-.container-fluid {
-    padding-right: 15px;
-    padding-left: 15px;
-    margin-right: auto;
-    margin-left: auto;
-}
-
-#main_container{
-  padding-top: 50px;
-  position: relative;
-}
-
-#main_content{padding: 7px 7px}
-
-#main_flash div.alert{
-  margin-bottom: 0;
-  padding: 0.3em 1em;
-}
-
-a.btn-large-font, button.btn-large-font{
-  font-size: 30px;
-  padding-bottom: 4px;
-  padding-top: 4px;
-  height: auto;
-  width: auto;
-  line-height: 0;
-}
-
-span.inline-alert, span.inline-alert{
-  padding: 6px;
-}
-
-#back_button{
-  display: inline-block;
-  position: absolute;
-  bottom: 1px;
-  left: 50%;
-  -webkit-transform: translate(-50%, 0);
-  transform: translate(-50%, 0);
-}
-
-#show_nav_trigger{
-  width:  50px;
-  height: 25px;
-  background-color: lightgray;
-  display: inline-block;
-  cursor: pointer;
-  z-index: 1000;
-  position: absolute;
-  border-radius: 0px 0px 30px 30px;
-  -moz-border-radius: 0px 0px 30px 30px;
-  -webkit-border-radius: 0px 0px 30px 30px;
-  border: 0px solid #000000;
-  top: 0px;
-  left: 50%;
-  -webkit-transform: translate(-50%, 0);
-  transform: translate(-50%, 0);
-}
 

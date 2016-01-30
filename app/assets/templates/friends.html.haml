@@ -1,30 +1,24 @@
-.panel.panel-primary#top_friends_panel
+.col-xs-12.main_content#friends_page
 
-  .panel-heading
+  %ul.list-unstyled{'ng-show' => 'friends.length > 1'}
   
-    %h3.panel-title
-              
-      %span.badge.info{'ng-show' => 'friends.length > 1'}
+    %li{'ng-repeat' => "friend in friends"}
+    
+      %img.friend_image{'ng-src' => '{{friend.avatar.thumb.url}}'}
       
-        %a{href: '#invite_friends'} Mời bạn
-               
-  .panel-body
-       
-    #top_friends{'ng-show' => 'friends.length > 1'}
-  
-      .top_person{'ng-repeat' => "friend in friends"}
-                                                    
-        %span.badge.order
-          {{friend.score}}
-        
-        %span.badge.name
-          {{friend.first_name}}
-        
-        %img{'ng-src' => '{{friend.avatar.thumb.url}}'}
+      .friend_info
+      
+        %span.dark.friend_name
+          {{friend.middle_name}} {{friend.first_name}}
           
-    #no_friends{'ng-show' => 'friends.length <= 1'}
+        %br/
+        
+        %small.calm
+          {{friend.score}}
+
+  #no_friends{'ng-show' => 'friends.length <= 1'}
       
-      Chưa có bạn
-                
+    Chưa có bạn
+    /          
       %a.btn.btn-primary{href: '#invite_friends'} Mời bạn
                     

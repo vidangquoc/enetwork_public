@@ -1,4 +1,4 @@
-%div
+.col-xs-12.main_content#profile_page
 
   %form{'ng-submit' => 'update()', class: 'form-horizontal', novalidate: true, enctype: "multipart/form-data"}
   
@@ -14,7 +14,7 @@
         
         .col-sm-6
         
-          .row{style:'margin: 0px'}
+          .div
           
             .col-xs-4.name_part
               
@@ -28,7 +28,7 @@
             
               %input.form-control{'ng-model' => 'current_user.first_name', 'placeholder' => 'Tên', autocomplete: 'off'}
     
-
+  
       .form-group
               
         %label.col-sm-3.control-label{for: '.user_email'}

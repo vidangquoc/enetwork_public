@@ -2,8 +2,9 @@
 //= require jquery-ui/effect-shake
 //= require jquery.powertip/jquery.powertip
 //= require bootstrap-autohidingnavbar/dist/jquery.bootstrap-autohidingnavbar.min.js
-//= require twitter/bootstrap/bootstrap
-//= require twitter/bootstrap/bootstrap-modal
+//= require bootstrap-sass-official/assets/javascripts/bootstrap-sprockets
+//= require bootstrap-sass-official/assets/javascripts/bootstrap
+//= require bootstrap-sass-official/assets/javascripts/bootstrap/modal
 //= require soundmanager2/script/soundmanager2
 //= require howler/howler
 //= equire bootstrap-tokenfield
@@ -13,7 +14,6 @@
 //= require ng-file-upload-shim
 //= require ng-file-upload
 //= require angular-local-storage/dist/angular-local-storage
-//= require angular-css
 //= require angular-route/angular-route
 //= require re-tree/re-tree
 //= require ng-device-detector/ng-device-detector

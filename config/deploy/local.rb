@@ -1,7 +1,7 @@
 set :deploy_to, "/home/vidaica/personal/deployed_projects/enetwork_public"
 set :repo_url,  "file:///home/vidaica/personal/deployed_projects/repositories/enetwork_public"
 set :stage, :local
-set :branch, 'production'
+set :branch, 'master'
 set :ssh_options, { user: 'vidaica' }
 #set :default_env, {
 #  rvm_bin_path: '/home/vidaica/.rvm/bin',

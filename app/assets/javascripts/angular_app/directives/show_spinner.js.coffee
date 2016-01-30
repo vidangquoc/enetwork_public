@@ -8,7 +8,7 @@ app.directive 'showSpinner', [ ->
     
     $spinner = element.clone().off().empty().prop('disabled', true).hide()
     
-    $('<i>').addClass('icon-spinner icon-spin').appendTo($spinner)
+    $('<i>').addClass('fa fa-spinner fa-spin').appendTo($spinner)
     
     $('<span>').html(' ' + (attrs.spinnerText || '') ).appendTo($spinner)
     
