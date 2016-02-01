@@ -1,6 +1,10 @@
-'use strict'
-
-app.factory 'gateKeeper', ['$q', '$timeout', '$location', '$route', 'Auth', ($q, $timeout, $location, $route, Auth) ->
+app.factory 'gateKeeper', ['$injector', ($injector) ->
+  
+  $q        = $injector.get('$q')
+  $timeout  = $injector.get('$timeout')
+  $state    = $injector.get('$state')
+  Auth      = $injector.get('Auth')
+  $rootScope = $injector.get('$rootScope')
   
   class GateKeeper
     
@@ -8,32 +12,20 @@ app.factory 'gateKeeper', ['$q', '$timeout', '$location', '$route', 'Auth', ($q,
       
       deferred = $q.defer()
                   
-      if @current_route_allows_anonymous() #current route allows anonymous access
-        
-        deferred.resolve()
-        
-      else
-        
-        Auth.currentUser().then (user)-> #if user has logged in
-            
-            deferred.resolve() 
-            
-          , -> # if user has not logged in
-            
-            $timeout -> $location.url('/login')
-            
-            deferred.reject 
-                    
+      Auth.currentUser().then (user)-> #if user has logged in
+          
+          $rootScope.currentUser = user
+             
+          deferred.resolve() 
+          
+        , -> # if user has not logged in
+          
+          $timeout -> $state.go('anonymous.login')
+          
+          deferred.reject
+
       deferred.promise
-      
-      
-    current_route_allows_anonymous: ->
-      
-      current_route = $route.current.$$route
-      
-      current_route.allow_anonymous? && current_route.allow_anonymous
-      
-  
+
   new GateKeeper()
   
-] 
+]

@@ -1,4 +1,4 @@
-app.controller 'RegisterCtl', ['$scope', '$location', 'flash', 'Upload', ($scope, $location, flash, Upload) ->
+app.controller 'RegisterCtrl', ['$scope', '$location', 'flash', 'Upload', ($scope, $location, flash, Upload) ->
   
   $scope.user = {last_name: ''}
   

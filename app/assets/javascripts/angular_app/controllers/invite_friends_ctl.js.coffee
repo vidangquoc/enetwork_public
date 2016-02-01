@@ -1,4 +1,4 @@
-app.controller 'InviteFriendsCtl', ['$scope', '$http', '$window', '$location', ($scope, $http, $window, $location) ->
+app.controller 'InviteFriendsCtrl', ['$scope', '$http', '$window', '$location', ($scope, $http, $window, $location) ->
   
   $http.get('invitations/importer').then (response) ->
     

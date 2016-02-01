@@ -1,4 +1,4 @@
-app.controller 'ProfileCtl', ['$scope', '$http', 'Auth', 'flash', 'Upload', '$timeout', ($scope, $http, Auth , flash, Upload, $timeout) ->
+app.controller 'ProfileCtrl', ['$scope', '$http', 'Auth', 'flash', 'Upload', '$timeout', ($scope, $http, Auth , flash, Upload, $timeout) ->
   
   Auth.currentUser().then (user)-> $scope.current_user = user
   

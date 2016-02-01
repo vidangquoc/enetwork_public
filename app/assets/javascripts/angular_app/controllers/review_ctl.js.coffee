@@ -1,4 +1,4 @@
-app.controller 'ReviewCtl', ['$scope','$injector', ($scope, $injector) ->
+app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
   $http           = $injector.get('$http')
   $timeout        = $injector.get('$timeout')

@@ -1,4 +1,4 @@
-app.controller 'InviteFriendsDirectlyCtl', ['$scope', '$http', '$location', 'flash', ($scope, $http, $location, flash) ->
+app.controller 'InviteFriendsDirectlyCtrl', ['$scope', '$http', '$location', 'flash', ($scope, $http, $location, flash) ->
   
   $scope.submit = ->
     

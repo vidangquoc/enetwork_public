@@ -1,25 +1,27 @@
-%form{'ng-submit' => 'confirm()'}
+.col-xs-12.main_content
 
-  %fieldset.break-word
+  %form{'ng-submit' => 'confirm()'}
   
-    .form-group
-  
-      .col-lg-12{style: 'height: 300px; overflow-y: auto'}
-      
-        %ul.list-group
-        
-          %li.list-group-item{'ng-repeat' => 'email in emails'}
-          
-            %div{style: 'width: 100%; overflow: hidden'}
-              
-              %label{class: 'email', style: 'word-wrap: break-all'}
-                   
-                %input{type: 'checkbox', 'ng-model' => 'email.selected'}
-                  
-                  {{email.email}}
-                                                                              
-    .form-group
+    %fieldset.break-word
     
-      .col-sm-5.col-md-3
+      .form-group
+    
+        .col-lg-12{style: 'height: 300px; overflow-y: auto'}
+        
+          %ul.list-group
+          
+            %li.list-group-item{'ng-repeat' => 'email in emails'}
             
-        %input.btn.btn-primary.btn-block{type: 'submit', value: 'Mời bạn'}
+              %div{style: 'width: 100%; overflow: hidden'}
+                
+                %label{class: 'email', style: 'word-wrap: break-all'}
+                     
+                  %input{type: 'checkbox', 'ng-model' => 'email.selected'}
+                    
+                    {{email.email}}
+                                                                                
+      .form-group
+      
+        .col-sm-5.col-md-3
+              
+          %input.btn.btn-primary.btn-block{type: 'submit', value: 'Mời bạn'}

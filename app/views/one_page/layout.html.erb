@@ -32,24 +32,17 @@
   
   <body ng-app="app" ng-cloak >
     
-		<div class="container-fluid" id = 'main_container'>
+		<div class="container-fluid" id = 'main_container' ui-view >          
       
-      <div ng-include="'_nav'"></div>
-      
-      <div id="main_flash" class="flash row">
-        <div flash-alert duration="0" active-class="alert" class="col-sm-12">
-          <button type="button" class="close" ng-click="hide()">&times;</button>
-          <span class="alert-message">{{flash.message}}</span>
-        </div>
-      </div>
-      
-      <div class="row" ng-view class='view-frame animate-view'></div>
+      <!--<div class="row" ui-view class='view-frame animate-view'>
+				
+			</div>-->
       
     </div>
     
     <div ng-controller="BackButtonCtrl" >
       <a  ng-show='show_back' ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
-        <i class='icon-arrow-left'></i>
+        <i class='fa fa-arrow-left'></i>
       </a>
     </div>
     

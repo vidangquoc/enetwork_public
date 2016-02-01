@@ -1,5 +1,6 @@
 window.app = angular.module('app',[
-  'ngRoute',
+  #'ngRoute',
+  'ui.router',
   'angular-flash.service',
   'angular-flash.flash-alert-directive',
   'Devise',

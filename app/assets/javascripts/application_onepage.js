@@ -9,6 +9,7 @@
 //= require howler/howler
 //= equire bootstrap-tokenfield
 //= require angular/angular
+//= require angular-ui-router/release/angular-ui-router
 //= require angular-devise
 //= require angular-resource
 //= require ng-file-upload-shim
