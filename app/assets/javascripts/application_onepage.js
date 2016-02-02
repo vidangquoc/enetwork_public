@@ -18,5 +18,5 @@
 //= require angular-route/angular-route
 //= require re-tree/re-tree
 //= require ng-device-detector/ng-device-detector
-//= require modules/angular-flash-custom
+//= equire modules/angular-flash-custom
 //= require angular_app/main.js
