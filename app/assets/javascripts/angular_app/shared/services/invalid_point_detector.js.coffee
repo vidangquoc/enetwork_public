@@ -1,5 +1,3 @@
-'use strict'
-
 app.factory 'invalidPointDetector', ['serverLogger', (serverLogger) ->
   
   class InvalidPointDetector
