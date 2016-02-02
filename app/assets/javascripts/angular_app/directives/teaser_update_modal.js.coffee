@@ -1,6 +1,6 @@
 app.directive 'teaserUpdateModal', ["$http", ($http) ->
   
-  templateUrl: 'directives/teaser_update_modal'
+  templateUrl: 'templates/directives/teaser_update_modal.html'
   restrict: 'E'
   replace: true
   scope:

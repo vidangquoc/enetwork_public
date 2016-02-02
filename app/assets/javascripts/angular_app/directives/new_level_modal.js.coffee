@@ -1,6 +1,6 @@
 app.directive 'newLevelModal', [ ->
   
-  templateUrl: 'directives/new_level_modal'
+  templateUrl: 'templates/directives/new_level_modal.html'
   restrict: 'E'
   replace: true
   scope:

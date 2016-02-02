@@ -1,4 +1,4 @@
-app.controller 'LessonShowCtrl', ['$scope', '$routeParams', '$http', ($scope, $routeParams, $http) ->
+app.controller 'LessonCtrl', ['$scope', '$routeParams', '$http', ($scope, $routeParams, $http) ->
   
   $http.get('/lessons/' + $routeParams.lesson_id ).then (response)->
     

@@ -1,0 +1,79 @@
+app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterProvider) ->
+  
+  $stateProvider
+  
+  .state('logged',
+    abstract: true
+    templateUrl: 'templates/layouts/logged.html'
+    controller: 'LayoutLoggedCtrl'
+    resolve:{
+      authenticate: ['gateKeeper', (gateKeeper) ->
+        gateKeeper.check()
+      ]
+    }
+  ).state('logged.review'
+    url: '/review'  
+    views: 'logged_content':
+        templateUrl: 'templates/review.html'
+        controller: 'ReviewCtrl'
+  ).state('logged.lesson'
+    url: '/lessons/:lesson_id'
+    views: 'logged_content':
+      templateUrl: "templates/lesson.html"
+      controller: 'LessonCtrl'
+  ).state('logged.article'
+    url: '/articles/:lesson_id'
+    views: 'logged_content':
+      templateUrl: "templates/lesson.html"
+      controller: 'LessonShowCtrl'
+  ).state('logged.friends'
+    url: '/friends'
+    views: 'logged_content':
+      templateUrl: "templates/friends.html"
+      controller: 'FriendsCtrl'
+  ).state('logged.profile'
+    url: '/profile'
+    views: 'logged_content':
+      templateUrl: "templates/profile.html"
+      controller: 'ProfileCtrl'
+  )
+  .state('logged.invite_friends'
+    url: '/invite_friends',
+    views: 'logged_content':
+      templateUrl: "templates/invite_friends.html"
+      controller: 'InviteFriendsCtrl'
+  ).state('logged.invite_friends_directly',
+    url: '/invite_friends_directly',
+    views: 'logged_content':
+      templateUrl: "templates/invite_friends_directly.html"
+      controller: 'InviteFriendsDirectlyCtrl'
+  ).state('logged.invite_friends_confirmation',
+    url: '/invite_friends_confirmation',
+    views: 'logged_content':
+      templateUrl: "templates/confirm_friend_invitations.html"
+      controller: 'ConfirmFriendInvitationsCtl'
+  )
+  
+  .state('anonymous',
+    abstract: true
+    templateUrl:'templates/layouts/anonymous.html'
+  ).state('anonymous.login'
+    url: '/login?email'
+    views: 'anonymous_content':
+      templateUrl: 'templates/login.html'
+      controller: 'LoginCtrl'
+  ).state('anonymous.register',
+    url: '/register'
+    views: 'anonymous_content':
+      templateUrl: 'templates/register.html'
+      controller: 'RegisterCtrl'
+  )
+  .state('anonymous.about_us',
+    url: '/about_us'
+    views: 'anonymous_content':
+      templateUrl: 'templates/about_us.html'
+  )
+  
+  $urlRouterProvider.otherwise '/review'
+  
+]

@@ -8,7 +8,8 @@ module ApplicationOnepageHelper
       File.file? path
     end
     .map do |path|
-      [path.sub(template_path, '').sub(/\..*$/, ''), path]
+      template_id = "templates/#{path.sub(template_path, '').sub(/\..*$/, '')}.html"
+      [template_id, path]
     end
     
     Hash[path_pairs]

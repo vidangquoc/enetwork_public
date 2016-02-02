@@ -3,10 +3,8 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $location = $injector.get('$location')
   Auth      = $injector.get('Auth')
   flash     = $injector.get('flash')
-  #$routeParams = $injector.get('$routeParams')
   $stateParams = $injector.get('$stateParams')
   $templateCache = $injector.get('$templateCache')
-  console.log $templateCache
   
   init = ->
     go_home() if Auth.isAuthenticated()

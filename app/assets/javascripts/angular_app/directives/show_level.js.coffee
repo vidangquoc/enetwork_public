@@ -1,7 +1,7 @@
 app.directive 'showLevel', [ ->
   
     restrict: 'E'
-    templateUrl: 'directives/show_level'
+    templateUrl: 'templates/directives/show_level.html'
     replace: true
     scope:
       data: '='
