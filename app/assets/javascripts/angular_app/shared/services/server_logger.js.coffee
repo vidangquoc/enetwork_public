@@ -1,4 +1,8 @@
-app.factory 'serverLogger', ['$http', '$location', 'deviceDetector', ($http, $location, deviceDetector) ->
+app.factory 'serverLogger', ['$injector', ($injector) ->
+  
+  httpApi         = $injector.get('httpApi')
+  deviceDetector  = $injector.get('deviceDetector')
+  $location       = $injector.get('$location')
   
   class ServerLogger
   
@@ -10,7 +14,9 @@ app.factory 'serverLogger', ['$http', '$location', 'deviceDetector', ($http, $lo
       device_info += " | Browser: " + deviceDetector.browser
       device_info += " | Browser Version: " + deviceDetector.browser_version
       
-      $http.post("logs", content: content, type: 'Javascript', device: device_info)
+      httpApi.post("logs", content: content, type: 'Javascript', device: device_info)
+      
+      console?.log(content)
      
     log_error: (message) ->  
       
