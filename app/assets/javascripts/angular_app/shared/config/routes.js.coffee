@@ -37,22 +37,22 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
       templateUrl: "templates/profile.html"
       controller: 'ProfileCtrl'
   )
-  .state('logged.invite_friends'
-    url: '/invite_friends',
-    views: 'logged_content':
-      templateUrl: "templates/invite_friends.html"
-      controller: 'InviteFriendsCtrl'
-  ).state('logged.invite_friends_directly',
-    url: '/invite_friends_directly',
-    views: 'logged_content':
-      templateUrl: "templates/invite_friends_directly.html"
-      controller: 'InviteFriendsDirectlyCtrl'
-  ).state('logged.invite_friends_confirmation',
-    url: '/invite_friends_confirmation',
-    views: 'logged_content':
-      templateUrl: "templates/confirm_friend_invitations.html"
-      controller: 'ConfirmFriendInvitationsCtl'
-  )
+  #.state('logged.invite_friends'
+  #  url: '/invite_friends',
+  #  views: 'logged_content':
+  #    templateUrl: "templates/invite_friends.html"
+  #    controller: 'InviteFriendsCtrl'
+  #).state('logged.invite_friends_directly',
+  #  url: '/invite_friends_directly',
+  #  views: 'logged_content':
+  #    templateUrl: "templates/invite_friends_directly.html"
+  #    controller: 'InviteFriendsDirectlyCtrl'
+  #).state('logged.invite_friends_confirmation',
+  #  url: '/invite_friends_confirmation',
+  #  views: 'logged_content':
+  #    templateUrl: "templates/confirm_friend_invitations.html"
+  #    controller: 'ConfirmFriendInvitationsCtl'
+  #)
   
   .state('anonymous',
     abstract: true
@@ -68,11 +68,11 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
       templateUrl: 'templates/register.html'
       controller: 'RegisterCtrl'
   )
-  .state('anonymous.about_us',
-    url: '/about_us'
-    views: 'anonymous_content':
-      templateUrl: 'templates/about_us.html'
-  )
+  #.state('anonymous.about_us',
+  #  url: '/about_us'
+  #  views: 'anonymous_content':
+  #    templateUrl: 'templates/about_us.html'
+  #)
   
   $urlRouterProvider.otherwise '/review'
   
