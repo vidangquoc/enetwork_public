@@ -20,5 +20,4 @@
 //= require re-tree/re-tree
 //= require ng-device-detector/ng-device-detector
 
-//= require_tree ./angular_app/modules
 //= require angular_app/main
