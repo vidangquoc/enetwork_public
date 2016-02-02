@@ -1,4 +1,4 @@
-app.controller 'ProfileCtrl', ['$scope', '$http', 'Auth', 'flash', 'Upload', '$timeout', ($scope, $http, Auth , flash, Upload, $timeout) ->
+app.controller 'ProfileCtrl', ['$scope', 'Uploader', 'Auth', 'flash', ($scope, Uploader, Auth , flash) ->
   
   Auth.currentUser().then (user)-> $scope.current_user = user
   
@@ -8,16 +8,16 @@ app.controller 'ProfileCtrl', ['$scope', '$http', 'Auth', 'flash', 'Upload', '$t
     
     $scope.updating = true
     
-    Upload.upload({
+    Uploader.upload({
       url: "users/update_profile",
       data: user: $scope.current_user
     }).then( (response) ->
       $scope.updating = false
       $scope.current_user = response.data.current_user
-      flash.to('update_profile_message').info = response.data.message
+      flash.info = response.data.message
     , (error)->
       $scope.updating = false
-      flash.to('update_profile_message').error = error.data.message if error.status = 422 #Unprocessable Entity
+      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
     )  
   
 ];
