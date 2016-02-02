@@ -1,4 +1,8 @@
-app.controller 'ProfileCtrl', ['$scope', 'Uploader', 'Auth', 'flash', ($scope, Uploader, Auth , flash) ->
+app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
+  
+  Uploader  = $injector.get('Uploader')
+  Auth      = $injector.get('Auth')
+  flash     = $injector.get('flash')
   
   Auth.currentUser().then (user)-> $scope.current_user = user
   
@@ -20,4 +24,4 @@ app.controller 'ProfileCtrl', ['$scope', 'Uploader', 'Auth', 'flash', ($scope, U
       flash.error = error.data.message if error.status = 422 #Unprocessable Entity
     )  
   
-];
+]
