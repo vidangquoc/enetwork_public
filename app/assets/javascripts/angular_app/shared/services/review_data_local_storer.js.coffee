@@ -8,7 +8,7 @@ app.factory 'reviewDataStorer', ['$injector', ($injector) ->
   class ReviewDataStorer
   
     store: (states, data) ->
-    
+      
       if @local_storage_supported()
         
         localStorageService.set('review', {valid_date: @format_date(new Date()), states: states, review_data: data})

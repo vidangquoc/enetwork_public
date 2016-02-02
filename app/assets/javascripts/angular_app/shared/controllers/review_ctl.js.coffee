@@ -1,20 +1,21 @@
 app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
-    
-  $http           = $injector.get('$http')
+      
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
+  httpApi         = $injector.get('httpApi')
+  Constants       = $injector.get('Constants')
   deviceDetector  = $injector.get('deviceDetector')
   invalidPointDetector  = $injector.get('invalidPointDetector')
   reviewDataStorer      = $injector.get('reviewDataStorer')
 
   $scope.states = {}
   
-  $scope.spelling = ''  
+  $scope.spelling = ''
   
-  learning_phases = ['spelling', 'grammar', 'speaking']
+  learning_phases = ['spelling', 'grammar', 'speaking'] 
   
   phases = {
     reviewing: ['spelling', 'speaking'] #listening
@@ -25,11 +26,18 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.review_active = false;
   
+  $scope.hide_nav_bar = ->
+  
+  $scope.$watch "states", ->
+    if $scope.review_active
+      store_review_data()
+  , true
+  
   init_page = ->
     
     soundHandler.setup
     
-      sound_path: '/sounds/(sound_id)/(version)'  
+      sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
       
       swf_files_path: $scope.swf_files_path
     
@@ -43,7 +51,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
   load_review_data_from_server = ->
     
-    $http.get('/user_points/init_review').then (response)->
+    httpApi.get('/user_points/init_review').then (response)->
         
       $scope.states.mode = response.data.mode
       
@@ -71,8 +79,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     display_point current_point() if show_current_point
     
-    store_review_data()
-
   finish_review =->
   
     return if no_points()
@@ -81,7 +87,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.disable_window_keyup()
     
-    $http.post( '/user_points/process_review', reminded_times: reviewTracker.reminded_times(), mode: $scope.states.mode )
+    httpApi.post( '/user_points/process_review', reminded_times: reviewTracker.reminded_times(), mode: $scope.states.mode )
     
     .then (response) =>
       
@@ -147,8 +153,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       play_sound()
       display_point reviewTracker.next_point()
     
-    store_review_data()
-    
     $scope.hide_nav_bar()
     
     invalidPointDetector.detect current_point()
@@ -183,7 +187,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else if right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) != current_point().question.right_answer_id
       
       $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id 
-      $('input[id^=answer_]:checked').closest('li').effect('shake')
+      $("#current_point").effect('shake')
       
     else
       
@@ -203,11 +207,20 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.states.answer_with_right_status_id = $scope.current_point.question.right_answer_id
     
   right_answer_exist =->
-    if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
+    
+    right_answer = (answer for answer in $scope.current_point.question.answers  when answer.id is $scope.current_point.question.right_answer_id)[0]
+    
+    if right_answer?
       true
     else
-      serverLogger.log("No right answer exist for point #" + current_point().id)
+      serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
       false
+      
+    #if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
+    #  true
+    #else
+    #  serverLogger.log("No right answer exist for point #" + current_point().id)
+    #  false
   
   play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
   
@@ -241,7 +254,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     play_sound() if $scope.states.current_phase != 'grammar'
     
-    store_review_data()
+    #store_review_data()
     
   register_sounds =->
   
@@ -269,7 +282,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if ! need_refresh
       
-      $http.post('/user_points/load_reviewing_points', point_ids: stored_data.review_data.point_ids)
+      httpApi.post('/user_points/load_reviewing_points', point_ids: stored_data.review_data.point_ids)
       
       .then (response)->
         
@@ -297,7 +310,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
       
-    
   review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
   
   #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used

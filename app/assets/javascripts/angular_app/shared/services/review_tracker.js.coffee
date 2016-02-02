@@ -3,6 +3,10 @@
 app.factory 'reviewTracker', ->
   
   class ReviewTracker
+  
+    constructor: ->
+      
+      @reset({points: []})
     
     reset: (data,end_turn)->
       
