@@ -5,7 +5,7 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
   .state('logged',
     abstract: true
     templateUrl: 'templates/layouts/logged.html'
-    controller: 'LayoutLoggedCtrl'
+    controller: 'LoggedLayoutCtrl'
     resolve:{
       authenticate: ['gateKeeper', (gateKeeper) ->
         gateKeeper.check()

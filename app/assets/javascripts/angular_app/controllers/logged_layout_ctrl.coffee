@@ -1,4 +1,9 @@
-app.controller('LayoutLoggedCtrl', ['$scope', '$rootScope', '$location', '$window', 'Auth', ($scope, $rootScope, $location, $window, Auth) ->
+app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) ->
+  
+  $rootScope  = $injector.get('$rootScope')
+  $location   = $injector.get('$location')
+  $window     = $injector.get('$window')
+  Auth        = $injector.get('Auth')
   
   $scope.signedIn = Auth.isAuthenticated;
   
