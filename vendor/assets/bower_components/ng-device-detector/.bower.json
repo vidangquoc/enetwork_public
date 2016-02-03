@@ -1,6 +1,6 @@
 {
   "name": "ng-device-detector",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "homepage": "https://github.com/srfrnk/ng-device-detector",
   "authors": [
     "srfrnk <srfrnk@gmail.com>"
@@ -26,11 +26,11 @@
   "dependencies": {
     "re-tree": "^0.0.2"
   },
-  "_release": "2.0.2",
+  "_release": "2.0.3",
   "_resolution": {
     "type": "version",
-    "tag": "v2.0.2",
-    "commit": "8fe6bf9c36d21b2709de898f9f0bdd4fe10687e6"
+    "tag": "v2.0.3",
+    "commit": "ea3ae5e2749055ab765a7ca368bde4372d0c14c2"
   },
   "_source": "git://github.com/srfrnk/ng-device-detector.git",
   "_target": "*",

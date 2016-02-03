@@ -1,6 +1,8 @@
 app.factory 'reviewDataStorer', ['$injector', ($injector) ->
   
-  $filter = $injector.get('$filter')
+  $filter       = $injector.get('$filter')
+  $rootScope    = $injector.get('$rootScope')
+  serverLogger  = $injector.get('serverLogger')
   localStorageService   = $injector.get('localStorageService')
   
   serverLogger.log("Local Storage is not supported") if ! localStorageService.isSupported
@@ -11,19 +13,19 @@ app.factory 'reviewDataStorer', ['$injector', ($injector) ->
       
       if @local_storage_supported()
         
-        localStorageService.set('review', {valid_date: @format_date(new Date()), states: states, review_data: data})
+        localStorageService.set(@storage_key(), {valid_date: @format_date(new Date()), states: states, review_data: data})
         
     restore: ->  
     
       if @local_storage_supported()
         
-        localStorageService.get('review')
+        localStorageService.get(@storage_key())
         
     review_data_available: ->
       
       if @local_storage_supported()
         
-        stored_data = localStorageService.get('review')
+        stored_data = localStorageService.get(@storage_key())
         
         stored_data?.valid_date? && stored_data.valid_date == @format_date( new Date() ) && stored_data.review_data.point_ids?.length > 0
       
@@ -32,6 +34,8 @@ app.factory 'reviewDataStorer', ['$injector', ($injector) ->
         false
         
     local_storage_supported: -> localStorageService.isSupported
+    
+    storage_key: -> 'review_data_of_user_' + $rootScope.currentUser.id
     
     format_date: (date)-> $filter('date')(date, 'MM/dd/yyyy')
     

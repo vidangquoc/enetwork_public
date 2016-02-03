@@ -11,12 +11,12 @@
   "description": "Lightweight Angular JS directive to upload files. Support drag&drop, paste image, progress and abort",
   "ignore": [],
   "license": "MIT",
-  "version": "10.1.2",
-  "_release": "10.1.2",
+  "version": "11.2.3",
+  "_release": "11.2.3",
   "_resolution": {
     "type": "version",
-    "tag": "10.1.2",
-    "commit": "f1a03e637781fea030db713fb4e27191e2a37026"
+    "tag": "11.2.3",
+    "commit": "3fdcbf465539cecbe1c0d93a5c7eabc692e36e41"
   },
   "_source": "git://github.com/danialfarid/angular-file-upload-bower.git",
   "_target": ">6.0.3",

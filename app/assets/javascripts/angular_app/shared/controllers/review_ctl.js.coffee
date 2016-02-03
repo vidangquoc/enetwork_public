@@ -1,5 +1,7 @@
 app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
+  console.log "LOADED!"
+  
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
   reviewTracker   = $injector.get('reviewTracker')
