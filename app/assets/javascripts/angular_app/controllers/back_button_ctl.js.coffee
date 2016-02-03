@@ -1,10 +1,16 @@
-app.controller 'BackButtonCtrl', ['$scope', '$rootScope', '$location', '$window', ($scope, $rootScope, $location, $window) ->
+app.controller 'BackButtonCtrl', ['$scope', '$injector', ($scope, $injector) ->
+
+  $rootScope = $injector.get('$rootScope')
+  
+  $stateParams = $injector.get('$stateParams')
+  
+  $window = $injector.get('$window')
   
   $rootScope.show_back = false
   
-  $rootScope.$on '$routeChangeSuccess', ->
+  $rootScope.$on '$stateChangeSuccess', ->
     
-    $rootScope.show_back = $location.search().show_back? && $location.search().show_back
+    $rootScope.show_back = $stateParams.show_back
     
     $rootScope.nav_bar_visible = !$rootScope.show_back
     

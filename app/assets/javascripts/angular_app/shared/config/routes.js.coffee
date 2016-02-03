@@ -17,7 +17,7 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
         templateUrl: 'templates/review.html'
         controller: 'ReviewCtrl'
   ).state('logged.lesson'
-    url: '/lessons/:lesson_id'
+    url: '/lessons/:lesson_id?show_back'
     views: 'logged_content':
       templateUrl: "templates/lesson.html"
       controller: 'LessonCtrl'
