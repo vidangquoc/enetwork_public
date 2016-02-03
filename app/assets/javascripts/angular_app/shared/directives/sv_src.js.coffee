@@ -1,4 +1,4 @@
-app.directive 'svSrc', [ 'Constants', (Constants) ->
+app.directive 'svSrc', [ 'Constants', '$timeout', (Constants, $timeout) ->
   
     restrict: 'A'
     scope:
@@ -23,7 +23,6 @@ app.directive 'svSrc', [ 'Constants', (Constants) ->
             element.attr('src', img_src).show()
             
             img = null #dispose image object
-      
       
       scope.$watch 'svSrc', ->
         
