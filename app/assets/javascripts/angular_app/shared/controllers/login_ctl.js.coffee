@@ -1,10 +1,10 @@
 app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
-
+  
+  $rootScope = $injector.get('$rootScope')
   $state  = $injector.get('$state')
   $stateParams = $injector.get('$stateParams')
   Auth    = $injector.get('Auth')
   flash   = $injector.get('flash')
-  $rootScope = $injector.get('$rootScope')
   serverLogger = $injector.get('serverLogger')
   
   $scope.user = {email: $stateParams.email, password: ''}
@@ -17,9 +17,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     $scope.logging = true
     
-    Auth.login($scope.user).then (user)->
-      
-      $rootScope.currentUser = user
+    Auth.login($scope.user).then (user)->        
       
       reset(true)
       

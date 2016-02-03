@@ -1,6 +1,10 @@
 class UsersController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:create, :confirm_registration]    
+  skip_before_filter :authenticate, :only => [:create, :confirm_registration]
+  
+  def show
+    render json: User.find(params[:id])
+  end
   
   def create
 

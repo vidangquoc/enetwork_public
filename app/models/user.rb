@@ -25,7 +25,8 @@ class User < ActiveRecord::Base
     :if => ->(o){o.new_record? or o.password.present? }
   }
   
-  validates :gender, { 
+  validates :gender, {
+    :presence => {on: :update},
     :inclusion => {:in => GENDERS, allow_blank: true}
   }
   validates :first_name, {

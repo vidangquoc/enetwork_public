@@ -1,10 +1,14 @@
 app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
-  Uploader  = $injector.get('Uploader')
-  Auth      = $injector.get('Auth')
-  flash     = $injector.get('flash')
+  $rootScope  = $injector.get('$rootScope')
+  Uploader    = $injector.get('Uploader')
+  Auth        = $injector.get('Auth')
+  flash       = $injector.get('flash')
+  httpApi     = $injector.get('httpApi')
   
-  Auth.currentUser().then (user)-> $scope.current_user = user
+  httpApi.get('users/' + $rootScope.currentUser.id).then (response) ->
+    
+    $scope.user = response.data
   
   $scope.update = ()->
     
@@ -14,11 +18,15 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     Uploader.upload({
       url: "users/update_profile",
-      data: user: $scope.current_user
+      data: user: $scope.user
     }).then( (response) ->
+      
       $scope.updating = false
-      $scope.current_user = response.data.current_user
+      $scope.user = response.data.current_user
+      $rootScope.currentUser = $scope.user
+      
       flash.info = response.data.message
+      
     , (error)->
       $scope.updating = false
       flash.error = error.data.message if error.status = 422 #Unprocessable Entity

@@ -1,28 +1,18 @@
 app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
+  $state      = $injector.get('$state')
   $rootScope  = $injector.get('$rootScope')
-  $location   = $injector.get('$location')
-  $window     = $injector.get('$window')
   Auth        = $injector.get('Auth')
-  
-  $scope.signedIn = Auth.isAuthenticated;
-  
-  $scope.logout = Auth.logout;
-  
-  Auth.currentUser().then( (user)->
-    $scope.user = user;
-  )
-  
-  $scope.$on 'devise:new-registration', (e, user)->
-    Auth._currentUser = null
-  
-  $scope.$on 'devise:login', (e, user) ->
-    $scope.user = user;
-
-  $scope.$on 'devise:logout', (e, user)->
-    $scope.user = {};
-    $location.path('/login')
     
+  $scope.logout = ->
+    
+    Auth.logout().then( ->
+      
+      $rootScope.currentUser = {}
+      
+      $state.go('anonymous.login')
+      
+    )  
   
   $rootScope.nav_bar_visible = true
   

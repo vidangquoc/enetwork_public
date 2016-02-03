@@ -7,7 +7,7 @@ Enetwork::Application.routes.draw do
   root :to => "one_page#index"
   resources :syllabuses, only: [:index]
   resources :friend_ships, only: [:create, :destroy]
-  resources :users, only: [:create] do
+  resources :users, only: [:create, :show] do
     collection do
       get :friends
       post :confirm_registration

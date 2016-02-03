@@ -1,24 +1,22 @@
 app.factory "httpApi", ['$http', 'Constants', ($http, Constants)->
   
-  httpApi = (options)->
+  httpApi = (config)->
     
-    options.url = api_url(options.url)
+    config.url = api_url(config.url)
     
-    $http(options)
+    $http(config)
   
-  httpApi.get = (url, data, options) -> $http.get(api_url(url), data, options)
+  httpApi.get = (url, config) -> $http.get(api_url(url), config)
   
-  httpApi.post = (url, data, options) -> $http.post(api_url(url), data, options)
+  httpApi.post = (url, data, config) -> $http.post(api_url(url), data, config)
   
-  httpApi.put = (url, data, options) -> $http.put(api_url(url), data, options)
+  httpApi.put = (url, data, config) -> $http.put(api_url(url), data, config)
   
-  httpApi.delete = (url, data, options) -> $http.delete(api_url(url), data, options)
+  httpApi.delete = (url, config) -> $http.delete(api_url(url), config)
     
   remove_slashes_at_the_beginning = (url)-> url.replace(/^(\s)*(\/)*/, '')
     
-  api_endpoint = Constants.api_endpoint
-  
-  api_url = (url) -> api_endpoint + remove_slashes_at_the_beginning(url)
+  api_url = (url) -> Constants.api_endpoint + remove_slashes_at_the_beginning(url)
     
   return httpApi
     

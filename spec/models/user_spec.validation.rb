@@ -69,7 +69,9 @@ describe User do
   
   describe 'gender' do
     
-    #it {  should validate_presence_of :gender }
+    it {  should validate_presence_of(:gender).on(:update) }
+    
+    it {  should_not validate_presence_of(:gender).on(:create) }
     
     it {  should validate_inclusion_of(:gender).in_array User::GENDERS  }
     

@@ -18,15 +18,15 @@
           
             .col-xs-4.name_part
               
-              %input.form-control.full-width{'ng-model' => 'current_user.last_name', 'placeholder' => 'Họ', autocomplete: 'off'}
+              %input.form-control.full-width{'ng-model' => 'user.last_name', 'placeholder' => 'Họ', autocomplete: 'off'}
             
             .col-xs-4.name_part
             
-              %input.form-control{'ng-model' => 'current_user.middle_name', 'placeholder' => 'Tên Lót', autocomplete: 'off'}
+              %input.form-control{'ng-model' => 'user.middle_name', 'placeholder' => 'Tên Lót', autocomplete: 'off'}
                           
             .col-xs-4.name_part
             
-              %input.form-control{'ng-model' => 'current_user.first_name', 'placeholder' => 'Tên', autocomplete: 'off'}
+              %input.form-control{'ng-model' => 'user.first_name', 'placeholder' => 'Tên', autocomplete: 'off'}
     
   
       .form-group
@@ -39,7 +39,7 @@
         
         .col-sm-6
         
-          %input.form-control{'ng-model' => 'current_user.email', 'placeholder' => 'Email', autocomplete: 'off', readonly: true}
+          %input.form-control{'ng-model' => 'user.email', 'placeholder' => 'Email', autocomplete: 'off', readonly: true}
       
       .form-group
        
@@ -49,7 +49,7 @@
                   
         .col-sm-6
         
-          %input.form-control{'ng-model' => 'current_user.password', 'placeholder' => 'Mật khẩu', autocomplete: 'off'}
+          %input.form-control{'ng-model' => 'user.password', 'placeholder' => 'Mật khẩu', autocomplete: 'off'}
         
       .form-group
         
@@ -59,7 +59,7 @@
                    
         .col-sm-6
         
-          %input.form-control{'ng-model' => 'current_user.password_confirmation', 'placeholder' => 'Nhập lại mật khẩu', autocomplete: 'off'}
+          %input.form-control{'ng-model' => 'user.password_confirmation', 'placeholder' => 'Nhập lại mật khẩu', autocomplete: 'off'}
       
       .form-group
             
@@ -67,22 +67,22 @@
         
         .col-sm-6
         
-          %img{'ng-src' => '{{current_user.avatar.thumb.url}}', 'ng-show' => 'current_user.avatar.thumb.url', style: 'margin-bottom:2px'}
+          %img{'ng-src' => '{{user.avatar.thumb.url}}', 'ng-show' => 'user.avatar.thumb.url', style: 'margin-bottom:2px'}
           
           %span.btn.btn-default.btn-file
             
-            %input{'ngf-select' => true, 'ng-model' => "current_user.avatar", type: "file", accept: "image/*"}
+            %input{'ngf-select' => true, 'ng-model' => "user.avatar", type: "file", accept: "image/*"}
             
       .form-group.gender_container
               
         .col-sm-6.col-sm-offset-3
           
           %label
-            %input#user_gender_female{"ng-model" => "current_user.gender", :type => "radio", :value => "female"}/
+            %input#user_gender_female{"ng-model" => "user.gender", :type => "radio", :value => "female"}/
             Nữ
             
           %label  
-            %input#user_gender_male{"ng-model" => "current_user.gender", :type => "radio", :value => "male"}/
+            %input#user_gender_male{"ng-model" => "user.gender", :type => "radio", :value => "male"}/
             Nam
       
       .form-group
@@ -95,4 +95,3 @@
           
             %span.alert-message {{flash.message}}
           
-      
