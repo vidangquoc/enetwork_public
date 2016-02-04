@@ -4,39 +4,33 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
+  $state          = $injector.get('$state')
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
   httpApi         = $injector.get('httpApi')
+  Auth            = $injector.get('Auth')
   Constants       = $injector.get('Constants')
-  deviceDetector  = $injector.get('deviceDetector')
+  platform        = $injector.get('platform')
   invalidPointDetector  = $injector.get('invalidPointDetector')
   reviewDataStorer      = $injector.get('reviewDataStorer')
-
-  $scope.states = {}
-  
-  $scope.spelling = ''
-  
-  learning_phases = ['spelling', 'grammar', 'speaking'] 
+  reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
   phases = {
     reviewing: ['spelling', 'speaking'] #listening
     learning: ['spelling', 'grammar', 'speaking'],
   }
   
-  $scope.states.mode = $scope.phases = around_levels = current_score = null;
-  
-  $scope.review_active = false;
-  
-  $scope.hide_nav_bar = ->
-  
-  $scope.$watch "states", ->
-    if $scope.review_active
-      store_review_data()
-  , true
-  
   init_page = ->
     
+    $scope.states = {}
+  
+    $scope.spelling = ''
+    
+    $scope.states.mode = $scope.phases = null;
+  
+    $scope.review_active = false;
+  
     soundHandler.setup
     
       sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
@@ -50,6 +44,21 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else
       
       load_review_data_from_server()
+    
+    set_up_watches_and_subscribers()  
+      
+  set_up_watches_and_subscribers = ->
+    
+    $scope.$watch "states", ->
+      if $scope.review_active
+        store_review_data()
+    , true
+    
+    reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
+    
+    $scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
+    
+    $scope.$on('$destroy', -> reviewInactivityDetector.stop())
         
   load_review_data_from_server = ->
     
@@ -155,7 +164,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       play_sound()
       display_point reviewTracker.next_point()
     
-    $scope.hide_nav_bar()
+    $scope.hide_nav_bar() if platform.is_web_app() #for web version only
     
     invalidPointDetector.detect current_point()
   
@@ -256,8 +265,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     play_sound() if $scope.states.current_phase != 'grammar'
     
-    #store_review_data()
-    
   register_sounds =->
   
     return if no_points()
@@ -269,6 +276,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   display_point = (point) ->
     
     $scope.states.chosen_answer_id = null
+    
+    $scope.states.current_point_id = point.id
     
     $scope.current_point = point
   
@@ -314,6 +323,16 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
   
+  detect_if_reviewing_points_are_submited_somewhere_else = ->
+    
+    httpApi.post('/user_points/undue_points_exists_in', point_ids: reviewTracker.data().point_ids).then (response) ->
+      
+      if response.data.has_undue
+      
+        reviewDataStorer.clear()
+        
+        $scope.logout()
+        
   #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used
   $timeout -> init_page()
     

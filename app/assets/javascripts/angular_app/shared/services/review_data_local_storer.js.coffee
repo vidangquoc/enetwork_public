@@ -33,6 +33,8 @@ app.factory 'reviewDataStorer', ['$injector', ($injector) ->
         
         false
         
+    clear: -> localStorageService.remove(@storage_key(), null)
+        
     local_storage_supported: -> localStorageService.isSupported
     
     storage_key: -> 'review_data_of_user_' + $rootScope.currentUser.id

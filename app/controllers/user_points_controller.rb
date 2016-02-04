@@ -78,6 +78,14 @@ class UserPointsController < ApplicationController
     
   end
   
+  def undue_points_exists_in
+    if current_user.undue_points_exists_in?(params[:point_ids])
+      render json: {has_undue: true}
+    else
+      render json: {has_undue: false}
+    end
+  end
+  
   def make_points_due
     if current_user.email == "laogiangongan@yahoo.com.vn"
       current_user.user_points.update_all review_due_date: DateTime.now - 1.days
