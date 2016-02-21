@@ -1036,5 +1036,37 @@ describe User do
     end
     
   end
+  
+  describe 'friend_add' do
+    
+    before :each do
+      @other_user = User.one
+    end
+    
+    it 'adds other user as a friend' do
+      @user.friend_add(@other_user)
+      expect(@user.friends.map(&:id)).to include(@other_user.id)
+      expect(@other_user.friends.map(&:id)).to include(@user.id)
+    end
+    
+    it 'does not add the same user twice' do
+      @user.friend_add(@other_user)
+      @user.friend_add(@other_user)
+      expect(@user.friends.map(&:id)).to eq [@other_user.id]
+    end
+    
+  end
+  
+  describe 'unfriend' do
+    
+    it 'unfriends other user' do
+      @other_user = User.one
+      @user.friend_add(@other_user)
+      @user.unfriend(@other_user)
+      expect(@user.friends.reload.map(&:id)).not_to include(@other_user.id)
+      expect(@other_user.friends.map(&:id)).not_to include(@user.id)  
+    end
+    
+  end
       
 end

@@ -197,11 +197,7 @@ class User < ActiveRecord::Base
   def activate    
     update_attribute :status, STATUSES[:active]
   end
-  
-  def friend_with?(user)
-    ! friends.where(:id => user.id ).first.nil?
-  end
-  
+    
   def add_points_of_current_lesson
     
     old_level = self.level
@@ -336,6 +332,21 @@ class User < ActiveRecord::Base
     user_points.undue.where(point_id: point_ids).any?
   end
   
+  def friend_add(other_user)
+    add_user_as_a_friend(other_user)
+  end
+  
+  def friend_with?(other_user)
+    friends.where(:id => other_user.id).any?
+  end
+  
+  def unfriend(other_user)
+    transaction do
+      friendships.where(friend_id: other_user.id).destroy_all
+      inverse_friendships.where(user_id: other_user.id).destroy_all
+    end
+  end
+  
   private
   
   def find_valid_points_and_put_to_bag(point_ids)
@@ -383,16 +394,26 @@ class User < ActiveRecord::Base
   end
   
   def add_users_as_friends(users)
-    existing_friend_ids = friendships.map(&:id)
+    existing_friend_ids = friendships.map(&:friend_id)
     new_friends         = users.select{|user| ! existing_friend_ids.include?(user.id) }
-    friendships.create(new_friends.map {|friend| {:friend_id => friend.id} })
+    new_friends.each do |new_friend|
+      add_user_as_a_friend(new_friend)
+    end
+  end
+  
+  def add_user_as_a_friend(other_user)
+    if ! friend_with?(other_user)
+      transaction do
+        inverse_friends << other_user
+        friends << other_user
+      end
+    end
   end
   
   def add_as_friend_of_inviter
     inviter = Invitation.find_inviter_for_user(self)    
-    if not inviter.nil? and not friend_with?(inviter)      
-      inverse_friends << inviter
-      friends << inviter
+    if not inviter.nil?    
+      add_user_as_a_friend(inviter)
     end
   end
     
