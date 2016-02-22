@@ -297,7 +297,7 @@ class User < ActiveRecord::Base
     
     self.level = Level.get_level_for_score(self.score)
     
-    save
+    save(validate: false)
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
