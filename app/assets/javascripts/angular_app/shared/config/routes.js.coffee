@@ -36,6 +36,11 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
     views: 'logged_content':
       templateUrl: "templates/profile.html"
       controller: 'ProfileCtrl'
+  ).state('logged.version'
+    url: '/version'
+    views: 'logged_content':
+      templateUrl: "templates/app_version.html"
+      controller: 'AppVersionCtrl'
   )
   #.state('logged.invite_friends'
   #  url: '/invite_friends',

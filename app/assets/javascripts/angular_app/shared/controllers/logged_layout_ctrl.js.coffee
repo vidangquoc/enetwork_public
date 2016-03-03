@@ -5,7 +5,8 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
   $rootScope  = $injector.get('$rootScope')
   Auth        = $injector.get('Auth')
   $window     = $injector.get('$window')
-    
+  serverLogger     = $injector.get('serverLogger')
+  
   $scope.logout = ->
     
     if platform.is_mobile_app()
@@ -38,4 +39,59 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
     
     $rootScope.hide_nav_bar =-> $rootScope.nav_bar_visible = false
   
+  
+  if platform.is_mobile_app()
+    
+    $ionicPopup = $injector.get('$ionicPopup')  
+    
+    #Update app code with new release from Ionic Deploy
+    deploy = new Ionic.Deploy()
+  
+    $scope.doUpdate = ->
+      $scope.showUpdatingProgress()
+      deploy.update().then ((res) ->
+      ), ((err) ->
+        serverLogger.log('Ionic Deploy: Update error!')
+      ), (prog) ->
+        $scope.setUpdatingProgressValue(prog);
+  
+    $scope.checkForUpdates = ->
+      deploy.check().then ((hasUpdate) ->
+        if hasUpdate
+          $scope.showUpdatePopup() 
+      ), (err) -> serverLogger.log 'Ionic Deploy: Unable to check for updates: ' + err
+    
+    $scope.showUpdatePopup = ->
+      
+      updatePopup = $ionicPopup.show(
+        title: 'Ứng dụng có phiên bản mới.'
+        subTitle: 'Xin vui lòng cập nhật!'
+        scope: $scope
+        buttons: [
+          {
+            text: 'Cập Nhật'
+            type: 'button-positive'
+            onTap: (e) ->
+              updatePopup.close()
+              $scope.doUpdate()
+          }
+        ])
+    
+    $scope.showUpdatingProgress = ->
+      
+      $scope.progressval = 0
+      
+      $injector.get('$ionicLoading').show({
+        scope: $scope
+        template: '<progress max="100" value="{{ progressval }}" style="width: 150px"> </progress>'
+      })
+    
+    $scope.setUpdatingProgressValue = (value)->
+      if(value >= 100)
+        $injector.get('$ionicLoading').hide()
+      else
+        $scope.progressval = value
+        
+    $scope.checkForUpdates();
+
 ]);

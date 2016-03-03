@@ -1,7 +1,5 @@
 app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
-  console.log "LOADED!"
-  
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
   $state          = $injector.get('$state')
@@ -25,7 +23,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.states = {}
   
-    $scope.spelling = ''
+    $scope.states.spelling = ''
     
     $scope.states.mode = $scope.phases = null;
   
@@ -179,11 +177,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       $('#point_spelling').effect('shake')
       
-    $scope.spelling = ''
+    $scope.states.spelling = ''
   
-  spelling_empty =->  $scope.spelling == ''
+  spelling_empty =->  $scope.states.spelling == ''
   
-  spelling_correct =-> current_point().content.toLowerCase() == $scope.spelling.toLowerCase().replace(/\s+/g,' ')
+  spelling_correct =-> current_point().content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
   current_point =-> reviewTracker.current_point()
   
