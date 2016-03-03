@@ -10,6 +10,7 @@ class User < ActiveRecord::Base
   GENDERS = ['male', 'female']
   STATUSES = {:not_confirmed=>0, :active => 1}
   EMAIL_FORMAT = /\A([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})\z/i
+  USER_TYPES = ['normal','tester','new_change_eager']
   
   validates :email, {
     :presence => true,
@@ -29,6 +30,7 @@ class User < ActiveRecord::Base
     :presence => {on: :update},
     :inclusion => {:in => GENDERS, allow_blank: true}
   }
+  
   validates :first_name, {
     :presence => true   
   }
@@ -43,6 +45,10 @@ class User < ActiveRecord::Base
   
   validates :relationship_to_beloved, {
     presence: true, on: :image_of_beloved_uploader
+  }
+  
+  validates :user_type, {
+    :inclusion => {:in => USER_TYPES}
   }
   
   has_many :invitations, :foreign_key => 'sender_id'

@@ -14,6 +14,7 @@ FactoryGirl.define do
     gender "male"
     level_id 0
     current_lesson_id 0
+    user_type 'normal'
     after(:build) do |user|
       user.status = User::STATUSES[:active] # for attribute that is not attr_accessible
     end
