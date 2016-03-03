@@ -46,6 +46,11 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
     
     #Update app code with new release from Ionic Deploy
     deploy = new Ionic.Deploy()
+    
+    if $rootScope.currentUser.user_type == 'tester'
+      deploy.setChannel("staging")
+    else if $rootScope.currentUser.user_type == 'new_change_eager'
+      deploy.setChannel("eager")
   
     $scope.doUpdate = ->
       $scope.showUpdatingProgress()

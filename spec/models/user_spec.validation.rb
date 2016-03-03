@@ -99,4 +99,8 @@ describe User do
   
   it { should have_db_index :email }
   
+  describe 'user_type' do
+    it { should validate_inclusion_of(:user_type).in_array User::USER_TYPES }
+  end
+  
 end
