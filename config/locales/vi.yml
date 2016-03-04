@@ -189,6 +189,10 @@ vi:
   users:
     basic_information:
       update_success: Đã cập nhật.
+    recover_password:
+      non_existing_account: Tài khoản này không tồn tại.
+      email_required: Hãy nhập email.
+  
   
   invitations:
     new:

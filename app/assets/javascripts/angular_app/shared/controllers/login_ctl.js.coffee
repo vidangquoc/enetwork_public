@@ -48,5 +48,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
     $scope.user.password = ''
     
     $scope.user.email = '' if all
+  
+  $scope.to_password_recover = -> $state.go('anonymous.recover_password', email: $scope.user.email)
        
 ]

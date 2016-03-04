@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   
-  skip_before_filter :authenticate, :only => [:create, :confirm_registration]
+  skip_before_filter :authenticate, :only => [:create, :confirm_registration, :recover_password]
   
   def show
     render json: User.find(params[:id])
@@ -10,7 +10,7 @@ class UsersController < ApplicationController
 
     @user = User.new(user_params)
     
-    @user.generate_password
+    @user.password = User.generate_password
     
     if @user.save
       UserMailer.confirm_registration(@user).deliver
@@ -38,6 +38,25 @@ class UsersController < ApplicationController
         render json: current_user.errors, status: :unprocessable_entity
       end
     end
+  end
+  
+  def recover_password
+    
+    if params[:email].blank?
+      render json: {message: t('users.recover_password.email_required')}, status: :unprocessable_entity and return
+    end
+    
+    user = User.find_by email: params[:email]
+    
+    if user.nil?
+      render json: {message: t('users.recover_password.non_existing_account')}, status: :unprocessable_entity
+    else
+      recovering_password = User.generate_password
+      user.set_recovering_password(recovering_password)
+      UserMailer.recover_password(user).deliver
+      render json: {}
+    end
+    
   end
   
   def upload_and_crop_image_of_beloved
