@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base  
   
-  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password
+  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password
       
   MONTHS = (1..12).collect {|month| [month, month]}  
   DAYS = (1..31).collect {|day| [day, day] }
@@ -152,27 +152,28 @@ class User < ActiveRecord::Base
   end
     
   def password=(passwd)
-    
     @password = passwd || ''
     self.salt = generate_salt if new_record?
     self.hashed_password = encrypt_password(@password, salt) if !passwd.blank?
-    
+  end
+  
+  def recovering_password=(passwd)
+    @recovering_password = passwd || ''    
+    self.hashed_recovering_password = encrypt_password(@recovering_password, salt) if !passwd.blank?
   end  
     
-  def self.authenticate(email, submitted_password)    
-    user = where(' email = ? ', email).first
-    return nil if user.nil?
-    return user if user.has_password?(submitted_password)
-  end
-
-  def self.authenticate_with_salt(id, cookie_salt)
-    user = find_by_id(id)
-    (user && user.salt == cookie_salt) ? user : nil
-  end
+  def set_recovering_password(passwd)
+    self.recovering_password = passwd
+    self.save(validate: false)
+  end    
   
   def has_password?(passwd)
     hashed_password == encrypt_password(passwd, self.salt)
-  end        
+  end
+  
+  def has_recovering_password?(recovering_passwd)
+    hashed_recovering_password == encrypt_password(recovering_passwd, self.salt)
+  end
   
   def method_missing(method_name, *args, &block)    
     matches = method_name.to_s.match(/^is_status_(.*)\?$/)    
@@ -330,10 +331,6 @@ class User < ActiveRecord::Base
     (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
   
-  def generate_password
-    self.password = ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
-  end
-  
   def undue_points_exists_in?(point_ids)
     user_points.undue.where(point_id: point_ids).any?
   end
@@ -467,3 +464,36 @@ class User < ActiveRecord::Base
   end
   
 end
+
+class << User
+  
+  def generate_password
+    ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
+  end
+  
+  def authenticate(email, passwd)    
+    user = where(' email = ? ', email).first
+    return user if !user.nil? && user.has_password?(passwd)
+    nil
+  end
+
+  def authenticate_with_salt(id, cookie_salt)
+    user = find_by_id(id)
+    (user && user.salt == cookie_salt) ? user : nil
+  end
+  
+  def has_recovering_password?(email, passwd)
+    user = User.find_by(email: email)
+    return !user.nil? && user.has_recovering_password?(passwd)
+  end
+  
+  def authenticate_by_recovering_password(email, passwd)
+    user = User.find_by(email: email)
+    if !user.nil? && user.has_recovering_password?(passwd)
+      user.update_attribute :password, passwd
+      return user
+    end
+  end
+  
+end
+

@@ -409,7 +409,7 @@ describe User do
     
   end
       
-  describe 'password= method' do
+  describe 'password=' do
     
     describe 'create new user' do
       
@@ -445,23 +445,48 @@ describe User do
       
   end
   
-  describe 'authenticate method' do
+  describe 'User#authenticate' do
       
-    it 'should return user object with correct email and password' do      
+    it 'returns user object with correct email and password' do      
       expect(User.authenticate(@user.email, @user.password)).to eq @user
-    end      
-    
-    it 'should return nil with wrong email' do
+    end
+        
+    it 'returns nil with wrong email' do
       expect(User.authenticate("wrongemail@mail.com", @user.password)).to be_nil  
     end
           
-    it 'should return nil with wrong password' do
+    it 'returns nil with wrong password' do
       expect(User.authenticate(@user.email, "wrongpassword")).to be_nil        
     end
     
   end
   
-  describe 'authenticate_with_salt method' do     
+  describe "User#authenticate_by_recovering_password" do
+    
+    before :each do
+      @user.update_attribute :recovering_password, 'recovering_password'
+    end
+    
+    it 'returns user object with correct email and recovering password' do
+      expect(User.authenticate_by_recovering_password(@user.email, 'recovering_password')).to eq @user
+    end
+    
+    it "sets password to recovering password if the authentication succeeds" do
+      User.authenticate_by_recovering_password(@user.email, 'recovering_password')
+      expect(@user.reload.has_password?('recovering_password')).to be true
+    end
+    
+    it 'returns nil with wrong email' do
+      expect(User.authenticate_by_recovering_password("wrongemail@mail.com", 'recovering_password')).to be nil  
+    end
+          
+    it 'returns nil with wrong recovering password' do
+      expect(User.authenticate_by_recovering_password(@user.email, "wrong_recovering_password")).to be nil        
+    end
+    
+  end
+  
+  describe 'authenticate_with_salt' do     
       
     it 'should return user object with correct salt' do
       expect(User.authenticate_with_salt(@user.id,@user.salt)).to eq @user
@@ -473,17 +498,43 @@ describe User do
     
   end
   
-  describe 'has_password? method' do
+  describe 'has_password?' do
     
-    it 'should return true with correct password' do
+    it 'returns true if the passed in value matches password' do
       expect(@user.has_password?(@user.password)).to be true
     end
     
-    it 'should return false with wrong password' do
+    it 'returns false if the passed in value does not match password' do
       expect(@user.has_password?('wrong_password')).to be false
     end
     
-  end   
+  end
+  
+  describe 'has_recovering_password?' do
+    
+    before :each do
+      @user.update_attribute :recovering_password, 'recovering_password'
+    end
+    
+    it 'returns true if the passed in value matches recovering password' do
+      expect(@user.has_recovering_password?(@user.recovering_password)).to be true
+    end
+    
+    it 'returns false if the passed in value does not match recovering password' do
+      expect(@user.has_recovering_password?('wrong_recovering_password')).to be false
+    end
+    
+  end  
+
+  describe 'set_recovering_password' do
+    it 'sets recovering password successfull event if the user has invalid data' do
+      @user.first_name = nil
+      @user.save(validate: false)
+      expect(@user.valid?).to be false
+      @user.set_recovering_password('recovering_password')
+      expect(@user.reload.has_recovering_password?('recovering_password')).to be true
+    end
+  end
   
   describe 'confirm_registration method' do
     
@@ -996,15 +1047,15 @@ describe User do
     end
   end
   
-  describe 'generate_password' do
+  describe 'User#generate_password' do
     
     it 'generates a password that starts with 3 letters and ends with 3 digits' do
       
-      @user.generate_password
+      password = User.generate_password
       
-      expect(@user.password.length).to be 6
+      expect(password.length).to be 6
       
-      expect(@user.password).to match(/[a-z]{3}[0-9]{3}/)
+      expect(password).to match(/[a-z]{3}[0-9]{3}/)
       
     end
     

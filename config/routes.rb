@@ -12,6 +12,7 @@ Enetwork::Application.routes.draw do
       get :friends
       post :confirm_registration
       post :update_profile
+      post :recover_password
     end
   end
   resources :sessions, only: [:create, :destroy]

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160303022650) do
+ActiveRecord::Schema.define(version: 20160303094843) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -384,7 +384,7 @@ ActiveRecord::Schema.define(version: 20160303022650) do
     t.string   "salt"
     t.date     "birthday"
     t.string   "gender"
-    t.integer  "status",                  default: 0
+    t.integer  "status",                     default: 0
     t.string   "confirmation_hash"
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -394,9 +394,10 @@ ActiveRecord::Schema.define(version: 20160303022650) do
     t.string   "avatar"
     t.string   "image_of_beloved"
     t.string   "relationship_to_beloved"
-    t.boolean  "image_of_beloved_ready",  default: false
-    t.integer  "score",                   default: 0
-    t.string   "user_type",               default: "normal"
+    t.boolean  "image_of_beloved_ready",     default: false
+    t.integer  "score",                      default: 0
+    t.string   "user_type",                  default: "normal"
+    t.string   "hashed_recovering_password"
   end
 
   add_index "users", ["email"], name: "index_users_on_email", using: :btree

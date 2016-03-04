@@ -9,30 +9,38 @@ class SessionsController < ApplicationController
       render json: current_user
     else
       
-      username = params[:user][:email]
+      email = params[:user][:email]
       password = params[:user][:password]
       
-      if not(username.blank? or password.blank?)
-        
-        user = User.authenticate(username,password)
+      user = nil
       
-        if !user.nil?
-          
-          sign_in user
+      if not(email.blank? or password.blank?)
         
-          if not user.is_status_active?
-            user.activate          
-          end
-          
-          render json: current_user and return
-          
-        end
+        user = User.authenticate(email,password)
+        
+        if user.nil?
+          user = User.authenticate_by_recovering_password(email, password)
+        end              
         
       end
       
-      user=User.new
-      user.errors.add :base, :signin_invalid
-      render json: user.errors[:base], status: :unauthorized
+      if !user.nil?
+        
+        sign_in user
+        
+        if not user.is_status_active?
+          user.activate          
+        end
+        
+        render json: current_user
+        
+      else
+        
+        user=User.new
+        user.errors.add :base, :signin_invalid
+        render json: user.errors[:base], status: :unauthorized
+        
+      end
       
     end
     
