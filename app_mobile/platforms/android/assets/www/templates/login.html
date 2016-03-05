@@ -1,0 +1,32 @@
+<ion-view view-title="Đăng Nhập">
+  <ion-content>
+    <div flash-alert duration="0" ng-show="alert_shown" active-class="alert alert-dismissible" role="alert">
+      <button ng-click="hide()" type="button" class="close" data-dismiss="alert">
+        <span aria-hidden="true" >&times;</span>
+      </button>
+      {{flash.message}}
+    </div>
+    <div class="list">
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Email:</span>
+        <input ng-model="user.email" type="email" placeholder="Email">
+      </label>
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Mật khẩu:</span>
+        <input ng-model="user.password" type="password" placeholder="Mật khẩu">
+      </label>      
+      <div class="padding text-center">
+        <ion-spinner ng-show='logging'></ion-spinner>
+        <button ng-click="login()" ng-show='!logging' class="button button-positive" style='vertical-align:middle'>
+          Đăng nhập
+        </button>
+      </div>
+      <div class="padding text-center">
+        hoặc
+      </div>
+      <div class="padding text-center">
+        <a href='#register'>Đăng Kí</a>
+      </div>
+    </div>
+  </ion-content>
+</ion-view>

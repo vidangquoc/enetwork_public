@@ -1,0 +1,3 @@
+gulp config_production
+ionic build --release android
+gulp config_development

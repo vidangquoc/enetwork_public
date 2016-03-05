@@ -1,0 +1,5 @@
+gulp config_run
+gulp sass
+gulp coffee
+ionic run android -s -c
+gulp config_development

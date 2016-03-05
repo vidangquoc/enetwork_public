@@ -1,0 +1,45 @@
+.calm{
+  color: $calm;
+}
+
+.assertive{
+  color: $assertive;
+}
+
+.dark{
+  color: $dark;
+}
+
+.button.spinner{
+  position: relative;
+}
+
+.button.spinner div{
+  position: absolute;
+  top: 8px;
+}
+
+.padding_1em{
+  padding: 1em
+}
+
+div.item-input-div {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -moz-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 5px 16px;
+}
+
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important;
+}

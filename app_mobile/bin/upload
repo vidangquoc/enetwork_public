@@ -1,0 +1,5 @@
+gulp config_production
+gulp sass
+gulp coffee
+ionic upload
+gulp config_development

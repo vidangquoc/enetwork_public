@@ -1,0 +1,127 @@
+<ion-view view-title="Ôn Tập">
+  <ion-content>
+    
+    <input type='hidden' ng-init = "swf_files_path = 'lib/SoundManager2/swf/soundmanager2.swf'" />
+        
+    <div id='display_screen' x-full-page>
+            
+      <div id='review_pane' ng-show='review_active'>
+        
+        <div class='alert alert-info'>
+          
+          <div ng-show="states.current_phase == 'spelling'">
+            Nhập và đọc từ tiếng anh của:
+          </div>
+          
+          <div ng-show="states.current_phase == 'grammar'">
+            Hãy chọn câu trả lời đúng:
+          </div>
+          
+          <div ng-show="states.current_phase == 'listening'">
+            Nghe và lập lại những gì bạn nghe thấy
+          </div>
+          
+          <div ng-show="states.current_phase == 'speaking'">
+            Đọc câu tiếng anh tương ứng với câu sau:
+          </div>
+          
+        </div>
+        
+        
+        <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'">
+          
+          <div ng-show="states.current_phase == 'spelling'" class='padding_1em'>
+            <small ng-show="'current_point.point_type'">
+              <em>
+                {{current_point.point_type}}.
+              </em>
+            </small>
+            {{current_point.meaning}}
+          </div>
+          
+          <div ng-show="states.current_phase == 'grammar'">
+            <div class='padding'>
+              <h4>{{current_point.question.content}}</h4>
+            </div>
+            <ion-list>
+              <ion-radio
+                ng-repeat='answer in current_point.question.answers track by answer.id'
+                ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}' >{{answer.content}}
+              </ion-radio>
+            </ion-list>
+            <div class='padding text-center'>
+              <a href='#/lessons/{{current_point.main_example.grammar_point.lesson_id}}'>
+                Xem ngữ pháp
+              </a>
+            </div>
+          </div>
+          
+          <div ng-show="states.current_phase == 'speaking'" class='padding_1em'>
+            {{current_point.main_example.meaning}}
+          </div>
+          
+        </div>
+          
+        
+        <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
+          <div ng-show="states.current_phase == 'spelling'">
+            <span>
+              {{current_point.split_content || current_point.content}}
+            </span>
+            <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
+            <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'
+              <small>
+                (Xem hình minh họa)
+              </small>
+            </a>
+          </div>
+          <div ng-show="states.current_phase == 'speaking'">
+            {{current_point.main_example.content}}
+          </div>
+        </div>
+        
+        <div ng-show="states.current_phase == 'spelling'">
+          <div>
+            <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
+            <label class="item item-input" id='point_spelling' >
+              <input type="text" ng-model='states.spelling' >
+            </label>
+          </div>
+        </div>
+        
+      </div>
+      
+      <div id='bottom_btns'>
+        
+        <button class='button button-assertive' ng-click='remind_point()' ng-show='review_active'>
+          <i class='icon ion-help' ></i>
+        </button>
+        
+        <button class='button spinner' ng-show='!review_active'>
+          <div>
+            <ion-spinner></ion-spinner>
+          </div>
+        </button>
+        <button class='button button-calm' ng-click='move_on_to_next_point()' ng-show='review_active'>
+          <i class='icon ion-arrow-right-a' ></i>
+        </button>
+        
+      </div>
+      
+      <div id='number_of_points_container'>
+        Đã học
+        <span class='calm'>{{total_points}}</span> mục, cần ôn
+        <span class='assertive'>{{due_points}}</span>  mục
+      </div>
+      
+      <show_level data='level_data'></show_level>
+      
+    </div>
+    
+    <!-- Teaser Modal -->
+    <teaser_update_modal data='teaser_data' visible='review.teaser_updater_shown' x-update-teaser-path='/user_actions/(action_id)/update_teaser' ></teaser_update_modal>
+    <!-- New Level Modal -->
+    <new_level_modal x-new_level='new_level' x-visible='review.new_level_shown'></new_level_modal>
+    
+  </ion-content>
+</ion-view>

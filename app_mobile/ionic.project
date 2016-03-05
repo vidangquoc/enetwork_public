@@ -1,0 +1,13 @@
+{
+	"name": "Enetwork Development",
+	"app_id": "",
+	"gulpStartupTasks": [
+		"coffee",
+		"sass",
+		"watch"
+	],
+	"watchPatterns": [
+		"www/**/*",
+		"!www/lib/**/*"
+	]
+}
