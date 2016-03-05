@@ -6,7 +6,7 @@
 
   #display_screen{style: 'display:block', "ng-cloak" => true, "x-full-page" => true}
     
-    #number_of_points_container{'ng-show' => 'nav_bar_visible'}
+    #number_of_points_container
       %h5
         Đã học    
         %span.text-primary
@@ -16,7 +16,7 @@
         {{due_points}}
         mục  
     
-    %show_level{"data" => "level_data", 'ng-show' => 'nav_bar_visible'}
+    %show_level{"data" => "level_data"}
     
     #review_pane{'ng-show' => 'review_active'}
       

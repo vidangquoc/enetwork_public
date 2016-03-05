@@ -5,7 +5,6 @@
 
 //= require jquery-ui/effect-shake
 //= require jquery.powertip/jquery.powertip
-//= require bootstrap-autohidingnavbar/dist/jquery.bootstrap-autohidingnavbar.min.js
 //= require soundmanager2/script/soundmanager2
 //= require howler/howler
 //= equire bootstrap-tokenfield

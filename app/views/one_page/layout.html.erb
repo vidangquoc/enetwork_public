@@ -32,8 +32,8 @@
   
   <body ng-app="app" ng-cloak >
     
-		<div class="container-fluid" id = 'main_container' ui-view ></div>
-    
+		<div ui-view ></div>
+				
     <div ng-controller="BackButtonCtrl" >
       <a  ng-show='show_back' ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
         <i class='fa fa-arrow-left'></i>

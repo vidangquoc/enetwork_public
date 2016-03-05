@@ -10,9 +10,7 @@ app.controller 'BackButtonCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $rootScope.$on '$stateChangeSuccess', ->
     
-    $rootScope.show_back = $stateParams.show_back
-    
-    $rootScope.nav_bar_visible = !$rootScope.show_back
+    $rootScope.show_back = $stateParams.show_back?
     
   $scope.go_back = -> $window.history.back();
   

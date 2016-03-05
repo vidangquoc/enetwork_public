@@ -6,7 +6,8 @@ app.directive 'fullPage', [ '$timeout', ($timeout)->
       
       resize_to_full = ->
         
-        top_navbar = parseInt( $('#main_container').css('padding-top'), 10 )
+        #top_navbar = parseInt( $('#top_navbar').css('padding-top'), 10 )
+        top_navbar = $('#top_navbar').outerHeight()
     
         viewport_height = $(window).height()
       

@@ -1,6 +1,4 @@
-<div ng-click='show_nav_bar()' id="show_nav_trigger"></div>
-	
-<div x-auto-hide-nav-bar x-nav-bar-visible='nav_bar_visible' class="navbar navbar-inverse navbar-fixed-top" id='top_navbar' >
+<div class="navbar navbar-inverse navbar-default" id='top_navbar' >
   
   <div class="container-fluid" >
     
@@ -33,6 +31,8 @@
 
 <ng-include src="'templates/_flash.html'" ></ng-include>
 
-<div ui-view='logged_content' class='row'>
+<div class='container-fluid'>
+	<div ui-view='logged_content' class='row'>	
+</div>
   
 </div>

@@ -68,12 +68,12 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
       templateUrl: 'templates/login.html'
       controller: 'LoginCtrl'
   ).state('anonymous.register',
-    url: '/register'
+    url: '/register?show_back'
     views: 'anonymous_content':
       templateUrl: 'templates/register.html'
       controller: 'RegisterCtrl'
   ).state('anonymous.recover_password',
-    url: '/recover_password?email'
+    url: '/recover_password?email&show_back'
     views: 'anonymous_content':
       templateUrl: 'templates/recover_password.html'
       controller: 'RecoverPasswordCtrl'

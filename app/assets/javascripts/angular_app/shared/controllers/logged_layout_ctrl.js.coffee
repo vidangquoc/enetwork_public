@@ -30,16 +30,7 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
       $window.location.reload(true)
       
     )
-  
-  if platform.is_web_app()
-  
-    $rootScope.nav_bar_visible = true
     
-    $rootScope.show_nav_bar =-> $rootScope.nav_bar_visible = true
-    
-    $rootScope.hide_nav_bar =-> $rootScope.nav_bar_visible = false
-  
-  
   if platform.is_mobile_app()
     
     $ionicPopup = $injector.get('$ionicPopup')  

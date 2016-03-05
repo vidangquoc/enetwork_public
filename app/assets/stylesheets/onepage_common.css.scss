@@ -9,13 +9,13 @@ html, body{
   height: 100%;
 }
 
-#main_container{
-  padding-top: 50px;
-  position: relative;
+#top_navbar{
+  margin: 0
 }
 
 .main_content{
-  padding-top: 15px;
+  padding-top: 10px;
+  position: relative;
 }
 
 #main_flash div.alert{
@@ -40,24 +40,6 @@ span.inline-alert, span.inline-alert{
   display: inline-block;
   position: absolute;
   bottom: 1px;
-  left: 50%;
-  -webkit-transform: translate(-50%, 0);
-  transform: translate(-50%, 0);
-}
-
-#show_nav_trigger{
-  width:  50px;
-  height: 25px;
-  background-color: lightgray;
-  display: inline-block;
-  cursor: pointer;
-  z-index: 1000;
-  position: absolute;
-  border-radius: 0px 0px 30px 30px;
-  -moz-border-radius: 0px 0px 30px 30px;
-  -webkit-border-radius: 0px 0px 30px 30px;
-  border: 0px solid #000000;
-  top: 0px;
   left: 50%;
   -webkit-transform: translate(-50%, 0);
   transform: translate(-50%, 0);
