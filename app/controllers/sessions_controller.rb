@@ -20,27 +20,34 @@ class SessionsController < ApplicationController
         
         if user.nil?
           user = User.authenticate_by_recovering_password(email, password)
-        end              
-        
-      end
-      
-      if !user.nil?
-        
-        sign_in user
-        
-        if not user.is_status_active?
-          user.activate          
         end
         
-        render json: current_user
+        if !user.nil?
         
+          sign_in user
+          
+          if not user.is_status_active?
+            user.activate          
+          end
+          
+          render json: current_user
+          
+        else
+          
+          user=User.new
+          user.errors.add :base, :signin_invalid
+          render json: user.errors[:base], status: :unauthorized
+          
+        end
+      
       else
-        
+    
         user=User.new
-        user.errors.add :base, :signin_invalid
-        render json: user.errors[:base], status: :unauthorized
-        
+        user.errors.add :base, :signin_email_and_password_required
+        render json: user.errors[:base], status: :unauthorized       
+             
       end
+      
       
     end
     
