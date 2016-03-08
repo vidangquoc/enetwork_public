@@ -1089,7 +1089,7 @@ app.controller('ReviewCtrl', [
         play_sound();
         display_point(reviewTracker.next_point());
       } else {
-        $('#point_spelling').effect('shake');
+        $('#review_pane').effect('shake');
       }
       return $scope.states.spelling = '';
     };
@@ -1105,10 +1105,10 @@ app.controller('ReviewCtrl', [
     check_grammar_answer = function() {
       clear_grammar_answer_statuses();
       if ($scope.states.chosen_answer_id == null) {
-        return $("#current_point").effect('shake');
+        return $("#review_pane").effect('shake');
       } else if (right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) !== current_point().question.right_answer_id) {
         $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id;
-        return $("#current_point").effect('shake');
+        return $("#review_pane").effect('shake');
       } else {
         return display_point(reviewTracker.next_point());
       }

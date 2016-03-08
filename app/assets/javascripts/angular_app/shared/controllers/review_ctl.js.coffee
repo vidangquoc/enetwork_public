@@ -173,7 +173,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     else
       
-      $('#point_spelling').effect('shake')
+      $('#review_pane').effect('shake')
       
     $scope.states.spelling = ''
   
@@ -189,12 +189,12 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if ! $scope.states.chosen_answer_id?
       
-      $("#current_point").effect('shake')
+      $("#review_pane").effect('shake')
       
     else if right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) != current_point().question.right_answer_id
       
       $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id 
-      $("#current_point").effect('shake')
+      $("#review_pane").effect('shake')
       
     else
       
@@ -221,13 +221,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       true
     else
       serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
-      false
-      
-    #if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
-    #  true
-    #else
-    #  serverLogger.log("No right answer exist for point #" + current_point().id)
-    #  false
+      false        
   
   play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
   
