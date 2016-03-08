@@ -415,13 +415,13 @@ describe User do
     
   end
   
-  describe 'is_status_{status}? methods' do
+  describe 'is_status? methods' do
     
     it 'should return true if user status matches {status}' do
       statuses = [:active, :not_confirmed]
       statuses.each do |status|
         @user.status = User::STATUSES[status]
-        expect(@user.send("is_status_#{status}?")).to be true
+        expect(@user.is_status?(status)).to be true
       end
     end
     
@@ -429,12 +429,12 @@ describe User do
       statuses = [:active, :not_confirmed]
       statuses.each do |status|
         @user.status = 1000
-        expect(@user.send("is_status_#{status}?")).to be false
+        expect(@user.is_status?(status)).to be false
       end
     end
     
     it 'should raise exception if {status} is not valid' do      
-      expect { @user.is_status_not_a_valid_status? }.to raise_exception(Exception, /not a valid status/) 
+      expect { @user.is_status?(:no_valid) }.to raise_exception
     end
     
   end

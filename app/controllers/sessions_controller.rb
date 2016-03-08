@@ -26,7 +26,7 @@ class SessionsController < ApplicationController
         
           sign_in user
           
-          if not user.is_status_active?
+          if not user.is_status?(:active)
             user.activate          
           end
           

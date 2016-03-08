@@ -140,21 +140,9 @@ class User < ActiveRecord::Base
   def has_recovering_password?(recovering_passwd)
     hashed_recovering_password == encrypt_password(recovering_passwd, self.salt)
   end
-  
-  def method_missing(method_name, *args, &block)    
-    matches = method_name.to_s.match(/^is_status_(.*)\?$/)    
-    if matches      
-      checked_status = STATUSES[:"#{matches[1]}"]
-      raise "#{matches[1]} is not a valid status" if checked_status.nil?
-      self.class.class_eval do # define the missing method        
-        define_method method_name do
-          status == checked_status
-        end        
-      end
-      self.send(method_name) #execute the method and return the result
-    else
-      super # if method_name does not match patern
-    end
+    
+  def is_status?(status_key)
+    self.status == STATUSES.fetch(status_key)
   end
   
   def confirm_registration(hash)
@@ -168,7 +156,7 @@ class User < ActiveRecord::Base
   end
   
   def activate    
-    update_attribute :status, STATUSES[:active]
+    update_attribute :status, STATUSES.fetch(:active)
   end    
   
   def put_points_to_bag(point_ids = [])
