@@ -1,9 +1,8 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
 app.config([
@@ -39,6 +38,204 @@ app.controller("RemindConfirmingRegistrationCtrl", [
     return $scope.domain = Constants.domain;
   }
 ]);
+
+app.directive('articleLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.attr('href', '#/lessons/' + attrs.articleId);
+      }
+    };
+  }
+]);
+
+app.directive('focus', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        focus: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('focus', function() {
+          return $timeout(function() {
+            return element[0].focus();
+          }, 500);
+        });
+      }
+    };
+  }
+]);
+
+app.directive('fullPage', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      link: function(scope, element) {
+        var resize_to_full;
+        resize_to_full = function() {
+          var top_navbar, viewport_height;
+          top_navbar = 44;
+          viewport_height = $(window).height();
+          return element.css({
+            height: viewport_height - top_navbar
+          }).show();
+        };
+        $(window).on('resize.enetwork load.enetwork', function() {
+          return resize_to_full();
+        });
+        scope.$on("$destroy", function() {
+          return $(window).off('resize.enetwork load.enetwork');
+        });
+        return resize_to_full();
+      }
+    };
+  }
+]);
+
+app.directive('illustratingImageLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.on('click', function() {
+          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
+        });
+      }
+    };
+  }
+]);
+
+app.directive('newLevelModal', [
+  '$ionicModal', function($ionicModal) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        new_level: '=newLevel'
+      },
+      link: function(scope, element, attrs) {
+        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
+          scope: scope,
+          animation: 'slide-in-up'
+        }).then(function(modal) {
+          scope.$on('$destroy', function() {
+            return modal.remove();
+          });
+          scope.$on('modal.hidden', function() {
+            return scope.visible = false;
+          });
+          scope.$on('modal.removed', function() {
+            return scope.visible = false;
+          });
+          scope.$watch('visible', function(value) {
+            return modal[value ? 'show' : 'hide']();
+          });
+          return scope.hide_modal = function() {
+            return modal.hide();
+          };
+        });
+      }
+    };
+  }
+]);
+
+app.directive('showLevel', [
+  function() {
+    return {
+      restrict: 'E',
+      templateUrl: 'templates/show_level.html',
+      replace: true,
+      scope: {
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        var update_level;
+        scope.$watch('data', (function() {
+          return update_level();
+        }), true);
+        return update_level = function() {
+          if (scope.data != null) {
+            return scope.current_level = scope.data.around_levels[1];
+          }
+        };
+      }
+    };
+  }
+]);
+
+app.directive('teaserUpdateModal', [
+  '$ionicModal', 'httpApi', function($ionicModal, httpApi) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        scope.teasers = [];
+        return httpApi.get("friend_teasers").then(function(response) {
+          scope.teasers = response.data;
+          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
+            scope: scope,
+            animation: 'slide-in-up'
+          }).then(function(modal) {
+            var update_teaser;
+            scope.$on('$destroy', function() {
+              return modal.remove();
+            });
+            scope.$on('modal.hidden', function() {
+              if (scope.visible) {
+                scope.visible = false;
+                return update_teaser();
+              }
+            });
+            scope.$on('modal.removed', function() {
+              return scope.visible = false;
+            });
+            scope.$watch('visible', function(value) {
+              return modal[value ? 'show' : 'hide']();
+            });
+            scope.$watch('data', function() {
+              if (scope.data != null) {
+                return scope.data.selected_teaser_id = scope.teasers[0].id;
+              }
+            });
+            scope.hide_modal = function() {
+              return modal.hide();
+            };
+            return update_teaser = function() {
+              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
+                teaser_id: scope.data.selected_teaser_id
+              });
+            };
+          });
+        });
+      }
+    };
+  }
+]);
+
+app.directive('translator', function() {
+  return {
+    restrict: 'C',
+    replace: true,
+    link: function(scope, element, attrs) {
+      var $tooltip_trigger;
+      element.append($('<div>').addClass('mark'));
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
+      element.append($tooltip_trigger);
+      element.attr('title', '');
+      return $tooltip_trigger.powerTip({
+        placement: 'nw-alt',
+        fadeInTime: 0,
+        offset: 8,
+        smartPlacement: true
+      });
+    }
+  };
+});
 
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
@@ -368,204 +565,6 @@ app.factory('pushNotificationManager', [
     return new PushNotificationManager();
   }
 ]);
-
-app.directive('articleLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.attr('href', '#/lessons/' + attrs.articleId);
-      }
-    };
-  }
-]);
-
-app.directive('focus', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        focus: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('focus', function() {
-          return $timeout(function() {
-            return element[0].focus();
-          }, 500);
-        });
-      }
-    };
-  }
-]);
-
-app.directive('fullPage', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      link: function(scope, element) {
-        var resize_to_full;
-        resize_to_full = function() {
-          var top_navbar, viewport_height;
-          top_navbar = 44;
-          viewport_height = $(window).height();
-          return element.css({
-            height: viewport_height - top_navbar
-          }).show();
-        };
-        $(window).on('resize.enetwork load.enetwork', function() {
-          return resize_to_full();
-        });
-        scope.$on("$destroy", function() {
-          return $(window).off('resize.enetwork load.enetwork');
-        });
-        return resize_to_full();
-      }
-    };
-  }
-]);
-
-app.directive('illustratingImageLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.on('click', function() {
-          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
-        });
-      }
-    };
-  }
-]);
-
-app.directive('newLevelModal', [
-  '$ionicModal', function($ionicModal) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        new_level: '=newLevel'
-      },
-      link: function(scope, element, attrs) {
-        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
-          scope: scope,
-          animation: 'slide-in-up'
-        }).then(function(modal) {
-          scope.$on('$destroy', function() {
-            return modal.remove();
-          });
-          scope.$on('modal.hidden', function() {
-            return scope.visible = false;
-          });
-          scope.$on('modal.removed', function() {
-            return scope.visible = false;
-          });
-          scope.$watch('visible', function(value) {
-            return modal[value ? 'show' : 'hide']();
-          });
-          return scope.hide_modal = function() {
-            return modal.hide();
-          };
-        });
-      }
-    };
-  }
-]);
-
-app.directive('showLevel', [
-  function() {
-    return {
-      restrict: 'E',
-      templateUrl: 'templates/show_level.html',
-      replace: true,
-      scope: {
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        var update_level;
-        scope.$watch('data', (function() {
-          return update_level();
-        }), true);
-        return update_level = function() {
-          if (scope.data != null) {
-            return scope.current_level = scope.data.around_levels[1];
-          }
-        };
-      }
-    };
-  }
-]);
-
-app.directive('teaserUpdateModal', [
-  '$ionicModal', 'httpApi', function($ionicModal, httpApi) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        scope.teasers = [];
-        return httpApi.get("friend_teasers").then(function(response) {
-          scope.teasers = response.data;
-          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
-            scope: scope,
-            animation: 'slide-in-up'
-          }).then(function(modal) {
-            var update_teaser;
-            scope.$on('$destroy', function() {
-              return modal.remove();
-            });
-            scope.$on('modal.hidden', function() {
-              if (scope.visible) {
-                scope.visible = false;
-                return update_teaser();
-              }
-            });
-            scope.$on('modal.removed', function() {
-              return scope.visible = false;
-            });
-            scope.$watch('visible', function(value) {
-              return modal[value ? 'show' : 'hide']();
-            });
-            scope.$watch('data', function() {
-              if (scope.data != null) {
-                return scope.data.selected_teaser_id = scope.teasers[0].id;
-              }
-            });
-            scope.hide_modal = function() {
-              return modal.hide();
-            };
-            return update_teaser = function() {
-              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
-                teaser_id: scope.data.selected_teaser_id
-              });
-            };
-          });
-        });
-      }
-    };
-  }
-]);
-
-app.directive('translator', function() {
-  return {
-    restrict: 'C',
-    replace: true,
-    link: function(scope, element, attrs) {
-      var $tooltip_trigger;
-      element.append($('<div>').addClass('mark'));
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
-      element.append($tooltip_trigger);
-      element.attr('title', '');
-      return $tooltip_trigger.powerTip({
-        placement: 'nw-alt',
-        fadeInTime: 0,
-        offset: 8,
-        smartPlacement: true
-      });
-    }
-  };
-});
 
 
 
@@ -1083,9 +1082,6 @@ app.controller('ReviewCtrl', [
         play_sound();
         display_point(reviewTracker.next_point());
       }
-      if (platform.is_web_app()) {
-        $scope.hide_nav_bar();
-      }
       return invalidPointDetector.detect(current_point());
     };
     check_spelling = function() {
@@ -1309,6 +1305,318 @@ app.directive('svSrc', [
     };
   }
 ]);
+
+
+/**! 
+ * @license angular-flash v0.1.14
+ * Copyright (c) 2013 William L. Bunselmeyer. https://github.com/wmluke/angular-flash
+ * License: MIT
+ */
+
+/* global angular */
+(function() {
+  'use strict';
+  var Flash, dismissSubscriberCount, subscriberCount;
+  subscriberCount = 0;
+  dismissSubscriberCount = 0;
+  Flash = function(options) {
+    var _error, _error_next, _info, _info_next, _next, _notify, _options, _self, _success, _success_next, _type, _warn, _warn_next;
+    _options = angular.extend({
+      id: null,
+      subscribers: {},
+      dismissSubscribers: {},
+      classnames: {
+        error: [],
+        warn: [],
+        info: [],
+        success: []
+      }
+    }, options);
+    _self = this;
+    _success = void 0;
+    _success_next = void 0;
+    _info = void 0;
+    _info_next = void 0;
+    _warn = void 0;
+    _warn_next = void 0;
+    _error = void 0;
+    _error_next = void 0;
+    _type = void 0;
+    _next = false;
+    _notify = function(type, message) {
+      angular.forEach(_options.subscribers, function(subscriber) {
+        var matchesId, matchesType;
+        matchesType = !subscriber.type || subscriber.type === type;
+        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id;
+        if (matchesType && matchesId) {
+          subscriber.cb(message, type);
+        }
+      });
+    };
+    this.clean = function() {
+      _success = null;
+      _info = null;
+      _warn = null;
+      _error = null;
+      _type = null;
+    };
+    this.apply_nexts = function() {
+      if (_success_next !== null) {
+        _self.success = _success_next;
+        _success_next = null;
+      }
+      if (_info_next !== null) {
+        _self.info = _info_next;
+        _info_next = null;
+      }
+      if (_warn_next !== null) {
+        _self.warn = _warn_next;
+        _warn_next = null;
+      }
+      if (_error_next !== null) {
+        _self.error = _error_next;
+        _error_next = null;
+      }
+    };
+    this.subscribe_dismiss = function(subscriber, id) {
+      dismissSubscriberCount += 1;
+      _options.dismissSubscribers[dismissSubscriberCount] = {
+        cb: subscriber,
+        id: id
+      };
+      return dismissSubscriberCount;
+    };
+    this.unsubscribe_dismiss = function(handle) {
+      delete _options.dismissSubscribers[handle];
+    };
+    this.subscribe = function(subscriber, type, id) {
+      subscriberCount += 1;
+      _options.subscribers[subscriberCount] = {
+        cb: subscriber,
+        type: type,
+        id: id
+      };
+      return subscriberCount;
+    };
+    this.unsubscribe = function(handle) {
+      delete _options.subscribers[handle];
+    };
+    this.to = function(id) {
+      var options;
+      options = angular.copy(_options);
+      options.id = id;
+      return new Flash(options);
+    };
+    this.dismiss = function(id) {
+      angular.forEach(_options.dismissSubscribers, function(subscriber) {
+        var matchesId;
+        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id || id === ':all';
+        if (matchesId) {
+          subscriber.cb();
+        }
+      });
+    };
+    Object.defineProperty(this, 'next', {
+      get: function() {
+        _next = true;
+        return _self;
+      }
+    });
+    Object.defineProperty(this, 'success', {
+      get: function() {
+        return _success;
+      },
+      set: function(message) {
+        if (_next) {
+          _success_next = message;
+          _next = false;
+        } else {
+          _success = message;
+          _type = 'success';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'info', {
+      get: function() {
+        return _info;
+      },
+      set: function(message) {
+        if (_next) {
+          _info_next = message;
+          _next = false;
+        } else {
+          _info = message;
+          _type = 'info';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'warn', {
+      get: function() {
+        return _warn;
+      },
+      set: function(message) {
+        if (_next) {
+          _warn_next = message;
+          _next = false;
+        } else {
+          _warn = message;
+          _type = 'warn';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'error', {
+      get: function() {
+        return _error;
+      },
+      set: function(message) {
+        if (_next) {
+          _error_next = message;
+          _next = false;
+        } else {
+          _error = message;
+          _type = 'error';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'type', {
+      get: function() {
+        return _type;
+      }
+    });
+    Object.defineProperty(this, 'message', {
+      get: function() {
+        if (_type) {
+          return _self[_type];
+        } else {
+          return null;
+        }
+      }
+    });
+    Object.defineProperty(this, 'classnames', {
+      get: function() {
+        return _options.classnames;
+      }
+    });
+    Object.defineProperty(this, 'id', {
+      get: function() {
+        return _options.id;
+      }
+    });
+  };
+  angular.module('angular-flash.service', []).provider('flash', function() {
+    var _self;
+    _self = this;
+    this.errorClassnames = ['alert-danger'];
+    this.warnClassnames = ['alert-warn'];
+    this.infoClassnames = ['alert-info'];
+    this.successClassnames = ['alert-success'];
+    this.$get = function() {
+      return new Flash({
+        classnames: {
+          error: _self.errorClassnames,
+          warn: _self.warnClassnames,
+          info: _self.infoClassnames,
+          success: _self.successClassnames
+        }
+      });
+    };
+  }).run([
+    '$rootScope', 'flash', function($rootScope, flash) {
+      $rootScope.$on('$stateChangeSuccess', function() {
+        flash.error = '';
+        flash.success = '';
+        flash.info = '';
+        flash.dismiss(':all');
+        flash.apply_nexts();
+      });
+    }
+  ]);
+})();
+
+
+/* global angular */
+
+(function() {
+  var flashAlertDirective, isBlank;
+  isBlank = function(str) {
+    if (str === null || str === void 0) {
+      str = '';
+    }
+    return /^\s*$/.test(str);
+  };
+  flashAlertDirective = function(flash, $timeout) {
+    return {
+      scope: true,
+      link: function($scope, element, attr) {
+        var dismissSubscribeHandle, removeAlertClasses, show, subscribeHandle, timeoutHandle;
+        $scope.alert_shown = false;
+        timeoutHandle = void 0;
+        subscribeHandle = void 0;
+        dismissSubscribeHandle = void 0;
+        removeAlertClasses = function() {
+          var classnames;
+          classnames = [].concat(flash.classnames.error, flash.classnames.warn, flash.classnames.info, flash.classnames.success);
+          return angular.forEach(classnames, function(clazz) {
+            return element.removeClass(clazz);
+          });
+        };
+        show = function(message, type) {
+          var delay;
+          if (timeoutHandle) {
+            $timeout.cancel(timeoutHandle);
+          }
+          $scope.flash.type = type;
+          $scope.flash.message = message;
+          removeAlertClasses();
+          angular.forEach(flash.classnames[type], function(clazz) {
+            return element.addClass(clazz);
+          });
+          if (!isBlank(attr.activeClass)) {
+            element.addClass(attr.activeClass);
+          }
+          delay = Number(attr.duration || 5000);
+          if (delay > 0) {
+            timeoutHandle = $timeout($scope.hide, delay);
+          }
+          return $scope.alert_shown = true;
+        };
+        $scope.flash = {};
+        $scope.hide = function() {
+          removeAlertClasses();
+          return $scope.alert_shown = false;
+        };
+        $scope.$watch('alert_shown', function(value) {
+          if (!isBlank(attr.activeClass)) {
+            return element.toggleClass(attr.activeClass, value);
+          }
+        });
+        $scope.$on('$destroy', function() {
+          flash.clean();
+          flash.unsubscribe(subscribeHandle);
+          return flash.unsubscribe_dismiss(dismissSubscribeHandle);
+        });
+        subscribeHandle = flash.subscribe(show, attr.flashAlert, attr.id);
+        dismissSubscribeHandle = flash.subscribe_dismiss($scope.hide, attr.id);
+
+        /**
+         * Fixes timing issues: display the last flash message sent before this directive subscribed.
+         */
+        if (attr.flashAlert && flash[attr.flashAlert]) {
+          show(flash[attr.flashAlert], attr.flashAlert);
+        }
+        if (!attr.flashAlert && flash.message) {
+          return show(flash.message, flash.type);
+        }
+      }
+    };
+  };
+  'use strict';
+  return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
+})();
 
 app.factory('date', [
   function() {
@@ -1806,215 +2114,218 @@ app.factory('serverLogger', [
   }
 ]);
 
-app.factory('soundHandler', function() {
-  var SoundHandler;
-  SoundHandler = (function() {
-    function SoundHandler() {}
+app.factory('soundHandler', [
+  '$injector', function($injector) {
+    var SoundHandler, serverLogger;
+    serverLogger = $injector.get('serverLogger');
+    SoundHandler = (function() {
+      function SoundHandler() {}
 
-    SoundHandler.sounds = {};
+      SoundHandler.sounds = {};
 
-    SoundHandler.prototype.points = [];
+      SoundHandler.prototype.points = [];
 
-    SoundHandler.prototype.playing_sound_id = null;
+      SoundHandler.prototype.playing_sound_id = null;
 
-    SoundHandler.prototype.loaded_sound_count = 0;
+      SoundHandler.prototype.loaded_sound_count = 0;
 
-    SoundHandler.prototype.options = {};
+      SoundHandler.prototype.options = {};
 
-    SoundHandler.prototype.sound_path = '';
+      SoundHandler.prototype.sound_path = '';
 
-    SoundHandler.prototype.setup = function(options) {
-      if (options == null) {
-        options = {};
-      }
-      this.options = options;
-      return soundManager.setup({
-        url: this.options.swf_files_path,
-        debugMode: false,
-        flashVersion: 9,
-        onready: (function(_this) {
-          return function() {
-            if (!soundManager.supported()) {
-              return alert('sound not supported');
-            } else {
-              if (_this.options.onready != null) {
-                return _this.options.onready();
+      SoundHandler.prototype.setup = function(options) {
+        if (options == null) {
+          options = {};
+        }
+        this.options = options;
+        return soundManager.setup({
+          url: this.options.swf_files_path,
+          debugMode: false,
+          flashVersion: 9,
+          onready: (function(_this) {
+            return function() {
+              if (!soundManager.supported()) {
+                return serverLogger('SoundManager2: Sound is not supported');
+              } else {
+                if (_this.options.onready != null) {
+                  return _this.options.onready();
+                }
               }
+            };
+          })(this)
+        });
+      };
+
+      SoundHandler.prototype.register = function(points) {
+        var i, j, len, len1, point, ref, ref1, results;
+        this.loaded_sound_count = 0;
+        this.points = points;
+        if (!this._use_howler()) {
+          ref = this.points;
+          for (i = 0, len = ref.length; i < len; i++) {
+            point = ref[i];
+            if (soundManager.getSoundById('sound_' + point.id) != null) {
+              this._sound_loaded();
             }
-          };
-        })(this)
-      });
-    };
-
-    SoundHandler.prototype.register = function(points) {
-      var i, j, len, len1, point, ref, ref1, results;
-      this.loaded_sound_count = 0;
-      this.points = points;
-      if (!this._use_howler()) {
-        ref = this.points;
-        for (i = 0, len = ref.length; i < len; i++) {
-          point = ref[i];
-          if (soundManager.getSoundById('sound_' + point.id) != null) {
-            this._sound_loaded();
           }
         }
-      }
-      ref1 = this.points;
-      results = [];
-      for (j = 0, len1 = ref1.length; j < len1; j++) {
-        point = ref1[j];
-        if (this._use_howler()) {
-          results.push(this._register_sound_howler(point));
-        } else {
-          if (soundManager.getSoundById('sound_' + point.id) == null) {
-            results.push(this._register_sound_sm2(point));
+        ref1 = this.points;
+        results = [];
+        for (j = 0, len1 = ref1.length; j < len1; j++) {
+          point = ref1[j];
+          if (this._use_howler()) {
+            results.push(this._register_sound_howler(point));
           } else {
-            results.push(void 0);
+            if (soundManager.getSoundById('sound_' + point.id) == null) {
+              results.push(this._register_sound_sm2(point));
+            } else {
+              results.push(void 0);
+            }
           }
         }
-      }
-      return results;
-    };
+        return results;
+      };
 
-    SoundHandler.prototype.play = function(point, play_example) {
-      if (play_example == null) {
-        play_example = false;
-      }
-      if (this._use_howler()) {
-        return this._play_sound_howler(point, play_example);
-      } else {
-        return this._play_sound_sm2(point, play_example);
-      }
-    };
+      SoundHandler.prototype.play = function(point, play_example) {
+        if (play_example == null) {
+          play_example = false;
+        }
+        if (this._use_howler()) {
+          return this._play_sound_howler(point, play_example);
+        } else {
+          return this._play_sound_sm2(point, play_example);
+        }
+      };
 
-    SoundHandler.prototype._register_sound_howler = function(point) {
-      var ref, ref1;
-      if ((point.sound_id != null) && point.sound_id !== 0) {
-        SoundHandler.sounds['sound_' + point.id] = new Howl({
-          urls: [this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3'],
-          autoplay: false,
-          onload: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this),
-          onloaderror: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this)
+      SoundHandler.prototype._register_sound_howler = function(point) {
+        var ref, ref1;
+        if ((point.sound_id != null) && point.sound_id !== 0) {
+          SoundHandler.sounds['sound_' + point.id] = new Howl({
+            urls: [this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3'],
+            autoplay: false,
+            onload: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this),
+            onloaderror: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this)
+          });
+        }
+        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
+          return SoundHandler.sounds['example_sound_' + point.id] = new Howl({
+            urls: [this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000) + '.mp3'],
+            autoplay: false,
+            onload: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this),
+            onloaderror: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this)
+          });
+        }
+      };
+
+      SoundHandler.prototype._register_sound_sm2 = function(point) {
+        var auto, ref;
+        auto = this.options.auto_load != null ? this.options.auto_load : true;
+        if ((point.sound_id != null) && point.sound_id !== 0) {
+          soundManager.createSound({
+            id: 'sound_' + point.id,
+            url: this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3',
+            autoLoad: auto,
+            autoPlay: auto,
+            volume: 0,
+            onload: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this)
+          });
+        }
+        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
+          return soundManager.createSound({
+            id: 'example_sound_' + point.id,
+            url: this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at) / 1000) + '.mp3',
+            autoLoad: auto,
+            autoPlay: auto,
+            volume: 0,
+            onload: (function(_this) {
+              return function() {
+                return _this._sound_loaded();
+              };
+            })(this)
+          });
+        }
+      };
+
+      SoundHandler.prototype._sound_loaded = function() {
+        var base, base1;
+        this.loaded_sound_count += 1;
+        if (typeof (base = this.options)['onregistering'] === "function") {
+          base['onregistering'](this._sound_loaded_percent());
+        }
+        if (this._all_sounds_loaded()) {
+          return typeof (base1 = this.options)['onregistered'] === "function" ? base1['onregistered']() : void 0;
+        }
+      };
+
+      SoundHandler.prototype._sound_loaded_percent = function() {
+        return (this.loaded_sound_count / this.points.length) * 100;
+      };
+
+      SoundHandler.prototype._all_sounds_loaded = function() {
+        return this.loaded_sound_count === this.points.length;
+      };
+
+      SoundHandler.prototype._play_sound_howler = function(point, play_example) {
+        var ref, sound_id;
+        sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
+        if ((ref = SoundHandler.sounds[this.playing_sound_id]) != null) {
+          ref.stop();
+        }
+        SoundHandler.sounds[sound_id].play();
+        return this.playing_sound_id = sound_id;
+      };
+
+      SoundHandler.prototype._play_sound_sm2 = function(point, play_example) {
+        var sound, sound_id;
+        sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
+        if (this.playing_sound_id != null) {
+          soundManager.stop(this.playing_sound_id);
+        }
+        sound = soundManager.getSoundById(sound_id);
+        this.playing_sound_id = sound_id;
+        return sound.play({
+          volume: 100
         });
-      }
-      if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
-        return SoundHandler.sounds['example_sound_' + point.id] = new Howl({
-          urls: [this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000) + '.mp3'],
-          autoplay: false,
-          onload: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this),
-          onloaderror: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this)
-        });
-      }
-    };
+      };
 
-    SoundHandler.prototype._register_sound_sm2 = function(point) {
-      var auto, ref;
-      auto = this.options.auto_load != null ? this.options.auto_load : true;
-      if ((point.sound_id != null) && point.sound_id !== 0) {
-        soundManager.createSound({
-          id: 'sound_' + point.id,
-          url: this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3',
-          autoLoad: auto,
-          autoPlay: auto,
-          volume: 0,
-          onload: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this)
-        });
-      }
-      if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
-        return soundManager.createSound({
-          id: 'example_sound_' + point.id,
-          url: this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at) / 1000) + '.mp3',
-          autoLoad: auto,
-          autoPlay: auto,
-          volume: 0,
-          onload: (function(_this) {
-            return function() {
-              return _this._sound_loaded();
-            };
-          })(this)
-        });
-      }
-    };
+      SoundHandler.prototype._use_howler = function() {
+        return false;
+      };
 
-    SoundHandler.prototype._sound_loaded = function() {
-      var base, base1;
-      this.loaded_sound_count += 1;
-      if (typeof (base = this.options)['onregistering'] === "function") {
-        base['onregistering'](this._sound_loaded_percent());
-      }
-      if (this._all_sounds_loaded()) {
-        return typeof (base1 = this.options)['onregistered'] === "function" ? base1['onregistered']() : void 0;
-      }
-    };
+      SoundHandler.prototype._browser_support_audio = function() {
+        return (typeof AudioContext !== "undefined" && AudioContext !== null) || (typeof webkitAudioContext !== "undefined" && webkitAudioContext !== null) || (typeof Audio !== "undefined" && Audio !== null);
+      };
 
-    SoundHandler.prototype._sound_loaded_percent = function() {
-      return (this.loaded_sound_count / this.points.length) * 100;
-    };
+      SoundHandler.prototype._browser_can_play_mp3 = function() {
+        return !!new Audio().canPlayType('audio/mpeg;').replace(/^no$/, '');
+      };
 
-    SoundHandler.prototype._all_sounds_loaded = function() {
-      return this.loaded_sound_count === this.points.length;
-    };
+      return SoundHandler;
 
-    SoundHandler.prototype._play_sound_howler = function(point, play_example) {
-      var ref, sound_id;
-      sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
-      if ((ref = SoundHandler.sounds[this.playing_sound_id]) != null) {
-        ref.stop();
-      }
-      SoundHandler.sounds[sound_id].play();
-      return this.playing_sound_id = sound_id;
-    };
-
-    SoundHandler.prototype._play_sound_sm2 = function(point, play_example) {
-      var sound, sound_id;
-      sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
-      if (this.playing_sound_id != null) {
-        soundManager.stop(this.playing_sound_id);
-      }
-      sound = soundManager.getSoundById(sound_id);
-      this.playing_sound_id = sound_id;
-      return sound.play({
-        volume: 100
-      });
-    };
-
-    SoundHandler.prototype._use_howler = function() {
-      return this._browser_support_audio() && this._browser_can_play_mp3();
-    };
-
-    SoundHandler.prototype._browser_support_audio = function() {
-      return (typeof AudioContext !== "undefined" && AudioContext !== null) || (typeof webkitAudioContext !== "undefined" && webkitAudioContext !== null) || (typeof Audio !== "undefined" && Audio !== null);
-    };
-
-    SoundHandler.prototype._browser_can_play_mp3 = function() {
-      return !!new Audio().canPlayType('audio/mpeg;').replace(/^no$/, '');
-    };
-
-    return SoundHandler;
-
-  })();
-  return new SoundHandler();
-});
+    })();
+    return new SoundHandler();
+  }
+]);
 
 app.factory('Uploader', [
   'Upload', 'Constants', function(Upload, Constants) {
@@ -2050,315 +2361,3 @@ app.factory('Uploader', [
     return new Uploader();
   }
 ]);
-
-
-/**! 
- * @license angular-flash v0.1.14
- * Copyright (c) 2013 William L. Bunselmeyer. https://github.com/wmluke/angular-flash
- * License: MIT
- */
-
-/* global angular */
-(function() {
-  'use strict';
-  var Flash, dismissSubscriberCount, subscriberCount;
-  subscriberCount = 0;
-  dismissSubscriberCount = 0;
-  Flash = function(options) {
-    var _error, _error_next, _info, _info_next, _next, _notify, _options, _self, _success, _success_next, _type, _warn, _warn_next;
-    _options = angular.extend({
-      id: null,
-      subscribers: {},
-      dismissSubscribers: {},
-      classnames: {
-        error: [],
-        warn: [],
-        info: [],
-        success: []
-      }
-    }, options);
-    _self = this;
-    _success = void 0;
-    _success_next = void 0;
-    _info = void 0;
-    _info_next = void 0;
-    _warn = void 0;
-    _warn_next = void 0;
-    _error = void 0;
-    _error_next = void 0;
-    _type = void 0;
-    _next = false;
-    _notify = function(type, message) {
-      angular.forEach(_options.subscribers, function(subscriber) {
-        var matchesId, matchesType;
-        matchesType = !subscriber.type || subscriber.type === type;
-        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id;
-        if (matchesType && matchesId) {
-          subscriber.cb(message, type);
-        }
-      });
-    };
-    this.clean = function() {
-      _success = null;
-      _info = null;
-      _warn = null;
-      _error = null;
-      _type = null;
-    };
-    this.apply_nexts = function() {
-      if (_success_next !== null) {
-        _self.success = _success_next;
-        _success_next = null;
-      }
-      if (_info_next !== null) {
-        _self.info = _info_next;
-        _info_next = null;
-      }
-      if (_warn_next !== null) {
-        _self.warn = _warn_next;
-        _warn_next = null;
-      }
-      if (_error_next !== null) {
-        _self.error = _error_next;
-        _error_next = null;
-      }
-    };
-    this.subscribe_dismiss = function(subscriber, id) {
-      dismissSubscriberCount += 1;
-      _options.dismissSubscribers[dismissSubscriberCount] = {
-        cb: subscriber,
-        id: id
-      };
-      return dismissSubscriberCount;
-    };
-    this.unsubscribe_dismiss = function(handle) {
-      delete _options.dismissSubscribers[handle];
-    };
-    this.subscribe = function(subscriber, type, id) {
-      subscriberCount += 1;
-      _options.subscribers[subscriberCount] = {
-        cb: subscriber,
-        type: type,
-        id: id
-      };
-      return subscriberCount;
-    };
-    this.unsubscribe = function(handle) {
-      delete _options.subscribers[handle];
-    };
-    this.to = function(id) {
-      var options;
-      options = angular.copy(_options);
-      options.id = id;
-      return new Flash(options);
-    };
-    this.dismiss = function(id) {
-      angular.forEach(_options.dismissSubscribers, function(subscriber) {
-        var matchesId;
-        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id || id === ':all';
-        if (matchesId) {
-          subscriber.cb();
-        }
-      });
-    };
-    Object.defineProperty(this, 'next', {
-      get: function() {
-        _next = true;
-        return _self;
-      }
-    });
-    Object.defineProperty(this, 'success', {
-      get: function() {
-        return _success;
-      },
-      set: function(message) {
-        if (_next) {
-          _success_next = message;
-          _next = false;
-        } else {
-          _success = message;
-          _type = 'success';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'info', {
-      get: function() {
-        return _info;
-      },
-      set: function(message) {
-        if (_next) {
-          _info_next = message;
-          _next = false;
-        } else {
-          _info = message;
-          _type = 'info';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'warn', {
-      get: function() {
-        return _warn;
-      },
-      set: function(message) {
-        if (_next) {
-          _warn_next = message;
-          _next = false;
-        } else {
-          _warn = message;
-          _type = 'warn';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'error', {
-      get: function() {
-        return _error;
-      },
-      set: function(message) {
-        if (_next) {
-          _error_next = message;
-          _next = false;
-        } else {
-          _error = message;
-          _type = 'error';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'type', {
-      get: function() {
-        return _type;
-      }
-    });
-    Object.defineProperty(this, 'message', {
-      get: function() {
-        if (_type) {
-          return _self[_type];
-        } else {
-          return null;
-        }
-      }
-    });
-    Object.defineProperty(this, 'classnames', {
-      get: function() {
-        return _options.classnames;
-      }
-    });
-    Object.defineProperty(this, 'id', {
-      get: function() {
-        return _options.id;
-      }
-    });
-  };
-  angular.module('angular-flash.service', []).provider('flash', function() {
-    var _self;
-    _self = this;
-    this.errorClassnames = ['alert-danger'];
-    this.warnClassnames = ['alert-warn'];
-    this.infoClassnames = ['alert-info'];
-    this.successClassnames = ['alert-success'];
-    this.$get = function() {
-      return new Flash({
-        classnames: {
-          error: _self.errorClassnames,
-          warn: _self.warnClassnames,
-          info: _self.infoClassnames,
-          success: _self.successClassnames
-        }
-      });
-    };
-  }).run([
-    '$rootScope', 'flash', function($rootScope, flash) {
-      $rootScope.$on('$stateChangeSuccess', function() {
-        flash.error = '';
-        flash.success = '';
-        flash.info = '';
-        flash.dismiss(':all');
-        flash.apply_nexts();
-      });
-    }
-  ]);
-})();
-
-
-/* global angular */
-
-(function() {
-  var flashAlertDirective, isBlank;
-  isBlank = function(str) {
-    if (str === null || str === void 0) {
-      str = '';
-    }
-    return /^\s*$/.test(str);
-  };
-  flashAlertDirective = function(flash, $timeout) {
-    return {
-      scope: true,
-      link: function($scope, element, attr) {
-        var dismissSubscribeHandle, removeAlertClasses, show, subscribeHandle, timeoutHandle;
-        $scope.alert_shown = false;
-        timeoutHandle = void 0;
-        subscribeHandle = void 0;
-        dismissSubscribeHandle = void 0;
-        removeAlertClasses = function() {
-          var classnames;
-          classnames = [].concat(flash.classnames.error, flash.classnames.warn, flash.classnames.info, flash.classnames.success);
-          return angular.forEach(classnames, function(clazz) {
-            return element.removeClass(clazz);
-          });
-        };
-        show = function(message, type) {
-          var delay;
-          if (timeoutHandle) {
-            $timeout.cancel(timeoutHandle);
-          }
-          $scope.flash.type = type;
-          $scope.flash.message = message;
-          removeAlertClasses();
-          angular.forEach(flash.classnames[type], function(clazz) {
-            return element.addClass(clazz);
-          });
-          if (!isBlank(attr.activeClass)) {
-            element.addClass(attr.activeClass);
-          }
-          delay = Number(attr.duration || 5000);
-          if (delay > 0) {
-            timeoutHandle = $timeout($scope.hide, delay);
-          }
-          return $scope.alert_shown = true;
-        };
-        $scope.flash = {};
-        $scope.hide = function() {
-          removeAlertClasses();
-          return $scope.alert_shown = false;
-        };
-        $scope.$watch('alert_shown', function(value) {
-          if (!isBlank(attr.activeClass)) {
-            return element.toggleClass(attr.activeClass, value);
-          }
-        });
-        $scope.$on('$destroy', function() {
-          flash.clean();
-          flash.unsubscribe(subscribeHandle);
-          return flash.unsubscribe_dismiss(dismissSubscribeHandle);
-        });
-        subscribeHandle = flash.subscribe(show, attr.flashAlert, attr.id);
-        dismissSubscribeHandle = flash.subscribe_dismiss($scope.hide, attr.id);
-
-        /**
-         * Fixes timing issues: display the last flash message sent before this directive subscribed.
-         */
-        if (attr.flashAlert && flash[attr.flashAlert]) {
-          show(flash[attr.flashAlert], attr.flashAlert);
-        }
-        if (!attr.flashAlert && flash.message) {
-          return show(flash.message, flash.type);
-        }
-      }
-    };
-  };
-  'use strict';
-  return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
-})();
