@@ -98,177 +98,8 @@ describe User do
       
     end
     
-  end
-  
-  describe 'advance_to_next_active_lesson' do
+  end  
     
-    before :each do
-      
-      @syllabus = Syllabus.one          
-      @lesson1, @lesson2 = 2.Lessons.belongs_to([@syllabus])
-      
-      @syllabus2 = Syllabus.one        
-      2.Lessons.belongs_to([@syllabus2]) 
- 
-    end
-    
-    it 'advances user to the next active lesson' do
-              
-      @user.belongs_to_current_lesson @lesson1 
-      @user.advance_to_next_active_lesson
-              
-      expect(@user.reload.current_lesson.id).to eq @lesson1.next_active.id
-      
-    end
-    
-    it "keeps user's current lesson intact if user's current lesson is the last lesson of the last syllabus" do
-      
-      @lesson = @syllabus2.lessons.active.last
-      @lesson.move_to_bottom
-      @user.belongs_to_current_lesson @lesson    
-      @user.advance_to_next_active_lesson
-      
-      expect(@user.current_lesson.id).to be @lesson.id
-      
-    end
-    
-    it "updates the date user passes the test" do
-      
-      @user.belongs_to_current_lesson @lesson1
-      @user.advance_to_next_active_lesson
-      expect(@user.test_passed_date).to eq Date.today
-      
-    end
-    
-  end
-  
-  describe 'add_points_of_current_lesson' do
-    
-    before :each do
-      
-      @level1, @level2, @level3 = 3.Levels
-      @lesson = Lesson.one.has_2_points
-      @user.current_lesson = @lesson        
-      @user.save
-      
-    end
-    
-    it "adds all valid points of current lesson to user's point bag" do
-      
-      @user.add_points_of_current_lesson
-      
-      expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
-      
-    end
-    
-    it 'considers added points to be learnt' do
-      
-      @user.add_points_of_current_lesson
-      
-      @user.user_points.each do |user_point|
-        
-        expect(user_point.effectively_reviewed_times).to be 1
-        expect(user_point.review_due_date).to eq Date.today + 4
-        expect(user_point.reviewed_times).to be 1
-        expect(user_point.last_reviewed_date).to eq Date.today
-        expect(user_point.reminded_times).to be 0
-        
-      end
-      
-    end
-    
-    it 'does not add points that have already been added' do
-      
-      added_point = @user.current_lesson.points.sample
-      
-      @user.has_user_points([{point_id: added_point.id}])
-              
-      @user.add_points_of_current_lesson
-      
-      expect(@user.user_points.where(point_id: added_point).count).to be 1
-      
-    end
-    
-    it 'does not add invalid points' do
-      
-      invalid_point = @lesson.points.first
-      invalid_point.update_attribute :is_valid, false
-             
-      @user.add_points_of_current_lesson
-      expect(@user.user_points.map(&:point_id)).not_to include(invalid_point.id)
-      
-    end
-    
-    it "update user's core" do
-      @lesson.points.first.update_attribute :is_valid, false
-      @user.update_attribute :score, 100
-      expect{@user.add_points_of_current_lesson}.to change{@user.score}.by(1)
-    end
-    
-    it "returns added score" do
-      result = @user.add_points_of_current_lesson 
-      expect(result[:added_score]).to be 2
-    end
-    
-    it "updates user's level" do
-      @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
-      @user.add_points_of_current_lesson
-      expect(@user.reload.level_id).to be @level3.id
-    end
-    
-    it "creates a 'FinishLesson' action and returns the action id" do
-      result = @user.add_points_of_current_lesson 
-      expect(UserFinishLessonAction.count).to be 1
-      expect(result[:action_id]).not_to be nil
-    end
-  
-    context "user's level has not changed" do
-      it "returns 0" do
-        @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
-        @result = @user.add_points_of_current_lesson
-        expect(@result[:level_changed]).to be 0
-      end
-    end
-    
-    context "user's level has gone up" do
-      
-      before :each do
-        @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
-        @result = @user.add_points_of_current_lesson
-      end
-      
-      it "returns 1" do
-        expect(@result[:level_changed]).to be 1
-      end
-      
-    end
-    
-    it "provides necessary data for notifications to be sent correctly" do
-      
-      (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
-      [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
-      @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
-      @user.update_attributes(score: 1, level: @level1)
-      
-      result = @user.add_points_of_current_lesson # + 2 score after being processed
-      
-      expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
-      
-      #check notifications are created correctly
-      expect(NotificationFinishLesson.count).to be > 1
-      expect(NotificationOvercomeFriend.count).to be > 1
-      expect(NotificationReachNewLevel.count).to be > 1
-      
-      expect { # test if notifications are sent correctly
-        NotificationFinishLesson.all.map(&:process)
-        NotificationOvercomeFriend.all.map(&:process)
-        NotificationReachNewLevel.all.map(&:process)
-      }.not_to raise_exception
-      
-    end
-    
-  end
-  
   describe "put_points_to_bag" do
     
     before :each do
@@ -624,40 +455,7 @@ describe User do
       expect(@another_user.friend_with?(@user)).to be false
     end
     
-  end
-  
-  describe 'can_take_test? method' do
-    
-    before :each do
-      @test = TakenTest.one
-      @user.belongs_to_current_lesson Lesson.one
-      @test.belongs_to(@user).belongs_to(@user.current_lesson)
-    end
-    
-    it 'return true if user has not taken the test for current lesson' do
-      @user.taken_tests.delete_all
-      expect(@user.can_take_test?).to be true
-    end
-    
-    it 'return true if last failed test for current syllabus is long enough' do        
-      @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-      expect(@user.can_take_test?).to be true
-    end
-    
-    it 'return :wait if last failed test for current syllabus is not long enough' do
-      @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
-      expect(@user.can_take_test?).to be :wait
-    end
-    
-    it 'return :review_needed if user has points needed to be reviewed' do
-              
-      expect(@user).to receive(:has_due_points?).and_return(true)
-      
-      expect(@user.can_take_test?).to be :review_needed
-      
-    end
-          
-  end
+  end  
   
   describe 'has_due_points?' do
     
@@ -667,7 +465,7 @@ describe User do
       
       @user.belongs_to_current_lesson Lesson.one.has_3_points
             
-      @user.add_points_of_current_lesson
+      @user.put_points_to_bag(Lesson.first.points.map(&:id))
       
     end
     

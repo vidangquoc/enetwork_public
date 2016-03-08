@@ -115,40 +115,7 @@ class User < ActiveRecord::Base
     .limit(number_of_points)
     .to_a
     
-  end
-  
-  def can_take_test?
-    
-    last_failed_test = taken_tests.where(["lesson_id = ?", self.current_lesson_id]).order('created_on desc').first
-    
-    review_due = has_due_points?
-    
-    if ! review_due
-    
-      if last_failed_test.nil?
-        true 
-      elsif last_failed_test.created_on <= CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-        true
-      else
-        :wait
-      end
-      
-    else
-      :review_needed
-    end
-    
   end  
-  
-  def advance_to_next_active_lesson
-    
-    next_lesson = self.current_lesson.next_active
-    
-    if ! next_lesson.nil?
-      self.current_lesson = next_lesson      
-      self.save!(validate: false)
-    end
-    
-  end
     
   def password=(passwd)
     @password = passwd || ''
@@ -202,32 +169,7 @@ class User < ActiveRecord::Base
   
   def activate    
     update_attribute :status, STATUSES[:active]
-  end
-    
-  def add_points_of_current_lesson
-    
-    old_level = self.level
-    
-    added_score, = find_valid_points_and_put_to_bag(current_lesson.points.map(&:id))
-    
-    action = UserFinishLessonAction.create(
-                                            user_id: self.id,
-                                            data:{
-                                                old_level_id: old_level.id,
-                                                new_level_id: self.level.id,
-                                                score_change: added_score,
-                                                lesson_id: current_lesson.id
-                                              }
-                                          )
-    
-    {
-      added_score: added_score,
-      level_changed: self.level.highest_score <=> old_level.highest_score,
-      overcome_friends: action.overcome_friends.map(&:name),
-      action_id: action.id
-    }
-    
-  end
+  end    
   
   def put_points_to_bag(point_ids = [])
     
