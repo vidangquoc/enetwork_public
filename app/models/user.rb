@@ -75,7 +75,7 @@ class User < ActiveRecord::Base
     
   #validate :validate_birthday, :on => :update
        
-  before_create :create_confirmation_hash, :set_level, :set_current_lesson
+  before_create :create_confirmation_hash, :initialize_level, :initialize_current_lesson
   
   mount_uploader :avatar, AvatarUploader
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
@@ -380,11 +380,11 @@ class User < ActiveRecord::Base
     Digest::SHA1.hexdigest(passwd+"_"+salt)
   end
     
-  def set_level    
+  def initialize_level    
     self.level = Level.order('highest_score ASC').first
   end
   
-  def set_current_lesson
+  def initialize_current_lesson
     self.current_lesson = Lesson.first
   end  
   
@@ -425,4 +425,3 @@ class << User
   end
   
 end
-
