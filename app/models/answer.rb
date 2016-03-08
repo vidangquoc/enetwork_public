@@ -1,7 +1,5 @@
 class Answer < ActiveRecord::Base
   
-  acts_as_paranoid
-   
   attr_accessor :set_as_right_answer
     
    validates :content, {
