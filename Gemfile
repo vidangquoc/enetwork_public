@@ -25,7 +25,6 @@ gem 'rpush'
 gem 'font-awesome-sass', '~> 4.5.0'
 
 gem 'acts_as_list'
-gem "cancan"
 
 gem 'sass-rails'
 gem 'coffee-rails'

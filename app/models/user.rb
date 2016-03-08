@@ -145,8 +145,7 @@ class User < ActiveRecord::Base
     
     if ! next_lesson.nil?
       self.current_lesson = next_lesson      
-      self.test_passed_date = Date.today
-      self.save
+      self.save!(validate: false)
     end
     
   end
@@ -164,7 +163,7 @@ class User < ActiveRecord::Base
     
   def set_recovering_password(passwd)
     self.recovering_password = passwd
-    self.save(validate: false)
+    self.save!(validate: false)
   end    
   
   def has_password?(passwd)
@@ -304,7 +303,7 @@ class User < ActiveRecord::Base
     
     self.level = Level.get_level_for_score(self.score)
     
-    save(validate: false)
+    save!(validate: false)
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
@@ -378,7 +377,7 @@ class User < ActiveRecord::Base
     
     self.current_lesson = Point.find_highest_lesson_in_points(valid_ids) || self.current_lesson
     
-    save
+    save!(validate: false)
     
     [added_score, valid_ids]
     
