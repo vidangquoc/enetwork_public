@@ -39,7 +39,6 @@ gem 'execjs'
 gem 'jbuilder'
 gem 'daemons-rails'
 gem 'premailer-rails'
-gem 'bower-rails'
 gem 'angular-rails-templates'
 gem 'sprockets', '2.12.3'
 gem 'devise'
@@ -81,7 +80,8 @@ group :test, :development do
   gem 'capistrano', '~> 3.1.0'
   gem 'capistrano-rails', '~> 1.1.0'
   gem 'capistrano-bundler', '~> 1.1.2'
-  gem 'capistrano-rvm'  
+  gem 'capistrano-rvm'
+  gem 'bower-rails'
 end
 
 group :production do
