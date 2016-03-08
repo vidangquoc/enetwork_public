@@ -1,4 +1,6 @@
-app.factory 'soundHandler', ->
+app.factory 'soundHandler', [ '$injector', ($injector)->
+  
+  serverLogger = $injector.get('serverLogger')
   
   class SoundHandler
 
@@ -30,7 +32,7 @@ app.factory 'soundHandler', ->
                              
           if not soundManager.supported()
           
-            alert('sound not supported')
+            serverLogger('SoundManager2: Sound is not supported')
             
           else
           
@@ -169,9 +171,11 @@ app.factory 'soundHandler', ->
       sound.play(volume:100)
     
     
-    _use_howler: ->    
+    _use_howler: ->
       
-      this._browser_support_audio() && this._browser_can_play_mp3()
+      return false
+      
+      #this._browser_support_audio() && this._browser_can_play_mp3()
     
     
     _browser_support_audio: -> AudioContext? || webkitAudioContext? || Audio?
@@ -180,4 +184,6 @@ app.factory 'soundHandler', ->
     _browser_can_play_mp3: ->  !! new Audio().canPlayType('audio/mpeg;').replace(/^no$/,'')
       
   
-  new SoundHandler()    
+  new SoundHandler()
+  
+]  

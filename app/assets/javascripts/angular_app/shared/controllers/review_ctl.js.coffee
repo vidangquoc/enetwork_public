@@ -162,8 +162,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       play_sound()
       display_point reviewTracker.next_point()
     
-    $scope.hide_nav_bar() if platform.is_web_app() #for web version only
-    
     invalidPointDetector.detect current_point()
   
   check_spelling =->
