@@ -16,7 +16,6 @@ gem 'activerecord-import' # for bulk database insertion
 gem 'json'
 gem 'mini_magick'
 gem 'carrierwave'
-gem 'paranoia' # hide record when deleted
 gem 'recursive-open-struct'
 gem 'actionpack-page_caching'
 gem 'nokogiri'
