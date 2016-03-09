@@ -1,8 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
 
 app.config([
@@ -14,6 +15,28 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
+  }
+]);
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    var $ionicPlatform;
+    $ionicPlatform = $injector.get('$ionicPlatform');
+    return $ionicPlatform.ready(function() {
+      if (window.cordova != null) {
+        return window.cordova.getAppVersion(function(version) {
+          return $scope.app_version = version;
+        });
+      } else {
+        return $scope.app_version = "On Web";
+      }
+    });
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -214,28 +237,6 @@ app.directive('translator', function() {
     }
   };
 });
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    var $ionicPlatform;
-    $ionicPlatform = $injector.get('$ionicPlatform');
-    return $ionicPlatform.ready(function() {
-      if (window.cordova != null) {
-        return window.cordova.getAppVersion(function(version) {
-          return $scope.app_version = version;
-        });
-      } else {
-        return $scope.app_version = "On Web";
-      }
-    });
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
 
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
@@ -684,6 +685,25 @@ app.config([
       }
     });
     return $urlRouterProvider.otherwise('/review');
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 
@@ -1254,25 +1274,6 @@ app.controller('ReviewCtrl', [
     return $timeout(function() {
       return init_page();
     });
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
