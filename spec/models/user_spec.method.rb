@@ -25,19 +25,48 @@ describe User do
       expect(@user.points_for_review(5).count).to be 0
     end
     
-    it 'get the right number of points' do
+    it 'gets the right number of points' do
       @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
       expect(@user.points_for_review(5).count).to be 5
     end
         
   end
   
+  describe 'points_for_review_early' do
+    
+    before :each do
+      
+      data = [
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day}
+      ]
+       
+      @up4, @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      
+    end
+    
+    it 'gets the right number of points' do
+      expect(@user.points_for_review_early(3).count).to be 3
+    end
+    
+    it 'favors points small review_due_date' do
+      expect(@user.points_for_review_early(3).map(&:id).sort).to eq [@up1.id, @up2.id, @up3.id].sort
+    end
+    
+    it 'excludes points that has already reviewed today' do
+      expect(@user.points_for_review_early(3).map(&:id).sort).not_to include(@reviewed_today.id)
+    end
+    
+  end
+  
   describe 'new_points_to_learn' do
     
     before :each do
-      (l1, current_lesson, l3, l4 = 4.Lessons.belongs_to(2.Syllabus))
-      .each_has_10_points
-      @user.belongs_to_current_lesson current_lesson
+      4.Lessons.belongs_to(2.Syllabus).each_has_10_points
+      @user.belongs_to_current_lesson Lesson.second
     end
     
     it "gets new points from current lesson" do
@@ -668,6 +697,14 @@ describe User do
       expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
       
     end
+    
+    it "returns 0 if an empty array is passed in" do
+      
+      @user.has_user_points(@data, :assoc)
+      
+      expect(@user.calculate_score([])).to be 0
+      
+    end
   
   end
 
@@ -857,31 +894,31 @@ describe User do
       
     end
     
-  end
-    
-  describe 'undue_points_exists_in?' do
+  end  
+  
+  describe 'today_reviewed_points_exist' do
     
     before :each do
       
       data = [
-        {:review_due_date => Date.today + 1.day},
-        {:review_due_date => Date.today},
-        {:review_due_date => Date.today - 1.day},
-        {:review_due_date => Date.today - 2.day}
+        {:last_reviewed_date => Date.today - 1.day},
+        {:last_reviewed_date => Date.today},
+        {:last_reviewed_date => Date.today - 2.day},
+        {:last_reviewed_date => Date.today - 3.day}
       ]
        
-      @undue_point, @due_point1, @due_point2, @due_point3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
       
       @point_not_in_bag = 1.Point.first
       
     end
     
-    it 'returns true if there is at least one undue point in the checked points' do
-      expect(@user.undue_points_exists_in?([@undue_point, @due_point1.id, @due_point2.id, @due_point3.id])).to be true
+    it 'returns true if there is at least one point already reviewed today' do
+      expect(@user.today_reviewed_points_exist?([@up1.id, @reviewed_today.id, @up2.id])).to be true
     end
     
-    it 'returns false if there is no undue point in the checked points' do
-      expect(@user.undue_points_exists_in?([ @due_point1.id, @due_point2.id, @due_point3.id, @point_not_in_bag.id])).to be false
+    it 'returns false if there are no points already reviewed today' do
+      expect(@user.today_reviewed_points_exist?([ @up1.id, @up2.id, @up3.id, @point_not_in_bag.id])).to be false
     end
     
   end

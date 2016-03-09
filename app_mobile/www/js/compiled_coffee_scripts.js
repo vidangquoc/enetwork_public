@@ -17,28 +17,6 @@ app.config([
   }
 ]);
 
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    var $ionicPlatform;
-    $ionicPlatform = $injector.get('$ionicPlatform');
-    return $ionicPlatform.ready(function() {
-      if (window.cordova != null) {
-        return window.cordova.getAppVersion(function(version) {
-          return $scope.app_version = version;
-        });
-      } else {
-        return $scope.app_version = "On Web";
-      }
-    });
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
-
 app.directive('articleLink', [
   function() {
     return {
@@ -236,6 +214,28 @@ app.directive('translator', function() {
     }
   };
 });
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    var $ionicPlatform;
+    $ionicPlatform = $injector.get('$ionicPlatform');
+    return $ionicPlatform.ready(function() {
+      if (window.cordova != null) {
+        return window.cordova.getAppVersion(function(version) {
+          return $scope.app_version = version;
+        });
+      } else {
+        return $scope.app_version = "On Web";
+      }
+    });
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
 
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
@@ -937,7 +937,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewInactivityDetector, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewInactivityDetector, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -953,6 +953,7 @@ app.controller('ReviewCtrl', [
     reviewInactivityDetector = $injector.get('reviewInactivityDetector');
     phases = {
       reviewing: ['spelling', 'speaking'],
+      reviewing_early: ['spelling', 'speaking'],
       learning: ['spelling', 'grammar', 'speaking']
     };
     init_page = function() {
@@ -1035,12 +1036,21 @@ app.controller('ReviewCtrl', [
               points: response.points
             });
           } else {
-            if ($scope.states.mode === 'reviewing') {
-              switch_to_learning_mode();
+            if (response.new_points.length > 0) {
+              if ($scope.states.mode === 'reviewing') {
+                switch_to_learning_mode();
+              }
+              init_review({
+                points: response.new_points
+              });
+            } else {
+              if ($scope.states.mode === 'learning') {
+                switch_to_reviewing_early_mode();
+              }
+              init_review({
+                points: response.points
+              });
             }
-            init_review({
-              points: response.new_points
-            });
           }
           $scope.review_active = true;
           process_result = response.process_review_result;
@@ -1069,6 +1079,11 @@ app.controller('ReviewCtrl', [
     };
     switch_to_learning_mode = function() {
       $scope.states.mode = 'learning';
+      $scope.phases = phases[$scope.states.mode];
+      return $scope.states.current_phase = $scope.phases[0];
+    };
+    switch_to_reviewing_early_mode = function() {
+      $scope.states.mode = 'reviewing_early';
       $scope.phases = phases[$scope.states.mode];
       return $scope.states.current_phase = $scope.phases[0];
     };
@@ -1227,10 +1242,10 @@ app.controller('ReviewCtrl', [
       return reviewDataStorer.review_data_available();
     };
     detect_if_reviewing_points_are_submited_somewhere_else = function() {
-      return httpApi.post('/user_points/undue_points_exists_in', {
+      return httpApi.post('/user_points/today_reviewed_points_exist', {
         point_ids: reviewTracker.data().point_ids
       }).then(function(response) {
-        if (response.data.has_undue) {
+        if (response.data.exist) {
           reviewDataStorer.clear();
           return $scope.logout();
         }

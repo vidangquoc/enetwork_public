@@ -15,7 +15,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
   phases = {
-    reviewing: ['spelling', 'speaking'] #listening
+    reviewing: ['spelling', 'speaking'], #listening
+    reviewing_early: ['spelling', 'speaking'],
     learning: ['spelling', 'grammar', 'speaking'],
   }
   
@@ -112,9 +113,18 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       else #no more points to review
         
-        switch_to_learning_mode() if $scope.states.mode == 'reviewing'
+        if response.new_points.length > 0
         
-        init_review(points: response.new_points)
+          switch_to_learning_mode() if $scope.states.mode == 'reviewing'
+          
+          init_review(points: response.new_points)
+        
+        else
+          
+          switch_to_reviewing_early_mode() if $scope.states.mode == 'learning'
+          
+          init_review(points: response.points)
+          
       
       $scope.review_active = true
         
@@ -145,6 +155,14 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   switch_to_learning_mode =->
     
     $scope.states.mode = 'learning'
+    
+    $scope.phases = phases[$scope.states.mode]
+    
+    $scope.states.current_phase = $scope.phases[0]
+  
+  switch_to_reviewing_early_mode =->
+    
+    $scope.states.mode = 'reviewing_early'
     
     $scope.phases = phases[$scope.states.mode]
     
@@ -315,9 +333,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   detect_if_reviewing_points_are_submited_somewhere_else = ->
     
-    httpApi.post('/user_points/undue_points_exists_in', point_ids: reviewTracker.data().point_ids).then (response) ->
+    httpApi.post('/user_points/today_reviewed_points_exist', point_ids: reviewTracker.data().point_ids).then (response) ->
       
-      if response.data.has_undue
+      if response.data.exist
       
         reviewDataStorer.clear()
         

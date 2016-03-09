@@ -83,14 +83,22 @@ class User < ActiveRecord::Base
   def points_for_review(number_of_points)    
     user_point_ids = user_points.due.limit(number_of_points).map(&:id)
     Point
-    .includes(:sound)
-    .includes(main_example: [:sound, :grammar_point])
-    .includes(first_valid_question: :answers)
+    .includes_for_review
     .joins(:user_points)
     .where(['user_points.id IN (?)', user_point_ids])
     .shuffle
   end
   
+  def points_for_review_early(number_of_points)
+    user_point_ids = user_points.where(["last_reviewed_date < ?", Date.today]).order('review_due_date ASC').limit(number_of_points).map(&:id)
+    Point
+    .includes_for_review
+    .joins(:user_points)
+    .where(['user_points.id IN (?)', user_point_ids])
+    .order('user_points.review_due_date ASC')
+    .shuffle
+  end
+    
   def new_points_to_learn(number_of_points = 10)
     
     current_lesson.reload #this line is here to prevent a strange error (current_lesson contains only id and position attributes)
@@ -98,9 +106,7 @@ class User < ActiveRecord::Base
     current_syllabus = current_lesson.syllabus
     
     Point
-    .includes(:sound)
-    .includes(main_example: [:sound, :grammar_point])
-    .includes(first_valid_question: :answers)
+    .includes_for_review
     .joins(lesson: :syllabus)
     .joins("LEFT OUTER JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{self.id}")
     .where(['user_points.point_id IS NULL']) #excludes points already be in user's bag
@@ -211,12 +217,18 @@ class User < ActiveRecord::Base
     Lesson.joins(:syllabus).where(['syllabuses.syllabus_order < ? OR (syllabuses.syllabus_order=? AND lessons.position <= ? )', current_syllabus_order, current_syllabus_order, current_lesson.position])
   end
   
-  def calculate_score(point_ids = [])
+  def calculate_score(point_ids = nil)
+    
+    return 0 if point_ids.instance_of?(Array) && point_ids.empty?
+    
     query = user_points
-    if point_ids.any?
+    
+    if point_ids.instance_of?(Array) && point_ids.any?
       query = query.where(point_id: point_ids)
     end
+    
     query.sum("IF(effectively_reviewed_times <= 10, effectively_reviewed_times, 10)")
+    
   end
   
   def process_review(review_data)
@@ -245,8 +257,6 @@ class User < ActiveRecord::Base
                                               }
                                           )
     
-    Log.bug(review_data) if review_data.length > 7
-        
     {
       score_change: score_change,
       level_changed: self.level.highest_score <=> old_level.highest_score,
@@ -260,8 +270,8 @@ class User < ActiveRecord::Base
     (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
   
-  def undue_points_exists_in?(point_ids)
-    user_points.undue.where(point_id: point_ids).any?
+  def today_reviewed_points_exist?(point_ids)
+    user_points.where(['last_reviewed_date >= ?', Date.today]).where(point_id: point_ids).any?
   end
   
   def friend_add(other_user)
@@ -300,7 +310,7 @@ class User < ActiveRecord::Base
     UserPoint.import built_items
     
     added_score = calculate_score(valid_ids)
-      
+    
     self.score = self.score + added_score
     
     self.level = Level.get_level_for_score(self.score)
