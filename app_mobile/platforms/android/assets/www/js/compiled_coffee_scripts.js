@@ -1,8 +1,8 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
+  api_endpoint: 'http://192.168.1.14:3000/',
+  asset_host: 'http://192.168.1.14:3000/',
   run_on_test_device: true
 });
 
@@ -688,25 +688,6 @@ app.config([
   }
 ]);
 
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
-  }
-]);
-
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -971,6 +952,7 @@ app.controller('ReviewCtrl', [
     invalidPointDetector = $injector.get('invalidPointDetector');
     reviewDataStorer = $injector.get('reviewDataStorer');
     reviewInactivityDetector = $injector.get('reviewInactivityDetector');
+    serverLogger.log("browser");
     phases = {
       reviewing: ['spelling', 'speaking'],
       reviewing_early: ['spelling', 'speaking'],
@@ -1274,6 +1256,25 @@ app.controller('ReviewCtrl', [
     return $timeout(function() {
       return init_page();
     });
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 

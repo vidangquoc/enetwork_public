@@ -14,6 +14,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewDataStorer      = $injector.get('reviewDataStorer')
   reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
+  serverLogger.log("browser")
+  
   phases = {
     reviewing: ['spelling', 'speaking'], #listening
     reviewing_early: ['spelling', 'speaking'],
