@@ -1,9 +1,8 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.1.14:3000/',
-  asset_host: 'http://192.168.1.14:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
 app.config([
@@ -683,6 +682,14 @@ app.config([
           controller: 'RecoverPasswordCtrl'
         }
       }
+    }).state('anonymous.test', {
+      url: '/test',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/test.html',
+          controller: 'TestCtrl'
+        }
+      }
     });
     return $urlRouterProvider.otherwise('/review');
   }
@@ -820,8 +827,6 @@ app.controller('LoginCtrl', [
         reset();
         if (error.status === 401) {
           return flash.error = error.data[0];
-        } else {
-          return serverLogger.log("Error when logging user in: " + JSON.stringify(error));
         }
       });
     };
@@ -1259,6 +1264,38 @@ app.controller('ReviewCtrl', [
   }
 ]);
 
+app.controller('TestCtrl', [
+  '$scope', '$injector', function($scope, $injector) {
+    var $http, invalidPointDetector;
+    $http = $injector.get('$http');
+    invalidPointDetector = $injector.get('invalidPointDetector');
+    $scope.show_loader = function() {
+      return $scope.loader_shown = true;
+    };
+    $scope.hide_loader = function() {
+      return $scope.loader_shown = false;
+    };
+    $scope.throw_error = function() {
+      throw new Error("An Error");
+    };
+    $scope.detect_invalid_point = (function(_this) {
+      return function() {
+        return invalidPointDetector.detect({});
+      };
+    })(this);
+    return $scope.fire_an_ajax_request = function() {
+      $scope.firing_request = true;
+      return $http.get('/invalid_url').then(function(response) {
+        return console.log(response);
+      }, function(error) {
+        return console.log(error);
+      })["finally"](function() {
+        return $scope.firing_request = false;
+      });
+    };
+  }
+]);
+
 app.config([
   '$provide', function($provide) {
     return $provide.decorator('$exceptionHandler', [
@@ -1320,6 +1357,30 @@ app.directive('svSrc', [
         });
       }
     };
+  }
+]);
+
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2104,7 +2165,8 @@ app.factory('serverLogger', [
 
       ServerLogger.prototype.log = function(content) {
         var device_info;
-        device_info = "Device: " + deviceDetector.device;
+        device_info = "URL: " + $location.url();
+        device_info += " | Device: " + deviceDetector.device;
         device_info += " | OS: " + deviceDetector.os;
         device_info += " | OS Version: " + deviceDetector.os_version;
         device_info += " | Browser: " + deviceDetector.browser;
@@ -2113,15 +2175,14 @@ app.factory('serverLogger', [
           content: content,
           type: 'Javascript',
           device: device_info
+        }, {
+          ignore_response_error_interceptor: true
         });
         return typeof console !== "undefined" && console !== null ? console.log(content) : void 0;
       };
 
       ServerLogger.prototype.log_error = function(message) {
-        var content;
-        content = "Message: " + message;
-        content += ", URL: " + $location.url();
-        return this.log(content);
+        return this.log(message);
       };
 
       return ServerLogger;

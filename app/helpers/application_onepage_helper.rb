@@ -2,7 +2,7 @@ module ApplicationOnepageHelper
   
   def template_file_paths
     
-    template_path = Rails.root.join('app/assets/templates/').to_s
+    template_path = Rails.root.join('app/assets/javascripts/angular_app/templates/').to_s
     
     path_pairs = Dir["#{template_path}**/*"].select do |path|      
       File.file? path

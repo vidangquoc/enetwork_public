@@ -77,6 +77,11 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
     views: 'anonymous_content':
       templateUrl: 'templates/recover_password.html'
       controller: 'RecoverPasswordCtrl'
+  ).state('anonymous.test',
+    url: '/test'
+    views: 'anonymous_content':
+      templateUrl: 'templates/test.html'
+      controller: 'TestCtrl'
   )
   #.state('anonymous.about_us',
   #  url: '/about_us'
