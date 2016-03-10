@@ -24,7 +24,6 @@
     "cordova-plugin-splashscreen",
     "cordova-plugin-statusbar",
     "ionic-plugin-keyboard",
-    "cordova-plugin-push-notification",
     "ionic-plugin-deploy",
     {
       "locator": "https://github.com/whiteoctober/cordova-plugin-app-version.git",
@@ -35,5 +34,7 @@
       "id": "cordova-plugin-inappbrowser"
     }
   ],
-  "cordovaPlatforms": []
+  "cordovaPlatforms": [
+    "android"
+  ]
 }

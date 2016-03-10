@@ -30,8 +30,19 @@ module SessionsHelper
   end
 
   def deny_access
-    store_location
-    redirect_to root_path, :notice => "Please sign in to access this page."
+    
+    respond_to do |format|
+      
+      format.html do
+        redirect_to root_path, :notice => "Please sign in to access this page."
+      end
+      
+      format.json do
+        render json: {}, status: :unauthorized
+      end
+      
+    end
+    
   end
 
   def redirect_back_or(default)

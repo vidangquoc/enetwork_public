@@ -33,10 +33,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       reset()
       
-      if error.status == 401 #Unauthorized
-        flash.error = error.data[0] 
-      else
-        serverLogger.log("Error when logging user in: " + JSON.stringify(error))
+      flash.error = error.data[0] if error.status == 401 #Unauthorized
     )
   
   reset = (all) ->

@@ -1,0 +1,27 @@
+<ion-view view-title="Test">
+  <ion-content>
+    
+    <div class="list">
+      
+      <div class='item'>
+        <ion-spinner ng-show='loader_shown'></ion-spinner>
+        <button ng-show='!loader_shown' ng-click="show_loader()" class='button button-positive' >Show Spinner</button>
+        <button ng-click="hide_loader()" class="button button-positive" >Hide Spinner</button>
+      </div>
+      
+      <div class='item'>
+        <button ng-click="throw_error()" class="button button-positive" >Throw error</button>
+      </div>
+      
+      <div class='item'>
+        <button ng-click="detect_invalid_point()" class="button button-positive" >Detect Invalid Point</button>
+      </div>
+      
+      <div class='item'>
+        <button show-spinner="firing_request" ng-click="fire_an_ajax_request()" class="button button-positive" >Fire An Ajax Request</button>
+      </div>
+      
+    </div>
+    
+  </ion-content>
+</ion-view>
