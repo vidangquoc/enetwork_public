@@ -1,12 +1,19 @@
-app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterProvider) ->
+app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterProvider) ->  
+  
+  wait_cordova = [ '$injector', ($injector) ->
+    if $injector.has('$ionicPlatform') #only for mobile apps
+      deferred = $injector.get('$q').defer()
+      $injector.get('$ionicPlatform').ready -> deferred.resolve();
+      deferred.promise;
+  ]
   
   $stateProvider
-  
   .state('logged',
     abstract: true
     templateUrl: 'templates/layouts/logged.html'
     controller: 'LoggedLayoutCtrl'
     resolve:{
+      cordova: wait_cordova
       authenticate: ['gateKeeper', (gateKeeper) ->
         gateKeeper.check()
       ]
@@ -62,6 +69,9 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
   .state('anonymous',
     abstract: true
     templateUrl:'templates/layouts/anonymous.html'
+    resolve:{      
+      cordova: wait_cordova
+    }
   ).state('anonymous.login'
     url: '/login?email'
     views: 'anonymous_content':

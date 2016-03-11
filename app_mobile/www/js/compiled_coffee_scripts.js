@@ -1,8 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
 
 app.config([
@@ -16,226 +17,6 @@ app.config([
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
   }
 ]);
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    var $ionicPlatform;
-    $ionicPlatform = $injector.get('$ionicPlatform');
-    return $ionicPlatform.ready(function() {
-      if (window.cordova != null) {
-        return window.cordova.getAppVersion(function(version) {
-          return $scope.app_version = version;
-        });
-      } else {
-        return $scope.app_version = "On Web";
-      }
-    });
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
-
-app.directive('articleLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.attr('href', '#/lessons/' + attrs.articleId);
-      }
-    };
-  }
-]);
-
-app.directive('focus', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        focus: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('focus', function() {
-          return $timeout(function() {
-            return element[0].focus();
-          }, 500);
-        });
-      }
-    };
-  }
-]);
-
-app.directive('fullPage', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      link: function(scope, element) {
-        var resize_to_full;
-        resize_to_full = function() {
-          var top_navbar, viewport_height;
-          top_navbar = 44;
-          viewport_height = $(window).height();
-          return element.css({
-            height: viewport_height - top_navbar
-          }).show();
-        };
-        $(window).on('resize.enetwork load.enetwork', function() {
-          return resize_to_full();
-        });
-        scope.$on("$destroy", function() {
-          return $(window).off('resize.enetwork load.enetwork');
-        });
-        return resize_to_full();
-      }
-    };
-  }
-]);
-
-app.directive('illustratingImageLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.on('click', function() {
-          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
-        });
-      }
-    };
-  }
-]);
-
-app.directive('newLevelModal', [
-  '$ionicModal', function($ionicModal) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        new_level: '=newLevel'
-      },
-      link: function(scope, element, attrs) {
-        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
-          scope: scope,
-          animation: 'slide-in-up'
-        }).then(function(modal) {
-          scope.$on('$destroy', function() {
-            return modal.remove();
-          });
-          scope.$on('modal.hidden', function() {
-            return scope.visible = false;
-          });
-          scope.$on('modal.removed', function() {
-            return scope.visible = false;
-          });
-          scope.$watch('visible', function(value) {
-            return modal[value ? 'show' : 'hide']();
-          });
-          return scope.hide_modal = function() {
-            return modal.hide();
-          };
-        });
-      }
-    };
-  }
-]);
-
-app.directive('showLevel', [
-  function() {
-    return {
-      restrict: 'E',
-      templateUrl: 'templates/show_level.html',
-      replace: true,
-      scope: {
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        var update_level;
-        scope.$watch('data', (function() {
-          return update_level();
-        }), true);
-        return update_level = function() {
-          if (scope.data != null) {
-            return scope.current_level = scope.data.around_levels[1];
-          }
-        };
-      }
-    };
-  }
-]);
-
-app.directive('teaserUpdateModal', [
-  '$ionicModal', 'httpApi', function($ionicModal, httpApi) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        scope.teasers = [];
-        return httpApi.get("friend_teasers").then(function(response) {
-          scope.teasers = response.data;
-          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
-            scope: scope,
-            animation: 'slide-in-up'
-          }).then(function(modal) {
-            var update_teaser;
-            scope.$on('$destroy', function() {
-              return modal.remove();
-            });
-            scope.$on('modal.hidden', function() {
-              if (scope.visible) {
-                scope.visible = false;
-                return update_teaser();
-              }
-            });
-            scope.$on('modal.removed', function() {
-              return scope.visible = false;
-            });
-            scope.$watch('visible', function(value) {
-              return modal[value ? 'show' : 'hide']();
-            });
-            scope.$watch('data', function() {
-              if (scope.data != null) {
-                return scope.data.selected_teaser_id = scope.teasers[0].id;
-              }
-            });
-            scope.hide_modal = function() {
-              return modal.hide();
-            };
-            return update_teaser = function() {
-              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
-                teaser_id: scope.data.selected_teaser_id
-              });
-            };
-          });
-        });
-      }
-    };
-  }
-]);
-
-app.directive('translator', function() {
-  return {
-    restrict: 'C',
-    replace: true,
-    link: function(scope, element, attrs) {
-      var $tooltip_trigger;
-      element.append($('<div>').addClass('mark'));
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
-      element.append($tooltip_trigger);
-      element.attr('title', '');
-      return $tooltip_trigger.powerTip({
-        placement: 'nw-alt',
-        fadeInTime: 0,
-        offset: 8,
-        smartPlacement: true
-      });
-    }
-  };
-});
 
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
@@ -498,40 +279,38 @@ app.factory('pushNotificationManager', [
       PushNotificationManager.prototype.push_notification_service = null;
 
       PushNotificationManager.prototype.register = function() {
+        var ref;
         this.push_notification_service = this.get_push_notification_service();
-        return $ionicPlatform.ready((function(_this) {
-          return function() {
-            var ref;
-            if (typeof console !== "undefined" && console !== null) {
-              console.log('start notification push');
-            }
-            if (!_this.events_registered) {
-              if (typeof console !== "undefined" && console !== null) {
-                console.log('Registering events');
-              }
-              if ((ref = _this.push_notification_service) != null) {
-                ref.register_events();
-              }
-              _this.events_registered = true;
-            }
-            if (!pushNotificationCommon.already_registered() || pushNotificationCommon.device_key_expired() || Constants.run_on_test_device) {
-              if (typeof console !== "undefined" && console !== null) {
-                console.log('start registering device key');
-              }
-              if (_this.key_registering_timeout_id != null) {
-                $timeout(_this.key_registering_timeout_id);
-              }
-              return _this.key_registering_timeout_id = $timeout((function() {
-                return typeof _this.push_notification_service === "function" ? _this.push_notification_service(register_key()) : void 0;
-              }), 3000);
-            } else if (!pushNotificationCommon.current_user_matches_registered_user()) {
-              if (typeof console !== "undefined" && console !== null) {
-                console.log('Assigning current key to current user');
-              }
-              return pushNotificationCommon.give_device_key_to_current_user();
-            }
-          };
-        })(this));
+        if (typeof console !== "undefined" && console !== null) {
+          console.log('start notification push');
+        }
+        if (!this.events_registered) {
+          if (typeof console !== "undefined" && console !== null) {
+            console.log('Registering events');
+          }
+          if ((ref = this.push_notification_service) != null) {
+            ref.register_events();
+          }
+          this.events_registered = true;
+        }
+        if (!pushNotificationCommon.already_registered() || pushNotificationCommon.device_key_expired() || Constants.run_on_test_device) {
+          if (typeof console !== "undefined" && console !== null) {
+            console.log('start registering device key');
+          }
+          if (this.key_registering_timeout_id != null) {
+            $timeout(this.key_registering_timeout_id);
+          }
+          return this.key_registering_timeout_id = $timeout(((function(_this) {
+            return function() {
+              return typeof _this.push_notification_service === "function" ? _this.push_notification_service(register_key()) : void 0;
+            };
+          })(this)), 3000);
+        } else if (!pushNotificationCommon.current_user_matches_registered_user()) {
+          if (typeof console !== "undefined" && console !== null) {
+            console.log('Assigning current key to current user');
+          }
+          return pushNotificationCommon.give_device_key_to_current_user();
+        }
       };
 
       PushNotificationManager.prototype.unregister_events = function() {
@@ -566,7 +345,398 @@ app.factory('pushNotificationManager', [
   }
 ]);
 
+app.factory('soundHandler', [
+  '$injector', function($injector) {
+    var $cordovaFileTransfer, $q, $timeout, SoundHandler, serverLogger;
+    $q = $injector.get('$q');
+    $timeout = $injector.get('$timeout');
+    serverLogger = $injector.get('serverLogger');
+    $cordovaFileTransfer = $injector.get('$cordovaFileTransfer');
+    SoundHandler = (function() {
+      function SoundHandler() {}
 
+      SoundHandler.prototype.sounds = {};
+
+      SoundHandler.prototype.points = [];
+
+      SoundHandler.prototype.playing_sound_id = null;
+
+      SoundHandler.prototype.loaded_sound_count = 0;
+
+      SoundHandler.prototype.options = {};
+
+      SoundHandler.prototype.sound_path = '';
+
+      SoundHandler.prototype.setup = function(options) {
+        if (options == null) {
+          options = {};
+        }
+        return this.options = options;
+      };
+
+      SoundHandler.prototype.register = function(points) {
+        var i, len, point, ref, results;
+        this._check_all_sound_media_to_release();
+        this.loaded_sound_count = 0;
+        this.points = points;
+        ref = this.points;
+        results = [];
+        for (i = 0, len = ref.length; i < len; i++) {
+          point = ref[i];
+          results.push(this._register_sounds_for_point(point));
+        }
+        return results;
+      };
+
+      SoundHandler.prototype.play = function(point, play_example) {
+        if (play_example == null) {
+          play_example = false;
+        }
+        return this._play_sound(point, play_example);
+      };
+
+      SoundHandler.prototype._register_sounds_for_point = function(point) {
+        var file_name, file_version, key, ref, ref1, url;
+        if ((point.sound_id != null) && point.sound_id !== 0) {
+          key = this._sound_key(point);
+          file_version = Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000;
+          file_name = key + "_" + file_version + ".mp3";
+          url = this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', file_version) + '.mp3';
+          this._register_sound(key, url, file_name);
+        }
+        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
+          key = this._example_sound_key(point);
+          file_version = Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000;
+          file_name = key + "_" + file_version + ".mp3";
+          url = this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', file_version) + '.mp3';
+          return this._register_sound(key, url, file_name);
+        }
+      };
+
+      SoundHandler.prototype._register_sound = function(key, url, file_name) {
+        var file_path;
+        file_path = cordova.file.cacheDirectory + '/' + file_name;
+        return this._check_file(cordova.file.cacheDirectory, file_name).then((function(_this) {
+          return function() {
+            return _this.sounds[key] = new Media(file_path);
+          };
+        })(this), (function(_this) {
+          return function() {
+            return $cordovaFileTransfer.download(url, file_path, {}, true).then(function() {
+              return _this.sounds[key] = new Media(file_path);
+            });
+          };
+        })(this));
+      };
+
+      SoundHandler.prototype._check_all_sound_media_to_release = function() {
+        var key, results;
+        results = [];
+        for (key in this.sounds) {
+          results.push(this._check_sound_media_to_release(key));
+        }
+        return results;
+      };
+
+      SoundHandler.prototype._check_sound_media_to_release = function(key) {
+        if (this.sounds[key] == null) {
+          return;
+        }
+        return this.sounds[key].getCurrentPosition((function(_this) {
+          return function(position) {
+            if (position <= 0) {
+              return _this._release_sound_media(key);
+            } else {
+              return $timeout(function() {
+                return _this._check_sound_media_to_release(key);
+              }, 5000);
+            }
+          };
+        })(this), (function(_this) {
+          return function(error) {
+            return _this._release_sound_media(key);
+          };
+        })(this));
+      };
+
+      SoundHandler.prototype._release_sound_media = function(key) {
+        this.sounds[key].release();
+        return delete this.sounds[key];
+      };
+
+      SoundHandler.prototype._play_sound = function(point, play_example) {
+        var ref, sound_id;
+        sound_id = play_example === true ? this._example_sound_key(point) : this._sound_key(point);
+        if ((ref = this.sounds[this.playing_sound_id]) != null) {
+          ref.stop();
+        }
+        if (this.sounds[sound_id] != null) {
+          this.sounds[sound_id].play();
+        }
+        return this.playing_sound_id = sound_id;
+      };
+
+      SoundHandler.prototype._sound_key = function(point) {
+        return 'sound_' + point.id;
+      };
+
+      SoundHandler.prototype._example_sound_key = function(point) {
+        return 'example_sound_' + point.id;
+      };
+
+      SoundHandler.prototype._check_file = function(path, file) {
+        var directory, err, error1, q;
+        q = $q.defer();
+        if (/^\//.test(file)) {
+          q.reject('directory cannot start with /');
+        }
+        try {
+          directory = path + file;
+          $window.resolveLocalFileSystemURL(directory, (function(fileSystem) {
+            if (fileSystem.isFile === true) {
+              q.resolve(fileSystem);
+            } else {
+              q.reject({
+                code: 13,
+                message: 'input is not a file'
+              });
+            }
+          }), function(error) {
+            error.message = "Error with code: " + error.code;
+            q.reject(error);
+          });
+        } catch (error1) {
+          err = error1;
+          err.message = "Error with code: " + err.code;
+          q.reject(err);
+        }
+        return q.promise;
+      };
+
+      return SoundHandler;
+
+    })();
+    return new SoundHandler();
+  }
+]);
+
+app.directive('articleLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.attr('href', '#/lessons/' + attrs.articleId);
+      }
+    };
+  }
+]);
+
+app.directive('focus', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        focus: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('focus', function() {
+          return $timeout(function() {
+            return element[0].focus();
+          }, 500);
+        });
+      }
+    };
+  }
+]);
+
+app.directive('fullPage', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      link: function(scope, element) {
+        var resize_to_full;
+        resize_to_full = function() {
+          var top_navbar, viewport_height;
+          top_navbar = 44;
+          viewport_height = $(window).height();
+          return element.css({
+            height: viewport_height - top_navbar
+          }).show();
+        };
+        $(window).on('resize.enetwork load.enetwork', function() {
+          return resize_to_full();
+        });
+        scope.$on("$destroy", function() {
+          return $(window).off('resize.enetwork load.enetwork');
+        });
+        return resize_to_full();
+      }
+    };
+  }
+]);
+
+app.directive('illustratingImageLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.on('click', function() {
+          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
+        });
+      }
+    };
+  }
+]);
+
+app.directive('newLevelModal', [
+  '$ionicModal', function($ionicModal) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        new_level: '=newLevel'
+      },
+      link: function(scope, element, attrs) {
+        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
+          scope: scope,
+          animation: 'slide-in-up'
+        }).then(function(modal) {
+          scope.$on('$destroy', function() {
+            return modal.remove();
+          });
+          scope.$on('modal.hidden', function() {
+            return scope.visible = false;
+          });
+          scope.$on('modal.removed', function() {
+            return scope.visible = false;
+          });
+          scope.$watch('visible', function(value) {
+            return modal[value ? 'show' : 'hide']();
+          });
+          return scope.hide_modal = function() {
+            return modal.hide();
+          };
+        });
+      }
+    };
+  }
+]);
+
+app.directive('showLevel', [
+  function() {
+    return {
+      restrict: 'E',
+      templateUrl: 'templates/show_level.html',
+      replace: true,
+      scope: {
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        var update_level;
+        scope.$watch('data', (function() {
+          return update_level();
+        }), true);
+        return update_level = function() {
+          if (scope.data != null) {
+            return scope.current_level = scope.data.around_levels[1];
+          }
+        };
+      }
+    };
+  }
+]);
+
+app.directive('teaserUpdateModal', [
+  '$ionicModal', 'httpApi', function($ionicModal, httpApi) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        scope.teasers = [];
+        return httpApi.get("friend_teasers").then(function(response) {
+          scope.teasers = response.data;
+          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
+            scope: scope,
+            animation: 'slide-in-up'
+          }).then(function(modal) {
+            var update_teaser;
+            scope.$on('$destroy', function() {
+              return modal.remove();
+            });
+            scope.$on('modal.hidden', function() {
+              if (scope.visible) {
+                scope.visible = false;
+                return update_teaser();
+              }
+            });
+            scope.$on('modal.removed', function() {
+              return scope.visible = false;
+            });
+            scope.$watch('visible', function(value) {
+              return modal[value ? 'show' : 'hide']();
+            });
+            scope.$watch('data', function() {
+              if (scope.data != null) {
+                return scope.data.selected_teaser_id = scope.teasers[0].id;
+              }
+            });
+            scope.hide_modal = function() {
+              return modal.hide();
+            };
+            return update_teaser = function() {
+              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
+                teaser_id: scope.data.selected_teaser_id
+              });
+            };
+          });
+        });
+      }
+    };
+  }
+]);
+
+app.directive('translator', function() {
+  return {
+    restrict: 'C',
+    replace: true,
+    link: function(scope, element, attrs) {
+      var $tooltip_trigger;
+      element.append($('<div>').addClass('mark'));
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
+      element.append($tooltip_trigger);
+      element.attr('title', '');
+      return $tooltip_trigger.powerTip({
+        placement: 'nw-alt',
+        fadeInTime: 0,
+        offset: 8,
+        smartPlacement: true
+      });
+    }
+  };
+});
+
+
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
 
 app.config([
   'AuthProvider', 'Constants', function(AuthProvider, Constants) {
@@ -596,11 +766,25 @@ app.config([
 
 app.config([
   '$stateProvider', '$urlRouterProvider', function($stateProvider, $urlRouterProvider) {
+    var wait_cordova;
+    wait_cordova = [
+      '$injector', function($injector) {
+        var deferred;
+        if ($injector.has('$ionicPlatform')) {
+          deferred = $injector.get('$q').defer();
+          $injector.get('$ionicPlatform').ready(function() {
+            return deferred.resolve();
+          });
+          return deferred.promise;
+        }
+      }
+    ];
     $stateProvider.state('logged', {
       abstract: true,
       templateUrl: 'templates/layouts/logged.html',
       controller: 'LoggedLayoutCtrl',
       resolve: {
+        cordova: wait_cordova,
         authenticate: [
           'gateKeeper', function(gateKeeper) {
             return gateKeeper.check();
@@ -657,7 +841,10 @@ app.config([
       }
     }).state('anonymous', {
       abstract: true,
-      templateUrl: 'templates/layouts/anonymous.html'
+      templateUrl: 'templates/layouts/anonymous.html',
+      resolve: {
+        cordova: wait_cordova
+      }
     }).state('anonymous.login', {
       url: '/login?email',
       views: {
@@ -2189,219 +2376,6 @@ app.factory('serverLogger', [
 
     })();
     return new ServerLogger();
-  }
-]);
-
-app.factory('soundHandler', [
-  '$injector', function($injector) {
-    var SoundHandler, serverLogger;
-    serverLogger = $injector.get('serverLogger');
-    SoundHandler = (function() {
-      function SoundHandler() {}
-
-      SoundHandler.sounds = {};
-
-      SoundHandler.prototype.points = [];
-
-      SoundHandler.prototype.playing_sound_id = null;
-
-      SoundHandler.prototype.loaded_sound_count = 0;
-
-      SoundHandler.prototype.options = {};
-
-      SoundHandler.prototype.sound_path = '';
-
-      SoundHandler.prototype.setup = function(options) {
-        if (options == null) {
-          options = {};
-        }
-        this.options = options;
-        return soundManager.setup({
-          url: this.options.swf_files_path,
-          debugMode: false,
-          flashVersion: 9,
-          onready: (function(_this) {
-            return function() {
-              if (!soundManager.supported()) {
-                return serverLogger('SoundManager2: Sound is not supported');
-              } else {
-                if (_this.options.onready != null) {
-                  return _this.options.onready();
-                }
-              }
-            };
-          })(this)
-        });
-      };
-
-      SoundHandler.prototype.register = function(points) {
-        var i, j, len, len1, point, ref, ref1, results;
-        this.loaded_sound_count = 0;
-        this.points = points;
-        if (!this._use_howler()) {
-          ref = this.points;
-          for (i = 0, len = ref.length; i < len; i++) {
-            point = ref[i];
-            if (soundManager.getSoundById('sound_' + point.id) != null) {
-              this._sound_loaded();
-            }
-          }
-        }
-        ref1 = this.points;
-        results = [];
-        for (j = 0, len1 = ref1.length; j < len1; j++) {
-          point = ref1[j];
-          if (this._use_howler()) {
-            results.push(this._register_sound_howler(point));
-          } else {
-            if (soundManager.getSoundById('sound_' + point.id) == null) {
-              results.push(this._register_sound_sm2(point));
-            } else {
-              results.push(void 0);
-            }
-          }
-        }
-        return results;
-      };
-
-      SoundHandler.prototype.play = function(point, play_example) {
-        if (play_example == null) {
-          play_example = false;
-        }
-        if (this._use_howler()) {
-          return this._play_sound_howler(point, play_example);
-        } else {
-          return this._play_sound_sm2(point, play_example);
-        }
-      };
-
-      SoundHandler.prototype._register_sound_howler = function(point) {
-        var ref, ref1;
-        if ((point.sound_id != null) && point.sound_id !== 0) {
-          SoundHandler.sounds['sound_' + point.id] = new Howl({
-            urls: [this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3'],
-            autoplay: false,
-            onload: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this),
-            onloaderror: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this)
-          });
-        }
-        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
-          return SoundHandler.sounds['example_sound_' + point.id] = new Howl({
-            urls: [this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000) + '.mp3'],
-            autoplay: false,
-            onload: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this),
-            onloaderror: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this)
-          });
-        }
-      };
-
-      SoundHandler.prototype._register_sound_sm2 = function(point) {
-        var auto, ref;
-        auto = this.options.auto_load != null ? this.options.auto_load : true;
-        if ((point.sound_id != null) && point.sound_id !== 0) {
-          soundManager.createSound({
-            id: 'sound_' + point.id,
-            url: this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000) + '.mp3',
-            autoLoad: auto,
-            autoPlay: auto,
-            volume: 0,
-            onload: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this)
-          });
-        }
-        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
-          return soundManager.createSound({
-            id: 'example_sound_' + point.id,
-            url: this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at) / 1000) + '.mp3',
-            autoLoad: auto,
-            autoPlay: auto,
-            volume: 0,
-            onload: (function(_this) {
-              return function() {
-                return _this._sound_loaded();
-              };
-            })(this)
-          });
-        }
-      };
-
-      SoundHandler.prototype._sound_loaded = function() {
-        var base, base1;
-        this.loaded_sound_count += 1;
-        if (typeof (base = this.options)['onregistering'] === "function") {
-          base['onregistering'](this._sound_loaded_percent());
-        }
-        if (this._all_sounds_loaded()) {
-          return typeof (base1 = this.options)['onregistered'] === "function" ? base1['onregistered']() : void 0;
-        }
-      };
-
-      SoundHandler.prototype._sound_loaded_percent = function() {
-        return (this.loaded_sound_count / this.points.length) * 100;
-      };
-
-      SoundHandler.prototype._all_sounds_loaded = function() {
-        return this.loaded_sound_count === this.points.length;
-      };
-
-      SoundHandler.prototype._play_sound_howler = function(point, play_example) {
-        var ref, sound_id;
-        sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
-        if ((ref = SoundHandler.sounds[this.playing_sound_id]) != null) {
-          ref.stop();
-        }
-        SoundHandler.sounds[sound_id].play();
-        return this.playing_sound_id = sound_id;
-      };
-
-      SoundHandler.prototype._play_sound_sm2 = function(point, play_example) {
-        var sound, sound_id;
-        sound_id = play_example === true ? 'example_sound_' + point.id : 'sound_' + point.id;
-        if (this.playing_sound_id != null) {
-          soundManager.stop(this.playing_sound_id);
-        }
-        sound = soundManager.getSoundById(sound_id);
-        this.playing_sound_id = sound_id;
-        return sound.play({
-          volume: 100
-        });
-      };
-
-      SoundHandler.prototype._use_howler = function() {
-        return false;
-      };
-
-      SoundHandler.prototype._browser_support_audio = function() {
-        return (typeof AudioContext !== "undefined" && AudioContext !== null) || (typeof webkitAudioContext !== "undefined" && webkitAudioContext !== null) || (typeof Audio !== "undefined" && Audio !== null);
-      };
-
-      SoundHandler.prototype._browser_can_play_mp3 = function() {
-        return !!new Audio().canPlayType('audio/mpeg;').replace(/^no$/, '');
-      };
-
-      return SoundHandler;
-
-    })();
-    return new SoundHandler();
   }
 ]);
 
