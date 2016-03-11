@@ -1,70 +1,64 @@
-
 angular.module('ngCordova', [
   'ngCordova.plugins'
 ]);
 
-
-angular.module('ngCordova.plugins', [
-	 'ngCordova.plugins.push'
+angular.module('ngCordova.plugins', [	 
+	 'ngCordova.plugins.fileTransfer'
 ]);
 
-//#### Begin Individual Plugin Code ####
+// install   :     cordova plugin add cordova-plugin-file-transfer
+// link      :     https://github.com/apache/cordova-plugin-file-transfer
 
-// install   :      cordova plugin add https://github.com/phonegap-build/PushPlugin.git
-// link      :      https://github.com/phonegap-build/PushPlugin
+/* globals FileTransfer: true */
+angular.module('ngCordova.plugins.fileTransfer', [])
 
-angular.module('ngCordova.plugins.push', [])
-
-  .factory('$cordovaPush', ['$q', '$window', '$rootScope', '$timeout', function ($q, $window, $rootScope, $timeout) {
-
+  .factory('$cordovaFileTransfer', ['$q', '$timeout', function ($q, $timeout) {
     return {
-      onNotification: function (notification) {
-        $timeout(function () {
-          $rootScope.$broadcast('$cordovaPush:notificationReceived', notification);
-        });
-      },
-
-      register: function (config) {
+      download: function (source, filePath, options, trustAllHosts) {
         var q = $q.defer();
-        var injector;
-        if (config !== undefined && config.ecb === undefined) {
-          if (document.querySelector('[ng-app]') === null) {
-            injector = 'document.body';
-          }
-          else {
-            injector = 'document.querySelector(\'[ng-app]\')';
-          }
-          config.ecb = 'angular.element(' + injector + ').injector().get(\'$cordovaPush\').onNotification';
+        var ft = new FileTransfer();
+        var uri = (options && options.encodeURI === false) ? source : encodeURI(source);
+
+        if (options && options.timeout !== undefined && options.timeout !== null) {
+          $timeout(function () {
+            ft.abort();
+          }, options.timeout);
+          options.timeout = null;
         }
 
-        $window.plugins.pushNotification.register(function (token) {
-          q.resolve(token);
-        }, function (error) {
-          q.reject(error);
-        }, config);
+        ft.onprogress = function (progress) {
+          q.notify(progress);
+        };
 
+        q.promise.abort = function () {
+          ft.abort();
+        };
+
+        ft.download(uri, filePath, q.resolve, q.reject, trustAllHosts, options);
         return q.promise;
       },
 
-      unregister: function (options) {
+      upload: function (server, filePath, options, trustAllHosts) {
         var q = $q.defer();
-        $window.plugins.pushNotification.unregister(function (result) {
-          q.resolve(result);
-        }, function (error) {
-          q.reject(error);
-        }, options);
+        var ft = new FileTransfer();
+        var uri = (options && options.encodeURI === false) ? server : encodeURI(server);
 
-        return q.promise;
-      },
+        if (options && options.timeout !== undefined && options.timeout !== null) {
+          $timeout(function () {
+            ft.abort();
+          }, options.timeout);
+          options.timeout = null;
+        }
 
-      // iOS only
-      setBadgeNumber: function (number) {
-        var q = $q.defer();
-        $window.plugins.pushNotification.setApplicationIconBadgeNumber(function (result) {
-          q.resolve(result);
-        }, function (error) {
-          q.reject(error);
-        }, number);
+        ft.onprogress = function (progress) {
+          q.notify(progress);
+        };
+
+        q.promise.abort = function () {
+          ft.abort();
+        };
+
+        ft.upload(filePath, uri, q.resolve, q.reject, options, trustAllHosts);
         return q.promise;
       }
     };
