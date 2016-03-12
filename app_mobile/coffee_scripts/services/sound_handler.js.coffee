@@ -1,5 +1,7 @@
 app.factory 'soundHandler', [ '$injector', ($injector)->
   
+  return $injector.get('soundHandlerWebTest') if !window.cordova? #app is viewed on browser
+  
   $q              = $injector.get('$q') 
   $timeout        = $injector.get('$timeout')
   serverLogger    = $injector.get('serverLogger')
@@ -11,7 +13,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
     
     points: []
     
-    playing_sound_id: null
+    playing_sound_key: null
     
     loaded_sound_count: 0
     
@@ -31,10 +33,8 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
           
       @points = points
       
-      for point in @points
-              
-        this._register_sounds_for_point(point)
-    
+      @_register_sounds_for_point(point) for point in @points
+
     
     play: (point, play_example = false) ->
       
@@ -76,11 +76,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
         
         @sounds[key] = new Media(file_path)
         
-      , =>
-        
-        $cordovaFileTransfer.download(url, file_path, {}, true).then =>
-          
-          @sounds[key] = new Media(file_path)
+      , => $cordovaFileTransfer.download(url, file_path, {}, true).then => @sounds[key] = new Media(file_path)
             
       
     _check_all_sound_media_to_release: ->
@@ -115,14 +111,13 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
     
     _play_sound: (point, play_example) ->
       
-      sound_id = if play_example == true then @_example_sound_key(point) else @_sound_key(point)
+      sound_key = if play_example == true then @_example_sound_key(point) else @_sound_key(point)
         
-      @sounds[@playing_sound_id]?.stop()
+      @sounds[@playing_sound_key]?.stop()
       
-      if @sounds[sound_id]?
-        @sounds[sound_id].play()
+      @sounds[sound_key]?.play()
         
-      @playing_sound_id = sound_id
+      @playing_sound_key = sound_key
     
     _sound_key: (point) -> 'sound_' + point.id
       
