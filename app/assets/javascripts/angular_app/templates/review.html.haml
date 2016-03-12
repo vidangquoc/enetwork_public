@@ -60,7 +60,7 @@
                   
             %div.lesson-link-container
               %a{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
-                Xem bài học
+                Tìm câu trả lời
           
           %div{"ng-show" => "states.current_phase == 'speaking'"}
             {{current_point.main_example.meaning}}
@@ -76,8 +76,7 @@
           
           %a.google_search_link{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
             
-            %small
-              (Xem hình minh họa)
+            (Xem hình minh họa)
           
         %div{"ng-show" => "states.current_phase == 'speaking'"}
           

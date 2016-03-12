@@ -95,14 +95,6 @@ class UserPointsController < ApplicationController
     
   end
   
-  #def undue_points_exists_in
-  #  if current_user.undue_points_exists_in?(params[:point_ids])
-  #    render json: {has_undue: true}
-  #  else
-  #    render json: {has_undue: false}
-  #  end
-  #end
-  
   def today_reviewed_points_exist
     if current_user.today_reviewed_points_exist?(params[:point_ids])
       render json: {exist: true}

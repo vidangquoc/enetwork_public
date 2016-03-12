@@ -238,7 +238,7 @@ class User < ActiveRecord::Base
     
     review_data.each_pair do |point_id, reminded_times|
       user_point = user_points.detect{ |point| point.point_id == point_id.to_i }
-      score_change += user_point.process_review(reminded_times.to_i)
+      score_change += user_point.process_review(reminded_times.to_i) if ! user_point.nil?
     end
     
     self.score = self.score + score_change
