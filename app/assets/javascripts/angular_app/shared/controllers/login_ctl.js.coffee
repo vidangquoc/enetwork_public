@@ -21,13 +21,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       reset(true)
       
-      $state.go('logged.review')
-      
-      if $injector.has('pushNotificationManager') #for mobile versions
-        
-        pushNotificationManager = $injector.get('pushNotificationManager')
-        
-        pushNotificationManager.register()
+      $state.go('logged.review')        
       
     .then( (->),(error) ->
       

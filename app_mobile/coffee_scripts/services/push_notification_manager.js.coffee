@@ -39,7 +39,7 @@ app.factory 'pushNotificationManager', ['$injector', ($injector) ->
         
         $timeout(@key_registering_timeout_id) if @key_registering_timeout_id?
         
-        @key_registering_timeout_id = $timeout( ( => @push_notification_service?register_key() ), 3000)
+        @key_registering_timeout_id = $timeout( ( => @push_notification_service?.register_key() ), 3000)
         
       else if !pushNotificationCommon.current_user_matches_registered_user()
         

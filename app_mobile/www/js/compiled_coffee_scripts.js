@@ -1,8 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.1.10:3000/',
+  asset_host: 'http://192.168.1.10:3000/',
+  run_on_test_device: true
 });
 
 app.config([
@@ -475,6 +476,102 @@ app.factory('pushNotificationCommon', [
   }
 ]);
 
+app.factory('pushNotificationHandler', [
+  '$injector', function($injector) {
+    var $rootScope, Constants, PushNotificationHandler, httpApi, localStorageService;
+    $rootScope = $injector.get('$rootScope');
+    localStorageService = $injector.get('localStorageService');
+    Constants = $injector.get('Constants');
+    httpApi = $injector.get('httpApi');
+    PushNotificationHandler = (function() {
+      function PushNotificationHandler() {}
+
+      PushNotificationHandler.prototype.init = function() {
+        var push;
+        if (window.PushNotification == null) {
+          return;
+        }
+        push = PushNotification.init({
+          android: {
+            senderID: Constants.android_sender_id
+          },
+          ios: {
+            alert: 'true',
+            badge: true,
+            sound: 'false'
+          },
+          windows: {}
+        });
+        push.on('registration', (function(_this) {
+          return function(data) {
+            if (_this.device_key_changed(data.registrationId) || _this.user_changed()) {
+              return _this.send_device_key_to_server(data.registrationId);
+            }
+          };
+        })(this));
+        push.on('notification', function(data) {
+          return console.log(data);
+        });
+        return push.on('error', function(error) {
+          return serverLogger.log("Push notification error: " + JSON.stringify(error));
+        });
+      };
+
+      PushNotificationHandler.prototype.device_key_changed = function(key) {
+        return this.get_stored_device_key().key !== key;
+      };
+
+      PushNotificationHandler.prototype.user_changed = function() {
+        return this.get_stored_device_key().user_id !== $rootScope.currentUser.id;
+      };
+
+      PushNotificationHandler.prototype.get_stored_device_key = function() {
+        return localStorageService.get('registered_device_key') || {};
+      };
+
+      PushNotificationHandler.prototype.send_device_key_to_server = function(key) {
+        return httpApi.post('device_keys', {
+          device_key: {
+            user_id: $rootScope.currentUser.id,
+            platform: this.get_platform(),
+            key: key,
+            old_key: this.get_stored_device_key().key
+          }
+        }).then((function(_this) {
+          return function(response) {
+            return _this.store_device_key($rootScope.currentUser.id, key);
+          };
+        })(this), function(error) {
+          return serverLogger.log("Error saving device key, errors: " + JSON.stringify(error.data));
+        });
+      };
+
+      PushNotificationHandler.prototype.store_device_key = function(user_id, key) {
+        return localStorageService.set('registered_device_key', {
+          user_id: user_id,
+          key: key
+        });
+      };
+
+      PushNotificationHandler.prototype.get_platform = function() {
+        if (ionic.Platform.isIOS()) {
+          return "ios";
+        } else if (ionic.Platform.isAndroid()) {
+          return "android";
+        } else if (ionic.Platform.isWebView()) {
+          return "webview";
+        } else {
+          return "unknown";
+        }
+      };
+
+      return PushNotificationHandler;
+
+    })();
+    return new PushNotificationHandler();
+  }
+]);
+
 app.factory('pushNotificationManager', [
   '$injector', function($injector) {
     var $ionicPlatform, $rootScope, $timeout, Constants, PushNotificationManager, pushNotificationCommon, serverLogger;
@@ -517,7 +614,8 @@ app.factory('pushNotificationManager', [
           }
           return this.key_registering_timeout_id = $timeout(((function(_this) {
             return function() {
-              return typeof _this.push_notification_service === "function" ? _this.push_notification_service(register_key()) : void 0;
+              var ref1;
+              return (ref1 = _this.push_notification_service) != null ? ref1.register_key() : void 0;
             };
           })(this)), 3000);
         } else if (!pushNotificationCommon.current_user_matches_registered_user()) {
@@ -1028,7 +1126,6 @@ app.controller('LoggedLayoutCtrl', [
       return Auth.logout().then(function() {
         if (platform.is_mobile_app()) {
           $injector.get('$ionicLoading').hide();
-          $injector.get('pushNotificationManager').unregister_events();
         }
         $rootScope.currentUser = {};
         $state.go('anonymous.login');
@@ -1036,6 +1133,7 @@ app.controller('LoggedLayoutCtrl', [
       });
     };
     if (platform.is_mobile_app()) {
+      $injector.get('pushNotificationHandler').init();
       $ionicPopup = $injector.get('$ionicPopup');
       deploy = new Ionic.Deploy();
       if ($rootScope.currentUser.user_type === 'tester') {
@@ -1115,13 +1213,8 @@ app.controller('LoginCtrl', [
       flash.dismiss();
       $scope.logging = true;
       return Auth.login($scope.user).then(function(user) {
-        var pushNotificationManager;
         reset(true);
-        $state.go('logged.review');
-        if ($injector.has('pushNotificationManager')) {
-          pushNotificationManager = $injector.get('pushNotificationManager');
-          return pushNotificationManager.register();
-        }
+        return $state.go('logged.review');
       }).then((function() {}), function(error) {
         reset();
         if (error.status === 401) {
