@@ -34,7 +34,14 @@
       "id": "cordova-plugin-inappbrowser"
     },
     "cordova-plugin-media",
-    "cordova-plugin-file-transfer"
+    "cordova-plugin-file-transfer",
+    {
+      "variables": {
+        "SENDER_ID": "613595444997"
+      },
+      "locator": "phonegap-plugin-push",
+      "id": "phonegap-plugin-push"
+    }
   ],
   "cordovaPlatforms": [
     "android"
