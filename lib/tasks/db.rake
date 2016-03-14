@@ -15,7 +15,7 @@ namespace :db do
         
         puts 'Finish creating admin users'
         
-        5.Levels
+        5.Levels(:girl)
         
         puts "Finish creating levels"
                              
@@ -65,9 +65,13 @@ namespace :db do
         end
 
         puts 'Finish creating answers'
-                     
-        user = User.one
-        user.has_friendships( 20.Users.map {|friend| {friend_id: friend.id} } )        
+        
+        #create main test user             
+        user = User.one(factory: [:user, email: 'dangquocvi@hotmail.com'])
+        #add friends
+        friend1 = User.one(factory: [:user, email: 'dangquocvi@gmail.com'])
+        friend2 = User.one(factory: [:user, email: 'laogiangongan@yahoo.com.vn'])        
+        user.has_friendships([{friend_id: friend1.id}, {friend_id: friend2.id}] + 20.Users.map {|friend| {friend_id: friend.id} })
         
         puts 'Finish creating user'
                

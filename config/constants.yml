@@ -22,7 +22,7 @@ yahoo_mail_contacts:
     
 reviewing_number_of_points:
   production: 10
-  development: 2
+  development: 3
   test: 10
     
 system_email: Encake<no-reply@encake.com>

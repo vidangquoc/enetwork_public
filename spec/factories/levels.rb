@@ -6,7 +6,9 @@ FactoryGirl.define do
     
     sequence(:name){|n| "Level #{n}" }
     
-    sequence(:image){|n| "level_#{n > 10 ? 10 : n}.gif" }
+    sequence(:image) do |n|
+      File.new(Rails.root.join('spec','factories','sample_images', 'levels', "#{n}.jpg"))
+    end
     
     sequence(:highest_score){|n| n*10}
     
