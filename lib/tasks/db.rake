@@ -67,7 +67,7 @@ namespace :db do
         puts 'Finish creating answers'
         
         #create main test user             
-        user = User.one(factory: [:user, email: 'dangquocvi@hotmail.com'])
+        user = User.one(factory: [:user, email: 'dangquocvi@hotmail.com', user_type: 'new_change_eager'])
         #add friends
         friend1 = User.one(factory: [:user, email: 'dangquocvi@gmail.com'])
         friend2 = User.one(factory: [:user, email: 'laogiangongan@yahoo.com.vn'])        
