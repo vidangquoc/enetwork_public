@@ -19,14 +19,14 @@
       <ion-radio ng-repeat='teaser in teasers'
                  ng-model='data.selected_teaser_id'
                  ng-value='{{teaser.id}}'
-                 ng-checked='$first'>
+                 >
         {{teaser.teasing_phase}}
       </ion-radio>
     </ion-list>
   </ion-content>
   
   <ion-footer-bar align-title="center">
-    <div class="title">
+    <div class="title" style='padding-top: 0.3em'>
       <button class="button button-calm" ng-click='hide_modal()' >Đồng Ý</button>
     </div>
   </ion-footer-bar>

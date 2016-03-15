@@ -1,11 +1,9 @@
-app.directive 'teaserUpdateModal', [ '$ionicModal', 'httpApi', ($ionicModal, httpApi)->
+app.directive 'teaserUpdateModal', [ '$ionicModal', 'httpApi', '$timeout', ($ionicModal, httpApi, $timeout)->
 
   restrict: 'E'
   scope:
     visible: '='
     data: '='
-    #after_show: '&afterShow'
-    #before_hide: '&beforeHide'
     
   link: (scope, element, attrs) ->
     
@@ -24,29 +22,29 @@ app.directive 'teaserUpdateModal', [ '$ionicModal', 'httpApi', ($ionicModal, htt
         scope.$on '$destroy',      -> modal.remove()
         
         scope.$on 'modal.hidden',  ->
+          
           if scope.visible
+            
             scope.visible = false
             update_teaser()
             
         scope.$on 'modal.removed', -> scope.visible = false
-    
-    
+        
         scope.$watch 'visible', (value) ->
           
-          modal[if value then 'show' else 'hide']()
+          if value
+            
+            modal.show()
+            
+            $timeout -> scope.data.selected_teaser_id = scope.teasers[0].id if ! scope.data.selected_teaser_id? #$timeout is a hack here, without it the radio item won't be checked
           
-        scope.$watch 'data',
+          else
           
-          -> scope.data.selected_teaser_id = scope.teasers[0].id if scope.data?
-    
+            modal.hide()
+            
+        scope.hide_modal = -> modal.hide()
         
-        scope.hide_modal = ->
-          
-          modal.hide()
-        
-        update_teaser = ->
-          
-          httpApi.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.data.selected_teaser_id )
+        update_teaser = -> httpApi.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.data.selected_teaser_id )
           
     )
 ]
