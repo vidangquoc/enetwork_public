@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<widget id="encake.com" version="0.0.5" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="com.encake" version="0.0.5" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
   <name>Encake</name>
   <description>
-    An app for english leaners
+    Giúp bạn học tiếng anh hiệu quả với việc đặt trọng tâm vào thực hành.
   </description>
-  <author email="dangquocvi@gmail.com" href="http://example.com.com/">
+  <author email="dangquocvi@gmail.com" href="https://vn.linkedin.com/in/dangquocvi">
       Vi Dang
     </author>
   <content src="index.html"/>
