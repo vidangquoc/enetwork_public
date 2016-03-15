@@ -136,7 +136,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       if process_result.level_changed == 1 # user reaches new level
         
-        $scope.new_level = response.around_levels[2]
+        $scope.new_level = response.around_levels[1]
         
         $scope.show_new_level()
       

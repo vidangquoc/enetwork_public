@@ -19,6 +19,8 @@ app.directive 'newLevelModal', [ '$ionicModal', ($ionicModal)->
   
       scope.$watch 'visible', (value) ->
         
+        return if !value? #do nothing if value is undefined
+                
         modal[if value then 'show' else 'hide']()
       
       scope.hide_modal = -> modal.hide()
