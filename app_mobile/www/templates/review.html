@@ -5,85 +5,89 @@
         
     <div id='display_screen' x-full-page>
             
-      <div id='review_pane' ng-show='review_active'>
+      <div id='review_pane' ng-show='review_active' >
         
-        <div class='alert alert-info'>
-          
-          <div ng-show="states.current_phase == 'spelling'">
-            Nhập và đọc từ tiếng anh của:
-          </div>
-          
-          <div ng-show="states.current_phase == 'grammar'">
-            Hãy chọn câu trả lời đúng:
-          </div>
-          
-          <div ng-show="states.current_phase == 'listening'">
-            Nghe và lập lại những gì bạn nghe thấy
-          </div>
-          
-          <div ng-show="states.current_phase == 'speaking'">
-            Đọc câu tiếng anh tương ứng với câu sau:
-          </div>
-          
-        </div>
+        <div x-shakable x-shake='review_pane.shake' class='shakable'>
         
-        
-        <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'">
-          
-          <div ng-show="states.current_phase == 'spelling'" class='padding_1em'>
-            <small ng-show="'current_point.point_type'">
-              <em>
-                {{current_point.point_type}}.
-              </em>
-            </small>
-            {{current_point.meaning}}
-          </div>
-          
-          <div ng-show="states.current_phase == 'grammar'">
-            <div class='padding'>
-              <h4>{{current_point.question.content}}</h4>
+          <div class='alert alert-info'>
+            
+            <div ng-show="states.current_phase == 'spelling'">
+              Nhập và đọc từ tiếng anh của:
             </div>
-            <ion-list>
-              <ion-radio
-                ng-repeat='answer in current_point.question.answers track by answer.id'
-                ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}' >{{answer.content}}
-              </ion-radio>
-            </ion-list>
-            <div class='padding text-center'>
-              <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id}}' class='button button-calm'>
-                Tìm câu trả lời
+            
+            <div ng-show="states.current_phase == 'grammar'">
+              Hãy chọn câu trả lời đúng:
+            </div>
+            
+            <div ng-show="states.current_phase == 'listening'">
+              Nghe và lập lại những gì bạn nghe thấy
+            </div>
+            
+            <div ng-show="states.current_phase == 'speaking'">
+              Đọc câu tiếng anh tương ứng với câu sau:
+            </div>
+            
+          </div>
+          
+          
+          <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'">
+            
+            <div ng-show="states.current_phase == 'spelling'" class='padding_1em'>
+              <small ng-show="'current_point.point_type'">
+                <em>
+                  {{current_point.point_type}}.
+                </em>
+              </small>
+              {{current_point.meaning}}
+            </div>
+            
+            <div ng-show="states.current_phase == 'grammar'">
+              <div class='padding'>
+                <h4>{{current_point.question.content}}</h4>
+              </div>
+              <ion-list>
+                <ion-radio
+                  ng-repeat='answer in current_point.question.answers track by answer.id'
+                  ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}' >{{answer.content}}
+                </ion-radio>
+              </ion-list>
+              <div class='padding text-center'>
+                <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id}}' class='button button-calm'>
+                  Tìm câu trả lời
+                </a>
+              </div>
+            </div>
+            
+            <div ng-show="states.current_phase == 'speaking'" class='padding_1em'>
+              {{current_point.main_example.meaning}}
+            </div>
+            
+          </div>
+          
+          <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
+            <div ng-show="states.current_phase == 'spelling'">
+              <span>
+                {{current_point.split_content || current_point.content}}
+              </span>
+              <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
+              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' class="" >
+                (Xem hình minh họa)
               </a>
             </div>
+            <div ng-show="states.current_phase == 'speaking'">
+              {{current_point.main_example.content}}
+            </div>
           </div>
           
-          <div ng-show="states.current_phase == 'speaking'" class='padding_1em'>
-            {{current_point.main_example.meaning}}
-          </div>
-          
-        </div>
-        
-        <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
           <div ng-show="states.current_phase == 'spelling'">
-            <span>
-              {{current_point.split_content || current_point.content}}
-            </span>
-            <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
-            <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' class="" >
-              (Xem hình minh họa)
-            </a>
+            <div>
+              <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
+              <label class="item item-input" id='point_spelling' >
+                <input type="text" ng-model='states.spelling' >
+              </label>
+            </div>
           </div>
-          <div ng-show="states.current_phase == 'speaking'">
-            {{current_point.main_example.content}}
-          </div>
-        </div>
         
-        <div ng-show="states.current_phase == 'spelling'">
-          <div>
-            <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
-            <label class="item item-input" id='point_spelling' >
-              <input type="text" ng-model='states.spelling' >
-            </label>
-          </div>
         </div>
         
       </div>

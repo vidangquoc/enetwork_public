@@ -18,8 +18,8 @@
     
     %show_level{"data" => "level_data"}
     
-    #review_pane{'ng-show' => 'review_active'}
-      
+    #review_pane{'ng-show' => 'review_active', 'x-shakable' => true, 'x-shake' => 'review_pane.shake'}
+    
       %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
       
         %div.review_title{"ng-show" => "states.current_phase == 'spelling'"}
