@@ -7,8 +7,6 @@ app.directive 'shakable',[ '$animate', '$timeout', ($animate, $timeout) ->
     
     link: (scope, element, attrs) ->
       
-      console.log 'linked'
-      
       scope.$watch 'shake', (value) ->
         
         if value
