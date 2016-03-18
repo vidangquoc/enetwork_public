@@ -13,18 +13,15 @@ var cliCommand = process.env.CORDOVA_CMDLINE;
 var isRelease = (cliCommand.indexOf('--release') > -1);
 var recursiveFolderSearch = true; // set this to false to manually indicate the folders to process
 var foldersToProcess = [ // add other www folders in here if needed (ex. js/controllers)
-    'lib'
-];
-var junkPatterns = [ // add filename regex patterns to identify junk files
-    /\/www\/lib\/.*/
-    ///^(?!.*www\/lib\/.*\.(js|css|map)$)/, // All library files except .js and .css
-    ///\/www\/lib\/.*\/src\/.*/, // All library original sources
-    ///\/www\/lib\/.*\/examples\/.*/, // All library examples
-    ///\/www\/lib\/.*\/tutorials\/.*/ // All library tutorials
+    'css', 'js', 'lib'
 ];
 
-var excludedPatterns = [ // add filename regex patterns to exclude some files
-  /\/www\/lib\/.*(ionic\/fonts).*/
+var keptPatterns = [ // add filename regex patterns to exclude some files
+  /\/www\/templates\/.*/,
+  /\/www\/lib\/.*(ionic\/fonts).*/,
+  /compiled_app\.css/,
+  /compiled_app\.js/,
+  /compiled_libs\.js/
 ]
 
 //if (!isRelease) {
@@ -69,19 +66,11 @@ function processFiles(dir) {
 }
 
 function cleanFile(file) {
-    var isJunk = false;
-    var i;
-    var len = junkPatterns.length;
+    var isJunk = true;
+    var i; 
+    var len = keptPatterns.length;
     for (i = 0; i < len; i++) {
-        if (junkPatterns[i].test(file)) {
-            isJunk = true;
-            break;
-        }
-    }
-    
-    var len2 = excludedPatterns.length;
-    for (i = 0; i < len; i++) {
-        if (excludedPatterns[i].test(file)) {
+        if (keptPatterns[i].test(file)) {
             isJunk = false;
             break;
         }

@@ -37,10 +37,21 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
+
+app.config([
+  "$httpProvider", function($httpProvider) {
+    return $httpProvider.defaults.withCredentials = true;
+  }
+]);
+
+app.config([
+  'localStorageServiceProvider', function(localStorageServiceProvider) {
+    return localStorageServiceProvider.setPrefix('enetwork_mobile_');
+  }
+]);
 
 app.controller("AppVersionCtrl", [
   '$scope', '$injector', function($scope, $injector) {
@@ -57,18 +68,6 @@ app.controller("AppVersionCtrl", [
 app.controller("RemindConfirmingRegistrationCtrl", [
   '$scope', 'Constants', function($scope, Constants) {
     return $scope.domain = Constants.domain;
-  }
-]);
-
-app.config([
-  "$httpProvider", function($httpProvider) {
-    return $httpProvider.defaults.withCredentials = true;
-  }
-]);
-
-app.config([
-  'localStorageServiceProvider', function(localStorageServiceProvider) {
-    return localStorageServiceProvider.setPrefix('enetwork_mobile_');
   }
 ]);
 
@@ -709,7 +708,6 @@ app.directive('shakable', [
         shake: '='
       },
       link: function(scope, element, attrs) {
-        console.log('linked');
         return scope.$watch('shake', function(value) {
           if (value) {
             $animate.addClass(element, 'on');
