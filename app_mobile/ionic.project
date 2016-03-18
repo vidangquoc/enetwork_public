@@ -2,8 +2,7 @@
 	"name": "Enetwork Development",
 	"app_id": "",
 	"gulpStartupTasks": [
-		"coffee",
-		"sass",
+		"compile_js_css",
 		"watch"
 	],
 	"watchPatterns": [
