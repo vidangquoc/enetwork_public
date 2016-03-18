@@ -1,21 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://encake.com/',
+  asset_host: 'http://encake.com/'
 });
-
-app.config([
-  "$httpProvider", function($httpProvider) {
-    return $httpProvider.defaults.withCredentials = true;
-  }
-]);
-
-app.config([
-  'localStorageServiceProvider', function(localStorageServiceProvider) {
-    return localStorageServiceProvider.setPrefix('enetwork_mobile_');
-  }
-]);
 
 app.controller("AppVersionCtrl", [
   '$scope', '$injector', function($scope, $injector) {
@@ -32,6 +20,18 @@ app.controller("AppVersionCtrl", [
 app.controller("RemindConfirmingRegistrationCtrl", [
   '$scope', 'Constants', function($scope, Constants) {
     return $scope.domain = Constants.domain;
+  }
+]);
+
+app.config([
+  "$httpProvider", function($httpProvider) {
+    return $httpProvider.defaults.withCredentials = true;
+  }
+]);
+
+app.config([
+  'localStorageServiceProvider', function(localStorageServiceProvider) {
+    return localStorageServiceProvider.setPrefix('enetwork_mobile_');
   }
 ]);
 
@@ -1739,6 +1739,30 @@ app.config([
   }
 ]);
 
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
+  }
+]);
+
 app.directive('dynamic', [
   '$compile', function($compile) {
     return {
@@ -1781,30 +1805,6 @@ app.directive('svSrc', [
         });
       }
     };
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 

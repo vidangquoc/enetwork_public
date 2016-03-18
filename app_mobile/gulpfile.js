@@ -13,6 +13,7 @@ var argv = require('yargs').argv;
 var os = require('os');
 var replace = require('gulp-replace');
 //var watch = require('gulp-watch');
+var usemin = require('gulp-usemin');
 
 var paths = {
   sass: ['./scss/**/*.scss'],
@@ -47,9 +48,23 @@ gulp.task('coffee',function(done){
   .on('end', done);
 });
 
+gulp.task('compile_js_css', ['sass', 'coffee'], function(){
+    
+  return gulp.src('./www/templates/compile_js_css.html')
+    .pipe(usemin({
+      css: [ ],
+      html: [ ],
+      js: [ ],
+      inlinejs: [ ],
+      inlinecss: [  ]
+    }))
+    .pipe(gulp.dest('./www/'));
+})
+
+
 gulp.task('watch', function() {
-  gulp.watch(paths.sass, ['sass']);
-  gulp.watch(paths.coffee, ['coffee']);
+  gulp.watch(paths.sass, ['compile_js_css']);
+  gulp.watch(paths.coffee, ['compile_js_css']);
   //gulp.watch(paths.sass, function(event){
   //  gulp.start('sass');
   //});
@@ -77,7 +92,6 @@ gulp.task('git-check', function(done) {
   }
   done();
 });
-
 
 gulp.task('config', function() {
   config_app(argv.e || "development")  

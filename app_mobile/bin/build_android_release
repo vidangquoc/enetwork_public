@@ -1,3 +1,4 @@
 gulp config_production
+gulp compile_js_css
 ionic build --release android
 gulp config_development

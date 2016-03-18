@@ -1,5 +1,4 @@
 gulp config_production
-gulp sass
-gulp coffee
+gulp compile_js_css
 ionic upload
 gulp config_development

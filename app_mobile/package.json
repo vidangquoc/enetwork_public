@@ -14,6 +14,7 @@
     "gulp-change": "^1.0.0",
     "gulp-preprocess": "^2.0.0",
     "gulp-replace": "^0.5.4",
+    "gulp-usemin": "^0.3.21",
     "gulp-util": "^2.2.14",
     "shelljs": "^0.3.0"
   },
