@@ -37,13 +37,21 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
 
 app.config([
   "$httpProvider", function($httpProvider) {
     return $httpProvider.defaults.withCredentials = true;
+  }
+]);
+
+app.config([
+  "$ionicConfigProvider", function($ionicConfigProvider) {
+    $ionicConfigProvider.views.maxCache(50);
+    return $ionicConfigProvider.scrolling.jsScrolling(false);
   }
 ]);
 
@@ -2359,8 +2367,9 @@ app.factory('reviewDataStorer', [
 
 app.factory('reviewInactivityDetector', [
   '$injector', function($injector) {
-    var $interval, ReviewInactivityDetector, date;
+    var $interval, $timeout, ReviewInactivityDetector, date;
     $interval = $injector.get('$interval');
+    $timeout = $injector.get('$timeout');
     date = $injector.get('date');
     ReviewInactivityDetector = (function() {
       function ReviewInactivityDetector() {}
@@ -2373,13 +2382,7 @@ app.factory('reviewInactivityDetector', [
 
       ReviewInactivityDetector.prototype.start = function(callback) {
         this.callback = callback;
-        if (typeof interval === "undefined" || interval === null) {
-          return this.interval = $interval((function(_this) {
-            return function() {
-              return _this.detect_inactivity();
-            };
-          })(this), 1000);
-        }
+        return this.detect_inactivity();
       };
 
       ReviewInactivityDetector.prototype.track_last_activitiy = function() {
@@ -2387,12 +2390,20 @@ app.factory('reviewInactivityDetector', [
       };
 
       ReviewInactivityDetector.prototype.detect_inactivity = function() {
+        console.log('detect it');
         if (date.current_timestamp() - this.last_active_at > 120 * 1000) {
           this.last_active_at = date.current_timestamp();
           if (this.callback != null) {
-            return this.callback();
+            this.callback();
           }
         }
+        this.timeout = $timeout(((function(_this) {
+          return function() {
+            _this.detect_inactivity();
+            return console.log('detect');
+          };
+        })(this)), 1000);
+        return null;
       };
 
       ReviewInactivityDetector.prototype.stop = function() {

@@ -53,11 +53,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         store_review_data()
     , true
     
-    reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
+    #reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
     
-    $scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
+    #$scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
     
-    $scope.$on('$destroy', -> reviewInactivityDetector.stop())
+    #$scope.$on('$destroy', -> reviewInactivityDetector.stop())
         
   load_review_data_from_server = ->
     
