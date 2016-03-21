@@ -34,8 +34,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
       sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
       
-      swf_files_path: $scope.swf_files_path
-    
     if review_data_available_in_local_storage()
         
       restore_review_data()
@@ -152,6 +150,14 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.show_new_level = -> $scope.new_level_shown = true
   
+  $scope.refresh = -> #this is only available on mobile
+    
+    $scope.$broadcast('scroll.refreshComplete')
+    
+    $scope.review_active = false;
+    
+    load_review_data_from_server()
+  
   switch_to_learning_mode =->
     
     $scope.states.mode = 'learning'
@@ -243,17 +249,10 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   shake_review_pane = ->
     
-    #if platform.is_mobile_app()
-    
     $scope.review_pane = {}
     
     $scope.review_pane.shake = true
     
-    #else
-      
-      #$("#review_pane").effect('shake')
-      
-  
   play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
   
   change_phase =->

@@ -1,10 +1,10 @@
 <ion-view view-title="Ôn Tập">
   <ion-content>
     
-    <input type='hidden' ng-init = "swf_files_path = 'lib/SoundManager2/swf/soundmanager2.swf'" />
+    <ion-refresher pulling-text="Kéo để làm mới" on-refresh="refresh()"></ion-refresher>  
         
     <div id='display_screen' x-full-page>
-            
+          
       <div id='review_pane' ng-show='review_active' >
         
         <div x-shakable x-shake='review_pane.shake' class='shakable'>
@@ -109,13 +109,13 @@
         
       </div>
       
-      <div id='number_of_points_container'>
+      <div id='number_of_points_container' ng-show='review_active'>
         Đã học
         <span class='calm'>{{total_points}}</span> mục, cần ôn
         <span class='assertive'>{{due_points}}</span>  mục
       </div>
       
-      <show_level data='level_data'></show_level>
+      <show_level data='level_data' ng-show='review_active' ></show_level>
       
     </div>
     

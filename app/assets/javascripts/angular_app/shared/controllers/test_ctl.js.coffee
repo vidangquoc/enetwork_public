@@ -1,6 +1,7 @@
 app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $http = $injector.get('$http')
+  $timeout = $injector.get('$timeout')
   invalidPointDetector = $injector.get('invalidPointDetector')
   
   $scope.show_loader = ->
@@ -26,5 +27,9 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
     ).finally(->
       $scope.firing_request = false
     )
+    
+  $scope.doRefresh = ->
+    console.log('refreshing...')
+    $timeout( ( -> $scope.$broadcast('scroll.refreshComplete') ), 2000)
   
 ]
