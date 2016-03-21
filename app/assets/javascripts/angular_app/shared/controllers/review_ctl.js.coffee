@@ -22,6 +22,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   init_page = ->
     
+    $scope.review = {}
+    
     $scope.states = {}
   
     $scope.states.spelling = ''
@@ -146,9 +148,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       $scope.level_data.current_score = response.score
   
-  $scope.show_teaser_updater = -> $scope.teaser_updater_shown = true
+  $scope.show_teaser_updater = -> $scope.review.teaser_updater_shown = true
   
-  $scope.show_new_level = -> $scope.new_level_shown = true
+  $scope.show_new_level = -> $scope.review.new_level_shown = true
   
   $scope.refresh = -> #this is only available on mobile
     
@@ -247,11 +249,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
       false
       
-  shake_review_pane = ->
-    
-    $scope.review_pane = {}
-    
-    $scope.review_pane.shake = true
+  shake_review_pane = -> $scope.review.shake_pane = true
     
   play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
   
@@ -284,7 +282,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     reviewTracker.record_reminding()
     
     play_sound() if $scope.states.current_phase != 'grammar'
-    
+  
   register_sounds =->
   
     return if no_points()

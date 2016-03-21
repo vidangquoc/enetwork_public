@@ -18,7 +18,7 @@
     
     %show_level{"data" => "level_data"}
     
-    #review_pane{'ng-show' => 'review_active', 'x-shakable' => true, 'x-shake' => 'review_pane.shake'}
+    #review_pane{'ng-show' => 'review_active', 'x-shakable' => true, 'x-shake' => 'review.shake_pane'}
     
       %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
       
@@ -99,14 +99,14 @@
  
   /Teaser Modal
   %teaser_update_modal{ "data" => 'teaser_data',
-                        "visible" => "teaser_updater_shown",
+                        "visible" => "review.teaser_updater_shown",
                         "x-after-show" => "disable_window_keyup()",
                         "x-before-hide" => 'enable_window_keyup()',
                         "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}
   
   /New Level Modal
   %new_level_modal{ "new_level" => 'new_level',
-                    "visible" => "new_level_shown",
+                    "visible" => "review.new_level_shown",
                     "x-after-show" => "disable_window_keyup()",
                     "x-before-hide" => 'enable_window_keyup()',
                     "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}

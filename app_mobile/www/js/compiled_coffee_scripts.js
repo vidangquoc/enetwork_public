@@ -1390,6 +1390,7 @@ app.controller('ReviewCtrl', [
       learning: ['spelling', 'grammar', 'speaking']
     };
     init_page = function() {
+      $scope.review = {};
       $scope.states = {};
       $scope.states.spelling = '';
       $scope.states.mode = $scope.phases = null;
@@ -1497,7 +1498,7 @@ app.controller('ReviewCtrl', [
       })(this));
     };
     $scope.show_teaser_updater = function() {
-      return $scope.teaser_updater_shown = true;
+      return $scope.review.teaser_updater_shown = true;
     };
     $scope.show_new_level = function() {
       return $scope.new_level_shown = true;
@@ -1589,8 +1590,7 @@ app.controller('ReviewCtrl', [
       }
     };
     shake_review_pane = function() {
-      $scope.review_pane = {};
-      return $scope.review_pane.shake = true;
+      return $scope.review.shake_pane = true;
     };
     play_sound = function() {
       return soundHandler.play(current_point(), $scope.states.current_phase !== 'spelling');

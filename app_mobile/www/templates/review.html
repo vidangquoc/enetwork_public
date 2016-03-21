@@ -7,7 +7,7 @@
           
       <div id='review_pane' ng-show='review_active' >
         
-        <div x-shakable x-shake='review_pane.shake' class='shakable'>
+        <div x-shakable x-shake='review.shake_pane' class='shakable'>
         
           <div class='alert alert-info'>
             
@@ -120,9 +120,9 @@
     </div>
     
     <!-- Teaser Modal -->
-    <teaser_update_modal data='teaser_data' visible='teaser_updater_shown' x-update-teaser-path='/user_actions/(action_id)/update_teaser' ></teaser_update_modal>
+    <teaser_update_modal data='teaser_data' visible='review.teaser_updater_shown' x-update-teaser-path='/user_actions/(action_id)/update_teaser' ></teaser_update_modal>
     <!-- New Level Modal -->
-    <new_level_modal x-new_level='new_level' x-visible='new_level_shown'></new_level_modal>
+    <new_level_modal x-new_level='new_level' x-visible='review.new_level_shown'></new_level_modal>
     
   </ion-content>
 </ion-view>
