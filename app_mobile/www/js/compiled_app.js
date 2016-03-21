@@ -41,8 +41,8 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://encake.com/',
+  asset_host: 'http://encake.com/'
 });
 
 app.config([
@@ -1463,6 +1463,7 @@ app.controller('ReviewCtrl', [
         $scope.due_points = response.data.due_points;
         $scope.total_points = response.data.total_points;
         $scope.states.current_phase = $scope.phases[0];
+        $scope.states.show_reminding = false;
         return init_review({
           points: response.data.points
         });
@@ -1541,7 +1542,7 @@ app.controller('ReviewCtrl', [
       return $scope.review.teaser_updater_shown = true;
     };
     $scope.show_new_level = function() {
-      return $scope.new_level_shown = true;
+      return $scope.review.new_level_shown = true;
     };
     $scope.refresh = function() {
       $scope.$broadcast('scroll.refreshComplete');
