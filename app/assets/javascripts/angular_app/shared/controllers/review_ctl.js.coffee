@@ -75,6 +75,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       $scope.states.current_phase = $scope.phases[0]
       
+      $scope.states.show_reminding = false
+      
       init_review({points: response.data.points})
       
   init_review = (data, show_current_point = true) ->
