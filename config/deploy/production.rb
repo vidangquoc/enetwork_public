@@ -4,7 +4,7 @@ set :stage, :production
 set :branch, 'master'
 set :ssh_options, { user: 'deployer' }
 
-role :app, 'servermania'
-role :web, 'servermania'
-role :db, 'servermania'
-role :worker, 'servermania'
+role :app, 'digitalocean'
+role :web, 'digitalocean'
+role :db, 'digitalocean'
+role :worker, 'digitalocean'

@@ -27,6 +27,7 @@ namespace :deploy_custom do
     on roles(:web) do
       upload!(File.expand_path('config/database.yml'), "#{ deploy_to }/shared/config/database.yml")
       upload!(File.expand_path('config/constants.yml'), "#{ deploy_to }/shared/config/constants.yml")
+      upload!(File.expand_path('config/app_config.rb'), "#{ deploy_to }/shared/config/app_config.rb")
     end    
   end
   
