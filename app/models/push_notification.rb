@@ -55,7 +55,7 @@ class << PushNotification
     
     app = Rpush::Gcm::App.find_by(name: 'android') || Rpush::Gcm::App.new(name: 'android')
     app.auth_key = Constants.push_notification_key.android
-    app.connections = 2
+    app.connections = 1
     app.save!
     app
     
