@@ -6,7 +6,7 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
   Auth        = $injector.get('Auth')
   $window     = $injector.get('$window')
   serverLogger     = $injector.get('serverLogger')
-  
+    
   $scope.logout = ->
     
     if platform.is_mobile_app()
@@ -19,9 +19,7 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
       
       if platform.is_mobile_app()
         
-        $injector.get('$ionicLoading').hide()
-        
-        $injector.get('pushNotificationManager').unregister_events()
+        $injector.get('$ionicLoading').hide()              
       
       $rootScope.currentUser = {}
       
@@ -30,21 +28,14 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
       $window.location.reload(true)
       
     )
-  
-  if platform.is_web_app()
-  
-    $rootScope.nav_bar_visible = true
     
-    $rootScope.show_nav_bar =-> $rootScope.nav_bar_visible = true
-    
-    $rootScope.hide_nav_bar =-> $rootScope.nav_bar_visible = false
-  
-  
   if platform.is_mobile_app()
     
-    $ionicPopup = $injector.get('$ionicPopup')  
+    #Initialize push notification
+    $injector.get('pushNotificationHandler').init()
     
     #Update app code with new release from Ionic Deploy
+    $ionicPopup = $injector.get('$ionicPopup')  
     deploy = new Ionic.Deploy()
     
     if $rootScope.currentUser.user_type == 'tester'

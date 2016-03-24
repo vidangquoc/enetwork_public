@@ -1,6 +1,5 @@
 class Point < ActiveRecord::Base
   
-  acts_as_paranoid
   acts_as_list scope: :lesson  
     
   POINT_TYPES = {
@@ -47,23 +46,13 @@ class Point < ActiveRecord::Base
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
   has_one :first_valid_question, -> {where is_valid: true}, class_name: 'Question', foreign_key: 'point_id'
   
+  scope :includes_for_review, -> { includes(:sound).includes(main_example: [:sound, :grammar_point]).includes(first_valid_question: :answers) }
+  
   mount_uploader :image, PointImageUploader
     
   after_save :update_sound, :update_pronunciation, :touch_lesson
   
   after_update :check_if_main_example_changed, :check_if_position_changed
-  
-  class << self
-    
-    def is_word?(string)
-      (/^(?=[a-z])([a-z_\-]*)[a-z]$/ =~ string) ? true : false
-    end
-    
-    def is_phase?(string)
-      ! is_word?(string)
-    end  
-    
-  end
   
   def random_example()
     examples.sample
@@ -86,7 +75,6 @@ class Point < ActiveRecord::Base
     end
     
   end
-    
   
   private
   
@@ -187,5 +175,13 @@ class << Point
   def get_by_ids(ids)
     Point.where(id:ids).sort_by{|point| ids.index(point.id)}
   end
+  
+  def is_word?(string)
+    (/^(?=[a-z])([a-z_\-]*)[a-z]$/ =~ string) ? true : false
+  end
+  
+  def is_phase?(string)
+    ! is_word?(string)
+  end  
   
 end

@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base  
   
-  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password
+  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password
       
   MONTHS = (1..12).collect {|month| [month, month]}  
   DAYS = (1..31).collect {|day| [day, day] }
@@ -75,7 +75,7 @@ class User < ActiveRecord::Base
     
   #validate :validate_birthday, :on => :update
        
-  before_create :create_confirmation_hash, :set_level, :set_current_lesson
+  before_create :create_confirmation_hash, :initialize_level, :initialize_current_lesson
   
   mount_uploader :avatar, AvatarUploader
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
@@ -83,14 +83,22 @@ class User < ActiveRecord::Base
   def points_for_review(number_of_points)    
     user_point_ids = user_points.due.limit(number_of_points).map(&:id)
     Point
-    .includes(:sound)
-    .includes(main_example: [:sound, :grammar_point])
-    .includes(first_valid_question: :answers)
+    .includes_for_review
     .joins(:user_points)
     .where(['user_points.id IN (?)', user_point_ids])
     .shuffle
   end
   
+  def points_for_review_early(number_of_points)
+    user_point_ids = user_points.where(["last_reviewed_date < ?", Date.today]).order('review_due_date ASC').limit(number_of_points).map(&:id)
+    Point
+    .includes_for_review
+    .joins(:user_points)
+    .where(['user_points.id IN (?)', user_point_ids])
+    .order('user_points.review_due_date ASC')
+    .shuffle
+  end
+    
   def new_points_to_learn(number_of_points = 10)
     
     current_lesson.reload #this line is here to prevent a strange error (current_lesson contains only id and position attributes)
@@ -98,9 +106,7 @@ class User < ActiveRecord::Base
     current_syllabus = current_lesson.syllabus
     
     Point
-    .includes(:sound)
-    .includes(main_example: [:sound, :grammar_point])
-    .includes(first_valid_question: :answers)
+    .includes_for_review
     .joins(lesson: :syllabus)
     .joins("LEFT OUTER JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{self.id}")
     .where(['user_points.point_id IS NULL']) #excludes points already be in user's bag
@@ -115,79 +121,34 @@ class User < ActiveRecord::Base
     .limit(number_of_points)
     .to_a
     
-  end
-  
-  def can_take_test?
-    
-    last_failed_test = taken_tests.where(["lesson_id = ?", self.current_lesson_id]).order('created_on desc').first
-    
-    review_due = has_due_points?
-    
-    if ! review_due
-    
-      if last_failed_test.nil?
-        true 
-      elsif last_failed_test.created_on <= CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-        true
-      else
-        :wait
-      end
-      
-    else
-      :review_needed
-    end
-    
   end  
-  
-  def advance_to_next_active_lesson
-    
-    next_lesson = self.current_lesson.next_active
-    
-    if ! next_lesson.nil?
-      self.current_lesson = next_lesson      
-      self.test_passed_date = Date.today
-      self.save
-    end
-    
-  end
     
   def password=(passwd)
-    
     @password = passwd || ''
     self.salt = generate_salt if new_record?
     self.hashed_password = encrypt_password(@password, salt) if !passwd.blank?
-    
+  end
+  
+  def recovering_password=(passwd)
+    @recovering_password = passwd || ''    
+    self.hashed_recovering_password = encrypt_password(@recovering_password, salt) if !passwd.blank?
   end  
     
-  def self.authenticate(email, submitted_password)    
-    user = where(' email = ? ', email).first
-    return nil if user.nil?
-    return user if user.has_password?(submitted_password)
-  end
-
-  def self.authenticate_with_salt(id, cookie_salt)
-    user = find_by_id(id)
-    (user && user.salt == cookie_salt) ? user : nil
-  end
+  def set_recovering_password(passwd)
+    self.recovering_password = passwd
+    self.save!(validate: false)
+  end    
   
   def has_password?(passwd)
     hashed_password == encrypt_password(passwd, self.salt)
-  end        
+  end
   
-  def method_missing(method_name, *args, &block)    
-    matches = method_name.to_s.match(/^is_status_(.*)\?$/)    
-    if matches      
-      checked_status = STATUSES[:"#{matches[1]}"]
-      raise "#{matches[1]} is not a valid status" if checked_status.nil?
-      self.class.class_eval do # define the missing method        
-        define_method method_name do
-          status == checked_status
-        end        
-      end
-      self.send(method_name) #execute the method and return the result
-    else
-      super # if method_name does not match patern
-    end
+  def has_recovering_password?(recovering_passwd)
+    hashed_recovering_password == encrypt_password(recovering_passwd, self.salt)
+  end
+    
+  def is_status?(status_key)
+    self.status == STATUSES.fetch(status_key)
   end
   
   def confirm_registration(hash)
@@ -201,33 +162,8 @@ class User < ActiveRecord::Base
   end
   
   def activate    
-    update_attribute :status, STATUSES[:active]
-  end
-    
-  def add_points_of_current_lesson
-    
-    old_level = self.level
-    
-    added_score, = find_valid_points_and_put_to_bag(current_lesson.points.map(&:id))
-    
-    action = UserFinishLessonAction.create(
-                                            user_id: self.id,
-                                            data:{
-                                                old_level_id: old_level.id,
-                                                new_level_id: self.level.id,
-                                                score_change: added_score,
-                                                lesson_id: current_lesson.id
-                                              }
-                                          )
-    
-    {
-      added_score: added_score,
-      level_changed: self.level.highest_score <=> old_level.highest_score,
-      overcome_friends: action.overcome_friends.map(&:name),
-      action_id: action.id
-    }
-    
-  end
+    update_attribute :status, STATUSES.fetch(:active)
+  end    
   
   def put_points_to_bag(point_ids = [])
     
@@ -281,12 +217,18 @@ class User < ActiveRecord::Base
     Lesson.joins(:syllabus).where(['syllabuses.syllabus_order < ? OR (syllabuses.syllabus_order=? AND lessons.position <= ? )', current_syllabus_order, current_syllabus_order, current_lesson.position])
   end
   
-  def calculate_score(point_ids = [])
+  def calculate_score(point_ids = nil)
+    
+    return 0 if point_ids.instance_of?(Array) && point_ids.empty?
+    
     query = user_points
-    if point_ids.any?
+    
+    if point_ids.instance_of?(Array) && point_ids.any?
       query = query.where(point_id: point_ids)
     end
+    
     query.sum("IF(effectively_reviewed_times <= 10, effectively_reviewed_times, 10)")
+    
   end
   
   def process_review(review_data)
@@ -296,14 +238,14 @@ class User < ActiveRecord::Base
     
     review_data.each_pair do |point_id, reminded_times|
       user_point = user_points.detect{ |point| point.point_id == point_id.to_i }
-      score_change += user_point.process_review(reminded_times.to_i)
+      score_change += user_point.process_review(reminded_times.to_i) if ! user_point.nil?
     end
     
     self.score = self.score + score_change
     
     self.level = Level.get_level_for_score(self.score)
     
-    save(validate: false)
+    save!(validate: false)
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
@@ -315,8 +257,6 @@ class User < ActiveRecord::Base
                                               }
                                           )
     
-    Log.bug(review_data) if review_data.length > 7
-        
     {
       score_change: score_change,
       level_changed: self.level.highest_score <=> old_level.highest_score,
@@ -330,12 +270,8 @@ class User < ActiveRecord::Base
     (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
   
-  def generate_password
-    self.password = ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
-  end
-  
-  def undue_points_exists_in?(point_ids)
-    user_points.undue.where(point_id: point_ids).any?
+  def today_reviewed_points_exist?(point_ids)
+    user_points.where(['last_reviewed_date >= ?', Date.today]).where(point_id: point_ids).any?
   end
   
   def friend_add(other_user)
@@ -374,14 +310,14 @@ class User < ActiveRecord::Base
     UserPoint.import built_items
     
     added_score = calculate_score(valid_ids)
-      
+    
     self.score = self.score + added_score
     
     self.level = Level.get_level_for_score(self.score)
     
     self.current_lesson = Point.find_highest_lesson_in_points(valid_ids) || self.current_lesson
     
-    save
+    save!(validate: false)
     
     [added_score, valid_ids]
     
@@ -454,16 +390,48 @@ class User < ActiveRecord::Base
     Digest::SHA1.hexdigest(passwd+"_"+salt)
   end
     
-  def set_level    
+  def initialize_level    
     self.level = Level.order('highest_score ASC').first
   end
   
-  def set_current_lesson
+  def initialize_current_lesson
     self.current_lesson = Lesson.first
   end  
   
   def points_of_current_lesson_added?
     ! self.user_points.select('id').where(["point_id IN (?)", current_lesson.points.map(&:id)]).first.nil?
+  end
+  
+end
+
+class << User
+  
+  def generate_password
+    ( ('a'..'z').to_a.sample(3) + (0..9).to_a.sample(3) ).join('')
+  end
+  
+  def authenticate(email, passwd)    
+    user = where(' email = ? ', email).first
+    return user if !user.nil? && user.has_password?(passwd)
+    nil
+  end
+
+  def authenticate_with_salt(id, cookie_salt)
+    user = find_by_id(id)
+    (user && user.salt == cookie_salt) ? user : nil
+  end
+  
+  def has_recovering_password?(email, passwd)
+    user = User.find_by(email: email)
+    return !user.nil? && user.has_recovering_password?(passwd)
+  end
+  
+  def authenticate_by_recovering_password(email, passwd)
+    user = User.find_by(email: email)
+    if !user.nil? && user.has_recovering_password?(passwd)
+      user.update_attribute :password, passwd
+      return user
+    end
   end
   
 end

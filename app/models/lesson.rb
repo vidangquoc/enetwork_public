@@ -1,6 +1,5 @@
 class Lesson < ActiveRecord::Base
     
-  acts_as_paranoid
   acts_as_list scope: :syllabus
     
   validates :name, {

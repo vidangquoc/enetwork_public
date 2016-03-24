@@ -1,7 +1,5 @@
 class Example < ActiveRecord::Base
   
-  acts_as_paranoid
-   
   attr_accessor :set_as_main_example
   
   belongs_to :point

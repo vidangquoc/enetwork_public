@@ -27,7 +27,7 @@ vi:
           attributes:
             base:
               signin_invalid: Tên đăng nhập hoặc mật khẩu không đúng.
-              not_activated: Tài khoản của bạn chưa được kích hoạt.
+              signin_email_and_password_required: Hãy nhập đầy đủ email và mật khẩu.
             email:
               blank: Hãy nhập email.
               invalid: Email không hợp lệ.
@@ -189,6 +189,10 @@ vi:
   users:
     basic_information:
       update_success: Đã cập nhật.
+    recover_password:
+      non_existing_account: Tài khoản này không tồn tại.
+      email_required: Hãy nhập email.
+  
   
   invitations:
     new:

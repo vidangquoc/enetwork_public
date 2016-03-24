@@ -1,7 +1,5 @@
 class GrammarPoint < ActiveRecord::Base
   
-  acts_as_paranoid
-   
   validates :lesson_id, presence: true
   
   validates :content, presence: true

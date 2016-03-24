@@ -1,0 +1,11 @@
+{
+	"name": "Enetwork",
+	"app_id": "a07cb1a1",
+	"browsers": [
+    {
+      "platform": "android",
+      "browser": "crosswalk",
+      "version": "12.41.296.5"
+    }
+  ]
+}

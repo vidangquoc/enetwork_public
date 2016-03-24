@@ -8,22 +8,20 @@ app.factory 'serverLogger', ['$injector', ($injector) ->
   
     log: (content) ->
       
-      device_info = "Device: " + deviceDetector.device
+      device_info = "URL: " + $location.url()
+      device_info += " | Device: " + deviceDetector.device
       device_info += " | OS: " + deviceDetector.os
       device_info += " | OS Version: " + deviceDetector.os_version
       device_info += " | Browser: " + deviceDetector.browser
       device_info += " | Browser Version: " + deviceDetector.browser_version
       
-      httpApi.post("logs", content: content, type: 'Javascript', device: device_info)
+      httpApi.post("logs", {content: content, type: 'Javascript', device: device_info}, {ignore_response_error_interceptor: true})
       
       console?.log(content)
      
     log_error: (message) ->  
       
-      content = "Message: " + message
-      content += ", URL: " + $location.url()
-      
-      @log(content)
+      @log(message)
       
   new ServerLogger()
   

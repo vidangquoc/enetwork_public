@@ -21,22 +21,13 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       reset(true)
       
-      $state.go('logged.review')
-      
-      if $injector.has('pushNotificationManager') #for mobile versions
-        
-        pushNotificationManager = $injector.get('pushNotificationManager')
-        
-        pushNotificationManager.register()
+      $state.go('logged.review')        
       
     .then( (->),(error) ->
       
       reset()
       
-      if error.status == 401 #Unauthorized
-        flash.error = error.data[0] 
-      else
-        serverLogger.log("Error when logging user in: " + JSON.stringify(error))
+      flash.error = error.data[0] if error.status == 401 #Unauthorized
     )
   
   reset = (all) ->

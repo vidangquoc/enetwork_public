@@ -25,19 +25,48 @@ describe User do
       expect(@user.points_for_review(5).count).to be 0
     end
     
-    it 'get the right number of points' do
+    it 'gets the right number of points' do
       @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
       expect(@user.points_for_review(5).count).to be 5
     end
         
   end
   
+  describe 'points_for_review_early' do
+    
+    before :each do
+      
+      data = [
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day},
+        {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day}
+      ]
+       
+      @up4, @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      
+    end
+    
+    it 'gets the right number of points' do
+      expect(@user.points_for_review_early(3).count).to be 3
+    end
+    
+    it 'favors points small review_due_date' do
+      expect(@user.points_for_review_early(3).map(&:id).sort).to eq [@up1.id, @up2.id, @up3.id].sort
+    end
+    
+    it 'excludes points that has already reviewed today' do
+      expect(@user.points_for_review_early(3).map(&:id).sort).not_to include(@reviewed_today.id)
+    end
+    
+  end
+  
   describe 'new_points_to_learn' do
     
     before :each do
-      (l1, current_lesson, l3, l4 = 4.Lessons.belongs_to(2.Syllabus))
-      .each_has_10_points
-      @user.belongs_to_current_lesson current_lesson
+      4.Lessons.belongs_to(2.Syllabus).each_has_10_points
+      @user.belongs_to_current_lesson Lesson.second
     end
     
     it "gets new points from current lesson" do
@@ -98,177 +127,8 @@ describe User do
       
     end
     
-  end
-  
-  describe 'advance_to_next_active_lesson' do
+  end  
     
-    before :each do
-      
-      @syllabus = Syllabus.one          
-      @lesson1, @lesson2 = 2.Lessons.belongs_to([@syllabus])
-      
-      @syllabus2 = Syllabus.one        
-      2.Lessons.belongs_to([@syllabus2]) 
- 
-    end
-    
-    it 'advances user to the next active lesson' do
-              
-      @user.belongs_to_current_lesson @lesson1 
-      @user.advance_to_next_active_lesson
-              
-      expect(@user.reload.current_lesson.id).to eq @lesson1.next_active.id
-      
-    end
-    
-    it "keeps user's current lesson intact if user's current lesson is the last lesson of the last syllabus" do
-      
-      @lesson = @syllabus2.lessons.active.last
-      @lesson.move_to_bottom
-      @user.belongs_to_current_lesson @lesson    
-      @user.advance_to_next_active_lesson
-      
-      expect(@user.current_lesson.id).to be @lesson.id
-      
-    end
-    
-    it "updates the date user passes the test" do
-      
-      @user.belongs_to_current_lesson @lesson1
-      @user.advance_to_next_active_lesson
-      expect(@user.test_passed_date).to eq Date.today
-      
-    end
-    
-  end
-  
-  describe 'add_points_of_current_lesson' do
-    
-    before :each do
-      
-      @level1, @level2, @level3 = 3.Levels
-      @lesson = Lesson.one.has_2_points
-      @user.current_lesson = @lesson        
-      @user.save
-      
-    end
-    
-    it "adds all valid points of current lesson to user's point bag" do
-      
-      @user.add_points_of_current_lesson
-      
-      expect(( @lesson.points.map(&:id) & @user.user_points.map(&:point_id) ).count).to be @lesson.points.size
-      
-    end
-    
-    it 'considers added points to be learnt' do
-      
-      @user.add_points_of_current_lesson
-      
-      @user.user_points.each do |user_point|
-        
-        expect(user_point.effectively_reviewed_times).to be 1
-        expect(user_point.review_due_date).to eq Date.today + 4
-        expect(user_point.reviewed_times).to be 1
-        expect(user_point.last_reviewed_date).to eq Date.today
-        expect(user_point.reminded_times).to be 0
-        
-      end
-      
-    end
-    
-    it 'does not add points that have already been added' do
-      
-      added_point = @user.current_lesson.points.sample
-      
-      @user.has_user_points([{point_id: added_point.id}])
-              
-      @user.add_points_of_current_lesson
-      
-      expect(@user.user_points.where(point_id: added_point).count).to be 1
-      
-    end
-    
-    it 'does not add invalid points' do
-      
-      invalid_point = @lesson.points.first
-      invalid_point.update_attribute :is_valid, false
-             
-      @user.add_points_of_current_lesson
-      expect(@user.user_points.map(&:point_id)).not_to include(invalid_point.id)
-      
-    end
-    
-    it "update user's core" do
-      @lesson.points.first.update_attribute :is_valid, false
-      @user.update_attribute :score, 100
-      expect{@user.add_points_of_current_lesson}.to change{@user.score}.by(1)
-    end
-    
-    it "returns added score" do
-      result = @user.add_points_of_current_lesson 
-      expect(result[:added_score]).to be 2
-    end
-    
-    it "updates user's level" do
-      @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
-      @user.add_points_of_current_lesson
-      expect(@user.reload.level_id).to be @level3.id
-    end
-    
-    it "creates a 'FinishLesson' action and returns the action id" do
-      result = @user.add_points_of_current_lesson 
-      expect(UserFinishLessonAction.count).to be 1
-      expect(result[:action_id]).not_to be nil
-    end
-  
-    context "user's level has not changed" do
-      it "returns 0" do
-        @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
-        @result = @user.add_points_of_current_lesson
-        expect(@result[:level_changed]).to be 0
-      end
-    end
-    
-    context "user's level has gone up" do
-      
-      before :each do
-        @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
-        @result = @user.add_points_of_current_lesson
-      end
-      
-      it "returns 1" do
-        expect(@result[:level_changed]).to be 1
-      end
-      
-    end
-    
-    it "provides necessary data for notifications to be sent correctly" do
-      
-      (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
-      [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
-      @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
-      @user.update_attributes(score: 1, level: @level1)
-      
-      result = @user.add_points_of_current_lesson # + 2 score after being processed
-      
-      expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
-      
-      #check notifications are created correctly
-      expect(NotificationFinishLesson.count).to be > 1
-      expect(NotificationOvercomeFriend.count).to be > 1
-      expect(NotificationReachNewLevel.count).to be > 1
-      
-      expect { # test if notifications are sent correctly
-        NotificationFinishLesson.all.map(&:process)
-        NotificationOvercomeFriend.all.map(&:process)
-        NotificationReachNewLevel.all.map(&:process)
-      }.not_to raise_exception
-      
-    end
-    
-  end
-  
   describe "put_points_to_bag" do
     
     before :each do
@@ -409,7 +269,7 @@ describe User do
     
   end
       
-  describe 'password= method' do
+  describe 'password=' do
     
     describe 'create new user' do
       
@@ -445,23 +305,48 @@ describe User do
       
   end
   
-  describe 'authenticate method' do
+  describe 'User#authenticate' do
       
-    it 'should return user object with correct email and password' do      
+    it 'returns user object with correct email and password' do      
       expect(User.authenticate(@user.email, @user.password)).to eq @user
-    end      
-    
-    it 'should return nil with wrong email' do
+    end
+        
+    it 'returns nil with wrong email' do
       expect(User.authenticate("wrongemail@mail.com", @user.password)).to be_nil  
     end
           
-    it 'should return nil with wrong password' do
+    it 'returns nil with wrong password' do
       expect(User.authenticate(@user.email, "wrongpassword")).to be_nil        
     end
     
   end
   
-  describe 'authenticate_with_salt method' do     
+  describe "User#authenticate_by_recovering_password" do
+    
+    before :each do
+      @user.update_attribute :recovering_password, 'recovering_password'
+    end
+    
+    it 'returns user object with correct email and recovering password' do
+      expect(User.authenticate_by_recovering_password(@user.email, 'recovering_password')).to eq @user
+    end
+    
+    it "sets password to recovering password if the authentication succeeds" do
+      User.authenticate_by_recovering_password(@user.email, 'recovering_password')
+      expect(@user.reload.has_password?('recovering_password')).to be true
+    end
+    
+    it 'returns nil with wrong email' do
+      expect(User.authenticate_by_recovering_password("wrongemail@mail.com", 'recovering_password')).to be nil  
+    end
+          
+    it 'returns nil with wrong recovering password' do
+      expect(User.authenticate_by_recovering_password(@user.email, "wrong_recovering_password")).to be nil        
+    end
+    
+  end
+  
+  describe 'authenticate_with_salt' do     
       
     it 'should return user object with correct salt' do
       expect(User.authenticate_with_salt(@user.id,@user.salt)).to eq @user
@@ -473,17 +358,43 @@ describe User do
     
   end
   
-  describe 'has_password? method' do
+  describe 'has_password?' do
     
-    it 'should return true with correct password' do
+    it 'returns true if the passed in value matches password' do
       expect(@user.has_password?(@user.password)).to be true
     end
     
-    it 'should return false with wrong password' do
+    it 'returns false if the passed in value does not match password' do
       expect(@user.has_password?('wrong_password')).to be false
     end
     
-  end   
+  end
+  
+  describe 'has_recovering_password?' do
+    
+    before :each do
+      @user.update_attribute :recovering_password, 'recovering_password'
+    end
+    
+    it 'returns true if the passed in value matches recovering password' do
+      expect(@user.has_recovering_password?(@user.recovering_password)).to be true
+    end
+    
+    it 'returns false if the passed in value does not match recovering password' do
+      expect(@user.has_recovering_password?('wrong_recovering_password')).to be false
+    end
+    
+  end  
+
+  describe 'set_recovering_password' do
+    it 'sets recovering password successfull event if the user has invalid data' do
+      @user.first_name = nil
+      @user.save(validate: false)
+      expect(@user.valid?).to be false
+      @user.set_recovering_password('recovering_password')
+      expect(@user.reload.has_recovering_password?('recovering_password')).to be true
+    end
+  end
   
   describe 'confirm_registration method' do
     
@@ -533,13 +444,13 @@ describe User do
     
   end
   
-  describe 'is_status_{status}? methods' do
+  describe 'is_status? methods' do
     
     it 'should return true if user status matches {status}' do
       statuses = [:active, :not_confirmed]
       statuses.each do |status|
         @user.status = User::STATUSES[status]
-        expect(@user.send("is_status_#{status}?")).to be true
+        expect(@user.is_status?(status)).to be true
       end
     end
     
@@ -547,12 +458,12 @@ describe User do
       statuses = [:active, :not_confirmed]
       statuses.each do |status|
         @user.status = 1000
-        expect(@user.send("is_status_#{status}?")).to be false
+        expect(@user.is_status?(status)).to be false
       end
     end
     
     it 'should raise exception if {status} is not valid' do      
-      expect { @user.is_status_not_a_valid_status? }.to raise_exception(Exception, /not a valid status/) 
+      expect { @user.is_status?(:no_valid) }.to raise_exception
     end
     
   end
@@ -573,40 +484,7 @@ describe User do
       expect(@another_user.friend_with?(@user)).to be false
     end
     
-  end
-  
-  describe 'can_take_test? method' do
-    
-    before :each do
-      @test = TakenTest.one
-      @user.belongs_to_current_lesson Lesson.one
-      @test.belongs_to(@user).belongs_to(@user.current_lesson)
-    end
-    
-    it 'return true if user has not taken the test for current lesson' do
-      @user.taken_tests.delete_all
-      expect(@user.can_take_test?).to be true
-    end
-    
-    it 'return true if last failed test for current syllabus is long enough' do        
-      @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
-      expect(@user.can_take_test?).to be true
-    end
-    
-    it 'return :wait if last failed test for current syllabus is not long enough' do
-      @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] - 1).days.ago.to_date
-      expect(@user.can_take_test?).to be :wait
-    end
-    
-    it 'return :review_needed if user has points needed to be reviewed' do
-              
-      expect(@user).to receive(:has_due_points?).and_return(true)
-      
-      expect(@user.can_take_test?).to be :review_needed
-      
-    end
-          
-  end
+  end  
   
   describe 'has_due_points?' do
     
@@ -616,7 +494,7 @@ describe User do
       
       @user.belongs_to_current_lesson Lesson.one.has_3_points
             
-      @user.add_points_of_current_lesson
+      @user.put_points_to_bag(Lesson.first.points.map(&:id))
       
     end
     
@@ -819,6 +697,14 @@ describe User do
       expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
       
     end
+    
+    it "returns 0 if an empty array is passed in" do
+      
+      @user.has_user_points(@data, :assoc)
+      
+      expect(@user.calculate_score([])).to be 0
+      
+    end
   
   end
 
@@ -996,43 +882,43 @@ describe User do
     end
   end
   
-  describe 'generate_password' do
+  describe 'User#generate_password' do
     
     it 'generates a password that starts with 3 letters and ends with 3 digits' do
       
-      @user.generate_password
+      password = User.generate_password
       
-      expect(@user.password.length).to be 6
+      expect(password.length).to be 6
       
-      expect(@user.password).to match(/[a-z]{3}[0-9]{3}/)
+      expect(password).to match(/[a-z]{3}[0-9]{3}/)
       
     end
     
-  end
-    
-  describe 'undue_points_exists_in?' do
+  end  
+  
+  describe 'today_reviewed_points_exist' do
     
     before :each do
       
       data = [
-        {:review_due_date => Date.today + 1.day},
-        {:review_due_date => Date.today},
-        {:review_due_date => Date.today - 1.day},
-        {:review_due_date => Date.today - 2.day}
+        {:last_reviewed_date => Date.today - 1.day},
+        {:last_reviewed_date => Date.today},
+        {:last_reviewed_date => Date.today - 2.day},
+        {:last_reviewed_date => Date.today - 3.day}
       ]
        
-      @undue_point, @due_point1, @due_point2, @due_point3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
       
       @point_not_in_bag = 1.Point.first
       
     end
     
-    it 'returns true if there is at least one undue point in the checked points' do
-      expect(@user.undue_points_exists_in?([@undue_point, @due_point1.id, @due_point2.id, @due_point3.id])).to be true
+    it 'returns true if there is at least one point already reviewed today' do
+      expect(@user.today_reviewed_points_exist?([@up1.id, @reviewed_today.id, @up2.id])).to be true
     end
     
-    it 'returns false if there is no undue point in the checked points' do
-      expect(@user.undue_points_exists_in?([ @due_point1.id, @due_point2.id, @due_point3.id, @point_not_in_bag.id])).to be false
+    it 'returns false if there are no points already reviewed today' do
+      expect(@user.today_reviewed_points_exist?([ @up1.id, @up2.id, @up3.id, @point_not_in_bag.id])).to be false
     end
     
   end

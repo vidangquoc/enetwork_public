@@ -1,12 +1,19 @@
-app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterProvider) ->
+app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterProvider) ->  
+  
+  wait_cordova = [ '$injector', ($injector) ->
+    if $injector.has('$ionicPlatform') #only for mobile apps
+      deferred = $injector.get('$q').defer()
+      $injector.get('$ionicPlatform').ready -> deferred.resolve();
+      deferred.promise;
+  ]
   
   $stateProvider
-  
   .state('logged',
     abstract: true
     templateUrl: 'templates/layouts/logged.html'
     controller: 'LoggedLayoutCtrl'
     resolve:{
+      cordova: wait_cordova
       authenticate: ['gateKeeper', (gateKeeper) ->
         gateKeeper.check()
       ]
@@ -62,16 +69,29 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
   .state('anonymous',
     abstract: true
     templateUrl:'templates/layouts/anonymous.html'
+    resolve:{      
+      cordova: wait_cordova
+    }
   ).state('anonymous.login'
     url: '/login?email'
     views: 'anonymous_content':
       templateUrl: 'templates/login.html'
       controller: 'LoginCtrl'
   ).state('anonymous.register',
-    url: '/register'
+    url: '/register?show_back'
     views: 'anonymous_content':
       templateUrl: 'templates/register.html'
       controller: 'RegisterCtrl'
+  ).state('anonymous.recover_password',
+    url: '/recover_password?email&show_back'
+    views: 'anonymous_content':
+      templateUrl: 'templates/recover_password.html'
+      controller: 'RecoverPasswordCtrl'
+  ).state('anonymous.test',
+    url: '/test'
+    views: 'anonymous_content':
+      templateUrl: 'templates/test.html'
+      controller: 'TestCtrl'
   )
   #.state('anonymous.about_us',
   #  url: '/about_us'

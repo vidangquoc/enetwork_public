@@ -5,7 +5,7 @@ FactoryGirl.define do
     first_name "Vi"
     middle_name "Quoc "
     last_name "Dang"    
-    sequence(:email){ |n| "dangquocvi#{ n == 1 ? '' : "_#{n}" }@hotmail.com" }
+    sequence(:email){ |n| "dangquocvi#{"_#{n}"}@hotmail.com" }
     password "vidaica"
     password_confirmation "vidaica"
     birthday_year 1981

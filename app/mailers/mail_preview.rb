@@ -25,4 +25,9 @@ class MailPreview < MailView
     user.generate_password
     UserMailer.confirm_registration(user)
   end
+  def recover_password
+    user = User.first
+    user.set_recovering_password('recovering-password')
+    UserMailer.recover_password(user)
+  end
 end

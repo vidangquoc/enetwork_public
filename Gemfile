@@ -16,7 +16,6 @@ gem 'activerecord-import' # for bulk database insertion
 gem 'json'
 gem 'mini_magick'
 gem 'carrierwave'
-gem 'paranoia' # hide record when deleted
 gem 'recursive-open-struct'
 gem 'actionpack-page_caching'
 gem 'nokogiri'
@@ -26,15 +25,12 @@ gem 'rpush'
 gem 'font-awesome-sass', '~> 4.5.0'
 
 gem 'acts_as_list'
-gem "cancan"
 
 gem 'sass-rails'
 gem 'coffee-rails'
 gem 'uglifier'
 gem "therubyracer"
 gem 'execjs'
-#gem 'node'
-gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) supports LESS
   
 # To use ActiveModel has_secure_password
 # gem 'bcrypt-ruby', '~> 3.0.0'
@@ -43,12 +39,12 @@ gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) support
 gem 'jbuilder'
 gem 'daemons-rails'
 gem 'premailer-rails'
-gem 'bower-rails'
 gem 'angular-rails-templates'
 gem 'sprockets', '2.12.3'
 gem 'devise'
 gem 'angular_rails_csrf'
 gem "mail_view", "~> 2.0.4"
+gem "delayed_job_recurring"
 
 # To use debugger
 # gem 'debugger'
@@ -85,7 +81,8 @@ group :test, :development do
   gem 'capistrano', '~> 3.1.0'
   gem 'capistrano-rails', '~> 1.1.0'
   gem 'capistrano-bundler', '~> 1.1.2'
-  gem 'capistrano-rvm'  
+  gem 'capistrano-rvm'
+  gem 'bower-rails'
 end
 
 group :production do

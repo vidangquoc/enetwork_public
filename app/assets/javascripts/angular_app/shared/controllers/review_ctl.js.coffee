@@ -15,11 +15,14 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
   phases = {
-    reviewing: ['spelling', 'speaking'] #listening
+    reviewing: ['spelling', 'speaking'], #listening
+    reviewing_early: ['spelling', 'speaking'],
     learning: ['spelling', 'grammar', 'speaking'],
   }
   
   init_page = ->
+    
+    $scope.review = {}
     
     $scope.states = {}
   
@@ -33,8 +36,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
       sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
       
-      swf_files_path: $scope.swf_files_path
-    
     if review_data_available_in_local_storage()
         
       restore_review_data()
@@ -52,11 +53,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         store_review_data()
     , true
     
-    reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
+    #reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
     
-    $scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
+    #$scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
     
-    $scope.$on('$destroy', -> reviewInactivityDetector.stop())
+    #$scope.$on('$destroy', -> reviewInactivityDetector.stop())
         
   load_review_data_from_server = ->
     
@@ -73,6 +74,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       $scope.total_points = response.data.total_points
       
       $scope.states.current_phase = $scope.phases[0]
+      
+      $scope.states.show_reminding = false
       
       init_review({points: response.data.points})
       
@@ -112,9 +115,18 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       else #no more points to review
         
-        switch_to_learning_mode() if $scope.states.mode == 'reviewing'
+        if response.new_points.length > 0
         
-        init_review(points: response.new_points)
+          switch_to_learning_mode() if $scope.states.mode == 'reviewing'
+          
+          init_review(points: response.new_points)
+        
+        else
+          
+          switch_to_reviewing_early_mode() if $scope.states.mode == 'learning'
+          
+          init_review(points: response.points)
+          
       
       $scope.review_active = true
         
@@ -126,7 +138,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       if process_result.level_changed == 1 # user reaches new level
         
-        $scope.new_level = response.around_levels[2]
+        $scope.new_level = response.around_levels[1]
         
         $scope.show_new_level()
       
@@ -138,13 +150,29 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       $scope.level_data.current_score = response.score
   
-  $scope.show_teaser_updater = -> $scope.teaser_updater_shown = true
+  $scope.show_teaser_updater = -> $scope.review.teaser_updater_shown = true
   
-  $scope.show_new_level = -> $scope.new_level_shown = true
+  $scope.show_new_level = -> $scope.review.new_level_shown = true
+  
+  $scope.refresh = -> #this is only available on mobile
+    
+    $scope.$broadcast('scroll.refreshComplete')
+    
+    $scope.review_active = false;
+    
+    load_review_data_from_server()
   
   switch_to_learning_mode =->
     
     $scope.states.mode = 'learning'
+    
+    $scope.phases = phases[$scope.states.mode]
+    
+    $scope.states.current_phase = $scope.phases[0]
+  
+  switch_to_reviewing_early_mode =->
+    
+    $scope.states.mode = 'reviewing_early'
     
     $scope.phases = phases[$scope.states.mode]
     
@@ -162,8 +190,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       play_sound()
       display_point reviewTracker.next_point()
     
-    $scope.hide_nav_bar() if platform.is_web_app() #for web version only
-    
     invalidPointDetector.detect current_point()
   
   check_spelling =->
@@ -175,7 +201,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     else
       
-      $('#point_spelling').effect('shake')
+      shake_review_pane()
       
     $scope.states.spelling = ''
   
@@ -191,12 +217,12 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if ! $scope.states.chosen_answer_id?
       
-      $("#current_point").effect('shake')
+      shake_review_pane()
       
     else if right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) != current_point().question.right_answer_id
       
       $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id 
-      $("#current_point").effect('shake')
+      shake_review_pane()
       
     else
       
@@ -225,12 +251,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
       false
       
-    #if $('input[id=answer_' + current_point().question.right_answer_id + ']').length == 1
-    #  true
-    #else
-    #  serverLogger.log("No right answer exist for point #" + current_point().id)
-    #  false
-  
+  shake_review_pane = -> $scope.review.shake_pane = true
+    
   play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
   
   change_phase =->
@@ -262,7 +284,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     reviewTracker.record_reminding()
     
     play_sound() if $scope.states.current_phase != 'grammar'
-    
+  
   register_sounds =->
   
     return if no_points()
@@ -323,9 +345,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   detect_if_reviewing_points_are_submited_somewhere_else = ->
     
-    httpApi.post('/user_points/undue_points_exists_in', point_ids: reviewTracker.data().point_ids).then (response) ->
+    httpApi.post('/user_points/today_reviewed_points_exist', point_ids: reviewTracker.data().point_ids).then (response) ->
       
-      if response.data.has_undue
+      if response.data.exist
       
         reviewDataStorer.clear()
         

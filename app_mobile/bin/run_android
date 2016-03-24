@@ -1,0 +1,4 @@
+gulp config_run
+gulp compile_js_css
+ionic run android -s -c
+gulp config_development

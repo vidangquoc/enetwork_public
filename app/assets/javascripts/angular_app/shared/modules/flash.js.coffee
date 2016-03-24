@@ -237,8 +237,11 @@ do ->
         $scope.hide = ->
           removeAlertClasses()
           $scope.alert_shown = false
+          
+        $scope.$watch('alert_shown', (value) ->
           if !isBlank(attr.activeClass)
-            element.removeClass attr.activeClass
+            element.toggleClass(attr.activeClass, value)          
+        )
 
         $scope.$on '$destroy', ->
           flash.clean()
