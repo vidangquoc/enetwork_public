@@ -8,10 +8,9 @@ set :rails_env, 'production'
 set :delayed_job_server_role, :worker
 set :delayed_job_args, "-n 1"
 
-before 'deploy:starting', 'delayed_job:stop'
 after 'deploy:publishing', 'deploy:restart'
 after "deploy:restart", "rpush:create_apps"
-after "deploy:restart", "delayed_job:start"
+after "deploy:restart", "delayed_job:restart"
 #after "deploy:restart", "daemons:start"
 #after "deploy:restart", "rpush:start"
 after "deploy:restart", "deploy:cleanup"
