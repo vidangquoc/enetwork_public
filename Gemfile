@@ -44,6 +44,7 @@ gem 'sprockets', '2.12.3'
 gem 'devise'
 gem 'angular_rails_csrf'
 gem "mail_view", "~> 2.0.4"
+gem "delayed_job_recurring"
 
 # To use debugger
 # gem 'debugger'
