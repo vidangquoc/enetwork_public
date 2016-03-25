@@ -45,6 +45,7 @@ gem 'devise'
 gem 'angular_rails_csrf'
 gem "mail_view", "~> 2.0.4"
 gem "delayed_job_recurring"
+gem "exception_notification", "4.0.1"
 
 # To use debugger
 # gem 'debugger'
