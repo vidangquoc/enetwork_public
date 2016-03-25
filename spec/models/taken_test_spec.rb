@@ -27,7 +27,7 @@ describe TakenTest do
         user = User.one.belongs_to_current_lesson(Lesson.first)
         @test = TakenTest.create user_id: user.id
         @test.items_from_questions Question.for_lesson_test(user.current_lesson)
-        @percent_to_pass = CONSTANTS['lesson_test_passing_percent']
+        @percent_to_pass = Constants.lesson_test_passing_percent
       end
       
       it 'return true with right percent of correct answers' do
@@ -72,7 +72,7 @@ describe TakenTest do
       
       it 'returns right number of minutes and seconds' do
         
-        CONSTANTS['allowed_time_per_question'] = 45
+        Constants.allowed_time_per_question = 45
         
         @test = TakenTest.one.has_3_items :factory => :taken_test_item
               

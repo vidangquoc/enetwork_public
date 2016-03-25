@@ -24,7 +24,7 @@ class TakenTest < ActiveRecord::Base
   end
   
   def allowed_time
-    self.items.size * CONSTANTS['allowed_time_per_question'] 
+    self.items.size * Constants.allowed_time_per_question
   end
   
   def correctness_percentage
@@ -42,7 +42,7 @@ class TakenTest < ActiveRecord::Base
   end
   
   def check_if_passed?
-    correctness_percentage >= CONSTANTS['lesson_test_passing_percent']      
+    correctness_percentage >= Constants.lesson_test_passing_percent
   end
   
 end

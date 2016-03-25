@@ -42,8 +42,8 @@ class Compliment < ActiveRecord::Base
   
   CORRECTNESS_LEVEL_VALUES = {
     1 =>  (0...65),
-    2 =>     (65...CONSTANTS['lesson_test_passing_percent'].to_i),
-    3 =>     (CONSTANTS['lesson_test_passing_percent'].to_i...90),
+    2 =>     (65...Constants.lesson_test_passing_percent.to_i),
+    3 =>     (Constants.lesson_test_passing_percent.to_i...90),
     4 => (90..100)
   }
   

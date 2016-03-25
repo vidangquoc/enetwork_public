@@ -29,7 +29,7 @@ system_email: Encake<no-reply@encake.com>
 
 domain: encake.com
 
-max_questions_for_lesson_test: 50
+max_questions_for_lesson_test: 20
 
 lesson_test_passing_percent: 80
 
@@ -45,6 +45,12 @@ push_notification_key:
   test:
     android: AIzaSyDd0WNA1-PQPMLER0v0iPQZr75OkTYuGaw
     
+smtp:
+  production:
+    username: someusername
+    password: somepasword
+  
+
 
 
 

@@ -1,3 +1,5 @@
+require 'yaml'
+
 class ConstantLoader
   
   def self.load(file)

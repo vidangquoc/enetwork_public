@@ -23,7 +23,7 @@ end
 
 
 Given(/^I failed the test yesterday or sooner$/) do
-  @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date
+  @test.update_attribute 'created_on', Constants.allowed_to_retake_test_after.days.ago.to_date
 end
 
 

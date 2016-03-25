@@ -21,7 +21,7 @@ class Question < ActiveRecord::Base
   
   def self.for_lesson_test(lesson)      
     
-    number_of_questions = CONSTANTS['max_questions_for_lesson_test']
+    number_of_questions = Constants.max_questions_for_lesson_test
     
     points = Point.select("id").includes(:questions).where(["lesson_id = ?", lesson.id]).sample(number_of_questions)
        
@@ -77,7 +77,7 @@ class Question < ActiveRecord::Base
   #  when 2
   #          50
   #  else
-  #          CONSTANTS['questions_for_test']['percent_from_current_level']
+  #          Constants.questions_for_test.percent_from_current_level
   #  end
   #  
   #end

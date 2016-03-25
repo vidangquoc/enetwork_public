@@ -28,13 +28,13 @@ end
 
 
 Given(/^I failed the test (\d+) days ago or more$/) do |number_of_days|
-  @test.update_attribute 'created_on', CONSTANTS['allowed_to_retake_test_after'].days.ago.to_date  
+  @test.update_attribute 'created_on', Constants.allowed_to_retake_test_after.days.ago.to_date  
 end
 
 
 
 Given(/^I have failed the test less than (\d+) days ago$/) do |number_of_days|
-  @test.update_attribute 'created_on', (CONSTANTS['allowed_to_retake_test_after'] -1).days.ago.to_date  
+  @test.update_attribute 'created_on', (Constants.allowed_to_retake_test_after -1).days.ago.to_date  
 end
 Then(/^I see a message telling me that I am not able to take the test$/) do
   has_tag_with_id("div", "test_recently_failed_notice")
