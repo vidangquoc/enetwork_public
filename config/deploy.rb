@@ -6,7 +6,7 @@ set :rails_env, 'production'
 
 
 set :delayed_job_server_role, :worker
-set :delayed_job_args, "-n 1"
+set :delayed_job_args, "-n 2"
 
 after 'deploy:publishing', 'deploy:restart'
 after "deploy:restart", "rpush:create_apps"
