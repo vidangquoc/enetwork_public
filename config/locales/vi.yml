@@ -179,7 +179,13 @@ vi:
               blank: Hãy cung cấp to_device_key
             platform:
               blank: Hãy cung cấp platform
-            
+        
+        friend_teaser:
+          attributes:
+            teasing_phase:
+              blank: Hãy nhập câu chọc ghẹo
+            selected_times:
+              blank: Hãy nhập số lần được chọn
               
               
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.

@@ -10,6 +10,8 @@ class UserActionsController < ApplicationController
     
     action.pass_friend_teaser_to_notifications
     
+    FriendTeaser.increase_selected_times(params[:teaser_id].to_i)
+    
     render json: {}
     
   end

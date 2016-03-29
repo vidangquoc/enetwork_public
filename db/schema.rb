@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160303094843) do
+ActiveRecord::Schema.define(version: 20160329013922) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -129,7 +129,7 @@ ActiveRecord::Schema.define(version: 20160303094843) do
   create_table "friend_teasers", force: true do |t|
     t.string  "teasing_phase"
     t.boolean "is_active"
-    t.integer "selected_times"
+    t.integer "selected_times", default: 0
   end
 
   create_table "friendships", force: true do |t|
