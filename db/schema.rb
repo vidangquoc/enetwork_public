@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160329013922) do
+ActiveRecord::Schema.define(version: 20160329082648) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -319,6 +319,22 @@ ActiveRecord::Schema.define(version: 20160329013922) do
 
   add_index "sessions", ["session_id"], name: "index_sessions_on_session_id", unique: true, using: :btree
   add_index "sessions", ["updated_at"], name: "index_sessions_on_updated_at", using: :btree
+
+  create_table "slow_queries", force: true do |t|
+    t.float    "duration"
+    t.text     "query"
+    t.datetime "created_at"
+  end
+
+  create_table "slow_requests", force: true do |t|
+    t.string   "controller"
+    t.string   "action"
+    t.float    "duration"
+    t.float    "db_runtime"
+    t.float    "view_runtime"
+    t.text     "params"
+    t.datetime "created_at"
+  end
 
   create_table "sounds", force: true do |t|
     t.string   "for_content"

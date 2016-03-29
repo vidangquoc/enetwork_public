@@ -49,8 +49,13 @@ smtp:
   production:
     username: someusername
     password: somepasword
-  
 
+slow_db_query_threshold:
+  production: 500
+  development: 1000
+  test: 5000
 
-
-
+slow_request_threshold:
+  production: 500
+  development: 1000
+  test: 5000
