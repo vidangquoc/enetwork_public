@@ -193,7 +193,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       display_point reviewTracker.next_point()
     
     invalidPointDetector.detect current_point()
-  
+    
   check_spelling =->
     
     if spelling_empty() || spelling_correct() 
@@ -288,13 +288,19 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.remind_point =->
     
-    if $scope.states.current_phase == 'spelling' || $scope.states.current_phase == 'translating' || $scope.states.current_phase == 'speaking'
+    if $scope.states.current_phase == 'spelling' || $scope.states.current_phase == 'speaking'
       
       $scope.states.show_reminding = true
       
     else if $scope.states.current_phase == 'grammar'
       
       set_correct_grammar_answer()
+      
+    else if $scope.states.current_phase == 'translating'
+      
+      $scope.states.show_reminding = true
+      
+      $scope.states.example_alternatives = [$scope.current_point.main_example.content]
     
     reviewTracker.record_reminding()
     

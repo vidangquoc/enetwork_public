@@ -9937,12 +9937,12 @@ div#current_score {
   color: gray; }
 
 #reminded_content .ins, #reminded_content ins {
-  color: black;
-  background: #bbffbb; }
+  color: #11c1f3;
+  text-decoration: none; }
 
 #reminded_content .del, #reminded_content del {
-  color: black;
-  background: #ffbbbb; }
+  color: #ef473a;
+  font-size: small; }
 
 #reminded_content .noselect {
   -webkit-touch-callout: none;

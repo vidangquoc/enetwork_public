@@ -5,6 +5,24 @@ app.constant("Constants", {
   asset_host: 'http://localhost:3000/'
 });
 
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
+
 app.config([
   "$httpProvider", function($httpProvider) {
     return $httpProvider.defaults.withCredentials = true;
@@ -21,24 +39,6 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
-  }
-]);
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -1633,10 +1633,13 @@ app.controller('ReviewCtrl', [
       return $scope.window_keyup_enabled = false;
     };
     $scope.remind_point = function() {
-      if ($scope.states.current_phase === 'spelling' || $scope.states.current_phase === 'translating' || $scope.states.current_phase === 'speaking') {
+      if ($scope.states.current_phase === 'spelling' || $scope.states.current_phase === 'speaking') {
         $scope.states.show_reminding = true;
       } else if ($scope.states.current_phase === 'grammar') {
         set_correct_grammar_answer();
+      } else if ($scope.states.current_phase === 'translating') {
+        $scope.states.show_reminding = true;
+        $scope.states.example_alternatives = [$scope.current_point.main_example.content];
       }
       reviewTracker.record_reminding();
       if ($scope.states.current_phase !== 'grammar') {
@@ -1742,15 +1745,9 @@ app.controller('TestCtrl', [
         return $scope.$broadcast('scroll.refreshComplete');
       }), 2000);
     };
-    $scope.diff = {};
-    $scope.diff.source_string = "I am a docmor.";
-    $scope.diff.dest_string = "I'm a doctor";
-    return $scope.diff_it = function() {
-      var diffs, dmp;
-      dmp = new diff_match_patch();
-      diffs = dmp.diff_main($scope.diff.source_string, $scope.diff.dest_string);
-      return console.log(diffs);
-    };
+    $scope.source = "I am a docmor.";
+    $scope.dest = "I'm a doctor";
+    return $scope.dests = ['I love your', 'I lova your'];
   }
 ]);
 
@@ -1770,6 +1767,413 @@ app.config([
         };
       }
     ]);
+  }
+]);
+
+
+/*
+ angular-diff-match-patch
+ http://amweiss.github.io/angular-diff-match-patch/
+ @license: MIT
+ */
+
+/* global DIFF_INSERT, DIFF_DELETE, DIFF_EQUAL, diff_match_patch */
+angular.module('diff-match-patch', []).factory('dmp', function() {
+  var assertArgumentsIsStrings, charsToWords, createHtmlFromDiffs, createHtmlLines, diffAttrName, diffClass, diffSymbol, diffTag, displayType, getHtmlPrefix, getHtmlSuffix, getTagAttrs, isEmptyObject, wordsToChars;
+  displayType = {
+    INSDEL: 0,
+    LINEDIFF: 1
+  };
+  diffClass = function(op) {
+    switch (op) {
+      case DIFF_INSERT:
+        return 'ins';
+      case DIFF_DELETE:
+        return 'del';
+      case DIFF_EQUAL:
+        return 'match';
+    }
+  };
+  diffSymbol = function(op) {
+    switch (op) {
+      case DIFF_EQUAL:
+        return ' ';
+      case DIFF_INSERT:
+        return '+';
+      case DIFF_DELETE:
+        return '-';
+    }
+  };
+  diffTag = function(op) {
+    switch (op) {
+      case DIFF_EQUAL:
+        return 'span';
+      case DIFF_INSERT:
+        return 'ins';
+      case DIFF_DELETE:
+        return 'del';
+    }
+  };
+  diffAttrName = function(op) {
+    switch (op) {
+      case DIFF_EQUAL:
+        return 'equal';
+      case DIFF_INSERT:
+        return 'insert';
+      case DIFF_DELETE:
+        return 'delete';
+    }
+  };
+  isEmptyObject = function(o) {
+    return Object.getOwnPropertyNames(o).length === 0;
+  };
+  getTagAttrs = function(options, op, attrs) {
+    var k;
+    var k, lis, tagOptions;
+    attrs = attrs || {};
+    tagOptions = {};
+    if (angular.isDefined(options) && angular.isDefined(options.attrs)) {
+      tagOptions = angular.copy(options.attrs[diffAttrName(op)] || {});
+    }
+    if (isEmptyObject(tagOptions) && isEmptyObject(attrs)) {
+      return '';
+    }
+    for (k in attrs) {
+      if (angular.isDefined(tagOptions[k])) {
+        tagOptions[k] = attrs[k] + ' ' + tagOptions[k];
+      } else {
+        tagOptions[k] = attrs[k];
+      }
+    }
+    lis = [];
+    for (k in tagOptions) {
+      lis.push(k + '="' + tagOptions[k] + '"');
+    }
+    return ' ' + lis.join(' ');
+  };
+  getHtmlPrefix = function(op, display, options) {
+    var retVal, tag;
+    retVal = '';
+    switch (display) {
+      case displayType.LINEDIFF:
+        retVal = '<div class="' + diffClass(op) + '"><span' + getTagAttrs(options, op, {
+          'class': 'noselect'
+        }) + '>' + diffSymbol(op) + '</span>';
+        break;
+      case displayType.INSDEL:
+        tag = diffTag(op);
+        retVal = '<' + tag + getTagAttrs(options, op) + '>';
+    }
+    return retVal;
+  };
+  getHtmlSuffix = function(op, display) {
+    var retVal;
+    retVal = '';
+    switch (display) {
+      case displayType.LINEDIFF:
+        retVal = '</div>';
+        break;
+      case displayType.INSDEL:
+        retVal = '</' + diffTag(op) + '>';
+    }
+    return retVal;
+  };
+
+  /**
+   * Split two texts into an array of words.  Reduce the texts to a string of
+   * hashes where each Unicode character represents one line.
+   * @param {string} text1 First string.
+   * @param {string} text2 Second string.
+   * @return {{chars1: string, chars2: string, wordArray: !Array.<string>}}
+   *     An object containing the encoded text1, the encoded text2 and
+   *     the array of unique words.
+   *     The zeroth element of the array of unique words is intentionally blank.
+   * @private
+   */
+  wordsToChars = function(text1, text2) {
+    var chars1, chars2, wordArray, wordHash, wordsToCharsMunge;
+    wordArray = [];
+    wordHash = {};
+    wordArray[0] = '\x00';
+
+    /**
+     * Split a text into an array of words.  Reduce the texts to a string of
+     * hashes where each Unicode character represents one word.
+     * Modifies wordarray and wordhash through being a closure.
+     * @param {string} text String to encode.
+     * @return {string} Encoded string.
+     * @private
+     */
+    wordsToCharsMunge = function(text) {
+      var chars, word, wordArrayLength, wordEnd, wordStart;
+      text = text.replace(/\s/, ' ');
+      chars = '';
+      wordStart = 0;
+      wordEnd = -1;
+      wordArrayLength = wordArray.length;
+      while (wordEnd < text.length - 1) {
+        wordEnd = text.indexOf(' ', wordStart);
+        if (wordEnd === -1) {
+          wordEnd = text.length - 1;
+        }
+        word = text.substring(wordStart, wordEnd + 1);
+        wordStart = wordEnd + 1;
+        if ((wordHash.hasOwnProperty ? wordHash.hasOwnProperty(word) : wordHash[word] !== void 0)) {
+          chars += String.fromCharCode(wordHash[word]);
+        } else {
+          chars += String.fromCharCode(wordArrayLength);
+          wordHash[word] = wordArrayLength;
+          wordArray[wordArrayLength++] = word;
+        }
+      }
+      return chars;
+    };
+    chars1 = wordsToCharsMunge(text1);
+    chars2 = wordsToCharsMunge(text2);
+    return {
+      chars1: chars1,
+      chars2: chars2,
+      wordArray: wordArray
+    };
+  };
+
+  /**
+   * Rehydrate the text in a diff from a string of word hashes to real text.
+   * 
+   * @param {!Array.<!diff_match_patch.Diff>} diffs Array of diff tuples.
+   * @param {!Array.<string>} wordArray Array of unique words.
+   * @private
+   */
+  charsToWords = function(diffs, wordArray) {
+    var chars, results, text, x, y;
+    x = 0;
+    results = [];
+    while (x < diffs.length) {
+      chars = diffs[x][1];
+      text = [];
+      y = 0;
+      while (y < chars.length) {
+        text[y] = wordArray[chars.charCodeAt(y)];
+        y++;
+      }
+      diffs[x][1] = text.join('');
+      results.push(x++);
+    }
+    return results;
+  };
+  createHtmlLines = function(text, op, options) {
+    var lines, y;
+    lines = text.split('\n');
+    y = 0;
+    while (y < lines.length) {
+      if (lines[y].length === 0) {
+        y++;
+        continue;
+      }
+      lines[y] = getHtmlPrefix(op, displayType.LINEDIFF, options) + lines[y] + getHtmlSuffix(op, displayType.LINEDIFF);
+      y++;
+    }
+    return lines.join('');
+  };
+  createHtmlFromDiffs = function(diffs, display, options) {
+    var data, html, op, pattern_amp, pattern_gt, pattern_lt, text, x;
+    pattern_amp = /&/g;
+    pattern_lt = /</g;
+    pattern_gt = />/g;
+    text = '';
+    x = 0;
+    while (x < diffs.length) {
+      data = diffs[x][1];
+      text = data.replace(pattern_amp, '&amp;').replace(pattern_lt, '&lt;').replace(pattern_gt, '&gt;');
+      diffs[x][1] = text;
+      x++;
+    }
+    html = [];
+    x = 0;
+    while (x < diffs.length) {
+      op = diffs[x][0];
+      text = diffs[x][1];
+      if (display === displayType.LINEDIFF) {
+        html[x] = createHtmlLines(text, op, options);
+      } else {
+        html[x] = getHtmlPrefix(op, display, options) + text + getHtmlSuffix(op, display);
+      }
+      x++;
+    }
+    return html.join('');
+  };
+  assertArgumentsIsStrings = function(left, right) {
+    return angular.isString(left) && angular.isString(right);
+  };
+  return {
+    createDiffHtml: function(left, right, options) {
+      var diffs, dmp;
+      if (assertArgumentsIsStrings(left, right)) {
+        dmp = new diff_match_patch;
+        diffs = dmp.diff_main(left, right);
+        return createHtmlFromDiffs(diffs, displayType.INSDEL, options);
+      } else {
+        return '';
+      }
+    },
+    createProcessingDiffHtml: function(left, right, options) {
+      var diffs, dmp;
+      if (assertArgumentsIsStrings(left, right)) {
+        dmp = new diff_match_patch;
+        diffs = dmp.diff_main(left, right);
+        dmp.diff_cleanupEfficiency(diffs);
+        return createHtmlFromDiffs(diffs, displayType.INSDEL, options);
+      } else {
+        return '';
+      }
+    },
+    createSemanticDiffHtml: function(left, right, options) {
+      var diffs, dmp;
+      if (assertArgumentsIsStrings(left, right)) {
+        dmp = new diff_match_patch;
+        diffs = dmp.diff_main(left, right);
+        dmp.diff_cleanupSemantic(diffs);
+        return createHtmlFromDiffs(diffs, displayType.INSDEL, options);
+      } else {
+        return '';
+      }
+    },
+    createWordDiffHtml: function(left, right, options) {
+      var a, diffs, dmp, text1, text2, wordarray;
+      if (assertArgumentsIsStrings(left, right)) {
+        dmp = new diff_match_patch;
+        a = wordsToChars(left, right);
+        text1 = a.chars1;
+        text2 = a.chars2;
+        wordarray = a.wordArray;
+        diffs = dmp.diff_main(text1, text2);
+        charsToWords(diffs, wordarray);
+        return createHtmlFromDiffs(diffs, displayType.INSDEL, options);
+      } else {
+        return '';
+      }
+    },
+    findNearestDiff: function(source, dests, prioritizedDest) {
+      var dest, diffLengths, i, len, minLength;
+      diffLengths = (function() {
+        var i, len, results;
+        results = [];
+        for (i = 0, len = dests.length; i < len; i++) {
+          dest = dests[i];
+          results.push(this._diffLength(source, dest));
+        }
+        return results;
+      }).call(this);
+      minLength = Math.min.apply(this, diffLengths);
+      if ((prioritizedDest != null) && this._diffLength(source, prioritizedDest) === minLength) {
+        return prioritizedDest;
+      }
+      for (i = 0, len = dests.length; i < len; i++) {
+        dest = dests[i];
+        if (this._diffLength(source, dest) === minLength) {
+          return dest;
+        }
+      }
+    },
+    _diffLength: function(source, dest) {
+      return new diff_match_patch().diff_main(source, dest).length;
+    },
+    _array_unique: function(arr) {
+      var i, item, len, result;
+      result = [];
+      for (i = 0, len = arr.length; i < len; i++) {
+        item = arr[i];
+        if (result.indexOf(item) === -1) {
+          result.push(item);
+        }
+      }
+      return result;
+    }
+  };
+}).directive('diff', [
+  '$compile', 'dmp', function($compile, dmp) {
+    var ddo;
+    ddo = {
+      scope: {
+        left: '=leftObj',
+        right: '=rightObj',
+        options: '=options'
+      },
+      link: function(scope, iElement) {
+        var listener;
+        listener = function() {
+          iElement.html(dmp.createDiffHtml(scope.left, scope.right, scope.options));
+          return $compile(iElement.contents())(scope);
+        };
+        scope.$watch('left', listener);
+        return scope.$watch('right', listener);
+      }
+    };
+    return ddo;
+  }
+]).directive('processingDiff', [
+  '$compile', 'dmp', function($compile, dmp) {
+    var ddo;
+    ddo = {
+      scope: {
+        left: '=leftObj',
+        right: '=rightObj',
+        options: '=options'
+      },
+      link: function(scope, iElement) {
+        var listener;
+        listener = function() {
+          iElement.html(dmp.createProcessingDiffHtml(scope.left, scope.right, scope.options));
+          return $compile(iElement.contents())(scope);
+        };
+        scope.$watch('left', listener);
+        return scope.$watch('right', listener);
+      }
+    };
+    return ddo;
+  }
+]).directive('semanticDiff', [
+  '$compile', 'dmp', function($compile, dmp) {
+    var ddo;
+    ddo = {
+      scope: {
+        left: '=leftObj',
+        right: '=rightObj',
+        options: '=options'
+      },
+      link: function(scope, iElement) {
+        var listener;
+        listener = function() {
+          iElement.html(dmp.createSemanticDiffHtml(scope.left, scope.right, scope.options));
+          return $compile(iElement.contents())(scope);
+        };
+        scope.$watch('left', listener);
+        return scope.$watch('right', listener);
+      }
+    };
+    return ddo;
+  }
+]).directive('wordDiffMany', [
+  '$compile', 'dmp', function($compile, dmp) {
+    return {
+      scope: {
+        left: '=leftObj',
+        right: '=rightObjs',
+        options: '=options'
+      },
+      link: function(scope, iElement) {
+        var listener;
+        listener = function() {
+          var dests, nearestDest;
+          dests = scope.right || [];
+          nearestDest = dmp.findNearestDiff(scope.left, dests);
+          iElement.html(dmp.createWordDiffHtml(scope.left + ' ', nearestDest + ' ', scope.options));
+          return $compile(iElement.contents())(scope);
+        };
+        scope.$watch('left', listener);
+        return scope.$watch('right', listener);
+      }
+    };
   }
 ]);
 

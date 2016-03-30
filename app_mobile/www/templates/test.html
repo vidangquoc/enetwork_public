@@ -25,12 +25,11 @@
       </div>
       
       <div class='item'>
-        <div>{{diff.source_string}}</div>
-        <div>{{diff.dest_string}}</div>
-        <div processing-diff left_obj='diff.source_string' right_obj='diff.dest_string' >
+        <!--<div word-diff left_obj='source' right_obj='dest' >
           
+        </div>-->
+        <div word-diff-many left_obj='source' right_objs='dests' >
         </div>
-        <button class="button button-positive" ng-click="diff_it()">Diff</button>
       </div>
       
     </div>

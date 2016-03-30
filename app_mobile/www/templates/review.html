@@ -11,8 +11,6 @@
         
           <div class='alert alert-info'>
             
-            {{states.mode}}: {{states.current_phase}}<br/>
-            
             <div ng-show="states.current_phase == 'spelling'">
               Nhập và đọc từ tiếng anh của:
             </div>
@@ -22,7 +20,7 @@
             </div>
             
             <div ng-show="states.current_phase == 'translating'">
-              Hãy dịch câu sau sang tiếng Anh
+              Hãy dịch câu sau sang tiếng Anh:
             </div>
             
             <div ng-show="states.current_phase == 'speaking'">
@@ -85,7 +83,7 @@
               {{current_point.main_example.content}}
             </div>
             <div ng-show="states.current_phase == 'translating'">
-              {{current_point.main_example.content}}
+              <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
             </div>
           </div>
           
