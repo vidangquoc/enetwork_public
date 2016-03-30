@@ -1,8 +1,8 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://encake.com/',
-  asset_host: 'http://encake.com/'
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
 app.config([
@@ -1370,7 +1370,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewInactivityDetector, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewInactivityDetector, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1385,8 +1385,8 @@ app.controller('ReviewCtrl', [
     reviewDataStorer = $injector.get('reviewDataStorer');
     reviewInactivityDetector = $injector.get('reviewInactivityDetector');
     phases = {
-      reviewing: ['spelling', 'speaking'],
-      reviewing_early: ['spelling', 'speaking'],
+      reviewing: ['translating', 'spelling', 'speaking'],
+      reviewing_early: ['spelling', 'translating', 'speaking'],
       learning: ['spelling', 'grammar', 'speaking']
     };
     init_page = function() {
@@ -1525,6 +1525,8 @@ app.controller('ReviewCtrl', [
         check_spelling();
       } else if ($scope.states.current_phase === 'grammar') {
         check_grammar_answer();
+      } else if ($scope.states.current_phase === 'translating') {
+        check_translating();
       } else if ($scope.states.current_phase === 'speaking') {
         play_sound();
         display_point(reviewTracker.next_point());
@@ -1535,16 +1537,28 @@ app.controller('ReviewCtrl', [
       if (spelling_empty() || spelling_correct()) {
         play_sound();
         display_point(reviewTracker.next_point());
+        return $scope.states.spelling = '';
       } else {
-        shake_review_pane();
+        return shake_review_pane();
       }
-      return $scope.states.spelling = '';
+    };
+    check_translating = function() {
+      if (spelling_empty() || translating_correct()) {
+        play_sound();
+        display_point(reviewTracker.next_point());
+        return $scope.states.spelling = '';
+      } else {
+        return shake_review_pane();
+      }
     };
     spelling_empty = function() {
       return $scope.states.spelling === '';
     };
     spelling_correct = function() {
       return current_point().content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
+    };
+    translating_correct = function() {
+      return current_point().main_example.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
     };
     current_point = function() {
       return reviewTracker.current_point();
@@ -1619,7 +1633,7 @@ app.controller('ReviewCtrl', [
       return $scope.window_keyup_enabled = false;
     };
     $scope.remind_point = function() {
-      if ($scope.states.current_phase === 'spelling' || $scope.states.current_phase === 'speaking') {
+      if ($scope.states.current_phase === 'spelling' || $scope.states.current_phase === 'translating' || $scope.states.current_phase === 'speaking') {
         $scope.states.show_reminding = true;
       } else if ($scope.states.current_phase === 'grammar') {
         set_correct_grammar_answer();
@@ -1722,11 +1736,20 @@ app.controller('TestCtrl', [
         return $scope.firing_request = false;
       });
     };
-    return $scope.doRefresh = function() {
+    $scope.doRefresh = function() {
       console.log('refreshing...');
       return $timeout((function() {
         return $scope.$broadcast('scroll.refreshComplete');
       }), 2000);
+    };
+    $scope.diff = {};
+    $scope.diff.source_string = "I am a docmor.";
+    $scope.diff.dest_string = "I'm a doctor";
+    return $scope.diff_it = function() {
+      var diffs, dmp;
+      dmp = new diff_match_patch();
+      diffs = dmp.diff_main($scope.diff.source_string, $scope.diff.dest_string);
+      return console.log(diffs);
     };
   }
 ]);
