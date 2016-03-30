@@ -32,4 +32,18 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
     console.log('refreshing...')
     $timeout( ( -> $scope.$broadcast('scroll.refreshComplete') ), 2000)
   
+  $scope.diff = {}
+    
+  $scope.diff.source_string = "I am a docmor."
+  
+  $scope.diff.dest_string = "I'm a doctor"
+  
+  $scope.diff_it = ->
+    
+    dmp = new diff_match_patch()
+    
+    diffs = dmp.diff_main($scope.diff.source_string, $scope.diff.dest_string)
+    
+    console.log diffs
+  
 ]
