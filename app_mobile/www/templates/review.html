@@ -4,12 +4,14 @@
     <ion-refresher pulling-text="Kéo để làm mới" on-refresh="refresh()"></ion-refresher>  
         
     <div id='display_screen' x-full-page>
-          
+                  
       <div id='review_pane' ng-show='review_active' >
         
         <div x-shakable x-shake='review.shake_pane' class='shakable'>
         
           <div class='alert alert-info'>
+            
+            {{states.mode}}: {{states.current_phase}}<br/>
             
             <div ng-show="states.current_phase == 'spelling'">
               Nhập và đọc từ tiếng anh của:
@@ -19,18 +21,21 @@
               Hãy chọn câu trả lời đúng:
             </div>
             
-            <div ng-show="states.current_phase == 'listening'">
-              Nghe và lập lại những gì bạn nghe thấy
+            <div ng-show="states.current_phase == 'translating'">
+              Hãy dịch câu sau sang tiếng Anh
             </div>
             
             <div ng-show="states.current_phase == 'speaking'">
               Đọc câu tiếng anh tương ứng với câu sau:
             </div>
             
+            <div ng-show="states.current_phase == 'listening'">
+              Nghe và lập lại những gì bạn nghe thấy
+            </div>
+            
           </div>
           
-          
-          <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'">
+          <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'translating' || states.current_phase == 'speaking'">
             
             <div ng-show="states.current_phase == 'spelling'" class='padding_1em'>
               <small ng-show="'current_point.point_type'">
@@ -48,7 +53,9 @@
               <ion-list>
                 <ion-radio
                   ng-repeat='answer in current_point.question.answers track by answer.id'
-                  ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}' >{{answer.content}}
+                  ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}'
+                >
+                  {{answer.content}}
                 </ion-radio>
               </ion-list>
               <div class='padding text-center'>
@@ -58,7 +65,7 @@
               </div>
             </div>
             
-            <div ng-show="states.current_phase == 'speaking'" class='padding_1em'>
+            <div ng-show="states.current_phase == 'speaking' || states.current_phase == 'translating'" class='padding_1em'>
               {{current_point.main_example.meaning}}
             </div>
             
@@ -77,9 +84,12 @@
             <div ng-show="states.current_phase == 'speaking'">
               {{current_point.main_example.content}}
             </div>
+            <div ng-show="states.current_phase == 'translating'">
+              {{current_point.main_example.content}}
+            </div>
           </div>
           
-          <div ng-show="states.current_phase == 'spelling'">
+          <div ng-show="states.current_phase == 'spelling' || states.current_phase == 'translating' " style='margin-top: 0.5em'>
             <div>
               <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
               <label class="item item-input" id='point_spelling' >

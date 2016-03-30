@@ -15,8 +15,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
   phases = {
-    reviewing: ['spelling', 'speaking'], #listening
-    reviewing_early: ['spelling', 'speaking'],
+    reviewing: ['translating', 'spelling', 'speaking'], #listening
+    reviewing_early: ['spelling', 'translating', 'speaking'],
     learning: ['spelling', 'grammar', 'speaking'],
   }
   
@@ -186,6 +186,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       check_spelling()
     else if $scope.states.current_phase == 'grammar'
       check_grammar_answer()
+    else if $scope.states.current_phase == 'translating'
+      check_translating()
     else if $scope.states.current_phase == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
@@ -198,16 +200,29 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       play_sound()
       display_point reviewTracker.next_point()
+      $scope.states.spelling = ''
       
     else
       
       shake_review_pane()
+  
+  check_translating = ->
+    
+    if spelling_empty() || translating_correct() 
       
-    $scope.states.spelling = ''
+      play_sound()
+      display_point reviewTracker.next_point()
+      $scope.states.spelling = ''
+      
+    else
+      
+      shake_review_pane()
   
   spelling_empty =->  $scope.states.spelling == ''
   
   spelling_correct =-> current_point().content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
+  
+  translating_correct =-> current_point().main_example.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
   current_point =-> reviewTracker.current_point()
   
@@ -273,7 +288,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.remind_point =->
     
-    if $scope.states.current_phase == 'spelling' || $scope.states.current_phase == 'speaking'
+    if $scope.states.current_phase == 'spelling' || $scope.states.current_phase == 'translating' || $scope.states.current_phase == 'speaking'
       
       $scope.states.show_reminding = true
       
