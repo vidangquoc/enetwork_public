@@ -330,7 +330,7 @@ angular.module('diff-match-patch', []).factory('dmp', ->
       options: '=options'
       
     link: (scope, iElement) ->
-
+      
       listener = ->
         dests = scope.right || []
         nearestDest = dmp.findNearestDiff(scope.left, dests)

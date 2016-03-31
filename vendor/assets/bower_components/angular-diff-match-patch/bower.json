@@ -1,0 +1,26 @@
+{
+  "name": "angular-diff-match-patch",
+  "authors": [
+    "Adam Weiss <cseadam@gmail.com>"
+  ],
+  "license": "MIT",
+  "version": "0.1.13",
+  "description": "An Angular module to use when dealing with google-diff-match-patch.",
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests",
+    "coverage"
+  ],
+  "main": "angular-diff-match-patch.js",
+  "dependencies": {
+    "angular": "^1.5.0",
+    "google-diff-match-patch": "0.1.0"
+  },
+  "devDependencies": {
+    "angular-material": "1.0.5",
+    "angular-mocks": "^1.5.0"
+  }
+}

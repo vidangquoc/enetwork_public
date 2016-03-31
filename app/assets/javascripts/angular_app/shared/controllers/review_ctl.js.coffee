@@ -210,7 +210,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if spelling_empty() || translating_correct() 
       
-      play_sound()
       display_point reviewTracker.next_point()
       $scope.states.spelling = ''
       
@@ -304,7 +303,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.states.current_phase != 'grammar'
+    play_sound() if $scope.states.current_phase != 'grammar' && $scope.states.current_phase != 'translating'
   
   register_sounds =->
   

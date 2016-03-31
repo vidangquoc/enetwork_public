@@ -1,0 +1,28 @@
+{
+  "name": "angular-diff-match-patch",
+  "author": "Adam Weiss <cseadam@gmail.com>",
+  "license": "MIT",
+  "version": "0.1.13",
+  "description": "An Angular module to use when dealing with google-diff-match-patch.",
+  "private": true,
+  "repository": {
+    "url": "https://github.com/amweiss/angular-diff-match-patch.git"
+  },
+  "devDependencies": {
+    "http-server": "^0.9",
+    "jasmine-core": "*",
+    "phantomjs-prebuilt": "^2.*",
+    "karma": "^0.13",
+    "karma-coverage": "^0.5",
+    "karma-coveralls": "^1.*",
+    "karma-jasmine": "^0.3",
+    "karma-phantomjs-launcher": "^1.0"
+  },
+  "scripts": {
+    "prestart": "npm install",
+    "start": "http-server",
+    "pretest": "npm install",
+    "test": "node node_modules/karma/bin/karma start test/karma.conf.js",
+    "test-single-run": "node node_modules/karma/bin/karma start test/karma.conf.js --single-run"
+  }
+}
