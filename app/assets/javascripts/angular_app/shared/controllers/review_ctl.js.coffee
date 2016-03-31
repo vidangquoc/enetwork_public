@@ -12,11 +12,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   platform        = $injector.get('platform')
   invalidPointDetector  = $injector.get('invalidPointDetector')
   reviewDataStorer      = $injector.get('reviewDataStorer')
-  reviewInactivityDetector = $injector.get('reviewInactivityDetector')
+  #reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   
   phases = {
-    reviewing: ['spelling', 'speaking'], #listening
-    reviewing_early: ['spelling', 'speaking'],
+    reviewing: ['spelling', 'translating', 'speaking'], #listening
+    reviewing_early: ['spelling', 'translating', 'speaking'],
     learning: ['spelling', 'grammar', 'speaking'],
   }
   
@@ -186,28 +186,42 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       check_spelling()
     else if $scope.states.current_phase == 'grammar'
       check_grammar_answer()
+    else if $scope.states.current_phase == 'translating'
+      check_translating()
     else if $scope.states.current_phase == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
     
     invalidPointDetector.detect current_point()
-  
+    
   check_spelling =->
     
     if spelling_empty() || spelling_correct() 
       
       play_sound()
       display_point reviewTracker.next_point()
+      $scope.states.spelling = ''
       
     else
       
       shake_review_pane()
+  
+  check_translating = ->
+    
+    if spelling_empty() || translating_correct() 
       
-    $scope.states.spelling = ''
+      display_point reviewTracker.next_point()
+      $scope.states.spelling = ''
+      
+    else
+      
+      shake_review_pane()
   
   spelling_empty =->  $scope.states.spelling == ''
   
   spelling_correct =-> current_point().content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
+  
+  translating_correct =-> current_point().main_example.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
   current_point =-> reviewTracker.current_point()
   
@@ -280,10 +294,16 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else if $scope.states.current_phase == 'grammar'
       
       set_correct_grammar_answer()
+      
+    else if $scope.states.current_phase == 'translating'
+      
+      $scope.states.show_reminding = true
+      
+      $scope.states.example_alternatives = [$scope.current_point.main_example.content]
     
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.states.current_phase != 'grammar'
+    play_sound() if $scope.states.current_phase != 'grammar' && $scope.states.current_phase != 'translating'
   
   register_sounds =->
   

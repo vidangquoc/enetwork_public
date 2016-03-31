@@ -13,6 +13,7 @@
     "angular-local-storage": "latest",
     "ng-device-detector": "latest",
     "soundmanager2": "latest",
-    "howler": "latest"
+    "howler": "latest",
+    "angular-diff-match-patch": "latest"
   }
 }

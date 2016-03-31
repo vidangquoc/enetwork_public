@@ -6,15 +6,16 @@
 // 'starter.services' is found in services.js
 // 'starter.controllers' is found in controllers.js
 var app = angular.module('starter',
-                         ['ionic',
-                          'ionic.service.core',
+                         ['ionic','ionic.service.core',
+                          
                           'angular-flash.service',
                           'angular-flash.flash-alert-directive',
                           'Devise',
                           'ng.deviceDetector',
                           'ngFileUpload',
                           'ngCordova',
-                          'LocalStorageModule'
+                          'LocalStorageModule',
+                          'diff-match-patch'
                         ])
 
 app.run(function($ionicPlatform) {

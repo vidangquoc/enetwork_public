@@ -9933,6 +9933,25 @@ div#current_score {
   right: 0.3em;
   font-size: 0.8em; }
 
+#reminded_content .match, #reminded_content .textdiff span {
+  color: gray; }
+
+#reminded_content .ins, #reminded_content ins {
+  color: #11c1f3;
+  text-decoration: none; }
+
+#reminded_content .del, #reminded_content del {
+  color: #ef473a;
+  font-size: small; }
+
+#reminded_content .noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none; }
+
 .translator {
   position: relative;
   display: inline-block;

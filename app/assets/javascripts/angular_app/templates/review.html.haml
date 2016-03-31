@@ -9,11 +9,10 @@
     #number_of_points_container
       %h5
         Đã học    
-        %span.text-primary
-        {{total_points}} mục,          
+        %span.calm {{total_points}}
+        mục,          
         cần ôn
-        %span.text-primary
-        {{due_points}}
+        %span.assertive {{due_points}}
         mục  
     
     %show_level{"data" => "level_data"}
@@ -27,14 +26,17 @@
         
         %div.review_title{"ng-show" => "states.current_phase == 'grammar'"}
           %i Hãy chọn câu trả lời đúng
-          
-        %div.review_title{"ng-show" => "states.current_phase == 'listening'"}
-          %i Nghe và lập lại những gì bạn nghe thấy
+        
+        %div.review_title{"ng-show" => "states.current_phase == 'translating'"}
+          %i Hãy dịch câu sau sang tiếng Anh
           
         %div.review_title{"ng-show" => "states.current_phase == 'speaking'"}
           %i Đọc câu tiếng anh tương ứng với câu sau:
+        
+        %div.review_title{"ng-show" => "states.current_phase == 'listening'"}
+          %i Nghe và lập lại những gì bạn nghe thấy
           
-        %div#current_point.well{"ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'speaking'"}
+        %div#current_point.well{"ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'translating' || states.current_phase == 'speaking'"}
         
           %div{"ng-show" => "states.current_phase == 'spelling'"}
             %smal{"ng-show" => "'current_point.point_type'"}
@@ -64,6 +66,9 @@
           
           %div{"ng-show" => "states.current_phase == 'speaking'"}
             {{current_point.main_example.meaning}}
+            
+          %div{"ng-show" => "states.current_phase == 'translating'"}
+            {{current_point.main_example.meaning}}
       
       %div#reminded_content.alert.alert-warning{'ng-show' => 'states.show_reminding'}
       
@@ -81,8 +86,12 @@
         %div{"ng-show" => "states.current_phase == 'speaking'"}
           
           {{current_point.main_example.content}}
+          
+        %div{"ng-show" => "states.current_phase == 'translating'"}
         
-      %div{style: 'margin-top: 10px', "ng-show" => "states.current_phase == 'spelling'"}
+          %span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"} AAAA
+        
+      %div{style: 'margin-top: 10px', "ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'translating'"}
       
         %div.form-group{style: 'position: relative'}
         
