@@ -46,24 +46,6 @@ app.constant("Constants", {
   asset_host: 'http://localhost:3000/'
 });
 
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
-
 app.config([
   "$httpProvider", function($httpProvider) {
     return $httpProvider.defaults.withCredentials = true;
@@ -80,6 +62,24 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
+  }
+]);
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -1585,7 +1585,6 @@ app.controller('ReviewCtrl', [
     };
     check_translating = function() {
       if (spelling_empty() || translating_correct()) {
-        play_sound();
         display_point(reviewTracker.next_point());
         return $scope.states.spelling = '';
       } else {
@@ -1683,7 +1682,7 @@ app.controller('ReviewCtrl', [
         $scope.states.example_alternatives = [$scope.current_point.main_example.content];
       }
       reviewTracker.record_reminding();
-      if ($scope.states.current_phase !== 'grammar') {
+      if ($scope.states.current_phase !== 'grammar' && $scope.states.current_phase !== 'translating') {
         return play_sound();
       }
     };

@@ -16,5 +16,6 @@
 //= require angular-local-storage/dist/angular-local-storage
 //= require re-tree/re-tree
 //= require ng-device-detector/ng-device-detector
+//= require google-diff-match-patch/diff_match_patch
 
 //= require angular_app/main

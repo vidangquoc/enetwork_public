@@ -5,5 +5,6 @@ window.app = angular.module('app',[
   'Devise',
   'ngFileUpload',
   'LocalStorageModule',
-  'ng.deviceDetector'
+  'ng.deviceDetector',
+  'diff-match-patch'
 ])
