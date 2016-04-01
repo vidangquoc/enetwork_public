@@ -1,7 +1,5 @@
 app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
-  console.log "PROFILE!"      
-
   $rootScope  = $injector.get('$rootScope')
   Uploader    = $injector.get('Uploader')
   Auth        = $injector.get('Auth')

@@ -56,3 +56,12 @@ span.inline-alert, span.inline-alert{
 .dark{
   color: $dark;
 }
+
+span.required {
+  padding-left: 1px;
+  color: $assertive;
+}
+
+.pointer{
+  cursor: pointer;
+}

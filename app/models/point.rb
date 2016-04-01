@@ -3,18 +3,18 @@ class Point < ActiveRecord::Base
   acts_as_list scope: :lesson  
     
   POINT_TYPES = {
-    n:      'Noun',
-    prn:    'Proper Name',
-    pron:   'Pronoun',
-    adj:    'Adjective',
-    dadj:   'Demonstrative Adjective',
-    art:    'Article',
-    v:      'Verb',
-    adv:    'Adverb',
-    conj:   'Conjunction',
-    interj: 'Interjection',
-    prep:   'Preposition',
-    exp:    'Expression'
+    n:      'Danh Từ', # Noun
+    v:      'Động Từ', # Verb
+    adv:    'Trạng Từ', # Adverb
+    adj:    'Tính Từ', # Adjective
+    prep:   'Giới Từ', # Preposition
+    exp:    'Thành Ngữ', # Expression
+    prn:    'Danh Từ Riêng', # Proper Name
+    pron:   'Đại Từ', # Pronoun
+    dadj:   'Tính Từ Chỉ Định', # Demonstrative Adjective
+    art:    'Mạo Từ', # Article
+    conj:   'Liên Từ', # Conjunction
+    interj: 'Thán Từ', # Interjection
   }
   
   validates :content, {
@@ -45,6 +45,8 @@ class Point < ActiveRecord::Base
   has_many :valid_questions, -> {where :is_valid => true}, :class_name => 'Question'
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'
   has_one :first_valid_question, -> {where is_valid: true}, class_name: 'Question', foreign_key: 'point_id'
+  
+  accepts_nested_attributes_for :main_example
   
   scope :includes_for_review, -> { includes(:sound).includes(main_example: [:sound, :grammar_point]).includes(first_valid_question: :answers) }
   

@@ -48,6 +48,16 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
     views: 'logged_content':
       templateUrl: "templates/app_version.html"
       controller: 'AppVersionCtrl'
+  ).state('logged.point'
+    url: '/points'
+    views: 'logged_content':
+      templateUrl: "templates/points.html"
+      controller: 'PointsCtrl'
+  ).state('logged.add_point'
+    url: '/add_point'
+    views: 'logged_content':
+      templateUrl: "templates/add_point.html"
+      controller: 'AddPointCtrl'
   )
   #.state('logged.invite_friends'
   #  url: '/invite_friends',

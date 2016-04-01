@@ -77,4 +77,12 @@ module ApplicationHelper
     
   end
   
+  def get_first_error_message(error_messages, key_orders)
+    key_orders.each do |key|      
+      if error_messages.any? {|error_key, messages| error_key == key.to_sym}
+        return error_messages[key].first
+      end
+    end
+  end
+  
 end
