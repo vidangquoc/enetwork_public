@@ -35,6 +35,9 @@ Enetwork::Application.routes.draw do
       get :points
     end
   end
+  resources :points, only: [:create] do
+    get :types, on: :collection
+  end
   resources :logs, only: :create do
     post :log_javascript_error, on: :collection
   end

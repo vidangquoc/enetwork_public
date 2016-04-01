@@ -81,7 +81,7 @@ vi:
             content:
               blank: Hãy nhập ví dụ
             meaning:
-              blank: Hãy nhập nghĩa
+              blank: Hãy nhập nghĩa tiếng Việt của ví dụ
             point_id:
               blank: Hãy chọn điểm nhớ
             grammar_point_id:
@@ -118,13 +118,13 @@ vi:
         point:
           attributes:
             content:
-              blank: Hãy nhập nội dung
+              blank: Hãy nhập từ
             lesson_id:
               blank: Hãy chọn bài học
             meaning_in_english:
               blank: Hãy nhập nghĩa tiếng anh
             meaning:
-              blank: Hãy nhập nghĩa tiếng việt            
+              blank: Hãy nhập nghĩa tiếng Việt
             point_type:
               blank: Hãy chọn từ loại
         
