@@ -102,9 +102,9 @@ class UserPointsController < ApplicationController
       render json: {exist: false}
     end
   end
-  
+    
   private
-  
+    
   def get_points_to_review
     current_user.points_for_review(Constants.reviewing_number_of_points)
   end

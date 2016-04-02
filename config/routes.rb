@@ -13,6 +13,8 @@ Enetwork::Application.routes.draw do
       post :confirm_registration
       post :update_profile
       post :recover_password
+      post :add_point_to_bag
+      put :remove_point_from_bag
     end
   end
   resources :sessions, only: [:create, :destroy]
@@ -35,7 +37,7 @@ Enetwork::Application.routes.draw do
       get :points
     end
   end
-  resources :points, only: [:create] do
+  resources :points, only: [:create, :edit, :update, :index, :destroy] do
     get :types, on: :collection
   end
   resources :logs, only: :create do
@@ -45,7 +47,7 @@ Enetwork::Application.routes.draw do
   resources :user_actions, only: [] do
     post :update_teaser
   end
-  resources :user_points do
+  resources :user_points, only: [] do
     collection do
       get :init_review
       post :process_review

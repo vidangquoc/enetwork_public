@@ -86,6 +86,19 @@ class UsersController < ApplicationController
     render json: current_user.top_friends(10)
   end
   
+  def add_point_to_bag
+    Point.add_point_for_user(params[:point_id], current_user.id)
+    render json: {}
+  end
+  
+  def remove_point_from_bag
+    user_point = current_user.user_points.find_by(point_id: params[:point_id])
+    if ! user_point.nil?
+      user_point.destroy 
+      render json: {}
+    end
+  end
+  
   private
   
   def user_params

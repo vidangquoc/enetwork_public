@@ -29,7 +29,7 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
     , (error)->
       $scope.updating = false
-      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
+      flash.error = error.data.message if error.status == 422 #Unprocessable Entity
     )  
   
 ]

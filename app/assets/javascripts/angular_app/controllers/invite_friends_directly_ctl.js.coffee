@@ -20,6 +20,6 @@ app.controller 'InviteFriendsDirectlyCtrl', ['$scope', '$http', '$location', 'fl
         
     , (error) ->
       
-      flash.error = error.data.message if error.status = 422 #unprocessable entity
+      flash.error = error.data.message if error.status == 422 #unprocessable entity
   
 ]

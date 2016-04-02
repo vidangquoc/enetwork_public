@@ -14,6 +14,6 @@ app.controller 'ConfirmRegistrationCtl', ['$scope', '$http', '$location', '$rout
     
   , (error) ->
     
-    flash.error = error.data.message if error.status = 422
+    flash.error = error.data.message if error.status == 422
     
 ]

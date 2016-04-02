@@ -1,0 +1,84 @@
+<div class='col-xs-12 main_content' id='points_page'>
+  
+  <form class="form-inline" ng-submit='submit()' novalidate >
+    <div class='form-group'>
+      <select class='form-control' ng-model='search.search_in'>
+        <option value='all'> -- Tất Cả -- </option>
+        <option value='user_bag'> Sổ Từ Của Tôi </option>
+        <option value='added_by_user'> Tạo Bởi Tôi </option>
+      </select>
+    </div>
+    <div class="form-group">
+        <div class="input-group">          
+          <input ng-model='search.content' placeholder="Từ" class="form-control" />
+          <span class="input-group-addon pointer" ng-click='do_search()' x-show-spinner='searching'>
+              <i class="fa fa-search" ></i>
+          </span>
+      </div>
+    </div>
+    <button class="btn btn-info" ng-click= 'add()'>
+      <i class="fa fa-plus" ></i>
+    </button>
+  </form>
+    
+  <br/>
+    
+  <table class="table table-hover">
+    <tbody>
+      <tr ng-repeat="point in result.points track by point.id" >
+        <td>
+          <span>
+            <span class='item-detail'>
+              <strong class='calm'>{{point.content}}</strong>
+              <span ng-show='point.pronunciation' class='item-detail'>/{{point.pronunciation}}/</span>
+            </span>
+            <br/>
+            <span>
+              &nbsp;<i><small>({{point_types[point.point_type]}})</small></i>
+              {{point.meaning}} 
+            </span>
+          </span>
+          <br/>
+          <span ng-show='point.main_example'>
+            <span class='calm small'>{{point.main_example.content}}</span><br/>
+            &nbsp;<span class='small'><i>{{point.main_example.meaning}}</i></span>
+          </span>
+        </td>
+        <td class="text-right text-nowrap">
+          <button ng-click = "add_point_to_bag(point)"
+                  x-show-spinner='adding_point.id == point.id'
+                  ng-disabled='point.is_in_bag'
+                  ng-class='point.is_in_bag ? "btn-disabled" : "btn-info"'
+                  class="btn btn-xs"
+          >
+            <i class='fa fa-plus'></i>
+          </button>
+          <button ng-click = "remove_point_from_bag(point)"
+                  x-show-spinner='removing_point.id == point.id'
+                  ng-disabled='!point.is_in_bag'
+                  ng-class='!point.is_in_bag ? "btn-disabled" : "btn-info"'
+                  class="btn btn-xs"
+          >
+            <i class='fa fa-minus'></i>
+          </button>
+          <button ng-click= 'edit(point)' 
+                  ng-disabled='point.adding_user_id != currentUser.id'
+                  ng-class='point.adding_user_id != currentUser.id ? "btn-disabled" : "btn-info"'
+                  class="btn btn-xs"
+          >
+            <span class="fa fa-edit"></span>
+          </button>
+          <button ng-click= 'destroy(point)'
+                  x-show-spinner='destroying_point.id == point.id'
+                  ng-disabled='point.adding_user_id != currentUser.id'
+                  ng-class='point.adding_user_id != currentUser.id ? "btn-disabled" : " btn-warning"'
+                  class="btn btn-xs"
+          >
+            <span class="fa fa-trash"></span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+</div>

@@ -1,7 +1,7 @@
 class Point < ActiveRecord::Base
   
-  acts_as_list scope: :lesson  
-    
+  acts_as_list scope: :lesson
+  
   POINT_TYPES = {
     n:      'Danh Từ', # Noun
     v:      'Động Từ', # Verb
@@ -184,6 +184,66 @@ class << Point
   
   def is_phase?(string)
     ! is_word?(string)
-  end  
+  end
+  
+  def search_by_user(user_id, options = {})
+    
+    user_id = user_id.to_i
+    content = options[:content]
+    search_in = options.fetch(:search_in, :all)
+    
+    raise "Invalid value for search_in" if ! [:all, :user_bag, :added_by_user].include?(search_in)
+    
+    query = Point.select('points.*, IF(user_points.id IS NULL, 0, 1) AS is_in_bag')
+    query = query.joins("LEFT JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{user_id}")
+    query = query.where(["points.is_private = ? OR (points.is_private = ? AND points.adding_user_id = ?)", false, true, user_id])
+    query = query.where(["points.content like ?", "%#{content}%"]) if !content.blank?
+    query = query.where(['user_points.user_id = ?', user_id]) if search_in == :user_bag
+    query = query.where(adding_user_id: user_id) if search_in == :added_by_user
+    
+    query
+    
+  end
+  
+  def build_by_user_with_example(user_id, attributes)
+    
+    built_point = Point.new(attributes)
+
+    built_point.adding_user_id = user_id
+    
+    built_point.lesson_id = -1
+    
+    built_point.is_private = true
+    
+    built_point.main_example.point_id = -1
+    
+    built_point.main_example.grammar_point_id = -1
+    
+    built_point
+    
+  end
+  
+  def save_by_user_with_example(user_id, point)      
+    
+    ActiveRecord::Base.transaction do
+      
+      point.save!
+      
+      point.main_example.update_attribute :point_id, point.id
+      
+      add_point_for_user(user_id, point.id)
+      
+    end
+    
+  end
+  
+  def add_point_for_user(point_id, user_id)
+    already_exist = UserPoint.where(point_id: point_id, user_id: user_id).any?
+    if ! already_exist
+      user_point = UserPoint.new point_id: point_id, user_id: user_id
+      user_point.process_review(0)
+      user_point.save!
+    end
+  end
   
 end
