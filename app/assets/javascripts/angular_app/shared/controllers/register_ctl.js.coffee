@@ -18,7 +18,7 @@ app.controller 'RegisterCtrl', [ '$scope', '$state', 'httpApi', 'flash', ($scope
       
     , (error)->          
       
-      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
+      flash.error = error.data.message if error.status == 422 #Unprocessable Entity
       
       $scope.registering = false
       

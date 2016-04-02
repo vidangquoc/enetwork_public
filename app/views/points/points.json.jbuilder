@@ -1,0 +1,1 @@
+json.array! @points, partial: 'points/point_for_list', as: :point

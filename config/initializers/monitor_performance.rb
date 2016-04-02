@@ -1,1 +1,1 @@
-PerformanceMonitor.new.subscribe
+PerformanceMonitor.new.subscribe if Rails.env.production?

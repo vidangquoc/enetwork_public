@@ -9,6 +9,7 @@ FactoryGirl.define do
     point_type 'n'
     meaning_in_english "Meaning in english"
     sequence(:meaning) {|n| "Meaning #{n}"}
-    sound_id 0    
+    sound_id 0
+    sequence(:pronunciation) {|n| "pɔint #{n}"}
   end
 end

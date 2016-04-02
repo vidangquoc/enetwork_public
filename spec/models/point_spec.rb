@@ -152,6 +152,205 @@ describe Point do
       
     end
     
+    describe 'Class#search_by_user' do
+      
+      before :each do
+        @user, @other_user = User.create_2
+      end
+      
+      describe "search by content" do
+        
+        before :each do
+          @match1, @match2, @not_match , @match3 = Point.has([
+            {content: 'match a'},
+            {content: 'a match'},
+            {content: 'shit'},
+            {content: 'a match z'}
+          ])
+        end
+        
+        it 'returns points content of which match searched content' do
+          expect(Point.search_by_user(@user.id, content:'match').map(&:id).sort).to eq [@match1.id, @match2.id, @match3.id].sort
+        end
+        
+        it 'returns all points if no searched content is passed' do
+          expect(Point.search_by_user(@user.id).map(&:id).sort).to eq [@match1.id, @match2.id, @not_match.id, @match3.id].sort
+        end
+        
+      end
+      
+      it "sets 'is_in_bag' attribute to true if a returned point is in user's bag" do
+        
+        p1, p2 = Point.create_2
+        
+        @user.has_user_points [{point_id: p1.id}]
+        @other_user.has_user_points [{point_id: p2.id}]
+        
+        points = Point.search_by_user(@user.id)
+        
+        expect(points.select{|p| p.is_in_bag == 1}.count).to be 1
+        expect(points.select{|p| p.id == p1.id && p.is_in_bag == 1}.count).to be 1
+        
+      end
+      
+      describe 'search in different spaces' do
+        
+        before :each do
+          
+          @some_point,
+          @in_user_bag,
+          @added_by_user,
+          @in_user_bag_and_added_by_user =
+          
+          Point.has([
+            {content: 'some point'},
+            {content: 'in user point bag'},
+            {content: 'added by user', adding_user_id: @user.id},
+            {content: 'in user bag and added by user', adding_user_id: @user.id},
+          ])
+          
+          @user.has_user_points([{point_id: @in_user_bag.id}, {point_id: @in_user_bag_and_added_by_user.id}])
+          
+        end
+        
+        it 'searches all in points table if search_in set to :all' do
+          expect(Point.search_by_user(@user.id, search_in: :all).map(&:id).sort).to eq [@some_point, @in_user_bag, @added_by_user, @in_user_bag_and_added_by_user].map(&:id).sort
+        end
+        
+        it 'searches points only in user point bag if search_in set to :user_bag' do
+          expect(Point.search_by_user(@user.id, search_in: :user_bag).map(&:id).sort).to eq [@in_user_bag.id, @in_user_bag_and_added_by_user.id].sort
+        end
+        
+        it 'searches only points added by user if search_in set to :added_by_user' do
+          expect(Point.search_by_user(@user.id, search_in: :added_by_user).map(&:id).sort).to eq [@added_by_user.id, @in_user_bag_and_added_by_user.id].sort
+        end
+        
+        it 'raises error if seach_in is not :all, :user_bag or :added_by_user' do
+          expect{Point.search_by_user(@user.id, search_in: 'all')}.to raise_error
+        end
+        
+      end
+      
+      it 'excludes private points added by other users, but includes private points added by user' do
+        
+        @added_by_user,
+        @added_by_another_user =
+        
+        Point.has([
+          {content: 'added by user', is_private: true, adding_user_id: @user.id},
+          {content: 'added by another user', is_private: true, adding_user_id: User.one.id}
+        ])
+        
+        point_ids = Point.search_by_user(@user.id, search_in: :all).map(&:id)
+        
+        expect(point_ids).to include(@added_by_user.id)
+        
+        expect(point_ids).not_to include(@added_by_another_user.id)
+        
+      end
+        
+    end
+    
+    describe 'Class#build_by_user_with_example' do
+      
+      before :each do
+        
+        data = {
+          content: 'love',
+          pronunciation: 'lʌv',
+          point_type: 'n',
+          meaning: 'tình yêu',
+          main_example_attributes: {
+            content: 'I need your love',
+            meaning: 'Tôi cần tình yêu của em'
+          }
+        }
+        
+        @built_point = Point.build_by_user_with_example User.one, data
+        
+      end
+      
+      it 'creates a valid new point given neccessary data' do
+        expect(@built_point.valid?).to be true
+      end
+      
+      it "sets 'is_private' to true" do
+        expect(@built_point.is_private).to be true
+      end
+      
+    end
+    
+    describe 'Class#save_by_user_with_example' do
+      
+      before :each do
+        
+        @user = User.one
+        
+        @attributes = {
+          content: 'love',
+          pronunciation: 'lʌv',
+          point_type: 'n',
+          meaning: 'tình yêu',
+          main_example_attributes: {
+            content: 'I need your love',
+            meaning: 'Tôi cần tình yêu của em'
+          }
+        }
+        
+        @built_point = Point.build_by_user_with_example @user, @attributes
+        
+      end
+      
+      it 'saves the point with the main example, and the main example refers the point correctly' do
+        Point.save_by_user_with_example @user.id, @built_point
+        point = Point.first
+        expect(point).not_to be nil
+        expect(point.main_example).not_to be nil
+        expect(point.main_example.point_id).to be point.id
+      end
+      
+      it 'adds the newly created point to user bag' do
+        @user.belongs_to Level.one
+        Point.save_by_user_with_example @user.id, @built_point
+        expect(@user.user_points.map(&:point_id)).to include(Point.first.id)
+      end
+      
+    end
+    
+    describe 'add_point_for_user' do
+      
+      before :each do
+        @user = User.one
+        @point = Point.one
+      end
+      
+      it 'adds the point to user bag' do
+        Point.add_point_for_user(@point.id, @user.id)
+        user_point = UserPoint.first
+        expect(user_point).not_to be nil
+        expect(user_point.user_id).to be @user.id
+        expect(user_point.point_id).to be @point.id
+      end
+      
+      it 'does not add point that is already in user bag' do
+        UserPoint.create point_id: @point.id, user_id: @user.id,review_due_date: Date.today - 1.day
+        Point.add_point_for_user(@point.id, @user.id)
+        expect(UserPoint.count).to be 1
+        expect(UserPoint.first.review_due_date).to eq Date.today - 1.day
+      end
+      
+      it 'considers added points to be learnt' do
+        Point.add_point_for_user(@point.id, @user.id)
+        user_point = UserPoint.first
+        expect(user_point.effectively_reviewed_times).to be 1
+        expect(user_point.review_due_date).to eq Date.today + 4
+        expect(user_point.reviewed_times).to be 1
+        expect(user_point.last_reviewed_date).to eq Date.today
+        expect(user_point.reminded_times).to be 0
+      end
+      
+    end
+    
   end
   
   describe 'callbacks' do

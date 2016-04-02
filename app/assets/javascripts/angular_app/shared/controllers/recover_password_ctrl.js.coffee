@@ -24,7 +24,7 @@ app.controller 'RecoverPasswordCtrl', ['$scope', '$injector', ($scope, $injector
       
     , (error)->          
       
-      flash.error = error.data.message if error.status = 422 #Unprocessable Entity
+      flash.error = error.data.message if error.status == 422 #Unprocessable Entity
       
       $scope.recovering = false
       
