@@ -23,7 +23,7 @@ app.controller 'PointCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
   else
     
-    $scope.point = {content: '', main_example_attributes: {content: ''}}
+    $scope.point = {content: $stateParams.content, main_example_attributes: {content: ''}}
 
   httpApi.get('points/types').then (response) -> $scope.point_types = response.data
   
