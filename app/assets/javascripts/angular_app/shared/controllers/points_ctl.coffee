@@ -2,8 +2,9 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   httpApi     = $injector.get('httpApi')
   $location   = $injector.get('$location')
+  localStorageService = $injector.get('localStorageService')
   
-  $scope.search = {search_in: 'all', content: ''}
+  localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
   $scope.result = {}
   
   httpApi.get('points/types').then (response) ->
