@@ -1,7 +1,7 @@
 class PointsController < ApplicationController
   
   def index
-    @points = Point.search_by_user(current_user.id, search_in: params[:search_in].to_sym)
+    @points = Point.search_by_user(current_user.id, search_in: params[:search_in].to_sym, content: params[:content])
               .order('content ASC, point_type ASC').limit(10)
     render template: "points/points.json"
   end
