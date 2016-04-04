@@ -52,9 +52,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     .finally -> $scope.destroying_point = null
     
   
-  $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)
-    
-  $scope.add = -> $location.url('add_point')
+  $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)    
     
   $scope.do_search()
   

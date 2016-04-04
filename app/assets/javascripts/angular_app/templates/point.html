@@ -1,15 +1,10 @@
 <div class='col-xs-12 main_content' id='add_point_page'>
-  <form class="form-horizontal" ng-submit='submit()' novalidate >
+  <form class="form-horizontal" ng-submit='submit()' novalidate autocomplete="off" >
 
     <div class="form-group">
       <label class="col-md-4 control-label" for="point_content">Từ <span class='required'>*</span></label>
       <div class = 'col-md-4'>
-        <div class="input-group">
-            <input id="point_content" ng-model='point.content' placeholder="Từ (thành ngữ)" class="form-control" />
-            <span class="input-group-addon pointer">
-                <i class="fa fa-search " x-show-spinner='saving'></i>
-            </span>
-        </div>
+        <input id="point_content" ng-model='point.content' placeholder="Từ" class="form-control" />            
       </div>
     </div>
     
