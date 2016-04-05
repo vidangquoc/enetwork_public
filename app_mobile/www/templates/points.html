@@ -1,13 +1,42 @@
-<ion-view view-title="Sổ Từ">
+<ion-view title="" hide-nav-bar="false" >
+  
+  <ion-nav-buttons side="left" >
+    <button class="button button-icon button-clear ion-navicon" menu-toggle="left"></button>
+    <div class="bar-header item-input-inset">
+      <label class="item-input-wrapper textbox-search">
+        <i class="icon ion-search placeholder-icon"></i>
+        <input ng-model='search.content' type="search" placeholder="Tìm từ">
+      </label>
+    </div>
+    <button ng-click='do_search()'
+            ng-class='searching ? "button-light" : "button-positive"'
+            class="button" >
+      <i class='icon ion-search' ng-show='!searching'></i>
+      <ion-spinner ng-show='searching'></ion-spinner>
+    </button>
+    &nbsp;
+    <button ng-click='add_new_point()' class="button button-calm" >      
+      <i class='icon ion-plus'></i>
+    </button>
+  </ion-nav-buttons>
+  <ion-nav-title>Sổ Từ</ion-nav-title>
+    
   <ion-content>
     
-    <ion-searchbar
-      ng-model="search.search_in"
-      hideCancelButton="shouldHideCancel"
-      input="onInput($event)"
-      cancel="onCancel($event)">
-    </ion-searchbar>
-    
+    <div class="button-bar padding">
+      <a ng-class = "search.search_in == 'all' ? 'button-dark' : 'button-light' "
+         class="button"
+         ng-click='set_search_in("all")'
+      >Tất Cả</a>
+      <a  ng-class = "search.search_in == 'user_bag' ? 'button-dark' : 'button-light' "
+          class="button"
+          ng-click='set_search_in("user_bag")'
+      >Sổ Từ Của Tôi</a>
+      <a ng-class = "search.search_in == 'added_by_user' ? 'button-dark' : 'button-light' "
+         class="button" ng-click='set_search_in("added_by_user")'
+      >Thêm Bởi Tôi</a>
+    </div>
+        
     <ion-list show-delete="false" can-swipe="true">
       
         <ion-item ng-repeat="point in result.points track by point.id" href="#" >
@@ -62,9 +91,5 @@
         
     </ion-list>
         
-  </ion-item>
-</ion-list>
-    
-    
   </ion-content>
 </ion-view>

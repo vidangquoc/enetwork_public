@@ -87,13 +87,11 @@ class UsersController < ApplicationController
   end
   
   def add_point_to_bag
-    sleep 3
     Point.add_point_for_user(params[:point_id], current_user.id)
     render json: {}
   end
   
   def remove_point_from_bag
-    sleep 3
     user_point = current_user.user_points.find_by(point_id: params[:point_id])
     if ! user_point.nil?
       user_point.destroy 

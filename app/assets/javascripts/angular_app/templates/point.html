@@ -49,8 +49,12 @@
     <div class="form-group">
       <label class="col-md-4 control-label" for=""></label>
       <div class="col-md-8">
-        <button type='submit' class="btn btn-primary" x-show-spinner='saving' ng-show='!edit_mode'>Thêm</button>
-        <button type='submit' class="btn btn-primary" x-show-spinner='saving' ng-show='edit_mode'>Cập Nhật</button>
+        <span ng-show='!edit_mode'>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving' >Thêm</button>
+        </span>
+        <span ng-show='edit_mode'>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving'>Cập Nhật</button>
+        </span>
         &nbsp;<a href='#/points'>Về Sổ Từ</a>
       </div>
     </div>

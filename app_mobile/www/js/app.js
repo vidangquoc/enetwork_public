@@ -7,7 +7,6 @@
 // 'starter.controllers' is found in controllers.js
 var app = angular.module('starter',
                          ['ionic','ionic.service.core',
-                          
                           'angular-flash.service',
                           'angular-flash.flash-alert-directive',
                           'Devise',
@@ -15,7 +14,7 @@ var app = angular.module('starter',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
-                          'diff-match-patch'
+                          'diff-match-patch'                          
                         ])
 
 app.run(function($ionicPlatform) {
