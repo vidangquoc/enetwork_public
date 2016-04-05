@@ -284,6 +284,8 @@ describe Point do
       
       before :each do
         
+        User.create_2
+
         @user = User.one
         
         @attributes = {
@@ -303,7 +305,7 @@ describe Point do
       
       it 'saves the point with the main example, and the main example refers the point correctly' do
         Point.save_by_user_with_example @user.id, @built_point
-        point = Point.first
+        point = Point.last
         expect(point).not_to be nil
         expect(point.main_example).not_to be nil
         expect(point.main_example.point_id).to be point.id

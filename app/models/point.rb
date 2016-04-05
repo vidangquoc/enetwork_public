@@ -231,7 +231,7 @@ class << Point
       
       point.main_example.update_attribute :point_id, point.id
       
-      add_point_for_user(user_id, point.id)
+      add_point_for_user(point.id, user_id)
       
     end
     

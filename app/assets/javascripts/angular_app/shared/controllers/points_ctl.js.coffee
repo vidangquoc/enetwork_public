@@ -3,10 +3,19 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   httpApi     = $injector.get('httpApi')
   $location   = $injector.get('$location')
   localStorageService = $injector.get('localStorageService')
+  platform    = $injector.get('platform')
   
   localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
   $scope.result = {}
-  
+    
+  if platform.is_mobile_app
+    
+    $scope.set_search_in = (search_in) ->
+      
+      $scope.search.search_in = search_in
+      
+      $scope.do_search()
+        
   httpApi.get('points/types').then (response) ->
     
     $scope.point_types = response.data
@@ -51,7 +60,9 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
     .finally -> $scope.destroying_point = null
     
-  $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)    
+  $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)
+    
+  $scope.add_new_point = -> $location.url('add_point?content=' + $scope.search.content)
     
   $scope.do_search()
   

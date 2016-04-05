@@ -1151,6 +1151,25 @@ app.config([
   }
 ]);
 
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
+  }
+]);
+
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -1357,15 +1376,22 @@ app.controller('PointCtrl', [
 
 app.controller('PointsCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $location, httpApi, localStorageService;
+    var $location, httpApi, localStorageService, platform;
     httpApi = $injector.get('httpApi');
     $location = $injector.get('$location');
     localStorageService = $injector.get('localStorageService');
+    platform = $injector.get('platform');
     localStorageService.bind($scope, "search", {
       search_in: 'all',
       content: ''
     });
     $scope.result = {};
+    if (platform.is_mobile_app) {
+      $scope.set_search_in = function(search_in) {
+        $scope.search.search_in = search_in;
+        return $scope.do_search();
+      };
+    }
     httpApi.get('points/types').then(function(response) {
       return $scope.point_types = response.data;
     });
@@ -1409,6 +1435,9 @@ app.controller('PointsCtrl', [
     };
     $scope.edit = function(point) {
       return $location.url('edit_point?point_id=' + point.id);
+    };
+    $scope.add_new_point = function() {
+      return $location.url('add_point?content=' + $scope.search.content);
     };
     return $scope.do_search();
   }
@@ -1891,25 +1920,6 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
