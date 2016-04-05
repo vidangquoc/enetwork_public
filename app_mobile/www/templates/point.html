@@ -1,0 +1,58 @@
+<ion-view view-title="{{edit_mode ? 'Chỉnh Từ' : 'Thêm Từ' }}">
+  <ion-content>
+    
+    <div flash-alert duration="0" ng-show="alert_shown" active-class="alert alert-dismissible" role="alert">
+      <button ng-click="hide()" type="button" class="close" data-dismiss="alert">
+        <span aria-hidden="true" >&times;</span>
+      </button>
+      {{flash.message}}
+    </div>
+    <div class="list">
+      
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Từ:</span>
+        <input ng-model="point.content" type="text" placeholder="Từ">
+      </label>
+      
+      <label class = "item item-input item-select">
+        <div class = "input-label">
+           Từ loại:
+        </div>
+        <select ng-model='point.point_type'>
+          <option value=''> -- Chọn Từ Loại -- </option>
+          <option ng-repeat="(key, text) in point_types" value='{{key}}' ng-selected='key == point.point_type' >{{text}}</option>
+        </select>
+       </label>
+      
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Phiên Âm:</span>
+        <input ng-model="point.pronunciation" type="text" placeholder="Phiên Âm">
+      </label>
+      
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Nghĩa Tiếng Việt:</span>
+        <input ng-model="point.meaning" type='text' placeholder="Nghĩa Tiếng Việt">
+      </label>
+      
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Ví Dụ:</span>
+        <input ng-model="point.main_example_attributes.content" type='text' placeholder="Ví Dụ">
+      </label>
+      
+      <label class="item item-input item-floating-label">
+        <span class="input-label">Dịch Ví Dụ:</span>
+        <input ng-model="point.main_example_attributes.meaning" type='text' placeholder="Dịch Nghĩa Ví Dụ">
+      </label>
+      
+      <div class="padding register_btn_container">
+        <ion-spinner ng-show='saving'></ion-spinner>
+        <button ng-click="submit()" ng-show='!saving' class="button button-positive">
+          <span ng-show='!edit_mode'>Thêm</span>
+          <span ng-show='edit_mode'>Cập Nhật</span>
+        </button>        
+      </div>
+      
+    </div>
+    
+  </ion-content>
+</ion-view>

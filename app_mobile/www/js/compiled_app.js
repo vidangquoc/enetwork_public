@@ -1125,6 +1125,30 @@ app.config([
           controller: 'AppVersionCtrl'
         }
       }
+    }).state('logged.point', {
+      url: '/points',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/points.html",
+          controller: 'PointsCtrl'
+        }
+      }
+    }).state('logged.add_point', {
+      url: '/add_point?content',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
+    }).state('logged.edit_point', {
+      url: '/edit_point?point_id',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
     }).state('anonymous', {
       abstract: true,
       templateUrl: 'templates/layouts/anonymous.html',
@@ -1164,7 +1188,7 @@ app.config([
         }
       }
     });
-    return $urlRouterProvider.otherwise('/review');
+    return $urlRouterProvider.otherwise('/points');
   }
 ]);
 
@@ -1309,10 +1333,131 @@ app.controller('LoginCtrl', [
   }
 ]);
 
+app.controller('PointCtrl', [
+  '$scope', '$injector', function($scope, $injector) {
+    var $stateParams, flash, httpApi, point_id, reset;
+    httpApi = $injector.get('httpApi');
+    flash = $injector.get('flash');
+    $stateParams = $injector.get('$stateParams');
+    point_id = $stateParams.point_id;
+    $scope.edit_mode = point_id != null;
+    if ($scope.edit_mode) {
+      httpApi.get('points/' + point_id + '/edit').then(function(response) {
+        $scope.point = response.data;
+        $scope.point.main_example_attributes = {};
+        $scope.point.main_example_attributes.content = $scope.point.main_example.content;
+        return $scope.point.main_example_attributes.meaning = $scope.point.main_example.meaning;
+      });
+    } else {
+      $scope.point = {
+        content: $stateParams.content,
+        main_example_attributes: {
+          content: ''
+        }
+      };
+    }
+    httpApi.get('points/types').then(function(response) {
+      return $scope.point_types = response.data;
+    });
+    $scope.submit = function() {
+      var method, url;
+      flash.dismiss(':all');
+      $scope.saving = true;
+      url = "points/" + ($scope.edit_mode ? point_id : '');
+      method = $scope.edit_mode ? 'put' : 'post';
+      return httpApi({
+        url: url,
+        method: method,
+        data: {
+          point: $scope.point
+        }
+      }).then(function(response) {
+        flash.info = response.data.message;
+        if (!$scope.edit_mode) {
+          return reset();
+        }
+      }, function(error) {
+        console.log(error.status);
+        if (error.status === 422 || error.status === 401) {
+          return flash.error = error.data.message;
+        }
+      })["finally"](function() {
+        return $scope.saving = false;
+      });
+    };
+    return reset = function() {
+      return $scope.point = {
+        content: '',
+        main_example_attributes: {
+          content: ''
+        }
+      };
+    };
+  }
+]);
+
+app.controller('PointsCtrl', [
+  '$scope', '$injector', function($scope, $injector) {
+    var $location, httpApi, localStorageService;
+    httpApi = $injector.get('httpApi');
+    $location = $injector.get('$location');
+    localStorageService = $injector.get('localStorageService');
+    localStorageService.bind($scope, "search", {
+      search_in: 'all',
+      content: ''
+    });
+    $scope.result = {};
+    httpApi.get('points/types').then(function(response) {
+      return $scope.point_types = response.data;
+    });
+    $scope.do_search = function() {
+      $scope.searching = true;
+      return httpApi.get('points', {
+        params: $scope.search
+      }).then(function(response) {
+        return $scope.result.points = response.data;
+      })["finally"](function() {
+        return $scope.searching = false;
+      });
+    };
+    $scope.add_point_to_bag = function(point) {
+      $scope.adding_point = point;
+      return httpApi.post('users/add_point_to_bag', {
+        point_id: point.id
+      }).then(function() {
+        return point.is_in_bag = true;
+      })["finally"](function() {
+        return $scope.adding_point = null;
+      });
+    };
+    $scope.remove_point_from_bag = function(point) {
+      $scope.removing_point = point;
+      return httpApi.put('users/remove_point_from_bag', {
+        point_id: point.id
+      }).then(function() {
+        return point.is_in_bag = false;
+      })["finally"](function() {
+        return $scope.removing_point = null;
+      });
+    };
+    $scope.destroy = function(point) {
+      $scope.destroying_point = point;
+      return httpApi["delete"]('points/' + point.id).then(function() {
+        return $scope.result.points.splice($scope.result.points.indexOf(point), 1);
+      })["finally"](function() {
+        return $scope.destroying_point = null;
+      });
+    };
+    $scope.edit = function(point) {
+      return $location.url('edit_point?point_id=' + point.id);
+    };
+    return $scope.do_search();
+  }
+]);
+
 app.controller('ProfileCtrl', [
   '$scope', '$injector', function($scope, $injector) {
     var $rootScope, Auth, Uploader, flash, httpApi;
-    console.log("PROFILE!");
     $rootScope = $injector.get('$rootScope');
     Uploader = $injector.get('Uploader');
     Auth = $injector.get('Auth');
@@ -1336,7 +1481,7 @@ app.controller('ProfileCtrl', [
         return flash.info = response.data.message;
       }, function(error) {
         $scope.updating = false;
-        if (error.status = 422) {
+        if (error.status === 422) {
           return flash.error = error.data.message;
         }
       });
@@ -1367,7 +1512,7 @@ app.controller('RecoverPasswordCtrl', [
           email: $scope.user.email
         });
       }, function(error) {
-        if (error.status = 422) {
+        if (error.status === 422) {
           flash.error = error.data.message;
         }
         return $scope.recovering = false;
@@ -1394,7 +1539,7 @@ app.controller('RegisterCtrl', [
         });
         return reset();
       }, function(error) {
-        if (error.status = 422) {
+        if (error.status === 422) {
           flash.error = error.data.message;
         }
         return $scope.registering = false;
@@ -1411,7 +1556,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewInactivityDetector, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1424,9 +1569,8 @@ app.controller('ReviewCtrl', [
     platform = $injector.get('platform');
     invalidPointDetector = $injector.get('invalidPointDetector');
     reviewDataStorer = $injector.get('reviewDataStorer');
-    reviewInactivityDetector = $injector.get('reviewInactivityDetector');
     phases = {
-      reviewing: ['translating', 'spelling', 'speaking'],
+      reviewing: ['spelling', 'translating', 'speaking'],
       reviewing_early: ['spelling', 'translating', 'speaking'],
       learning: ['spelling', 'grammar', 'speaking']
     };
