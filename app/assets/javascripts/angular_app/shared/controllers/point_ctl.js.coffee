@@ -13,8 +13,6 @@ app.controller 'PointCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       $scope.point = response.data
       
-      console.log $scope.point
-      
       $scope.point.main_example_attributes = {}
       
       $scope.point.main_example_attributes.content = $scope.point.main_example.content

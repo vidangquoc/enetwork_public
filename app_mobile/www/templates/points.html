@@ -1,0 +1,70 @@
+<ion-view view-title="Sổ Từ">
+  <ion-content>
+    
+    <ion-searchbar
+      ng-model="search.search_in"
+      hideCancelButton="shouldHideCancel"
+      input="onInput($event)"
+      cancel="onCancel($event)">
+    </ion-searchbar>
+    
+    <ion-list show-delete="false" can-swipe="true">
+      
+        <ion-item ng-repeat="point in result.points track by point.id" href="#" >
+          
+            <ion-delete-button class="ion-minus-circled"></ion-delete-button>
+            
+            <span>
+              <span class='item-detail'>
+                <strong class='calm'>{{point.content}}</strong>
+                <span ng-show='point.pronunciation' class='item-detail'>/{{point.pronunciation}}/</span>
+              </span>
+              <br/>
+              <span>
+                &nbsp;<i><small>({{point_types[point.point_type]}})</small></i>
+                {{point.meaning}} 
+              </span>
+            </span>
+            <br/>
+            <span ng-show='point.main_example'>
+              <span class='calm small'>{{point.main_example.content}}</span><br/>
+              &nbsp;<span class='small'><i>{{point.main_example.meaning}}</i></span>
+            </span>
+            
+            <ion-option-button  ng-click = "add_point_to_bag(point)"
+                                ng-disabled='point.is_in_bag  || adding_point.id == point.id'
+                                ng-class='point.is_in_bag ? "button-dark" : "button-calm"'
+                                class="button-outline">
+              <i class='icon ion-plus' ng-show='adding_point.id != point.id'></i>
+              <ion-spinner ng-show='adding_point.id == point.id'></ion-spinner>
+            </ion-option-button>
+            <ion-option-button  ng-click = "remove_point_from_bag(point)"
+                                ng-disabled='!point.is_in_bag || removing_point.id == point.id'
+                                ng-class='!point.is_in_bag ? "button-dark" : "button-calm"'
+                                class="button-outline">
+              <i class='icon ion-minus' ng-show='removing_point.id != point.id'></i>
+              <ion-spinner ng-show='removing_point.id == point.id'></ion-spinner>
+            </ion-option-button>
+            <ion-option-button  ng-click= 'edit(point)'
+                                ng-disabled='point.adding_user_id != currentUser.id'
+                                ng-class='point.adding_user_id != currentUser.id ? "button-dark" : "button-calm"'
+                                class="button-outline icon ion-edit">
+            </ion-option-button>
+            <ion-option-button  ng-click= 'destroy(point)'
+                                ng-disabled='point.adding_user_id != currentUser.id'
+                                ng-class='point.adding_user_id != currentUser.id ? "button-dark" : "button-assertive"'
+                               class="button-outline">
+              <i class='icon icon ion-trash-a' ng-show='destroying_point.id != point.id'></i>
+              <ion-spinner ng-show='destroying_point.id == point.id'></ion-spinner>
+            </ion-option-button>
+            
+        </ion-item>
+        
+    </ion-list>
+        
+  </ion-item>
+</ion-list>
+    
+    
+  </ion-content>
+</ion-view>

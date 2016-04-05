@@ -47,6 +47,8 @@ class PointsController < ApplicationController
   
   def destroy
     
+    sleep 3
+    
     point = Point.find(params[:id])
     
     render json: {message: 'Bạn không được phép xóa mục này!'}, status: :unauthorized and return if point.adding_user_id != current_user.id
