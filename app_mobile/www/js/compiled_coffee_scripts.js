@@ -1084,7 +1084,7 @@ app.config([
           controller: 'AppVersionCtrl'
         }
       }
-    }).state('logged.point', {
+    }).state('logged.points', {
       url: '/points',
       views: {
         'logged_content': {
@@ -1148,25 +1148,6 @@ app.config([
       }
     });
     return $urlRouterProvider.otherwise('/points');
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
@@ -1392,18 +1373,43 @@ app.controller('PointsCtrl', [
         return $scope.do_search();
       };
     }
+    $scope.$on('$stateChangeSuccess', function(event, toState, toParams, fromState, fromParams) {
+      if (toState.name === 'logged.points') {
+        return $scope.do_search();
+      }
+    });
     httpApi.get('points/types').then(function(response) {
       return $scope.point_types = response.data;
     });
     $scope.do_search = function() {
+      $scope.result.points = [];
+      $scope.search.page = 1;
+      $scope.there_are_more = true;
       $scope.searching = true;
       return httpApi.get('points', {
         params: $scope.search
       }).then(function(response) {
-        return $scope.result.points = response.data;
+        $scope.there_are_more = response.data.there_are_more;
+        return $scope.result.points = response.data.points;
       })["finally"](function() {
         return $scope.searching = false;
       });
+    };
+    $scope.load_more = function() {
+      if (!$scope.searching && $scope.there_are_more) {
+        console.log($scope.search.page);
+        $scope.search.page += 1;
+        $scope.loading_more = true;
+        return httpApi.get('points', {
+          params: $scope.search
+        }).then(function(response) {
+          $scope.there_are_more = response.data.there_are_more;
+          $scope.result.points = $scope.result.points.concat(response.data.points);
+          return $scope.$broadcast('scroll.infiniteScrollComplete');
+        })["finally"](function() {
+          return $scope.loading_more = false;
+        });
+      }
     };
     $scope.add_point_to_bag = function(point) {
       $scope.adding_point = point;
@@ -1436,10 +1442,9 @@ app.controller('PointsCtrl', [
     $scope.edit = function(point) {
       return $location.url('edit_point?point_id=' + point.id);
     };
-    $scope.add_new_point = function() {
+    return $scope.add_new_point = function() {
       return $location.url('add_point?content=' + $scope.search.content);
     };
-    return $scope.do_search();
   }
 ]);
 
@@ -1920,6 +1925,25 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 

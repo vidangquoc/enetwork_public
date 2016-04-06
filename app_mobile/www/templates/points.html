@@ -19,9 +19,8 @@
       <i class='icon ion-plus'></i>
     </button>
   </ion-nav-buttons>
-  <ion-nav-title>Sổ Từ</ion-nav-title>
     
-  <ion-content>
+  <ion-content overflow-scroll="true">
     
     <div class="button-bar padding">
       <a ng-class = "search.search_in == 'all' ? 'button-dark' : 'button-light' "
@@ -31,15 +30,15 @@
       <a  ng-class = "search.search_in == 'user_bag' ? 'button-dark' : 'button-light' "
           class="button"
           ng-click='set_search_in("user_bag")'
-      >Sổ Từ Của Tôi</a>
+      >Sổ Từ</a>
       <a ng-class = "search.search_in == 'added_by_user' ? 'button-dark' : 'button-light' "
          class="button" ng-click='set_search_in("added_by_user")'
-      >Thêm Bởi Tôi</a>
+      >Tôi Thêm</a>
     </div>
         
     <ion-list show-delete="false" can-swipe="true">
       
-        <ion-item ng-repeat="point in result.points track by point.id" href="#" >
+        <ion-item ng-repeat="point in result.points track by point.id" data-tap-disabled='true' >
           
             <ion-delete-button class="ion-minus-circled"></ion-delete-button>
             
@@ -90,6 +89,8 @@
         </ion-item>
         
     </ion-list>
+    
+    <ion-infinite-scroll ng-if = 'there_are_more && !searching' on-infinite="load_more()" distance="20%"></ion-infinite-scroll>
         
   </ion-content>
 </ion-view>

@@ -15,6 +15,10 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       $scope.search.search_in = search_in
       
       $scope.do_search()
+      
+  $scope.$on '$stateChangeSuccess', (event, toState, toParams, fromState, fromParams)->
+    
+    $scope.do_search() if toState.name == 'logged.points'
         
   httpApi.get('points/types').then (response) ->
     
@@ -22,13 +26,41 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $scope.do_search = ->
     
+    $scope.result.points = []
+    
+    $scope.search.page = 1
+    
+    $scope.there_are_more = true
+    
     $scope.searching = true
     
     httpApi.get('points', { params: $scope.search}).then((response) ->
       
-      $scope.result.points = response.data
+      $scope.there_are_more = response.data.there_are_more
+      
+      $scope.result.points = response.data.points
       
     ).finally -> $scope.searching = false
+    
+  $scope.load_more = ->
+    
+    if !$scope.searching && $scope.there_are_more
+      
+      console.log $scope.search.page
+      
+      $scope.search.page += 1
+    
+      $scope.loading_more = true
+      
+      httpApi.get('points', { params: $scope.search}).then((response) ->
+        
+        $scope.there_are_more = response.data.there_are_more
+        
+        $scope.result.points = $scope.result.points.concat(response.data.points)
+        
+        $scope.$broadcast('scroll.infiniteScrollComplete')
+        
+      ).finally -> $scope.loading_more = false
   
   $scope.add_point_to_bag = (point)->
     
@@ -63,8 +95,6 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)
     
   $scope.add_new_point = -> $location.url('add_point?content=' + $scope.search.content)
-    
-  $scope.do_search()
   
 ]
 
