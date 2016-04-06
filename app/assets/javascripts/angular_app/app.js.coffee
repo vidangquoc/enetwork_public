@@ -6,5 +6,6 @@ window.app = angular.module('app',[
   'ngFileUpload',
   'LocalStorageModule',
   'ng.deviceDetector',
-  'diff-match-patch'
+  'diff-match-patch',
+  'infinite-scroll'
 ])

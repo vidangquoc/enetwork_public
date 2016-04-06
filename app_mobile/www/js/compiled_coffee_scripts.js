@@ -1396,8 +1396,7 @@ app.controller('PointsCtrl', [
       });
     };
     $scope.load_more = function() {
-      if (!$scope.searching && $scope.there_are_more) {
-        console.log($scope.search.page);
+      if (!$scope.searching && !$scope.loading_more && $scope.there_are_more) {
         $scope.search.page += 1;
         $scope.loading_more = true;
         return httpApi.get('points', {

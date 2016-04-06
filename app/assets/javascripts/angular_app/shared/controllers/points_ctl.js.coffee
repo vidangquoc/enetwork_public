@@ -7,7 +7,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
   $scope.result = {}
-    
+  
   if platform.is_mobile_app
     
     $scope.set_search_in = (search_in) ->
@@ -44,9 +44,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
   $scope.load_more = ->
     
-    if !$scope.searching && $scope.there_are_more
-      
-      console.log $scope.search.page
+    if !$scope.searching && !$scope.loading_more && $scope.there_are_more
       
       $scope.search.page += 1
     
