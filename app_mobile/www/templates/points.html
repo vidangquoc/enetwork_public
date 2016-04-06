@@ -12,7 +12,7 @@
             ng-class='searching ? "button-light" : "button-positive"'
             class="button" >
       <i class='icon ion-search' ng-show='!searching'></i>
-      <ion-spinner ng-show='searching'></ion-spinner>
+      <ion-spinner ng-if='searching'></ion-spinner>
     </button>
     &nbsp;
     <button ng-click='add_new_point()' class="button button-calm" >      
@@ -64,14 +64,14 @@
                                 ng-class='point.is_in_bag ? "button-dark" : "button-calm"'
                                 class="button-outline">
               <i class='icon ion-plus' ng-show='adding_point.id != point.id'></i>
-              <ion-spinner ng-show='adding_point.id == point.id'></ion-spinner>
+              <ion-spinner ng-if='adding_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             <ion-option-button  ng-click = "remove_point_from_bag(point)"
                                 ng-disabled='!point.is_in_bag || removing_point.id == point.id'
                                 ng-class='!point.is_in_bag ? "button-dark" : "button-calm"'
                                 class="button-outline">
               <i class='icon ion-minus' ng-show='removing_point.id != point.id'></i>
-              <ion-spinner ng-show='removing_point.id == point.id'></ion-spinner>
+              <ion-spinner ng-if='removing_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             <ion-option-button  ng-click= 'edit(point)'
                                 ng-disabled='point.adding_user_id != currentUser.id'
@@ -83,7 +83,7 @@
                                 ng-class='point.adding_user_id != currentUser.id ? "button-dark" : "button-assertive"'
                                class="button-outline">
               <i class='icon icon ion-trash-a' ng-show='destroying_point.id != point.id'></i>
-              <ion-spinner ng-show='destroying_point.id == point.id'></ion-spinner>
+              <ion-spinner ng-if='destroying_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             
         </ion-item>
