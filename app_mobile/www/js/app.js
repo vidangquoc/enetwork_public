@@ -14,7 +14,7 @@ var app = angular.module('starter',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
-                          'diff-match-patch'                          
+                          'diff-match-patch'
                         ])
 
 app.run(function($ionicPlatform) {
@@ -34,6 +34,18 @@ app.run(function($ionicPlatform) {
     if (navigator.splashscreen) {
       navigator.splashscreen.hide();
     }
+    
+    //if (window.plugins && window.plugins.nativepagetransitions) {
+    //  // override any default you want
+    //  window.plugins.nativepagetransitions.globalOptions.duration = 500;
+    //  window.plugins.nativepagetransitions.globalOptions.iosdelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.androiddelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.winphonedelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.slowdownfactor = 4;
+    //  // these are used for slide left/right only currently
+    //  window.plugins.nativepagetransitions.globalOptions.fixedPixelsTop = 0;
+    //  window.plugins.nativepagetransitions.globalOptions.fixedPixelsBottom = 0;
+    //}
     
   });
 })

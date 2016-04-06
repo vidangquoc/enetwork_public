@@ -14,7 +14,7 @@ var app = angular.module('starter',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
-                          'diff-match-patch'                          
+                          'diff-match-patch'
                         ])
 
 app.run(function($ionicPlatform) {
@@ -35,14 +35,27 @@ app.run(function($ionicPlatform) {
       navigator.splashscreen.hide();
     }
     
+    //if (window.plugins && window.plugins.nativepagetransitions) {
+    //  // override any default you want
+    //  window.plugins.nativepagetransitions.globalOptions.duration = 500;
+    //  window.plugins.nativepagetransitions.globalOptions.iosdelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.androiddelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.winphonedelay = 350;
+    //  window.plugins.nativepagetransitions.globalOptions.slowdownfactor = 4;
+    //  // these are used for slide left/right only currently
+    //  window.plugins.nativepagetransitions.globalOptions.fixedPixelsTop = 0;
+    //  window.plugins.nativepagetransitions.globalOptions.fixedPixelsBottom = 0;
+    //}
+    
   });
 })
 
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
 
 app.config([
@@ -54,7 +67,8 @@ app.config([
 app.config([
   "$ionicConfigProvider", function($ionicConfigProvider) {
     $ionicConfigProvider.views.maxCache(50);
-    return $ionicConfigProvider.scrolling.jsScrolling(false);
+    $ionicConfigProvider.scrolling.jsScrolling(false);
+    return $ionicConfigProvider.views.transition('none');
   }
 ]);
 
@@ -145,6 +159,58 @@ app.directive('illustratingImageLink', [
         return element.on('click', function() {
           return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
         });
+      }
+    };
+  }
+]);
+
+app.directive('nativeTransition', [
+  '$ionicGesture', '$ionicPlatform', function($ionicGesture, $ionicPlatform) {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return $ionicGesture.on('tap', (function(e) {
+          var direction, transitiontype;
+          direction = attrs.direction;
+          transitiontype = attrs.transitiontype;
+          switch (transitiontype) {
+            case 'slide':
+              return window.plugins.nativepagetransitions.slide({
+                'direction': direction
+              }, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+            case 'flip':
+              return window.plugins.nativepagetransitions.flip({
+                'direction': direction
+              }, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+            case 'fade':
+              return window.plugins.nativepagetransitions.fade({}, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+            case 'drawer':
+              return window.plugins.nativepagetransitions.drawer({
+                'origin': direction,
+                'action': 'open'
+              }, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+            case 'curl':
+              return window.plugins.nativepagetransitions.curl({
+                'direction': direction
+              }, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+            default:
+              return window.plugins.nativepagetransitions.slide({
+                'direction': direction
+              }, (function(msg) {}), function(msg) {
+                return serverLogger.log('transition error: ' + msg);
+              });
+          }
+        }), element);
       }
     };
   }
