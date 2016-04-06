@@ -50,6 +50,8 @@ class Point < ActiveRecord::Base
   
   scope :includes_for_review, -> { includes(:sound).includes(main_example: [:sound, :grammar_point]).includes(first_valid_question: :answers) }
   
+  scope :includes_for_search_by_user, -> { includes(:sound).includes(main_example: [:sound]) }
+  
   mount_uploader :image, PointImageUploader
     
   after_save :update_sound, :update_pronunciation, :touch_lesson

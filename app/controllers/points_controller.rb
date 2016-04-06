@@ -1,8 +1,14 @@
 class PointsController < ApplicationController
   
   def index
-    @points = Point.search_by_user(current_user.id, search_in: params[:search_in].to_sym, content: params[:content])
-              .order('content ASC, point_type ASC').limit(10)
+    number_of_items = 20
+    page = params[:page].to_i
+    @points = Point.includes_for_search_by_user.
+              search_by_user(current_user.id, search_in: params[:search_in].to_sym, content: params[:content])
+              .order('content ASC, point_type ASC').offset((page - 1)*number_of_items).limit(number_of_items).to_a
+    
+    @there_are_more = @points.count < number_of_items ? false : true
+              
     render template: "points/points.json"
   end
   

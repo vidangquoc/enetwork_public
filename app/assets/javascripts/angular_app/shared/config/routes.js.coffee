@@ -48,7 +48,7 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
     views: 'logged_content':
       templateUrl: "templates/app_version.html"
       controller: 'AppVersionCtrl'
-  ).state('logged.point'
+  ).state('logged.points'
     url: '/points'
     views: 'logged_content':
       templateUrl: "templates/points.html"
