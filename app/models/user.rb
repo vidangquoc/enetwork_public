@@ -117,6 +117,7 @@ class User < ActiveRecord::Base
           ])
     .where(['lessons.active = ?', true])
     .where(['points.is_valid = ?', true])
+    .where(['points.is_private = ?', false])
     .order('syllabuses.syllabus_order ASC, lessons.position ASC, points.position ASC')
     .limit(number_of_points)
     .to_a

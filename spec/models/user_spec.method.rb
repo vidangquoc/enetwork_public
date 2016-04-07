@@ -127,6 +127,16 @@ describe User do
       
     end
     
+    it "does not get private points" do
+      
+      private_point = @user.current_lesson.points.sample
+      private_point.update_attribute :is_private, true
+      ids_of_new_points_to_learn = @user.new_points_to_learn(100).map(&:id)
+      
+      expect(ids_of_new_points_to_learn).not_to include(private_point.id)
+      
+    end
+    
   end  
     
   describe "put_points_to_bag" do
