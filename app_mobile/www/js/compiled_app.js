@@ -46,6 +46,24 @@ app.constant("Constants", {
   run_on_test_device: true
 });
 
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
+
 app.config([
   "$httpProvider", function($httpProvider) {
     return $httpProvider.defaults.withCredentials = true;
@@ -65,24 +83,6 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
-  }
-]);
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -752,11 +752,11 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype.sounds = {};
 
+      SoundHandler.prototype.registered_sounds = {};
+
       SoundHandler.prototype.points = [];
 
       SoundHandler.prototype.playing_sound_key = null;
-
-      SoundHandler.prototype.loaded_sound_count = 0;
 
       SoundHandler.prototype.options = {};
 
@@ -771,8 +771,8 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype.register = function(points) {
         var i, len, point, ref, results;
+        this.registered_sounds = {};
         this._check_all_sound_media_to_release();
-        this.loaded_sound_count = 0;
         this.points = points;
         ref = this.points;
         results = [];
@@ -810,6 +810,13 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype._register_sound = function(key, url, file_name) {
         var file_path;
+        if (this.registered_sounds[key] != null) {
+          console.log(key + " has been registered");
+          return;
+        } else {
+          this.registered_sounds[key] = true;
+          console.log(key + "has not been registered");
+        }
         file_path = cordova.file.cacheDirectory + '/' + file_name;
         return this._check_file(cordova.file.cacheDirectory, file_name).then((function(_this) {
           return function() {
@@ -1191,26 +1198,7 @@ app.config([
         }
       }
     });
-    return $urlRouterProvider.otherwise('/points');
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
+    return $urlRouterProvider.otherwise('/review');
   }
 ]);
 
@@ -1616,7 +1604,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, is_current_phase_first_phase, load_review_data_from_server, next_phase, no_points, phases, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, current_point, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1629,16 +1617,12 @@ app.controller('ReviewCtrl', [
     platform = $injector.get('platform');
     invalidPointDetector = $injector.get('invalidPointDetector');
     reviewDataStorer = $injector.get('reviewDataStorer');
-    phases = {
-      reviewing: ['spelling', 'translating', 'speaking'],
-      reviewing_early: ['spelling', 'translating', 'speaking'],
-      learning: ['spelling', 'grammar', 'speaking']
-    };
+    reviewedSkillBuilder = $injector.get('reviewedSkillBuilder');
     init_page = function() {
       $scope.review = {};
       $scope.states = {};
       $scope.states.spelling = '';
-      $scope.states.mode = $scope.phases = null;
+      $scope.states.mode = null;
       $scope.review_active = false;
       soundHandler.setup({
         sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'
@@ -1660,14 +1644,12 @@ app.controller('ReviewCtrl', [
     load_review_data_from_server = function() {
       return httpApi.get('/user_points/init_review').then(function(response) {
         $scope.states.mode = response.data.mode;
-        $scope.phases = phases[$scope.states.mode];
         $scope.level_data = {
           around_levels: response.data.around_levels,
           current_score: response.data.score
         };
         $scope.due_points = response.data.due_points;
         $scope.total_points = response.data.total_points;
-        $scope.states.current_phase = $scope.phases[0];
         $scope.states.show_reminding = false;
         return init_review({
           points: response.data.points
@@ -1678,8 +1660,9 @@ app.controller('ReviewCtrl', [
       if (show_current_point == null) {
         show_current_point = true;
       }
+      register_sounds(data.points);
+      data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode);
       reviewTracker.reset(data, change_phase);
-      register_sounds();
       $scope.review_active = true;
       $scope.enable_window_keyup();
       if (show_current_point) {
@@ -1755,28 +1738,29 @@ app.controller('ReviewCtrl', [
       return load_review_data_from_server();
     };
     switch_to_learning_mode = function() {
-      $scope.states.mode = 'learning';
-      $scope.phases = phases[$scope.states.mode];
-      return $scope.states.current_phase = $scope.phases[0];
+      return $scope.states.mode = 'learning';
     };
     switch_to_reviewing_early_mode = function() {
-      $scope.states.mode = 'reviewing_early';
-      $scope.phases = phases[$scope.states.mode];
-      return $scope.states.current_phase = $scope.phases[0];
+      return $scope.states.mode = 'reviewing_early';
     };
-    $scope.move_on_to_next_point = function() {
+    $scope.next_point = function() {
       $scope.states.show_reminding = false;
-      if ($scope.states.current_phase === 'spelling') {
+      if ($scope.current_point.reviewed_skill === 'spelling') {
         check_spelling();
-      } else if ($scope.states.current_phase === 'grammar') {
+      } else if ($scope.current_point.reviewed_skill === 'grammar') {
         check_grammar_answer();
-      } else if ($scope.states.current_phase === 'translating') {
+      } else if ($scope.current_point.reviewed_skill === 'translating') {
         check_translating();
-      } else if ($scope.states.current_phase === 'speaking') {
+      } else if ($scope.current_point.reviewed_skill === 'speaking') {
         play_sound();
         display_point(reviewTracker.next_point());
       }
-      return invalidPointDetector.detect(current_point());
+      return invalidPointDetector.detect($scope.current_point);
+    };
+    $scope.previous_point = function() {
+      $scope.states.show_reminding = false;
+      $scope.states.spelling = '';
+      return display_point(reviewTracker.previous_point());
     };
     check_spelling = function() {
       if (spelling_empty() || spelling_correct()) {
@@ -1852,23 +1836,10 @@ app.controller('ReviewCtrl', [
       return $scope.review.shake_pane = true;
     };
     play_sound = function() {
-      return soundHandler.play(current_point(), $scope.states.current_phase !== 'spelling');
+      return soundHandler.play(current_point(), $scope.current_point.reviewed_skill !== 'spelling');
     };
     change_phase = function() {
-      $scope.states.current_phase = next_phase();
-      if (is_current_phase_first_phase()) {
-        return finish_review();
-      }
-    };
-    next_phase = function() {
-      if ($scope.phases[$scope.phases.indexOf($scope.states.current_phase) + 1] != null) {
-        return $scope.phases[$scope.phases.indexOf($scope.states.current_phase) + 1];
-      } else {
-        return $scope.phases[0];
-      }
-    };
-    is_current_phase_first_phase = function() {
-      return $scope.states.current_phase === $scope.phases[0];
+      return finish_review();
     };
     $scope.enable_window_keyup = function() {
       return $scope.window_keyup_enabled = true;
@@ -1877,24 +1848,21 @@ app.controller('ReviewCtrl', [
       return $scope.window_keyup_enabled = false;
     };
     $scope.remind_point = function() {
-      if ($scope.states.current_phase === 'spelling' || $scope.states.current_phase === 'speaking') {
+      if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking') {
         $scope.states.show_reminding = true;
-      } else if ($scope.states.current_phase === 'grammar') {
+      } else if ($scope.current_point.reviewed_skill === 'grammar') {
         set_correct_grammar_answer();
-      } else if ($scope.states.current_phase === 'translating') {
+      } else if ($scope.current_point.reviewed_skill === 'translating') {
         $scope.states.show_reminding = true;
         $scope.states.example_alternatives = [$scope.current_point.main_example.content];
       }
       reviewTracker.record_reminding();
-      if ($scope.states.current_phase !== 'grammar' && $scope.states.current_phase !== 'translating') {
+      if ($scope.current_point.reviewed_skill !== 'grammar' && $scope.current_point.reviewed_skill !== 'translating') {
         return play_sound();
       }
     };
-    register_sounds = function() {
-      if (no_points()) {
-        return;
-      }
-      return soundHandler.register(reviewTracker.points);
+    register_sounds = function(points) {
+      return soundHandler.register(points);
     };
     no_points = function() {
       return reviewTracker.points.length === 0;
@@ -1908,31 +1876,24 @@ app.controller('ReviewCtrl', [
       return reviewDataStorer.store($scope.states, reviewTracker.data());
     };
     restore_review_data = function() {
-      var need_refresh, stored_data, stored_phases;
+      var stored_data;
       stored_data = reviewDataStorer.restore();
-      stored_phases = phases[stored_data.states.mode];
-      need_refresh = (stored_phases == null) || stored_phases.indexOf(stored_data.states.current_phase) === -1;
-      if (!need_refresh) {
-        return httpApi.post('/user_points/load_reviewing_points', {
-          point_ids: stored_data.review_data.point_ids
-        }).then(function(response) {
-          $scope.states = stored_data.states;
-          $scope.phases = phases[$scope.states.mode];
-          $scope.level_data = {
-            around_levels: response.data.around_levels,
-            current_score: response.data.score
-          };
-          $scope.total_points = response.data.total_points;
-          $scope.due_points = response.data.due_points;
-          stored_data.review_data.points = response.data.points;
-          init_review(stored_data.review_data, false);
-          return $scope.current_point = reviewTracker.current_point();
-        }, function(response) {
-          return load_review_data_from_server();
-        });
-      } else {
+      return httpApi.post('/user_points/load_reviewing_points', {
+        point_ids: stored_data.review_data.point_ids
+      }).then(function(response) {
+        $scope.states = stored_data.states;
+        $scope.level_data = {
+          around_levels: response.data.around_levels,
+          current_score: response.data.score
+        };
+        $scope.total_points = response.data.total_points;
+        $scope.due_points = response.data.due_points;
+        stored_data.review_data.points = response.data.points;
+        init_review(stored_data.review_data, false);
+        return $scope.current_point = reviewTracker.current_point();
+      }, function(response) {
         return load_review_data_from_server();
-      }
+      });
     };
     review_data_available_in_local_storage = function() {
       return reviewDataStorer.review_data_available();
@@ -1992,6 +1953,25 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 
@@ -3036,7 +3016,6 @@ app.factory('reviewInactivityDetector', [
   }
 ]);
 
-'use strict';
 var indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; };
 
 app.factory('reviewTracker', function() {
@@ -3052,9 +3031,9 @@ app.factory('reviewTracker', function() {
       this.points = data.points;
       this.turn = data.turn || 1;
       this.big_turn = data.big_turn || 1;
-      this.reminded_points = data.reminded_points || {};
-      this.point_id = data.point_id || (this.points[0] != null ? this.points[0].id : null);
-      return this.end_turn = end_turn || null;
+      this.reminded_indexes = data.reminded_indexes || {};
+      this.end_turn = end_turn || null;
+      return this.current_index = data.current_index || 0;
     };
 
     ReviewTracker.prototype.data = function() {
@@ -3073,25 +3052,13 @@ app.factory('reviewTracker', function() {
         point_ids: point_ids,
         turn: this.turn,
         big_turn: this.big_turn,
-        reminded_points: this.reminded_points,
-        point_id: this.point_id
+        reminded_indexes: this.reminded_indexes,
+        current_index: this.current_index
       };
     };
 
     ReviewTracker.prototype.current_point = function() {
-      var point;
-      return ((function() {
-        var j, len, ref, results;
-        ref = this.points;
-        results = [];
-        for (j = 0, len = ref.length; j < len; j++) {
-          point = ref[j];
-          if (point.id === this.point_id) {
-            results.push(point);
-          }
-        }
-        return results;
-      }).call(this))[0];
+      return this.points[this.current_index];
     };
 
     ReviewTracker.prototype.next_point = function() {
@@ -3110,47 +3077,25 @@ app.factory('reviewTracker', function() {
       return this.current_point();
     };
 
-    ReviewTracker.prototype.current_index = function() {
-      return this._current_index();
-    };
-
     ReviewTracker.prototype.record_reminding = function() {
-      var point_id;
-      point_id = this._current();
-      if (!(this.turn.toString() in this.reminded_points)) {
-        this.reminded_points[this.turn.toString()] = [];
+      var ref;
+      if (!(this.turn.toString() in this.reminded_indexes)) {
+        this.reminded_indexes[this.turn.toString()] = [];
       }
-      if (indexOf.call(this.reminded_points[this.turn.toString()], point_id) < 0) {
-        return this.reminded_points[this.turn.toString()].push(point_id);
+      if (ref = this.current_index, indexOf.call(this.reminded_indexes[this.turn.toString()], ref) < 0) {
+        return this.reminded_indexes[this.turn.toString()].push(this.current_index);
       }
-    };
-
-    ReviewTracker.prototype.active_ids = function() {
-      var active_ids, point;
-      active_ids = this.reminded_points[(this.turn - 1).toString()];
-      if (active_ids == null) {
-        active_ids = (function() {
-          var j, len, ref, results;
-          ref = this.points;
-          results = [];
-          for (j = 0, len = ref.length; j < len; j++) {
-            point = ref[j];
-            results.push(point.id);
-          }
-          return results;
-        }).call(this);
-      }
-      return active_ids;
     };
 
     ReviewTracker.prototype.reminded_times = function() {
-      var id, j, k, len, len1, point, point_ids, ref, ref1, reminded_times, turn;
+      var id, index, indexes, j, k, len, len1, point, ref, ref1, reminded_times, turn;
       reminded_times = {};
-      ref = this.reminded_points;
+      ref = this.reminded_indexes;
       for (turn in ref) {
-        point_ids = ref[turn];
-        for (j = 0, len = point_ids.length; j < len; j++) {
-          id = point_ids[j];
+        indexes = ref[turn];
+        for (j = 0, len = indexes.length; j < len; j++) {
+          index = indexes[j];
+          id = this.points[index].id;
           if (id in reminded_times) {
             reminded_times[id.toString()] += 1;
           } else {
@@ -3173,19 +3118,20 @@ app.factory('reviewTracker', function() {
     };
 
     ReviewTracker.prototype._next = function() {
-      var i, index, j, ref, ref1, ref2, ref3;
-      index = this._current_index() + 1;
+      var active_indexes, i, index, j, ref, ref1;
+      index = this.current_index + 1;
+      active_indexes = this._active_indexes();
       while (true) {
         for (i = j = ref = index, ref1 = this.points.length; ref <= ref1 ? j < ref1 : j > ref1; i = ref <= ref1 ? ++j : --j) {
-          if (ref2 = this.points[i].id, indexOf.call(this.active_ids(), ref2) >= 0) {
+          if (indexOf.call(active_indexes, i) >= 0) {
             index = i;
             break;
           }
         }
-        if (index < this.points.length && (ref3 = this.points[index].id, indexOf.call(this.active_ids(), ref3) >= 0)) {
+        if (index < this.points.length && indexOf.call(active_indexes, index) >= 0) {
           break;
         } else {
-          if ((this.reminded_points[this.turn.toString()] == null) || this.reminded_points[this.turn.toString()].length === 0) {
+          if ((this.reminded_indexes[this.turn.toString()] == null) || this.reminded_indexes[this.turn.toString()].length === 0) {
             if (this.end_turn != null) {
               this.end_turn(this.big_turn);
             }
@@ -3195,50 +3141,85 @@ app.factory('reviewTracker', function() {
           index = 0;
         }
       }
-      this.point_id = this.points[index].id;
-      return this._current();
+      return this.current_index = index;
     };
 
     ReviewTracker.prototype._previous = function() {
-      var current_index, index, ref, ref1;
-      index = current_index = this._current_index();
+      var active_indexes, index, results;
+      index = this.current_index;
+      active_indexes = this._active_indexes();
+      results = [];
       while (index > 0) {
         index -= 1;
-        if (ref = this.points[index].id, indexOf.call(this.active_ids(), ref) >= 0) {
+        if (indexOf.call(active_indexes, index) >= 0) {
+          this.current_index = index;
           break;
+        } else {
+          results.push(void 0);
         }
       }
-      if (ref1 = this.points[index].id, indexOf.call(this.active_ids(), ref1) < 0) {
-        index = current_index;
-      }
-      this.point_id = this.points[index].id;
-      return this._current();
+      return results;
     };
 
-    ReviewTracker.prototype._current = function() {
-      return this.point_id;
-    };
-
-    ReviewTracker.prototype._current_index = function() {
-      var index, point;
-      return ((function() {
-        var j, len, ref, results;
-        ref = this.points;
-        results = [];
-        for (index = j = 0, len = ref.length; j < len; index = ++j) {
-          point = ref[index];
-          if (point.id === this.point_id) {
+    ReviewTracker.prototype._active_indexes = function() {
+      var active_indexes, index, point;
+      active_indexes = this.reminded_indexes[(this.turn - 1).toString()];
+      if (active_indexes == null) {
+        active_indexes = (function() {
+          var j, len, ref, results;
+          ref = this.points;
+          results = [];
+          for (index = j = 0, len = ref.length; j < len; index = ++j) {
+            point = ref[index];
             results.push(index);
           }
-        }
-        return results;
-      }).call(this))[0];
+          return results;
+        }).call(this);
+      }
+      return active_indexes;
     };
 
     return ReviewTracker;
 
   })();
   return new ReviewTracker();
+});
+
+'use strict';
+app.factory('reviewedSkillBuilder', function() {
+  var ReviewedSkillBuilder;
+  ReviewedSkillBuilder = (function() {
+    function ReviewedSkillBuilder() {}
+
+    ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
+      var cloned_point, i, j, len, len1, point, points_with_reviewed_skill, reviewed_skill, reviewed_skills, reviewed_skills_for_mode;
+      reviewed_skills_for_mode = {
+        reviewing: ['spelling', 'translating', 'speaking'],
+        reviewing_early: ['spelling', 'translating', 'speaking'],
+        learning: ['spelling', 'grammar', 'speaking']
+      };
+      reviewed_skills = reviewed_skills_for_mode[for_mode];
+      points_with_reviewed_skill = [];
+      for (i = 0, len = reviewed_skills.length; i < len; i++) {
+        reviewed_skill = reviewed_skills[i];
+        for (j = 0, len1 = points.length; j < len1; j++) {
+          point = points[j];
+          cloned_point = this.clone_point(point);
+          cloned_point.reviewed_skill = reviewed_skill;
+          points_with_reviewed_skill.push(cloned_point);
+        }
+      }
+      return points_with_reviewed_skill;
+    };
+
+    ReviewedSkillBuilder.prototype.clone_point = function(point) {
+      return JSON.parse(JSON.stringify(point));
+    };
+
+    return ReviewedSkillBuilder;
+
+  })();
+  return new ReviewedSkillBuilder();
 });
 
 app.factory('serverLogger', [

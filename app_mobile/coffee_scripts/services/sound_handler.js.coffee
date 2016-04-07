@@ -11,11 +11,11 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
 
     sounds: {}
     
+    registered_sounds: {}
+    
     points: []
     
     playing_sound_key: null
-    
-    loaded_sound_count: 0
     
     options: {}
     
@@ -24,13 +24,13 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
     setup: (options = {}) ->  
       
       @options = options    
-      
+       
     register: (points)  ->
       
+      @registered_sounds = {}
+      
       @_check_all_sound_media_to_release()
-        
-      @loaded_sound_count = 0
-          
+      
       @points = points
       
       @_register_sounds_for_point(point) for point in @points
@@ -69,6 +69,13 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
                      
         
     _register_sound: (key, url, file_name) ->
+      
+      if @registered_sounds[key]?
+        console.log(key + " has been registered")
+        return
+      else
+        @registered_sounds[key] = true
+        console.log(key + "has not been registered")
       
       file_path = cordova.file.cacheDirectory + '/' + file_name
       

@@ -114,6 +114,6 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
   #    templateUrl: 'templates/about_us.html'
   #)
   
-  $urlRouterProvider.otherwise '/points'
+  $urlRouterProvider.otherwise '/review'
   
 ]

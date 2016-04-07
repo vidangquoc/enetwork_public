@@ -18,9 +18,11 @@
   display: inline-block;
   position: absolute;
   bottom: 3px;
-  left: 50%;
+  text-align: center;
+  width: 100%
+  /*left: 50%;
   -webkit-transform: translate(-50%, 0);
-  transform: translate(-50%, 0);
+  transform: translate(-50%, 0);*/
 }
 
 #level_container{

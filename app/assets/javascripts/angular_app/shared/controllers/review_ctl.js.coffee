@@ -12,13 +12,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   platform        = $injector.get('platform')
   invalidPointDetector  = $injector.get('invalidPointDetector')
   reviewDataStorer      = $injector.get('reviewDataStorer')
-  reviewInactivityDetector = $injector.get('reviewInactivityDetector')
-  
-  phases = {
-    reviewing: ['translating', 'spelling', 'speaking'], #listening
-    reviewing_early: ['spelling', 'translating', 'speaking'],
-    learning: ['spelling', 'grammar', 'speaking'],
-  }
+  #reviewInactivityDetector = $injector.get('reviewInactivityDetector')
+  reviewedSkillBuilder = $injector.get('reviewedSkillBuilder')
   
   init_page = ->
     
@@ -28,7 +23,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
     $scope.states.spelling = ''
     
-    $scope.states.mode = $scope.phases = null;
+    $scope.states.mode  = null
   
     $scope.review_active = false;
   
@@ -65,15 +60,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
       $scope.states.mode = response.data.mode
       
-      $scope.phases = phases[$scope.states.mode]
-
       $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
       
       $scope.due_points = response.data.due_points
       
       $scope.total_points = response.data.total_points
-      
-      $scope.states.current_phase = $scope.phases[0]
       
       $scope.states.show_reminding = false
       
@@ -81,9 +72,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   init_review = (data, show_current_point = true) ->
     
-    reviewTracker.reset(data, change_phase)
+    register_sounds(data.points)
     
-    register_sounds()
+    data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode)
+    
+    reviewTracker.reset(data, change_phase)
           
     $scope.review_active = true
     
@@ -162,37 +155,33 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     load_review_data_from_server()
   
-  switch_to_learning_mode =->
-    
-    $scope.states.mode = 'learning'
-    
-    $scope.phases = phases[$scope.states.mode]
-    
-    $scope.states.current_phase = $scope.phases[0]
+  switch_to_learning_mode =-> $scope.states.mode = 'learning'
   
-  switch_to_reviewing_early_mode =->
+  switch_to_reviewing_early_mode =-> $scope.states.mode = 'reviewing_early'
     
-    $scope.states.mode = 'reviewing_early'
-    
-    $scope.phases = phases[$scope.states.mode]
-    
-    $scope.states.current_phase = $scope.phases[0]
-    
-  $scope.move_on_to_next_point = ->
+  $scope.next_point = ->
     
     $scope.states.show_reminding = false
     
-    if $scope.states.current_phase == 'spelling'
+    if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
-    else if $scope.states.current_phase == 'grammar'
+    else if $scope.current_point.reviewed_skill == 'grammar'
       check_grammar_answer()
-    else if $scope.states.current_phase == 'translating'
+    else if $scope.current_point.reviewed_skill == 'translating'
       check_translating()
-    else if $scope.states.current_phase == 'speaking'
+    else if $scope.current_point.reviewed_skill == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
     
-    invalidPointDetector.detect current_point()
+    invalidPointDetector.detect $scope.current_point
+    
+  $scope.previous_point = ->
+    
+    $scope.states.show_reminding = false
+    
+    $scope.states.spelling = ''
+    
+    display_point reviewTracker.previous_point()
     
   check_spelling =->
     
@@ -267,35 +256,25 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   shake_review_pane = -> $scope.review.shake_pane = true
     
-  play_sound =-> soundHandler.play( current_point(), $scope.states.current_phase != 'spelling' )
+  play_sound =-> soundHandler.play( current_point(), $scope.current_point.reviewed_skill != 'spelling' )
   
-  change_phase =->
+  change_phase =-> finish_review() 
     
-    $scope.states.current_phase = next_phase()
-    
-    if is_current_phase_first_phase()
-      
-      finish_review() 
-    
-  next_phase =-> if $scope.phases[$scope.phases.indexOf($scope.states.current_phase) + 1]? then $scope.phases[$scope.phases.indexOf($scope.states.current_phase) + 1] else $scope.phases[0]
-  
-  is_current_phase_first_phase =-> $scope.states.current_phase == $scope.phases[0]
-  
   $scope.enable_window_keyup =-> $scope.window_keyup_enabled = true
     
   $scope.disable_window_keyup =-> $scope.window_keyup_enabled = false 
   
   $scope.remind_point =->
     
-    if $scope.states.current_phase == 'spelling' || $scope.states.current_phase == 'speaking'
+    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking'
       
       $scope.states.show_reminding = true
       
-    else if $scope.states.current_phase == 'grammar'
+    else if $scope.current_point.reviewed_skill == 'grammar'
       
       set_correct_grammar_answer()
       
-    else if $scope.states.current_phase == 'translating'
+    else if $scope.current_point.reviewed_skill == 'translating'
       
       $scope.states.show_reminding = true
       
@@ -303,13 +282,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.states.current_phase != 'grammar' && $scope.states.current_phase != 'translating'
+    play_sound() if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'translating'
   
-  register_sounds =->
+  register_sounds = (points)->
   
-    return if no_points()
-    
-    soundHandler.register( reviewTracker.points )
+    soundHandler.register(points)
   
   no_points =-> reviewTracker.points.length == 0
   
@@ -327,37 +304,23 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     stored_data = reviewDataStorer.restore()
     
-    stored_phases = phases[stored_data.states.mode]
-    
-    need_refresh = !stored_phases? || stored_phases.indexOf(stored_data.states.current_phase) == -1
-    
-    if ! need_refresh
+    httpApi.post('/user_points/load_reviewing_points', point_ids: stored_data.review_data.point_ids).then (response)->
       
-      httpApi.post('/user_points/load_reviewing_points', point_ids: stored_data.review_data.point_ids)
+      $scope.states = stored_data.states
+  
+      $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
       
-      .then (response)->
-        
-        $scope.states = stored_data.states
-    
-        $scope.phases = phases[$scope.states.mode]
-        
-        $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
-        
-        $scope.total_points = response.data.total_points
-        
-        $scope.due_points = response.data.due_points
-        
-        stored_data.review_data.points = response.data.points
-        
-        init_review(stored_data.review_data, false)
-        
-        $scope.current_point = reviewTracker.current_point()
-        
-      , (response) ->
-        
-        load_review_data_from_server()
+      $scope.total_points = response.data.total_points
       
-    else
+      $scope.due_points = response.data.due_points
+      
+      stored_data.review_data.points = response.data.points
+      
+      init_review(stored_data.review_data, false)
+      
+      $scope.current_point = reviewTracker.current_point()
+      
+    , (response) ->
       
       load_review_data_from_server()
       

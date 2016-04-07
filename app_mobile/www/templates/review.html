@@ -11,31 +11,31 @@
         
           <div class='alert alert-info'>
             
-            <div ng-show="states.current_phase == 'spelling'">
+            <div ng-show="current_point.reviewed_skill == 'spelling'">
               Nhập và đọc từ tiếng anh của:
             </div>
             
-            <div ng-show="states.current_phase == 'grammar'">
+            <div ng-show="current_point.reviewed_skill == 'grammar'">
               Hãy chọn câu trả lời đúng:
             </div>
             
-            <div ng-show="states.current_phase == 'translating'">
+            <div ng-show="current_point.reviewed_skill == 'translating'">
               Hãy dịch câu sau sang tiếng Anh:
             </div>
             
-            <div ng-show="states.current_phase == 'speaking'">
+            <div ng-show="current_point.reviewed_skill == 'speaking'">
               Đọc câu tiếng anh tương ứng với câu sau:
             </div>
             
-            <div ng-show="states.current_phase == 'listening'">
+            <div ng-show="current_point.reviewed_skill == 'listening'">
               Nghe và lập lại những gì bạn nghe thấy
             </div>
             
           </div>
           
-          <div id='current_point' ng-show="states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'translating' || states.current_phase == 'speaking'">
+          <div id='current_point' ng-show="current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'">
             
-            <div ng-show="states.current_phase == 'spelling'" class='padding_1em'>
+            <div ng-show="current_point.reviewed_skill == 'spelling'" class='padding_1em'>
               <small ng-show="'current_point.point_type'">
                 <em>
                   {{current_point.point_type}}.
@@ -44,7 +44,7 @@
               {{current_point.meaning}}
             </div>
             
-            <div ng-show="states.current_phase == 'grammar'">
+            <div ng-show="current_point.reviewed_skill == 'grammar'">
               <div class='padding'>
                 <h4>{{current_point.question.content}}</h4>
               </div>
@@ -63,14 +63,14 @@
               </div>
             </div>
             
-            <div ng-show="states.current_phase == 'speaking' || states.current_phase == 'translating'" class='padding_1em'>
+            <div ng-show="current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'translating'" class='padding_1em'>
               {{current_point.main_example.meaning}}
             </div>
             
           </div>
           
           <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
-            <div ng-show="states.current_phase == 'spelling'">
+            <div ng-show="current_point.reviewed_skill == 'spelling'">
               <span>
                 {{current_point.split_content || current_point.content}}
               </span>
@@ -79,15 +79,15 @@
                 (Xem hình minh họa)
               </a>
             </div>
-            <div ng-show="states.current_phase == 'speaking'">
+            <div ng-show="current_point.reviewed_skill == 'speaking'">
               {{current_point.main_example.content}}
             </div>
-            <div ng-show="states.current_phase == 'translating'">
+            <div ng-show="current_point.reviewed_skill == 'translating'">
               <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
             </div>
           </div>
           
-          <div ng-show="states.current_phase == 'spelling' || states.current_phase == 'translating' " style='margin-top: 0.5em'>
+          <div ng-show="current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'translating' " style='margin-top: 0.5em'>
             <div>
               <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
               <label class="item item-input" id='point_spelling' >
@@ -102,7 +102,11 @@
       
       <div id='bottom_btns'>
         
-        <button class='button button-assertive' ng-click='remind_point()' ng-show='review_active'>
+        <button class='button button-calm button-large' ng-click='previous_point()' ng-show='review_active'>
+          <i class='icon ion-arrow-left-a' ></i>
+        </button>
+        
+        <button class='button button-assertive button-large' ng-click='remind_point()' ng-show='review_active'>
           <i class='icon ion-help' ></i>
         </button>
         
@@ -111,11 +115,12 @@
             <ion-spinner></ion-spinner>
           </div>
         </button>
-        <button class='button button-calm' ng-click='move_on_to_next_point()' ng-show='review_active'>
+        <button class='button button-calm button-large' ng-click='next_point()' ng-show='review_active'>
           <i class='icon ion-arrow-right-a' ></i>
         </button>
         
       </div>
+      
       
       <div id='number_of_points_container' ng-show='review_active'>
         Đã học

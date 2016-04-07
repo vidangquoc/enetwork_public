@@ -9906,9 +9906,8 @@ button.close {
   display: inline-block;
   position: absolute;
   bottom: 3px;
-  left: 50%;
-  -webkit-transform: translate(-50%, 0);
-  transform: translate(-50%, 0); }
+  text-align: center;
+  width: 100%; }
 
 #level_container {
   position: absolute;

@@ -1,5 +1,3 @@
-'use strict'
-
 app.factory 'reviewTracker', ->
   
   class ReviewTracker
@@ -14,21 +12,21 @@ app.factory 'reviewTracker', ->
                 
       @turn = data.turn || 1
     
-      @big_turn = data.big_turn || 1
+      @big_turn = data.big_turn || 1          
       
-      @reminded_points = data.reminded_points || {}
-      
-      @point_id = data.point_id || (if @points[0]? then @points[0].id else null)
+      @reminded_indexes = data.reminded_indexes || {}
       
       @end_turn = end_turn || null
+      
+      @current_index = data.current_index || 0
       
     data: ->
       
       point_ids = (point.id for point in @points)
       
-      {point_ids: point_ids, turn: @turn, big_turn: @big_turn, reminded_points: @reminded_points, point_id: @point_id}
+      {point_ids: point_ids, turn: @turn, big_turn: @big_turn, reminded_indexes: @reminded_indexes, current_index: @current_index}
           
-    current_point: -> (point for point in @points when point.id is @point_id)[0]
+    current_point: -> @points[@current_index]
       
     next_point: ->
       
@@ -44,32 +42,21 @@ app.factory 'reviewTracker', ->
     
     previous_point: -> @_previous(); @current_point()
     
-    
     record_reminding: ->
       
-      point_id = @point_id
-                     
-      @reminded_points[@turn.toString()] = [] if @turn.toString() not of @reminded_points    
+      @reminded_indexes[@turn.toString()] = [] if @turn.toString() not of @reminded_indexes    
           
-      @reminded_points[@turn.toString()].push(point_id) if point_id not in @reminded_points[@turn.toString()]
-    
-    
-    active_ids: ->
-    
-      active_ids =  @reminded_points[(@turn - 1).toString()] 
-            
-      active_ids = (point.id for point in @points) if not active_ids?
-            
-      active_ids       
-    
-    
+      @reminded_indexes[@turn.toString()].push(@current_index) if @current_index not in @reminded_indexes[@turn.toString()]    
+        
     reminded_times: ->
       
-      reminded_times = {}       
+      reminded_times = {}
       
-      for turn, point_ids of @reminded_points
+      for turn, indexes of @reminded_indexes
       
-        for id in point_ids
+        for index in indexes
+          
+          id = @points[index].id
         
           if ( id of reminded_times ) then reminded_times[id.toString()] += 1 else reminded_times[id] = 1          
       
@@ -78,50 +65,55 @@ app.factory 'reviewTracker', ->
         reminded_times[point.id] = 0 if point.id not of reminded_times
         
       reminded_times
-    
-    
+      
     point_count: -> @points.length
     
-     
     _next: ->
-                             
-      index = @_current_index() + 1
+      
+      index = @current_index + 1
+      
+      active_indexes = @_active_indexes()
       
       while true
                                     
         for i in [index...@points.length]
         
-          ( index = i; break ) if @points[i].id in @active_ids()
+          ( index = i; break ) if i in active_indexes
                   
-        if  index < @points.length && @points[index].id in @active_ids()
+        if  index < @points.length && index in active_indexes
         
           break
           
         else
           
-          (@end_turn @big_turn if @end_turn?; @big_turn += 1) if !@reminded_points[@turn.toString()]? || @reminded_points[@turn.toString()].length == 0
+          (@end_turn @big_turn if @end_turn?; @big_turn += 1) if !@reminded_indexes[@turn.toString()]? || @reminded_indexes[@turn.toString()].length == 0
         
           @turn += 1; index = 0;
-      
-      @point_id = @points[index].id       
-      
+          
+      @current_index = index
           
     _previous: ->
     
-      index = current_index = @_current_index()       
+      index = @current_index
       
-      while index > 0         
+      active_indexes = @_active_indexes()
+      
+      while index > 0  
         
         index -= 1
         
-        break if @points[index].id in @active_ids()
-                                  
-      index = current_index if @points[index].id not in @active_ids()
-                
-      @point_id = @points[index].id
+        if index in active_indexes
+        
+          @current_index = index
+          
+          break 
+    
+    _active_indexes: ->
       
+      active_indexes =  @reminded_indexes[(@turn - 1).toString()]
       
-    _current_index: -> (index for point, index in @points when point.id is @point_id)[0]
-  
-  
+      active_indexes = (index for point, index in @points) if not active_indexes?
+            
+      active_indexes
+                                      
   new ReviewTracker()
