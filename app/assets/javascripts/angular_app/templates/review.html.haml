@@ -21,30 +21,30 @@
     
       %div.alert.alert-info{style: 'margin-bottom: 0px; padding: 5px'}
       
-        %div.review_title{"ng-show" => "states.current_phase == 'spelling'"}
+        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
           %i Nhập và đọc từ tiếng anh của:
         
-        %div.review_title{"ng-show" => "states.current_phase == 'grammar'"}
+        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
           %i Hãy chọn câu trả lời đúng
         
-        %div.review_title{"ng-show" => "states.current_phase == 'translating'"}
+        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'translating'"}
           %i Hãy dịch câu sau sang tiếng Anh
           
-        %div.review_title{"ng-show" => "states.current_phase == 'speaking'"}
+        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
           %i Đọc câu tiếng anh tương ứng với câu sau:
         
-        %div.review_title{"ng-show" => "states.current_phase == 'listening'"}
+        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'listening'"}
           %i Nghe và lập lại những gì bạn nghe thấy
           
-        %div#current_point.well{"ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'grammar' || states.current_phase == 'translating' || states.current_phase == 'speaking'"}
+        %div#current_point.well{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'"}
         
-          %div{"ng-show" => "states.current_phase == 'spelling'"}
+          %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
             %smal{"ng-show" => "'current_point.point_type'"}
               %em
                 {{current_point.point_type}}.
             {{current_point.meaning}}
                 
-          %div{"ng-show" => "states.current_phase == 'grammar'"}
+          %div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
           
             %div
               {{current_point.question.content}}
@@ -64,15 +64,15 @@
               %a{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
                 Tìm câu trả lời
           
-          %div{"ng-show" => "states.current_phase == 'speaking'"}
+          %div{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
             {{current_point.main_example.meaning}}
             
-          %div{"ng-show" => "states.current_phase == 'translating'"}
+          %div{"ng-show" => "current_point.reviewed_skill == 'translating'"}
             {{current_point.main_example.meaning}}
       
       %div#reminded_content.alert.alert-warning{'ng-show' => 'states.show_reminding'}
       
-        %div{"ng-show" => "states.current_phase == 'spelling'"}
+        %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
           
           %span
             {{current_point.split_content || current_point.content}}
@@ -83,15 +83,15 @@
             
             (Xem hình minh họa)
           
-        %div{"ng-show" => "states.current_phase == 'speaking'"}
+        %div{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
           
           {{current_point.main_example.content}}
           
-        %div{"ng-show" => "states.current_phase == 'translating'"}
+        %div{"ng-show" => "current_point.reviewed_skill == 'translating'"}
         
           %span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"} AAAA
         
-      %div{style: 'margin-top: 10px', "ng-show" => "states.current_phase == 'spelling' || states.current_phase == 'translating'"}
+      %div{style: 'margin-top: 10px', "ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'translating'"}
       
         %div.form-group{style: 'position: relative'}
         
@@ -100,9 +100,12 @@
           %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
 
   #bottom_btns
-    %a#remind_btn.btn.btn-lg.btn-primary.btn-large-font.btn-warning{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
+    {{reminded_times}}
+    %a#remind_btn.btn.btn-lg.btn-large-font.btn-primary{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'previous_point()'}
+      %i.fa.fa-arrow-left
+    %a#remind_btn.btn.btn-lg.btn-large-font.btn-warning{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'remind_point()'}
       %i.fa.fa-question
-    %a#next_point.btn.btn-lg.btn-primary.btn-large-font{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'move_on_to_next_point()'}
+    %a#next_point.btn.btn-lg.btn-large-font.btn-primary{title: 'Tiếp tục', "x-show-spinner" => "!review_active",'ng-click' => 'next_point()'}
       %i.fa.fa-arrow-right
 
  
