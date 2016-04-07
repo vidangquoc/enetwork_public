@@ -44,12 +44,10 @@ app.factory 'reviewTracker', ->
     
     previous_point: -> @_previous(); @current_point()
     
-    current_index: -> @_current_index()
-      
     
     record_reminding: ->
       
-      point_id = @_current()
+      point_id = @point_id
                      
       @reminded_points[@turn.toString()] = [] if @turn.toString() not of @reminded_points    
           
@@ -107,8 +105,6 @@ app.factory 'reviewTracker', ->
       
       @point_id = @points[index].id       
       
-      @_current()               
-    
           
     _previous: ->
     
@@ -124,12 +120,8 @@ app.factory 'reviewTracker', ->
                 
       @point_id = @points[index].id
       
-      @_current();
       
-          
-    _current: -> @point_id
-    
-    
     _current_index: -> (index for point, index in @points when point.id is @point_id)[0]
+  
   
   new ReviewTracker()
