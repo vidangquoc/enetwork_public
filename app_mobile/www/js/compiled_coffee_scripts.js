@@ -1,8 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
 
 app.config([
@@ -14,7 +15,10 @@ app.config([
 app.config([
   "$ionicConfigProvider", function($ionicConfigProvider) {
     $ionicConfigProvider.views.maxCache(50);
-    return $ionicConfigProvider.scrolling.jsScrolling(false);
+    $ionicConfigProvider.scrolling.jsScrolling(false);
+    if ((ionic.Platform.grade == null) || ionic.Platform.grade.toLowerCase !== 'a') {
+      return $ionicConfigProvider.views.transition('none');
+    }
   }
 ]);
 
@@ -1179,7 +1183,7 @@ app.controller('LoggedLayoutCtrl', [
     $scope.logout = function() {
       if (platform.is_mobile_app()) {
         $injector.get('$ionicLoading').show({
-          template: '<ion-spinner></ion-spinner>'
+          template: '...'
         });
       }
       return Auth.logout().then(function() {
@@ -1187,7 +1191,6 @@ app.controller('LoggedLayoutCtrl', [
           $injector.get('$ionicLoading').hide();
         }
         $rootScope.currentUser = {};
-        $state.go('anonymous.login');
         return $window.location.reload(true);
       });
     };
@@ -1272,7 +1275,6 @@ app.controller('LoginCtrl', [
       flash.dismiss();
       $scope.logging = true;
       return Auth.login($scope.user).then(function(user) {
-        reset(true);
         return $state.go('logged.review');
       }).then((function() {}), function(error) {
         reset();
@@ -1357,11 +1359,12 @@ app.controller('PointCtrl', [
 
 app.controller('PointsCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $location, httpApi, localStorageService, platform;
+    var $location, $timeout, httpApi, localStorageService, platform;
     httpApi = $injector.get('httpApi');
     $location = $injector.get('$location');
     localStorageService = $injector.get('localStorageService');
     platform = $injector.get('platform');
+    $timeout = $injector.get('$timeout');
     localStorageService.bind($scope, "search", {
       search_in: 'all',
       content: ''
@@ -1374,14 +1377,19 @@ app.controller('PointsCtrl', [
       };
     }
     $scope.$on('$stateChangeSuccess', function(event, toState, toParams, fromState, fromParams) {
-      if (toState.name === 'logged.points') {
-        return $scope.do_search();
+      if (toState.name === 'logged.points' && (fromState.name === 'logged.add_point' || fromState.name === 'logged.edit_point')) {
+        return $timeout((function() {
+          return $scope.do_search();
+        }), 400);
       }
     });
     httpApi.get('points/types').then(function(response) {
       return $scope.point_types = response.data;
     });
     $scope.do_search = function() {
+      if ($scope.searching) {
+        return;
+      }
       $scope.result.points = [];
       $scope.search.page = 1;
       $scope.there_are_more = true;
@@ -1441,9 +1449,10 @@ app.controller('PointsCtrl', [
     $scope.edit = function(point) {
       return $location.url('edit_point?point_id=' + point.id);
     };
-    return $scope.add_new_point = function() {
+    $scope.add_new_point = function() {
       return $location.url('add_point?content=' + $scope.search.content);
     };
+    return $scope.do_search();
   }
 ]);
 

@@ -4,9 +4,10 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $location   = $injector.get('$location')
   localStorageService = $injector.get('localStorageService')
   platform    = $injector.get('platform')
+  $timeout    = $injector.get('$timeout')
   
   localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
-  $scope.result = {}
+  $scope.result = {}  
   
   if platform.is_mobile_app
     
@@ -18,13 +19,17 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
   $scope.$on '$stateChangeSuccess', (event, toState, toParams, fromState, fromParams)->
     
-    $scope.do_search() if toState.name == 'logged.points'
-        
+    if toState.name == 'logged.points' && (fromState.name == 'logged.add_point' || fromState.name == 'logged.edit_point')
+      
+      $timeout (-> $scope.do_search()), 400 #timeout for better transition from the previous views
+      
   httpApi.get('points/types').then (response) ->
     
     $scope.point_types = response.data
   
   $scope.do_search = ->
+    
+    return if $scope.searching
     
     $scope.result.points = []
     
@@ -93,6 +98,8 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)
     
   $scope.add_new_point = -> $location.url('add_point?content=' + $scope.search.content)
+  
+  $scope.do_search()
   
 ]
 

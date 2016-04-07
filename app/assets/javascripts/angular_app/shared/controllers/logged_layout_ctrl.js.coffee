@@ -23,8 +23,6 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
       
       $rootScope.currentUser = {}
       
-      $state.go('anonymous.login')
-      
       $window.location.reload(true)
       
     )
