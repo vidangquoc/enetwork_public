@@ -1155,6 +1155,25 @@ app.config([
   }
 ]);
 
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
+  }
+]);
+
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -1183,7 +1202,7 @@ app.controller('LoggedLayoutCtrl', [
     $scope.logout = function() {
       if (platform.is_mobile_app()) {
         $injector.get('$ionicLoading').show({
-          template: '...'
+          template: '<ion-spinner></ion-spinner>'
         });
       }
       return Auth.logout().then(function() {
@@ -1933,25 +1952,6 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
