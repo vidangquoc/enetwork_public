@@ -1,4 +1,4 @@
-app.directive 'shakable',[ ->
+app.directive 'shake',[ ->
   
     restrict: 'A'
     

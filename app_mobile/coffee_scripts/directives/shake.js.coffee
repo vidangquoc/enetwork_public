@@ -1,4 +1,4 @@
-app.directive 'shakable',[ '$animate', '$timeout', ($animate, $timeout) ->
+app.directive 'shake',[ '$animate', '$timeout', ($animate, $timeout) ->
   
     restrict: 'A'
     
@@ -11,13 +11,13 @@ app.directive 'shakable',[ '$animate', '$timeout', ($animate, $timeout) ->
         
         if value
           
-          $animate.addClass(element, 'on')
+          $animate.addClass(element, 'animated shake')
           
           $timeout ->
             
-            $animate.removeClass(element, 'on')
+            $animate.removeClass(element, 'animated shake')
             scope.shake = false
             
-          , 700
+          , 1000
 
 ]
