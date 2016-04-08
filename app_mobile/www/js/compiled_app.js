@@ -41,28 +41,11 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
 
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
 
 app.config([
   "$httpProvider", function($httpProvider) {
@@ -83,6 +66,24 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
+  }
+]);
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -185,6 +186,28 @@ app.directive('newLevelModal', [
           return scope.hide_modal = function() {
             return modal.hide();
           };
+        });
+      }
+    };
+  }
+]);
+
+app.directive('shake', [
+  '$animate', '$timeout', function($animate, $timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        shake: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('shake', function(value) {
+          if (value) {
+            $animate.addClass(element, 'animated shake');
+            return $timeout(function() {
+              $animate.removeClass(element, 'animated shake');
+              return scope.shake = false;
+            }, 1000);
+          }
         });
       }
     };
@@ -712,28 +735,6 @@ app.factory('pushNotificationManager', [
 
     })();
     return new PushNotificationManager();
-  }
-]);
-
-app.directive('shakable', [
-  '$animate', '$timeout', function($animate, $timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        shake: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('shake', function(value) {
-          if (value) {
-            $animate.addClass(element, 'on');
-            return $timeout(function() {
-              $animate.removeClass(element, 'on');
-              return scope.shake = false;
-            }, 700);
-          }
-        });
-      }
-    };
   }
 ]);
 
@@ -1385,7 +1386,6 @@ app.controller('PointCtrl', [
           return reset();
         }
       }, function(error) {
-        console.log(error.status);
         if (error.status === 422 || error.status === 401) {
           return flash.error = error.data.message;
         }
@@ -1858,8 +1858,9 @@ app.controller('ReviewCtrl', [
       }
       reviewTracker.record_reminding();
       if ($scope.current_point.reviewed_skill !== 'grammar' && $scope.current_point.reviewed_skill !== 'translating') {
-        return play_sound();
+        play_sound();
       }
+      return $scope.reminded_times = reviewTracker.reminded_times();
     };
     register_sounds = function(points) {
       return soundHandler.register(points);
@@ -2489,12 +2490,15 @@ app.service('HttpResponseErrorInterceptor', [
     _type = void 0;
     _next = false;
     _notify = function(type, message) {
+      if ((message == null) || message === '') {
+        return;
+      }
       angular.forEach(_options.subscribers, function(subscriber) {
         var matchesId, matchesType;
         matchesType = !subscriber.type || subscriber.type === type;
         matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id;
         if (matchesType && matchesId) {
-          subscriber.cb(message, type);
+          return subscriber.cb(message, type);
         }
       });
     };
@@ -2503,7 +2507,7 @@ app.service('HttpResponseErrorInterceptor', [
       _info = null;
       _warn = null;
       _error = null;
-      _type = null;
+      return _type = null;
     };
     this.apply_nexts = function() {
       if (_success_next !== null) {
