@@ -20,7 +20,15 @@
     <script src="js/compiled_app.js"></script>
     
   </head>
-  <body ng-app="starter" ng-cloak="">    
+  <body ng-app="starter" ng-cloak="">
+    <div flash-alert duration="0" ng-show="alert_shown" active-class="animated wobble" class='alert alert-dismissible'>
+      <button ng-click="hide()" class="button button-assertive" style='background: rgba(255,255,255,0)'>
+        <i class='icon ion-close-circled'></i>
+      </button>
+      <span>
+        {{flash.message}}
+      </span>
+    </div>
     <ion-nav-view></ion-nav-view>
   </body>
 </html>

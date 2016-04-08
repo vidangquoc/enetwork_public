@@ -1,13 +1,5 @@
 <ion-view view-title="Hồ Sơ">
   <ion-content>
-    
-    <div flash-alert duration="0" ng-show="alert_shown" active-class="alert alert-dismissible" role="alert">
-      <button ng-click="hide()" type="button" class="close" data-dismiss="alert">
-        <span aria-hidden="true" >&times;</span>
-      </button>
-      {{flash.message}}
-    </div>
-    
     <form enctype='multipart/form-data' ng-submit='update()' novalidate>
       <div class="list">
         <label class="item item-input">

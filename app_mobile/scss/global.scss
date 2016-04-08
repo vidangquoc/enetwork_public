@@ -43,3 +43,19 @@ div.item-input-div {
 [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
   display: none !important;
 }
+
+.animated.alert{
+  padding-right: 50px;
+  position:absolute;
+  right: 0;
+  display: inline-block;
+  z-index: 1000;
+  width: 100%
+}
+
+.alert button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(0,0,0,0);
+}

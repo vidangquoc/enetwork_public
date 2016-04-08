@@ -35,12 +35,12 @@ do ->
     _next = false
 
     _notify = (type, message) ->
+      return if !message? || message == ''
       angular.forEach _options.subscribers, (subscriber) ->
         matchesType = !subscriber.type or subscriber.type == type
         matchesId = !_options.id and !subscriber.id or subscriber.id == _options.id
         if matchesType and matchesId
           subscriber.cb message, type
-        return
       return
 
     @clean = ->
@@ -49,7 +49,6 @@ do ->
       _warn = null
       _error = null
       _type = null
-      return
 
     @apply_nexts = ->
       if _success_next != null
