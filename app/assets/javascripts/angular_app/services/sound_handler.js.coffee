@@ -70,7 +70,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
            
     _register_sound_howler: (point) ->
       
-      if point.sound_id? && point.sound_id != 0
+      if point.sound?.has_data
     
         SoundHandler.sounds['sound_' + point.id] = new Howl
         
@@ -82,7 +82,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
           
           onloaderror: => this._sound_loaded()
       
-      if point.main_example? && point.main_example.sound_id? && point.main_example.sound_id != 0
+      if point.main_example?.sound?.has_data
              
         SoundHandler.sounds['example_sound_' + point.id] = new Howl
         

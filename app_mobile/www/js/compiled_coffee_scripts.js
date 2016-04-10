@@ -753,17 +753,17 @@ app.factory('soundHandler', [
       };
 
       SoundHandler.prototype._register_sounds_for_point = function(point) {
-        var file_name, file_version, key, ref, ref1, url;
-        if ((point.sound_id != null) && point.sound_id !== 0) {
+        var file_name, file_version, key, ref, ref1, ref2, ref3, ref4, url;
+        if ((ref = point.sound) != null ? ref.has_data : void 0) {
           key = this._sound_key(point);
-          file_version = Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000;
+          file_version = Date.parse((ref1 = point.sound) != null ? ref1.updated_at : void 0) / 1000;
           file_name = key + "_" + file_version + ".mp3";
           url = this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', file_version) + '.mp3';
           this._register_sound(key, url, file_name);
         }
-        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
+        if ((ref2 = point.main_example) != null ? (ref3 = ref2.sound) != null ? ref3.has_data : void 0 : void 0) {
           key = this._example_sound_key(point);
-          file_version = Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000;
+          file_version = Date.parse((ref4 = point.main_example.sound) != null ? ref4.updated_at : void 0) / 1000;
           file_name = key + "_" + file_version + ".mp3";
           url = this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', file_version) + '.mp3';
           return this._register_sound(key, url, file_name);
