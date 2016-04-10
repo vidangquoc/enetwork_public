@@ -144,9 +144,8 @@ describe Example do
                   
           it 'triggers the example to find sound' do
             
-            @example.point = @point
-            @example.is_main = true
-            @example.save
+            @point.update_attribute :main_example_id, @example.id
+            @example.update_attribute :point, @point
             
             expect_any_instance_of(Example).to receive(:find_sound)
             @example.content = 'new content'
@@ -174,9 +173,8 @@ describe Example do
         
          it 'does not trigger the example to find sound' do
            
-          @example.point = @point                
-          @example.is_main = true
-          @example.save
+          @point.update_attribute :main_example_id, @example.id
+          @example.update_attribute :point, @point
           
           expect_any_instance_of(Example).not_to receive(:find_sound)
           @example.meaning = 'new meaning'

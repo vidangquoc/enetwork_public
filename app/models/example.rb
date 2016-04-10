@@ -18,9 +18,9 @@ class Example < ActiveRecord::Base
     :presence => true
   }
   
-  after_save :check_to_set_as_main_example
-  after_update :check_if_content_changed
   after_create :check_if_first_example
+  after_update :check_if_content_changed
+  after_save :check_to_set_as_main_example
   after_destroy :tell_parent_point_to_update_validity
   
   def is_main
@@ -53,21 +53,24 @@ class Example < ActiveRecord::Base
   private
   
   def stripped_content
-    self.content.strip.chomp(".")
+    self.content.gsub(/\s+/,' ').strip.chomp(".")
   end
   
   def check_to_set_as_main_example
-        
-    point.update_attribute :main_example_id, self.id if self.set_as_main_example && !point.nil?
+    
+    if self.set_as_main_example && !point.nil?
+      point.update_attribute :main_example_id, self.id
+      find_sound
+    end
     
   end
    
   def check_if_content_changed
-     
+    
     if content_changed? 
-            
-      if is_main
       
+      if is_main
+        
         find_sound
               
       end
@@ -77,9 +80,9 @@ class Example < ActiveRecord::Base
   end
     
   def check_if_first_example
-    
     if point and point.examples.count == 1
       point.update_attribute :main_example_id, self.id
+      find_sound
     end
     
   end

@@ -311,6 +311,12 @@ describe Point do
         expect(point.main_example.point_id).to be point.id
       end
       
+      it 'assures that the main example has a sound' do
+        Point.save_by_user_with_example @user.id, @built_point
+        point = Point.last
+        expect(point.reload.main_example.sound).not_to be nil
+      end
+      
       it 'adds the newly created point to user bag' do
         @user.belongs_to Level.one
         Point.save_by_user_with_example @user.id, @built_point
@@ -462,12 +468,12 @@ describe Point do
           @point.main_example = Example.one
         end
                           
-        it "triggers new main example to find its' sound" do
-                                          
-          expect_any_instance_of(Example).to receive(:find_sound)
-          @point.save
-          
-        end
+        #it "triggers new main example to find its' sound" do
+        #                                  
+        #  expect_any_instance_of(Example).to receive(:find_sound)
+        #  @point.save
+        #  
+        #end
         
         it "tells the point to update it's validity" do
                                          
@@ -486,13 +492,13 @@ describe Point do
           @point.save
         end
         
-        it "does not trigger existing main example to find its' sound" do
-                   
-          expect_any_instance_of(Example).not_to receive(:find_sound)
-          @point.content = 'new_content'
-          @point.save
-          
-        end
+        #it "does not trigger existing main example to find its' sound" do
+        #           
+        #  expect_any_instance_of(Example).not_to receive(:find_sound)
+        #  @point.content = 'new_content'
+        #  @point.save
+        #  
+        #end
         
         it "does not tell the point to update it's validity" do
                                          

@@ -145,9 +145,7 @@ class Point < ActiveRecord::Base
   
   def check_if_main_example_changed
        
-    if main_example_id_changed?
-    
-      main_example.find_sound if main_example
+    if main_example_id_changed?      
       
       update_validity
       
@@ -231,7 +229,7 @@ class << Point
       
       point.save!
       
-      point.main_example.update_attribute :point_id, point.id
+      point.main_example.update_attributes point_id: point.id, is_main: true
       
       add_point_for_user(point.id, user_id)
       
