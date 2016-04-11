@@ -5,7 +5,7 @@ describe Point do
   before :each do
     allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(nil)
     allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(nil)
-    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({possible_pronunciations: [], valid_pronunciation: nil});
+    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({possible_pronunciations: ['lʌv', 'lap'], valid_pronunciation: 'lʌv'});
   end
   
   describe 'validations' do
@@ -383,7 +383,7 @@ describe Point do
                 
       end
       
-      it 'searchs and connects to dual sounds' do
+      it 'searches and connects to dual sounds' do
         
         sounds = [ Sound.create(:for_content => "#{point.content}@1"), Sound.create(:for_content => "#{point.content}@2") ]
         point.save
@@ -392,6 +392,18 @@ describe Point do
         expect(sounds.map(&:id)).to be_include(point.sound2.id)
         expect(point.sound_verified).to be false
         
+      end
+      
+      it 'searches pronunciation if it does not exist' do
+        point.pronunciation = ''
+        point.save
+        expect(point.pronunciation).to eq 'lʌv'
+      end
+      
+      it 'does not search pronunciation if it already exists' do
+        point.pronunciation = 'pɔint'
+        point.save
+        expect(point.pronunciation).to eq 'pɔint'
       end
       
     end
@@ -443,6 +455,12 @@ describe Point do
           expect{ previous_sound.reload }.not_to raise_exception()
           
         end
+        
+        it 'updates pronunciation' do
+          point.content = 'new content'
+          point.save
+          expect(point.pronunciation).to eq 'lʌv'
+        end
       
       end
       
@@ -459,6 +477,13 @@ describe Point do
           
         end
         
+        it 'does not update pronunciation' do
+          current_pronunciation = point.pronunciation
+          point.meaning_in_english = 'new explanation'
+          point.save
+          expect(point.pronunciation).to eq current_pronunciation
+        end
+        
       end
       
       context 'main_example changes' do
@@ -468,13 +493,6 @@ describe Point do
           @point.main_example = Example.one
         end
                           
-        #it "triggers new main example to find its' sound" do
-        #                                  
-        #  expect_any_instance_of(Example).to receive(:find_sound)
-        #  @point.save
-        #  
-        #end
-        
         it "tells the point to update it's validity" do
                                          
           expect_any_instance_of(Point).to receive(:update_validity)
@@ -491,14 +509,6 @@ describe Point do
           @point.main_example = Example.one
           @point.save
         end
-        
-        #it "does not trigger existing main example to find its' sound" do
-        #           
-        #  expect_any_instance_of(Example).not_to receive(:find_sound)
-        #  @point.content = 'new_content'
-        #  @point.save
-        #  
-        #end
         
         it "does not tell the point to update it's validity" do
                                          

@@ -53,8 +53,12 @@ class Point < ActiveRecord::Base
   scope :includes_for_search_by_user, -> { includes(:sound).includes(main_example: [:sound]) }
   
   mount_uploader :image, PointImageUploader
+  
+  after_save :find_pronunciation
+  
+  after_update :update_pronunciation
     
-  after_save :update_sound, :update_pronunciation, :touch_lesson
+  after_save :update_sound, :touch_lesson
   
   after_update :check_if_main_example_changed, :check_if_position_changed
   
@@ -135,11 +139,10 @@ class Point < ActiveRecord::Base
   end
   
   def find_pronunciation
-        
-    pronunciations = Network::WordPronunciation.fetch_for(self.content)
-    
-    update_columns pronunciation: pronunciations[:valid_pronunciation], possible_pronunciations: pronunciations[:possible_pronunciations].join(' <-> ') #skip callbacks
-    
+    if self.pronunciation.blank?
+      pronunciations = Network::WordPronunciation.fetch_for(self.content)
+      update_columns pronunciation: pronunciations[:valid_pronunciation], possible_pronunciations: pronunciations[:possible_pronunciations].join(' <-> ') #skip callbacks
+    end
   end
   handle_asynchronously :find_pronunciation  
   
