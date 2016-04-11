@@ -5,8 +5,16 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   localStorageService = $injector.get('localStorageService')
   platform    = $injector.get('platform')
   $timeout    = $injector.get('$timeout')
+  flash       = $injector.get('flash')
+  soundHandler  = $injector.get('soundHandler')
+  Constants     = $injector.get('Constants')
+  
+  soundHandler.setup
+    
+      sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
   
   localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
+  
   $scope.result = {}  
   
   if platform.is_mobile_app
@@ -67,15 +75,21 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $scope.add_point_to_bag = (point)->
     
+    flash.dismiss(':all')
+    
     $scope.adding_point = point
     
     httpApi.post('users/add_point_to_bag', {point_id: point.id}).then ->
       
       point.is_in_bag = true
       
+      flash.info = "Đã thêm vào sổ từ"
+      
     .finally -> $scope.adding_point = null
     
   $scope.remove_point_from_bag = (point)->
+    
+    flash.dismiss(':all')
     
     $scope.removing_point = point
     
@@ -83,9 +97,13 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       point.is_in_bag = false
       
+      flash.info = "Đã loại khỏi sổ từ"
+      
     .finally -> $scope.removing_point = null
     
   $scope.destroy = (point) ->
+    
+    flash.dismiss(':all')
     
     $scope.destroying_point = point
     
@@ -93,11 +111,19 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       $scope.result.points.splice($scope.result.points.indexOf(point), 1)
       
+      flash.info = "Đã xóa"
+      
     .finally -> $scope.destroying_point = null
     
   $scope.edit = (point) -> $location.url('edit_point?point_id=' + point.id)
     
   $scope.add_new_point = -> $location.url('add_point?content=' + $scope.search.content)
+  
+  $scope.play_sound = (sound)->
+    
+    soundHandler.release_all_sounds(true)
+    
+    soundHandler.play_sound(sound) if sound?.has_data
   
   $scope.do_search()
   

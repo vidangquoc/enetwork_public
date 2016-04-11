@@ -8,71 +8,49 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
   $cordovaFileTransfer  = $injector.get('$cordovaFileTransfer')
   
   class SoundHandler
-
+  
     sounds: {}
     
     registered_sounds: {}
-    
-    points: []
     
     playing_sound_key: null
     
     options: {}
     
-    sound_path: ''
+    setup: (options = {}) -> @options = options
     
-    setup: (options = {}) ->  
+    play_sound: (sound, callback) ->
       
-      @options = options    
-       
-    register: (points)  ->
+      if @_sound_registered(sound)
       
-      @registered_sounds = {}
+        key = @_sound_key(sound)
+        
+        @sounds[@playing_sound_key]?.stop()
+        
+        @sounds[key]?.play()
+        
+        @playing_sound_key = key 
+        
+        callback() if callback?
+        
+      else
+        
+        @register_sound(sound, true, callback)            
       
-      @_check_all_sound_media_to_release()
-      
-      @points = points
-      
-      @_register_sounds_for_point(point) for point in @points
-
     
-    play: (point, play_example = false) ->
+    register_sound: (sound, play = false, callback = null) ->
       
-      @_play_sound(point, play_example)
+      return if @_sound_registered(sound)
       
-           
-    _register_sounds_for_point: (point) ->
+      key = @_sound_key(sound)
       
-      if point.sound?.has_data
-        
-        key = @_sound_key(point)
-        
-        file_version = Date.parse(point.sound?.updated_at)/1000
-        
-        file_name = key + "_" + file_version + ".mp3"
-            
-        url = @options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)',file_version) + '.mp3'
-        
-        @_register_sound(key, url, file_name)    
-                
-      if point.main_example?.sound?.has_data
-        
-        key = @_example_sound_key(point)
-        
-        file_version = Date.parse(point.main_example.sound?.updated_at)/1000
-        
-        file_name = key + "_" + file_version + ".mp3"
-            
-        url = @options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)',file_version) + '.mp3'
-        
-        @_register_sound(key, url, file_name)    
-                     
-        
-    _register_sound: (key, url, file_name) ->
-      
-      return if @registered_sounds[key]? && @registered_sounds[key]
-        
       @registered_sounds[key] = true
+      
+      file_version = Date.parse(sound.updated_at)/1000
+      
+      file_name = key + "_" + file_version + ".mp3"
+          
+      url = @options.sound_path.replace('(sound_id)', sound.id).replace('(version)',file_version) + '.mp3'
       
       file_path = cordova.file.cacheDirectory + '/' + file_name
       
@@ -80,10 +58,17 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
         
         @sounds[key] = new Media(file_path)
         
-      , => $cordovaFileTransfer.download(url, file_path, {}, true).then => @sounds[key] = new Media(file_path)
-            
+        @play_sound(sound, callback) if play            
+        
+      , => $cordovaFileTransfer.download(url, file_path, {}, true).then =>
+        
+        @sounds[key] = new Media(file_path)
+        
+        @play_sound(sound, callback) if play
+        
+    release_all_sounds: (stop_playing_sound = false) ->
       
-    _check_all_sound_media_to_release: ->
+      @registered_sounds = {}
       
       @_check_sound_media_to_release(key) for key of @sounds
     
@@ -93,7 +78,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
       
       @sounds[key].getCurrentPosition (position) =>
         
-        if position <= 0
+        if position <= 0 || stop_playing_sound
           
           @_release_sound_media(key)
           
@@ -111,22 +96,12 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
       
       @sounds[key].release()
           
-      delete @sounds[key]
-    
-    _play_sound: (point, play_example) ->
-      
-      sound_key = if play_example == true then @_example_sound_key(point) else @_sound_key(point)
+      delete @sounds[key]        
         
-      @sounds[@playing_sound_key]?.stop()
+    _sound_key: (sound) -> sound.id
       
-      @sounds[sound_key]?.play()
-        
-      @playing_sound_key = sound_key
-    
-    _sound_key: (point) -> 'sound_' + point.id
+    _sound_registered: (sound)-> @registered_sounds[@_sound_key(sound)]? && @registered_sounds[@_sound_key(sound)]
       
-    _example_sound_key: (point) -> 'example_sound_' + point.id
-    
     _check_file: (path, file)->
       
       q = $q.defer()
@@ -152,7 +127,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
         q.reject err
         
       q.promise
-      
+    
   new SoundHandler()
   
 ]  

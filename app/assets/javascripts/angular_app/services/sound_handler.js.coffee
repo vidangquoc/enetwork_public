@@ -3,18 +3,10 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
   serverLogger = $injector.get('serverLogger')
   
   class SoundHandler
-
-    @sounds: {}
-    
-    points: []
-    
-    playing_sound_id: null
-    
-    loaded_sound_count: 0
+  
+    playing_sound_key: null
     
     options: {}
-    
-    sound_path: ''
     
     setup: (options = {}) ->  
       
@@ -28,162 +20,46 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
         
         flashVersion: 9
         
-        onready: =>
-                             
-          if not soundManager.supported()
-          
-            serverLogger('SoundManager2: Sound is not supported')
-            
-          else
-          
-            @options.onready() if @options.onready?    
-        
-      
-    register: (points)  ->
-        
-      @loaded_sound_count = 0
-          
-      @points = points
-      
-      if ! this._use_howler()
-      
-        for point in @points
-                 
-          this._sound_loaded() if soundManager.getSoundById('sound_' + point.id)?
-       
-                      
-      for point in @points
-      
-        if this._use_howler()
-          
-          this._register_sound_howler(point)
-          
-        else
-        
-          if ! soundManager.getSoundById('sound_' + point.id)?
-          
-            this._register_sound_sm2(point)
+        onready: => serverLogger('SoundManager2: Sound is not supported') if not soundManager.supported()            
     
-    
-    play: (point, play_example = false) -> if this._use_howler() then this._play_sound_howler(point, play_example) else this._play_sound_sm2(point, play_example)
+    play_sound: (sound, callback = null) ->
       
-           
-    _register_sound_howler: (point) ->
-      
-      if point.sound?.has_data
-    
-        SoundHandler.sounds['sound_' + point.id] = new Howl
+      if @_sound_registered(sound)
         
-          urls: [@options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3']
-          
-          autoplay: false
-          
-          onload: => this._sound_loaded()
-          
-          onloaderror: => this._sound_loaded()
-      
-      if point.main_example?.sound?.has_data
-             
-        SoundHandler.sounds['example_sound_' + point.id] = new Howl
+        soundManager.stop(@playing_sound_key) if @playing_sound_key?       
         
-          urls: [@options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound?.updated_at)/1000) + '.mp3']
-          
-          autoplay: false
-          
-          onload: => this._sound_loaded()
-          
-          onloaderror: => this._sound_loaded()
+        soundManager.getSoundById(@_sound_key(sound))?.play(volume: 100)
+        
+        @playing_sound_key = @_sound_key(sound)
+        
+        callback() if callback?
+        
+      else
+        
+        @register_sound(sound, true, callback)
     
-    
-    _register_sound_sm2: (point) ->                
+    register_sound: (sound, play = false, callback = null) ->
       
-      auto = if @options.auto_load? then @options.auto_load else true
+      return if @_sound_registered(sound)
       
-      if point.sound_id? && point.sound_id != 0
-                
-        soundManager.createSound
+      soundManager.createSound
               
-          id: 'sound_' + point.id
-          
-          url: @options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', Date.parse(point.sound?.updated_at)/1000) + '.mp3'  
-          
-          autoLoad: auto
-          
-          autoPlay: auto
-          
-          volume: 0
-          
-          onload: => this._sound_loaded()
-      
-      if point.main_example? && point.main_example.sound_id? && point.main_example.sound_id != 0
-          
-          soundManager.createSound
-                
-            id: 'example_sound_' + point.id
-            
-            url: @options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', Date.parse(point.main_example.sound.updated_at)/1000) + '.mp3'
-            
-            autoLoad: auto
-            
-            autoPlay: auto
-            
-            volume: 0
-            
-            onload: => this._sound_loaded()  
+        id: @_sound_key(sound)
         
-    
-    _sound_loaded: ->
-    
-      @loaded_sound_count += 1
-      
-      @options['onregistering']?( this._sound_loaded_percent() )
-           
-      @options['onregistered']?() if this._all_sounds_loaded()
-    
-    
-    _sound_loaded_percent: -> ( @loaded_sound_count/@points.length )*100
-    
-    
-    _all_sounds_loaded: -> @loaded_sound_count == @points.length
-    
-            
-    _play_sound_howler: (point, play_example) ->
-      
-      sound_id = if play_example == true then 'example_sound_' + point.id else 'sound_' + point.id
+        url: @options.sound_path.replace('(sound_id)', sound.id).replace('(version)', Date.parse(sound.updated_at)/1000) + '.mp3'
         
-      SoundHandler.sounds[@playing_sound_id]?.stop()
+        autoLoad: true
+        
+        autoPlay: false
+        
+        onload: => @play_sound(sound, callback) if play
+        
+    release_all_sounds: -> #do nothing
+        
+    _sound_key: (sound) -> sound.id
       
-      SoundHandler.sounds[sound_id].play()
-      
-      @playing_sound_id = sound_id
-      
+    _sound_registered: (sound)-> soundManager.getSoundById(@_sound_key(sound))?    
     
-    _play_sound_sm2: (point, play_example) ->    
-      
-      sound_id = if play_example == true then 'example_sound_' + point.id else 'sound_' + point.id    
-          
-      soundManager.stop(@playing_sound_id) if @playing_sound_id?       
-      
-      sound = soundManager.getSoundById(sound_id)       
-      
-      @playing_sound_id = sound_id
-      
-      sound.play(volume:100)
-    
-    
-    _use_howler: ->
-      
-      return false
-      
-      #this._browser_support_audio() && this._browser_can_play_mp3()
-    
-    
-    _browser_support_audio: -> AudioContext? || webkitAudioContext? || Audio?
-    
-      
-    _browser_can_play_mp3: ->  !! new Audio().canPlayType('audio/mpeg;').replace(/^no$/,'')
-      
-  
   new SoundHandler()
   
 ]  

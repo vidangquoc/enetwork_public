@@ -256,7 +256,12 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   shake_review_pane = -> $scope.review.shake_pane = true
     
-  play_sound =-> soundHandler.play( current_point(), $scope.current_point.reviewed_skill != 'spelling' )
+  play_sound =->
+    
+    if $scope.current_point.reviewed_skill != 'spelling'
+      soundHandler.play_sound($scope.current_point.main_example.sound) if $scope.current_point.main_example?.sound?.has_data
+    else
+      soundHandler.play_sound($scope.current_point.sound) if $scope.current_point.sound?.has_data
   
   change_phase =-> finish_review() 
     
@@ -287,9 +292,15 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.reminded_times = reviewTracker.reminded_times()
   
   register_sounds = (points)->
-  
-    soundHandler.register(points)
-  
+    
+    soundHandler.release_all_sounds()
+    
+    for point in points
+        
+      soundHandler.register_sound(point.sound) if point.sound?.has_data
+      
+      soundHandler.register_sound(point.main_example.sound) if point.main_example?.sound?.has_data
+        
   no_points =-> reviewTracker.points.length == 0
   
   display_point = (point) ->

@@ -1,9 +1,8 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
 
@@ -772,13 +771,10 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype._register_sound = function(key, url, file_name) {
         var file_path;
-        if (this.registered_sounds[key] != null) {
-          console.log(key + " has been registered");
+        if ((this.registered_sounds[key] != null) && this.registered_sounds[key]) {
           return;
-        } else {
-          this.registered_sounds[key] = true;
-          console.log(key + "has not been registered");
         }
+        this.registered_sounds[key] = true;
         file_path = cordova.file.cacheDirectory + '/' + file_name;
         return this._check_file(cordova.file.cacheDirectory, file_name).then((function(_this) {
           return function() {
@@ -846,6 +842,172 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype._example_sound_key = function(point) {
         return 'example_sound_' + point.id;
+      };
+
+      SoundHandler.prototype._check_file = function(path, file) {
+        var directory, err, error1, q;
+        q = $q.defer();
+        if (/^\//.test(file)) {
+          q.reject('directory cannot start with /');
+        }
+        try {
+          directory = path + file;
+          $window.resolveLocalFileSystemURL(directory, (function(fileSystem) {
+            if (fileSystem.isFile === true) {
+              q.resolve(fileSystem);
+            } else {
+              q.reject({
+                code: 13,
+                message: 'input is not a file'
+              });
+            }
+          }), function(error) {
+            error.message = "Error with code: " + error.code;
+            q.reject(error);
+          });
+        } catch (error1) {
+          err = error1;
+          err.message = "Error with code: " + err.code;
+          q.reject(err);
+        }
+        return q.promise;
+      };
+
+      return SoundHandler;
+
+    })();
+    return new SoundHandler();
+  }
+]);
+
+app.factory('soundHandler', [
+  '$injector', function($injector) {
+    var $cordovaFileTransfer, $q, $timeout, SoundHandler, serverLogger;
+    if (window.cordova == null) {
+      return $injector.get('soundHandlerWebTest');
+    }
+    $q = $injector.get('$q');
+    $timeout = $injector.get('$timeout');
+    serverLogger = $injector.get('serverLogger');
+    $cordovaFileTransfer = $injector.get('$cordovaFileTransfer');
+    SoundHandler = (function() {
+      function SoundHandler() {}
+
+      SoundHandler.prototype.sounds = {};
+
+      SoundHandler.prototype.registered_sounds = {};
+
+      SoundHandler.prototype.playing_sound_key = null;
+
+      SoundHandler.prototype.options = {};
+
+      SoundHandler.prototype.setup = function(options) {
+        if (options == null) {
+          options = {};
+        }
+        return this.options = options;
+      };
+
+      SoundHandler.prototype.play_sound = function(sound, callback) {
+        var key, ref, ref1;
+        if (this._sound_registered(sound)) {
+          key = this._sound_key(sound);
+          if ((ref = this.sounds[this.playing_sound_key]) != null) {
+            ref.stop();
+          }
+          if ((ref1 = this.sounds[key]) != null) {
+            ref1.play();
+          }
+          this.playing_sound_key = key;
+          if (callback != null) {
+            return callback();
+          }
+        } else {
+          return this.register_sound(sound, true, callback);
+        }
+      };
+
+      SoundHandler.prototype.register_sound = function(sound, play, callback) {
+        var file_name, file_path, file_version, key, url;
+        if (play == null) {
+          play = false;
+        }
+        if (callback == null) {
+          callback = null;
+        }
+        if (this._sound_registered(sound)) {
+          return;
+        }
+        key = this._sound_key(sound);
+        this.registered_sounds[key] = true;
+        file_version = Date.parse(sound.updated_at) / 1000;
+        file_name = key + "_" + file_version + ".mp3";
+        url = this.options.sound_path.replace('(sound_id)', sound.id).replace('(version)', file_version) + '.mp3';
+        file_path = cordova.file.cacheDirectory + '/' + file_name;
+        return this._check_file(cordova.file.cacheDirectory, file_name).then((function(_this) {
+          return function() {
+            _this.sounds[key] = new Media(file_path);
+            if (play) {
+              return _this.play_sound(sound, callback);
+            }
+          };
+        })(this), (function(_this) {
+          return function() {
+            return $cordovaFileTransfer.download(url, file_path, {}, true).then(function() {
+              _this.sounds[key] = new Media(file_path);
+              if (play) {
+                return _this.play_sound(sound, callback);
+              }
+            });
+          };
+        })(this));
+      };
+
+      SoundHandler.prototype.release_all_sounds = function(stop_playing_sound) {
+        var key, results;
+        if (stop_playing_sound == null) {
+          stop_playing_sound = false;
+        }
+        this.registered_sounds = {};
+        results = [];
+        for (key in this.sounds) {
+          results.push(this._check_sound_media_to_release(key));
+        }
+        return results;
+      };
+
+      SoundHandler.prototype._check_sound_media_to_release = function(key) {
+        if (this.sounds[key] == null) {
+          return;
+        }
+        return this.sounds[key].getCurrentPosition((function(_this) {
+          return function(position) {
+            if (position <= 0 || stop_playing_sound) {
+              return _this._release_sound_media(key);
+            } else {
+              return $timeout(function() {
+                return _this._check_sound_media_to_release(key);
+              }, 5000);
+            }
+          };
+        })(this), (function(_this) {
+          return function(error) {
+            return _this._release_sound_media(key);
+          };
+        })(this));
+      };
+
+      SoundHandler.prototype._release_sound_media = function(key) {
+        this.sounds[key].release();
+        return delete this.sounds[key];
+      };
+
+      SoundHandler.prototype._sound_key = function(sound) {
+        return sound.id;
+      };
+
+      SoundHandler.prototype._sound_registered = function(sound) {
+        return (this.registered_sounds[this._sound_key(sound)] != null) && this.registered_sounds[this._sound_key(sound)];
       };
 
       SoundHandler.prototype._check_file = function(path, file) {
@@ -991,6 +1153,91 @@ app.factory('soundHandlerWebTest', [
 
     })();
     return new SoundHandlerWebTest();
+  }
+]);
+
+app.factory('soundHandler', [
+  '$injector', function($injector) {
+    var SoundHandler, serverLogger;
+    serverLogger = $injector.get('serverLogger');
+    SoundHandler = (function() {
+      function SoundHandler() {}
+
+      SoundHandler.prototype.playing_sound_key = null;
+
+      SoundHandler.prototype.options = {};
+
+      SoundHandler.prototype.registered_sounds = {};
+
+      SoundHandler.prototype.sounds = {};
+
+      SoundHandler.prototype.setup = function(options) {
+        if (options == null) {
+          options = {};
+        }
+        return this.options = options;
+      };
+
+      SoundHandler.prototype.play_sound = function(sound, callback) {
+        var ref;
+        if (callback == null) {
+          callback = null;
+        }
+        if (this._sound_registered(sound)) {
+          if (callback != null) {
+            callback();
+          }
+          if (this.sounds[this.playing_sound_key] != null) {
+            this.sounds[this.playing_sound_key].pause();
+            this.sounds[this.playing_sound_key].currentTime = 0;
+          }
+          if ((ref = this.sounds[this._sound_key(sound)]) != null) {
+            ref.play();
+          }
+          this.playing_sound_key = this._sound_key(sound);
+          if (callback != null) {
+            return callback();
+          }
+        } else {
+          return this.register_sound(sound, true, callback);
+        }
+      };
+
+      SoundHandler.prototype.register_sound = function(sound, play, callback) {
+        var audio;
+        if (play == null) {
+          play = false;
+        }
+        if (callback == null) {
+          callback = null;
+        }
+        if (this._sound_registered(sound)) {
+          return;
+        }
+        this.registered_sounds[this._sound_key(sound)] = true;
+        audio = new Audio();
+        audio.src = this.options.sound_path.replace('(sound_id)', sound.id).replace('(version)', Date.parse(sound.updated_at) / 1000) + '.mp3';
+        audio.preload = 'auto';
+        audio.mozAudioChannelType = 'content';
+        return this.sounds[this._sound_key(sound)] = audio;
+      };
+
+      SoundHandler.prototype.release_all_sounds = function() {
+        return this.sounds = {};
+      };
+
+      SoundHandler.prototype._sound_key = function(sound) {
+        return sound.id;
+      };
+
+      SoundHandler.prototype._sound_registered = function(sound) {
+        return (this.registered_sounds[this._sound_key(sound)] != null) && this.registered_sounds[this._sound_key(sound)];
+      };
+
+      return SoundHandler;
+
+    })();
+    return new SoundHandler();
   }
 ]);
 
@@ -1161,6 +1408,25 @@ app.config([
       }
     });
     return $urlRouterProvider.otherwise('/review');
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 
@@ -1367,12 +1633,18 @@ app.controller('PointCtrl', [
 
 app.controller('PointsCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $location, $timeout, httpApi, localStorageService, platform;
+    var $location, $timeout, Constants, flash, httpApi, localStorageService, platform, soundHandler;
     httpApi = $injector.get('httpApi');
     $location = $injector.get('$location');
     localStorageService = $injector.get('localStorageService');
     platform = $injector.get('platform');
     $timeout = $injector.get('$timeout');
+    flash = $injector.get('flash');
+    soundHandler = $injector.get('soundHandler');
+    Constants = $injector.get('Constants');
+    soundHandler.setup({
+      sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'
+    });
     localStorageService.bind($scope, "search", {
       search_in: 'all',
       content: ''
@@ -1427,29 +1699,35 @@ app.controller('PointsCtrl', [
       }
     };
     $scope.add_point_to_bag = function(point) {
+      flash.dismiss(':all');
       $scope.adding_point = point;
       return httpApi.post('users/add_point_to_bag', {
         point_id: point.id
       }).then(function() {
-        return point.is_in_bag = true;
+        point.is_in_bag = true;
+        return flash.info = "Đã thêm vào sổ từ";
       })["finally"](function() {
         return $scope.adding_point = null;
       });
     };
     $scope.remove_point_from_bag = function(point) {
+      flash.dismiss(':all');
       $scope.removing_point = point;
       return httpApi.put('users/remove_point_from_bag', {
         point_id: point.id
       }).then(function() {
-        return point.is_in_bag = false;
+        point.is_in_bag = false;
+        return flash.info = "Đã loại khỏi sổ từ";
       })["finally"](function() {
         return $scope.removing_point = null;
       });
     };
     $scope.destroy = function(point) {
+      flash.dismiss(':all');
       $scope.destroying_point = point;
       return httpApi["delete"]('points/' + point.id).then(function() {
-        return $scope.result.points.splice($scope.result.points.indexOf(point), 1);
+        $scope.result.points.splice($scope.result.points.indexOf(point), 1);
+        return flash.info = "Đã xóa";
       })["finally"](function() {
         return $scope.destroying_point = null;
       });
@@ -1459,6 +1737,12 @@ app.controller('PointsCtrl', [
     };
     $scope.add_new_point = function() {
       return $location.url('add_point?content=' + $scope.search.content);
+    };
+    $scope.play_sound = function(sound) {
+      soundHandler.release_all_sounds(true);
+      if (sound != null ? sound.has_data : void 0) {
+        return soundHandler.play_sound(sound);
+      }
     };
     return $scope.do_search();
   }
@@ -1797,7 +2081,16 @@ app.controller('ReviewCtrl', [
       return $scope.review.shake_pane = true;
     };
     play_sound = function() {
-      return soundHandler.play(current_point(), $scope.current_point.reviewed_skill !== 'spelling');
+      var ref, ref1, ref2;
+      if ($scope.current_point.reviewed_skill !== 'spelling') {
+        if ((ref = $scope.current_point.main_example) != null ? (ref1 = ref.sound) != null ? ref1.has_data : void 0 : void 0) {
+          return soundHandler.play_sound($scope.current_point.main_example.sound);
+        }
+      } else {
+        if ((ref2 = $scope.current_point.sound) != null ? ref2.has_data : void 0) {
+          return soundHandler.play_sound($scope.current_point.sound);
+        }
+      }
     };
     change_phase = function() {
       return finish_review();
@@ -1824,7 +2117,21 @@ app.controller('ReviewCtrl', [
       return $scope.reminded_times = reviewTracker.reminded_times();
     };
     register_sounds = function(points) {
-      return soundHandler.register(points);
+      var i, len, point, ref, ref1, ref2, results;
+      soundHandler.release_all_sounds();
+      results = [];
+      for (i = 0, len = points.length; i < len; i++) {
+        point = points[i];
+        if ((ref = point.sound) != null ? ref.has_data : void 0) {
+          soundHandler.register_sound(point.sound);
+        }
+        if ((ref1 = point.main_example) != null ? (ref2 = ref1.sound) != null ? ref2.has_data : void 0 : void 0) {
+          results.push(soundHandler.register_sound(point.main_example.sound));
+        } else {
+          results.push(void 0);
+        }
+      }
+      return results;
     };
     no_points = function() {
       return reviewTracker.points.length === 0;
@@ -1915,25 +2222,6 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 

@@ -10,7 +10,8 @@ json.adding_user_id point.adding_user_id
 if point.sound
   json.sound do
     json.id point.sound.id
-    json.updated_at point.sound.updated_at   
+    json.updated_at point.sound.updated_at
+    json.has_data point.sound.mp3.nil? ? false : true
   end
 end
 
@@ -28,6 +29,7 @@ if point.main_example
       if  point.main_example.sound
         json.id point.main_example.sound.id
         json.updated_at point.main_example.sound.updated_at
+        json.has_data point.main_example.sound.mp3.nil? ? false : true
       end
       
     end
