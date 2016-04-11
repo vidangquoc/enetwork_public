@@ -54,7 +54,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
         
         onload: => @play_sound(sound, callback) if play
         
-    release_all_sounds: -> #do nothing
+    release_all_sounds: (stop_playing_sound = false)-> #do nothing
         
     _sound_key: (sound) -> sound.id
       

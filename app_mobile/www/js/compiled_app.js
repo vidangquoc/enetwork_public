@@ -41,9 +41,28 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.0.107:3000/',
+  asset_host: 'http://192.168.0.107:3000/',
+  run_on_test_device: true
 });
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
 
 
 
@@ -66,24 +85,6 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
-  }
-]);
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -923,9 +924,6 @@ app.factory('soundHandler', [
 app.factory('soundHandler', [
   '$injector', function($injector) {
     var $cordovaFileTransfer, $q, $timeout, SoundHandler, serverLogger;
-    if (window.cordova == null) {
-      return $injector.get('soundHandlerWebTest');
-    }
     $q = $injector.get('$q');
     $timeout = $injector.get('$timeout');
     serverLogger = $injector.get('serverLogger');
@@ -1011,12 +1009,12 @@ app.factory('soundHandler', [
         this.registered_sounds = {};
         results = [];
         for (key in this.sounds) {
-          results.push(this._check_sound_media_to_release(key));
+          results.push(this._check_sound_media_to_release(key, stop_playing_sound));
         }
         return results;
       };
 
-      SoundHandler.prototype._check_sound_media_to_release = function(key) {
+      SoundHandler.prototype._check_sound_media_to_release = function(key, stop_playing_sound) {
         if (this.sounds[key] == null) {
           return;
         }
@@ -1026,7 +1024,7 @@ app.factory('soundHandler', [
               return _this._release_sound_media(key);
             } else {
               return $timeout(function() {
-                return _this._check_sound_media_to_release(key);
+                return _this._check_sound_media_to_release(key, stop_playing_sound);
               }, 5000);
             }
           };
@@ -1038,7 +1036,10 @@ app.factory('soundHandler', [
       };
 
       SoundHandler.prototype._release_sound_media = function(key) {
-        this.sounds[key].release();
+        var ref;
+        if ((ref = this.sounds[key]) != null) {
+          ref.release();
+        }
         return delete this.sounds[key];
       };
 
@@ -1196,7 +1197,7 @@ app.factory('soundHandlerWebTest', [
   }
 ]);
 
-app.factory('soundHandler', [
+app.factory('soundHandlerWebTest', [
   '$injector', function($injector) {
     var SoundHandler, serverLogger;
     serverLogger = $injector.get('serverLogger');
@@ -1224,9 +1225,6 @@ app.factory('soundHandler', [
           callback = null;
         }
         if (this._sound_registered(sound)) {
-          if (callback != null) {
-            callback();
-          }
           if (this.sounds[this.playing_sound_key] != null) {
             this.sounds[this.playing_sound_key].pause();
             this.sounds[this.playing_sound_key].currentTime = 0;
@@ -1259,10 +1257,14 @@ app.factory('soundHandler', [
         audio.src = this.options.sound_path.replace('(sound_id)', sound.id).replace('(version)', Date.parse(sound.updated_at) / 1000) + '.mp3';
         audio.preload = 'auto';
         audio.mozAudioChannelType = 'content';
-        return this.sounds[this._sound_key(sound)] = audio;
+        this.sounds[this._sound_key(sound)] = audio;
+        if (play) {
+          return this.play_sound(sound, callback);
+        }
       };
 
       SoundHandler.prototype.release_all_sounds = function() {
+        this.registered_sounds = {};
         return this.sounds = {};
       };
 

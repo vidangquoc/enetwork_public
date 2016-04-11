@@ -124,7 +124,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     soundHandler.release_all_sounds(true)
     
     soundHandler.play_sound(sound) if sound?.has_data
-  
+    
   $scope.do_search()
   
 ]

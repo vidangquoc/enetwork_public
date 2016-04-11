@@ -1,6 +1,6 @@
 app.factory 'soundHandler', [ '$injector', ($injector)->
   
-  return $injector.get('soundHandlerWebTest') if !window.cordova? #app is viewed on browser
+  #return $injector.get('soundHandlerWebTest') if !window.cordova? #app is viewed on browser
   
   $q              = $injector.get('$q') 
   $timeout        = $injector.get('$timeout')
@@ -70,9 +70,9 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
       
       @registered_sounds = {}
       
-      @_check_sound_media_to_release(key) for key of @sounds
+      @_check_sound_media_to_release(key, stop_playing_sound) for key of @sounds
     
-    _check_sound_media_to_release: (key) ->
+    _check_sound_media_to_release: (key, stop_playing_sound) ->
       
       return if !@sounds[key]?
       
@@ -86,7 +86,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
           
           $timeout =>
             
-            @_check_sound_media_to_release(key)
+            @_check_sound_media_to_release(key, stop_playing_sound)
           
           , 5000
         
@@ -94,7 +94,7 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
             
     _release_sound_media: (key)->
       
-      @sounds[key].release()
+      @sounds[key]?.release()
           
       delete @sounds[key]        
         

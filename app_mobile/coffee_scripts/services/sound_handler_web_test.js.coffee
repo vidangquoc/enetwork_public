@@ -1,4 +1,4 @@
-app.factory 'soundHandler', [ '$injector', ($injector)->
+app.factory 'soundHandlerWebTest', [ '$injector', ($injector)->
   
   serverLogger = $injector.get('serverLogger')
   
@@ -18,10 +18,8 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
       
       if @_sound_registered(sound)
         
-        callback() if callback?
-        
         if @sounds[@playing_sound_key]?
-        
+          
           @sounds[@playing_sound_key].pause()
           
           @sounds[@playing_sound_key].currentTime = 0
@@ -42,8 +40,6 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
       return if @_sound_registered(sound)
       
       @registered_sounds[@_sound_key(sound)] = true
-      
-      #onload: => @play_sound(sound, callback) if play
     
       audio = new Audio(); 
       audio.src = @options.sound_path.replace('(sound_id)', sound.id).replace('(version)', Date.parse(sound.updated_at)/1000) + '.mp3';
@@ -52,8 +48,12 @@ app.factory 'soundHandler', [ '$injector', ($injector)->
             
       @sounds[@_sound_key(sound)] = audio
       
+      @play_sound(sound, callback) if play
+      
         
-    release_all_sounds: -> @sounds = {}
+    release_all_sounds: ->
+      @registered_sounds = {};
+      @sounds = {}
         
     _sound_key: (sound) -> sound.id
       

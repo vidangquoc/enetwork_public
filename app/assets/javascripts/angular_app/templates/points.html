@@ -33,7 +33,7 @@
             <span class='item-detail'>
               <strong class='calm'>{{point.content}}</strong>
               <span ng-show='point.pronunciation' class='item-detail'>/{{point.pronunciation}}/</span>
-              <i ng-show='point.sound.has_data' class='fa fa-play-circle-o calm pointer' ng-click='play_sound(point.sound)' style='font-size: 2em'></i>
+              <i ng-show='point.sound.has_data' class='fa fa-volume-up pointer' ng-click='play_sound(point.sound)' style='font-size: 1.7em'></i>
             </span>
             <br/>
             <span>
@@ -44,7 +44,7 @@
           <br/>
           <span ng-show='point.main_example'>
             <span class='calm small'>{{point.main_example.content}}</span>
-            <i ng-show='point.main_example.sound.has_data' class='fa fa-play-circle-o calm pointer' ng-click='play_sound(point.main_example.sound)' style='font-size: 2em'></i>
+            <i ng-show='point.main_example.sound.has_data' class='fa fa-volume-up pointer' ng-click='play_sound(point.main_example.sound)' style='font-size: 1.7em'></i>
             <br/>
             &nbsp;<span class='small'><i>{{point.main_example.meaning}}</i></span>
           </span>
