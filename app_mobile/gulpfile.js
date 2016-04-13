@@ -14,6 +14,7 @@ var os = require('os');
 var replace = require('gulp-replace');
 //var watch = require('gulp-watch');
 var usemin = require('gulp-usemin');
+var googleTTS = require('google-tts-api');
 
 var paths = {
   sass: ['./scss/**/*.scss'],
@@ -113,6 +114,17 @@ gulp.task('find_lan_ip_address', function(){
   
   console.log(find_lan_ip_address());
   
+})
+
+gulp.task('google_tts', function(){
+  text = argv.t
+  googleTTS(text, 'en', 1)   // speed normal = 1 (default), slow = 0.24 
+  .then(function (url) {
+    console.log(url); // https://translate.google.com/translate_tts?... 
+  })
+  .catch(function (err) {
+    console.error(err.stack);
+  });  
 })
 
 var config_app = function(env){
