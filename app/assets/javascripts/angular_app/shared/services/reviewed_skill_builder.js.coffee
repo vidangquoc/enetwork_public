@@ -7,8 +7,8 @@ app.factory 'reviewedSkillBuilder', ->
     build: (points, for_mode) ->
       
       reviewed_skills_for_mode = {
-        reviewing: ['spelling', 'translating', 'speaking']
-        reviewing_early: ['spelling', 'translating', 'speaking'],
+        reviewing: ['spelling', 'speaking']
+        reviewing_early: ['spelling', 'speaking'],
         learning: ['spelling', 'grammar', 'speaking'],
       }
       
