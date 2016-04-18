@@ -1,6 +1,6 @@
 %input{type:"hidden", "ng-init" => "swf_files_path = '#{asset_path("soundmanager2/swf/soundmanager2.swf")}'"}
 
-%window_keyup{enabled: 'window_keyup_enabled', "x-up-arrow" => "remind_point()", "x-right-arrow" => "move_on_to_next_point()", "x-enter" => "move_on_to_next_point()"}
+%window_keyup{enabled: 'window_keyup_enabled', "x-left-arrow" => "previous_point()", "x-up-arrow" => "remind_point()", "x-right-arrow" => "next_point()", "x-enter" => "next_point()"}
 
 .col-xs-12#review_page
 

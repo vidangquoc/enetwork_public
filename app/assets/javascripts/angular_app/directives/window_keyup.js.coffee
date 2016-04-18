@@ -4,6 +4,7 @@ app.directive 'windowKeyup', [ ->
     scope:
       up_arrow: '&upArrow'
       right_arrow: '&rightArrow'
+      left_arrow: '&leftArrow'
       enter: '&'
       enabled: '='
     link: (scope, element, attrs) ->
@@ -29,6 +30,12 @@ app.directive 'windowKeyup', [ ->
           if event.which == 39 && attrs.rightArrow?
             
             scope.$apply(scope.right_arrow)
+            
+            fired = true
+          
+          if event.which == 37 && attrs.leftArrow?
+            
+            scope.$apply(scope.left_arrow)
             
             fired = true
             
