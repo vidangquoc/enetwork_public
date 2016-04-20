@@ -27,8 +27,8 @@
   
   #number_of_points_container{
     position: absolute;
-    bottom: 0;
-    left: 3px;  
+    top: 0;
+    right: 3px;  
   }
   
   #level_container{
@@ -91,12 +91,7 @@
   #bottom_navbar .btn{
     vertical-align: middle; 
   }
-  
-  #current_point.well{
-    padding:8px;
-    margin: 0
-  }
-  
+    
   #current_point li.list-group-item.wrong_status{
     background-color: lightpink
   }
@@ -104,17 +99,7 @@
   #current_point li.list-group-item.right_status{
     background-color: lightgreen
   }
-  
-  #reminded_content{
-    margin-bottom: 0px;
-    padding: 8px 13px;
-  }
-  
-  .review_title{
-    padding-bottom: 4px;
-    font-size: 0.9em
-  }
-  
+      
   #current_point ul.list-group{
     margin: 10px 0px
   }
@@ -177,6 +162,21 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+  }
+  
+  .section {
+    margin: 0;
+    border-radius: 0;
+    padding: 0.9em;
+    border: none;
+  }
+  
+  .spelling_section{
+    padding-top: 2px;
+  }
+  
+  .spelling_section input{
+    border-radius: 0;
   }
   
 }
