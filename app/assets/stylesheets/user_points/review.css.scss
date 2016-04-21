@@ -133,12 +133,10 @@
   }
   
   #bottom_btns{
-    display: inline-block;
     position: absolute;
     bottom: 3px;
-    left: 50%;
-    -webkit-transform: translate(-50%, 0);
-    transform: translate(-50%, 0);
+    width: 100%;
+    text-align: center;
   }
   
   .match, .textdiff span {
