@@ -39,11 +39,12 @@
       #current_point.section{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'"}
       
         %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
-          %smal{"ng-show" => "'current_point.point_type'"}
-            %em
-              {{current_point.point_type}}.
+                    
           {{current_point.meaning}}
-              
+          
+          %em.point_type{"ng-show" => "point_types[current_point.point_type]"}
+            ( {{point_types[current_point.point_type]}} )
+          
         %div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
         
           %div

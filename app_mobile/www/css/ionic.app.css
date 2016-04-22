@@ -9930,6 +9930,9 @@ div#current_score {
   right: 0.3em;
   font-size: 0.8em; }
 
+#current_point em.point_type {
+  font-size: 0.8em; }
+
 #reminded_content .match, #reminded_content .textdiff span {
   color: gray; }
 

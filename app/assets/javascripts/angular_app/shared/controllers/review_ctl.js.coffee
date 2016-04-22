@@ -39,7 +39,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
     
-    set_up_watches_and_subscribers()  
+    set_up_watches_and_subscribers()
+    
+    httpApi.get('points/types').then (response) -> $scope.point_types = response.data
       
   set_up_watches_and_subscribers = ->
     

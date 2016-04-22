@@ -1,6 +1,6 @@
 app.factory 'soundHandler', [ '$injector', ($injector)->
   
-  #return $injector.get('soundHandlerWebTest') if !window.cordova? #app is viewed on browser
+  return $injector.get('soundHandlerWebTest') if !window.cordova? #app is viewed on browser
   
   $q              = $injector.get('$q') 
   $timeout        = $injector.get('$timeout')

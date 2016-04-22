@@ -41,28 +41,9 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.0.107:3000/',
-  asset_host: 'http://192.168.0.107:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
 
 
 
@@ -85,6 +66,24 @@ app.config([
 app.config([
   'localStorageServiceProvider', function(localStorageServiceProvider) {
     return localStorageServiceProvider.setPrefix('enetwork_mobile_');
+  }
+]);
+
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
   }
 ]);
 
@@ -756,185 +755,6 @@ app.factory('soundHandler', [
 
       SoundHandler.prototype.registered_sounds = {};
 
-      SoundHandler.prototype.points = [];
-
-      SoundHandler.prototype.playing_sound_key = null;
-
-      SoundHandler.prototype.options = {};
-
-      SoundHandler.prototype.sound_path = '';
-
-      SoundHandler.prototype.setup = function(options) {
-        if (options == null) {
-          options = {};
-        }
-        return this.options = options;
-      };
-
-      SoundHandler.prototype.register = function(points) {
-        var i, len, point, ref, results;
-        this.registered_sounds = {};
-        this._check_all_sound_media_to_release();
-        this.points = points;
-        ref = this.points;
-        results = [];
-        for (i = 0, len = ref.length; i < len; i++) {
-          point = ref[i];
-          results.push(this._register_sounds_for_point(point));
-        }
-        return results;
-      };
-
-      SoundHandler.prototype.play = function(point, play_example) {
-        if (play_example == null) {
-          play_example = false;
-        }
-        return this._play_sound(point, play_example);
-      };
-
-      SoundHandler.prototype._register_sounds_for_point = function(point) {
-        var file_name, file_version, key, ref, ref1, ref2, ref3, ref4, url;
-        if ((ref = point.sound) != null ? ref.has_data : void 0) {
-          key = this._sound_key(point);
-          file_version = Date.parse((ref1 = point.sound) != null ? ref1.updated_at : void 0) / 1000;
-          file_name = key + "_" + file_version + ".mp3";
-          url = this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', file_version) + '.mp3';
-          this._register_sound(key, url, file_name);
-        }
-        if ((ref2 = point.main_example) != null ? (ref3 = ref2.sound) != null ? ref3.has_data : void 0 : void 0) {
-          key = this._example_sound_key(point);
-          file_version = Date.parse((ref4 = point.main_example.sound) != null ? ref4.updated_at : void 0) / 1000;
-          file_name = key + "_" + file_version + ".mp3";
-          url = this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', file_version) + '.mp3';
-          return this._register_sound(key, url, file_name);
-        }
-      };
-
-      SoundHandler.prototype._register_sound = function(key, url, file_name) {
-        var file_path;
-        if ((this.registered_sounds[key] != null) && this.registered_sounds[key]) {
-          return;
-        }
-        this.registered_sounds[key] = true;
-        file_path = cordova.file.cacheDirectory + '/' + file_name;
-        return this._check_file(cordova.file.cacheDirectory, file_name).then((function(_this) {
-          return function() {
-            return _this.sounds[key] = new Media(file_path);
-          };
-        })(this), (function(_this) {
-          return function() {
-            return $cordovaFileTransfer.download(url, file_path, {}, true).then(function() {
-              return _this.sounds[key] = new Media(file_path);
-            });
-          };
-        })(this));
-      };
-
-      SoundHandler.prototype._check_all_sound_media_to_release = function() {
-        var key, results;
-        results = [];
-        for (key in this.sounds) {
-          results.push(this._check_sound_media_to_release(key));
-        }
-        return results;
-      };
-
-      SoundHandler.prototype._check_sound_media_to_release = function(key) {
-        if (this.sounds[key] == null) {
-          return;
-        }
-        return this.sounds[key].getCurrentPosition((function(_this) {
-          return function(position) {
-            if (position <= 0) {
-              return _this._release_sound_media(key);
-            } else {
-              return $timeout(function() {
-                return _this._check_sound_media_to_release(key);
-              }, 5000);
-            }
-          };
-        })(this), (function(_this) {
-          return function(error) {
-            return _this._release_sound_media(key);
-          };
-        })(this));
-      };
-
-      SoundHandler.prototype._release_sound_media = function(key) {
-        this.sounds[key].release();
-        return delete this.sounds[key];
-      };
-
-      SoundHandler.prototype._play_sound = function(point, play_example) {
-        var ref, ref1, sound_key;
-        sound_key = play_example === true ? this._example_sound_key(point) : this._sound_key(point);
-        if ((ref = this.sounds[this.playing_sound_key]) != null) {
-          ref.stop();
-        }
-        if ((ref1 = this.sounds[sound_key]) != null) {
-          ref1.play();
-        }
-        return this.playing_sound_key = sound_key;
-      };
-
-      SoundHandler.prototype._sound_key = function(point) {
-        return 'sound_' + point.id;
-      };
-
-      SoundHandler.prototype._example_sound_key = function(point) {
-        return 'example_sound_' + point.id;
-      };
-
-      SoundHandler.prototype._check_file = function(path, file) {
-        var directory, err, error1, q;
-        q = $q.defer();
-        if (/^\//.test(file)) {
-          q.reject('directory cannot start with /');
-        }
-        try {
-          directory = path + file;
-          $window.resolveLocalFileSystemURL(directory, (function(fileSystem) {
-            if (fileSystem.isFile === true) {
-              q.resolve(fileSystem);
-            } else {
-              q.reject({
-                code: 13,
-                message: 'input is not a file'
-              });
-            }
-          }), function(error) {
-            error.message = "Error with code: " + error.code;
-            q.reject(error);
-          });
-        } catch (error1) {
-          err = error1;
-          err.message = "Error with code: " + err.code;
-          q.reject(err);
-        }
-        return q.promise;
-      };
-
-      return SoundHandler;
-
-    })();
-    return new SoundHandler();
-  }
-]);
-
-app.factory('soundHandler', [
-  '$injector', function($injector) {
-    var $cordovaFileTransfer, $q, $timeout, SoundHandler, serverLogger;
-    $q = $injector.get('$q');
-    $timeout = $injector.get('$timeout');
-    serverLogger = $injector.get('serverLogger');
-    $cordovaFileTransfer = $injector.get('$cordovaFileTransfer');
-    SoundHandler = (function() {
-      function SoundHandler() {}
-
-      SoundHandler.prototype.sounds = {};
-
-      SoundHandler.prototype.registered_sounds = {};
-
       SoundHandler.prototype.playing_sound_key = null;
 
       SoundHandler.prototype.options = {};
@@ -1084,116 +904,6 @@ app.factory('soundHandler', [
 
     })();
     return new SoundHandler();
-  }
-]);
-
-app.factory('soundHandlerWebTest', [
-  '$injector', function($injector) {
-    var SoundHandlerWebTest;
-    SoundHandlerWebTest = (function() {
-      function SoundHandlerWebTest() {}
-
-      SoundHandlerWebTest.prototype.sounds = {};
-
-      SoundHandlerWebTest.prototype.points = [];
-
-      SoundHandlerWebTest.prototype.playing_sound_key = null;
-
-      SoundHandlerWebTest.prototype.loaded_sound_count = 0;
-
-      SoundHandlerWebTest.prototype.options = {};
-
-      SoundHandlerWebTest.prototype.sound_path = '';
-
-      SoundHandlerWebTest.prototype.setup = function(options) {
-        if (options == null) {
-          options = {};
-        }
-        return this.options = options;
-      };
-
-      SoundHandlerWebTest.prototype.register = function(points) {
-        var i, len, point, ref, results;
-        this._release_all_registered_sounds();
-        this.loaded_sound_count = 0;
-        this.points = points;
-        ref = this.points;
-        results = [];
-        for (i = 0, len = ref.length; i < len; i++) {
-          point = ref[i];
-          results.push(this._register_sounds_for_point(point));
-        }
-        return results;
-      };
-
-      SoundHandlerWebTest.prototype.play = function(point, play_example) {
-        if (play_example == null) {
-          play_example = false;
-        }
-        return this._play_sound(point, play_example);
-      };
-
-      SoundHandlerWebTest.prototype._register_sounds_for_point = function(point) {
-        var file_name, file_version, key, ref, ref1, url;
-        if ((point.sound_id != null) && point.sound_id !== 0) {
-          key = this._sound_key(point);
-          file_version = Date.parse((ref = point.sound) != null ? ref.updated_at : void 0) / 1000;
-          file_name = key + "_" + file_version + ".mp3";
-          url = this.options.sound_path.replace('(sound_id)', point.sound_id).replace('(version)', file_version) + '.mp3';
-          this._register_sound(key, url);
-        }
-        if ((point.main_example != null) && (point.main_example.sound_id != null) && point.main_example.sound_id !== 0) {
-          key = this._example_sound_key(point);
-          file_version = Date.parse((ref1 = point.main_example.sound) != null ? ref1.updated_at : void 0) / 1000;
-          file_name = key + "_" + file_version + ".mp3";
-          url = this.options.sound_path.replace('(sound_id)', point.main_example.sound_id).replace('(version)', file_version) + '.mp3';
-          return this._register_sound(key, url);
-        }
-      };
-
-      SoundHandlerWebTest.prototype._register_sound = function(key, url) {
-        var audio;
-        audio = new Audio();
-        audio.src = url;
-        audio.preload = 'auto';
-        audio.mozAudioChannelType = 'content';
-        return this.sounds[key] = audio;
-      };
-
-      SoundHandlerWebTest.prototype._play_sound = function(point, play_example) {
-        var ref, sound_key;
-        sound_key = play_example === true ? this._example_sound_key(point) : this._sound_key(point);
-        if (this.sounds[this.playing_sound_key] != null) {
-          this.sounds[this.playing_sound_key].pause();
-          this.sounds[this.playing_sound_key].currentTime = 0;
-        }
-        if ((ref = this.sounds[sound_key]) != null) {
-          ref.play();
-        }
-        return this.playing_sound_key = sound_key;
-      };
-
-      SoundHandlerWebTest.prototype._sound_key = function(point) {
-        return 'sound_' + point.id;
-      };
-
-      SoundHandlerWebTest.prototype._example_sound_key = function(point) {
-        return 'example_sound_' + point.id;
-      };
-
-      SoundHandlerWebTest.prototype._release_all_registered_sounds = function() {
-        var key, results;
-        results = [];
-        for (key in this.sounds) {
-          results.push(delete this.sounds[key]);
-        }
-        return results;
-      };
-
-      return SoundHandlerWebTest;
-
-    })();
-    return new SoundHandlerWebTest();
   }
 ]);
 
@@ -1450,25 +1160,6 @@ app.config([
       }
     });
     return $urlRouterProvider.otherwise('/review');
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
@@ -1919,7 +1610,10 @@ app.controller('ReviewCtrl', [
       } else {
         load_review_data_from_server();
       }
-      return set_up_watches_and_subscribers();
+      set_up_watches_and_subscribers();
+      return httpApi.get('points/types').then(function(response) {
+        return $scope.point_types = response.data;
+      });
     };
     set_up_watches_and_subscribers = function() {
       return $scope.$watch("states", function() {
@@ -2264,6 +1958,25 @@ app.controller('TestCtrl', [
     $scope.source = "I am a docmor.";
     $scope.dest = "I'm a doctor";
     return $scope.dests = ['I love your', 'I lova your'];
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 
@@ -3489,8 +3202,8 @@ app.factory('reviewedSkillBuilder', function() {
     ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
       var cloned_point, i, j, len, len1, point, points_with_reviewed_skill, reviewed_skill, reviewed_skills, reviewed_skills_for_mode;
       reviewed_skills_for_mode = {
-        reviewing: ['spelling', 'translating', 'speaking'],
-        reviewing_early: ['spelling', 'translating', 'speaking'],
+        reviewing: ['spelling', 'speaking'],
+        reviewing_early: ['spelling', 'speaking'],
         learning: ['spelling', 'grammar', 'speaking']
       };
       reviewed_skills = reviewed_skills_for_mode[for_mode];
