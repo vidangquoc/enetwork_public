@@ -7,9 +7,9 @@ app.factory 'reviewedSkillBuilder', ->
     build: (points, for_mode) ->
       
       reviewed_skills_for_mode = {
-        reviewing: ['spelling', 'speaking']
-        reviewing_early: ['spelling', 'speaking'],
-        learning: ['spelling', 'grammar', 'speaking'],
+        reviewing: ['spelling', 'listening']
+        reviewing_early: ['spelling', 'listening'],
+        learning: ['spelling', 'grammar', 'listening'],
       }
       
       reviewed_skills = reviewed_skills_for_mode[for_mode]
@@ -20,7 +20,7 @@ app.factory 'reviewedSkillBuilder', ->
         
         for point in points
           
-          #if(!point.main_example.sound.has_data? && reviewed_skill == 'listening') break;
+          breake if(!point.main_example?.sound?.has_data? && reviewed_skill == 'listening')
           
           cloned_point = @clone_point(point)
           

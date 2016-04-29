@@ -6,8 +6,6 @@
 //= require jquery-ui/effect-shake
 //= require jquery.powertip/jquery.powertip
 //= require soundmanager2/script/soundmanager2
-//= require howler/howler
-//= equire bootstrap-tokenfield
 //= require angular/angular
 //= require angular-ui-router/release/angular-ui-router
 //= require angular-devise
@@ -17,5 +15,5 @@
 //= require re-tree/re-tree
 //= require ng-device-detector/ng-device-detector
 //= require google-diff-match-patch/diff_match_patch
-
+//= require annyang
 //= require angular_app/main

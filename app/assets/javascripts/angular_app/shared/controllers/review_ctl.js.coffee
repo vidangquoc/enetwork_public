@@ -164,6 +164,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   $scope.next_point = ->
     
     $scope.states.show_reminding = false
+    $scope.review.recorded = null
     
     if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
@@ -173,6 +174,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       check_translating()
     else if $scope.current_point.reviewed_skill == 'speaking'
       play_sound()
+      display_point reviewTracker.next_point()
+    else if $scope.current_point.reviewed_skill == 'listening'
       display_point reviewTracker.next_point()
     
     invalidPointDetector.detect $scope.current_point
@@ -264,6 +267,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       soundHandler.play_sound($scope.current_point.main_example.sound) if $scope.current_point.main_example?.sound?.has_data
     else
       soundHandler.play_sound($scope.current_point.sound) if $scope.current_point.sound?.has_data
+      
+  $scope.play_sound = play_sound
   
   change_phase =-> finish_review() 
     
@@ -273,7 +278,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.remind_point =->
     
-    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking'
+    $scope.states.example_alternatives = [$scope.current_point.main_example.content]
+      
+    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking' || $scope.current_point.reviewed_skill == 'translating' || $scope.current_point.reviewed_skill == 'listening'
       
       $scope.states.show_reminding = true
       
@@ -281,12 +288,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       set_correct_grammar_answer()
       
-    else if $scope.current_point.reviewed_skill == 'translating'
-      
-      $scope.states.show_reminding = true
-      
-      $scope.states.example_alternatives = [$scope.current_point.main_example.content]
-    
     reviewTracker.record_reminding()
     
     play_sound() if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'translating'
@@ -312,6 +313,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.states.current_point_id = point.id
     
     $scope.current_point = point
+    
+    play_sound() if $scope.current_point.reviewed_skill == 'listening'
   
   store_review_data = -> reviewDataStorer.store($scope.states, reviewTracker.data())
     
@@ -334,6 +337,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       init_review(stored_data.review_data, false)
       
       $scope.current_point = reviewTracker.current_point()
+      
+      play_sound() if $scope.current_point.reviewed_skill == 'listening'
       
     , (response) ->
       

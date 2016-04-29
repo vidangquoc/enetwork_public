@@ -12,4 +12,31 @@
   <li class='list-group-item'>
     <button class="btn" show-spinner="firing_request" ng-click="fire_an_ajax_request()">Fire An Ajax Request</button>
   </li>
+  <li class='list-group-item'>
+    <button class="btn fa" id = 'speech_trigger' >
+      <i
+         x-speech
+         x-speech-model='test.s_model'
+         x-speech-trigger-id = 'speech_trigger'
+         x-speech-active-classes='fa-microphone assertive'
+         x-speech-inactive-classes='fa-microphone'
+         x-speech-unavailable-classes='fa-microphone-slash'
+         class='fa'
+      >
+      </i>
+    </button>
+    <button class="btn fa" id = 'speech_trigger_2' >
+      <i
+         x-speech
+         x-speech-model='test.s_model'
+         x-speech-trigger-id = 'speech_trigger_2'
+         x-speech-active-classes='fa-microphone assertive'
+         x-speech-inactive-classes='fa-microphone'
+         x-speech-unavailable-classes='fa-microphone-slash'
+         class='fa'
+      >
+      </i>
+    </button>
+    {{test.s_model}}
+  </li>
 </ul>

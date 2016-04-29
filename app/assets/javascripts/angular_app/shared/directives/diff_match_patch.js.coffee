@@ -148,7 +148,15 @@ angular.module('diff-match-patch', []).factory('dmp', ->
       chars2: chars2
       wordArray: wordArray
     }
-  
+    
+  diffWords = (left, right) ->
+    
+    dmp = new diff_match_patch
+    a = wordsToChars(left, right)
+    text1 = a.chars1
+    text2 = a.chars2
+    return {diffs: dmp.diff_main(text1, text2), wordArray: a.wordArray}
+
   ###*
   # Rehydrate the text in a diff from a string of word hashes to real text.
   # 
@@ -234,16 +242,10 @@ angular.module('diff-match-patch', []).factory('dmp', ->
         ''
     createWordDiffHtml: (left, right, options) ->
       if assertArgumentsIsStrings(left, right)
-        dmp = new diff_match_patch
-        a = wordsToChars(left, right)
-        text1 = a.chars1
-        text2 = a.chars2
-        wordarray = a.wordArray
-        diffs = dmp.diff_main(text1, text2)
-        # Convert the diff back to original text.
-        charsToWords diffs, wordarray
+        diffs = diffWords(left, right)
+        charsToWords diffs.diffs, diffs.wordArray
         # Eliminate freak matches (e.g. blank lines)
-        createHtmlFromDiffs diffs, displayType.INSDEL, options
+        createHtmlFromDiffs diffs.diffs, displayType.INSDEL, options
       else
         ''
     findNearestDiff: (source, dests, prioritizedDest) ->
@@ -262,17 +264,29 @@ angular.module('diff-match-patch', []).factory('dmp', ->
           
           return dest
     
+    #findNearestDiffByWords: (source, dests, prioritizedDest) ->
+    #  
+    #  diffLengths = (@_diffLengthByWords(source, dest) for dest in dests)
+    #    
+    #  console.log diffLengths
+    #    
+    #  minLength = Math.min.apply @, diffLengths
+    #  
+    #  if prioritizedDest? && @_diffLengthByWords(source, prioritizedDest) == minLength
+    #    
+    #    return prioritizedDest 
+    #  
+    #  for dest in dests
+    #    
+    #    if @_diffLengthByWords(source, dest) == minLength
+    #      
+    #      return dest
+    #    
     _diffLength: (source, dest) -> new diff_match_patch().diff_main(source, dest).length
       
-    _array_unique: (arr) ->
-      
-      result = []
-        
-      result.push item for item in arr when result.indexOf(item) == -1
-        
-      result
-    
-        
+    #_diffLengthByWords: (source, dest) ->
+    #  diffs = diffWords(source, dest)
+    #  diffs.diffs.length  
   }
 ).directive('diff', ['$compile', 'dmp', ($compile, dmp) ->
     ddo = 
@@ -332,9 +346,10 @@ angular.module('diff-match-patch', []).factory('dmp', ->
     link: (scope, iElement) ->
       
       listener = ->
+        left = scope.left || ''
         dests = scope.right || []
-        nearestDest = dmp.findNearestDiff(scope.left, dests)
-        iElement.html dmp.createWordDiffHtml(scope.left + ' ', nearestDest + ' ', scope.options)
+        nearestDest = dmp.findNearestDiff(left, dests)
+        iElement.html dmp.createWordDiffHtml(left + ' ', nearestDest + ' ', scope.options)
         $compile(iElement.contents()) scope
 
       scope.$watch 'left', listener

@@ -32,11 +32,30 @@
           
         %div.review_title{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
           Đọc câu tiếng anh tương ứng với câu sau:
+          
+          %span.pull-right.big_icon#microphone_speaking
+            %i.fa{'x-speech' => true,
+                  'x-speech-model' => 'review.recorded',
+                  'x-speech-trigger-id' => 'microphone_speaking',
+                  'x-speech-active-classes' => 'fa-microphone assertive',
+                  'x-speech-inactive-classes' => 'fa-microphone',
+                  'x-speech-unavailable-classes' => 'fa-microphone-slash'}
         
         %div.review_title{"ng-show" => "current_point.reviewed_skill == 'listening'"}
           Nghe và lập lại những gì bạn nghe thấy
+                    
+          %span.pull-right.big_icon#microphone_listening
+            %i.fa{'x-speech' => true,
+                  'x-speech-model' => 'review.recorded',
+                  'x-speech-trigger-id' => 'microphone_listening',
+                  'x-speech-active-classes' => 'fa-microphone assertive',
+                  'x-speech-inactive-classes' => 'fa-microphone',
+                  'x-speech-unavailable-classes' => 'fa-microphone-slash'}
           
-      #current_point.section{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'"}
+          %span#speaker.pull-right.big_icon{"ng-click" => "play_sound()"}
+            %i.fa.fa-volume-up
+            
+      .current_point.section{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'"}
       
         %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
                     
@@ -66,11 +85,29 @@
               Tìm câu trả lời
         
         %div{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
+        
           {{current_point.main_example.meaning}}
+          
+          .recorded
+          
+            %em{"ng-show" => "review.recorded && !states.show_reminding"}
+              %small {{review.recorded}}
+                
+            %em{"ng-show" => "review.recorded && states.show_reminding"}
+              %small{"x-word-diff-many" => "", :left_obj => "review.recorded", :right_objs => "states.example_alternatives"}    
           
         %div{"ng-show" => "current_point.reviewed_skill == 'translating'"}
           {{current_point.main_example.meaning}}
     
+      .current_point.section{"ng-show" => "current_point.reviewed_skill == 'listening' && review.recorded"}
+        %div.recorded
+          %em{"ng-show" => "!states.show_reminding"}
+            %small
+              {{review.recorded}}
+              
+          %em{"ng-show" => "states.show_reminding"}
+            %small{"x-word-diff-many" => "", :left_obj => "review.recorded", :right_objs => "states.example_alternatives"}      
+      
       #reminded_content.alert.alert-warning.section{'ng-show' => 'states.show_reminding'}
       
         %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
@@ -84,7 +121,7 @@
             
             (Xem hình minh họa)
           
-        %div{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
+        %div{"ng-show" => "current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'listening'"}
           
           {{current_point.main_example.content}}
           
