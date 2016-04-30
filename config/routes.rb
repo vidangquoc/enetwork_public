@@ -1,7 +1,6 @@
 Enetwork::Application.routes.draw do
   
   get "friend_teasers/index"
-  get "one_page/angular"              
   #get "compliments/one"
   #root :to => 'pages#home'
   root :to => "one_page#index"
