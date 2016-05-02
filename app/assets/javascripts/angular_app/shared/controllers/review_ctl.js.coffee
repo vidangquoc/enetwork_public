@@ -213,9 +213,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'translating'
-    
-    $scope.reminded_times = reviewTracker.reminded_times()
+    play_sound() if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'translating'    
   
   check_first_listening = ->
     
@@ -379,7 +377,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
       
-  review_data_available_in_local_storage = -> return false #reviewDataStorer.review_data_available()
+  review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
   
   detect_if_reviewing_points_are_submited_somewhere_else = ->
     
