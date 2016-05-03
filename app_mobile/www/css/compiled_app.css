@@ -9783,6 +9783,9 @@ div.item-input-div {
   right: 0;
   background: transparent; }
 
+.pull-right {
+  float: right; }
+
 .close {
   float: right;
   font-size: 21px;
@@ -9933,24 +9936,25 @@ div#current_score {
 #current_point em.point_type {
   font-size: 0.8em; }
 
-#reminded_content .match, #reminded_content .textdiff span {
-  color: gray; }
-
-#reminded_content .ins, #reminded_content ins {
+.recorded ins {
   color: #11c1f3;
   text-decoration: none; }
 
-#reminded_content .del, #reminded_content del {
+.recorded del {
   color: #ef473a;
   font-size: small; }
 
-#reminded_content .noselect {
+.recorded .noselect {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   -khtml-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none; }
+
+#review_pane .big-icon {
+  font-size: 2em;
+  cursor: pointer; }
 
 .translator {
   position: relative;

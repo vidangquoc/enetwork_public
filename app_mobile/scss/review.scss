@@ -57,18 +57,17 @@ div#current_score{
   font-size: 0.8em
 }
 
-#reminded_content{
+.recorded{
   
-  .match, .textdiff span {
-    color: gray;
+  span {
   }
   
-  .ins, ins {
+  ins {
     color: $calm;
     text-decoration: none;
   }
   
-  .del, del {
+  del {
     color: $assertive;
     font-size: small;
   }
@@ -82,4 +81,11 @@ div#current_score{
     user-select: none;
   }
   
+}
+
+#review_pane{  
+  .big-icon{
+    font-size: 2em;
+    cursor: pointer;
+  }  
 }

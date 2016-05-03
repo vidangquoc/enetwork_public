@@ -25,10 +25,30 @@
             
             <div ng-show="current_point.reviewed_skill == 'speaking'">
               Đọc câu tiếng anh tương ứng với câu sau:
+              <span id="microphone_speaking" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'review.recorded'
+                   x-speech-trigger-id = 'microphone_speaking'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
             </div>
             
             <div ng-show="current_point.reviewed_skill == 'listening'">
               Nghe và lập lại những gì bạn nghe thấy
+              <span id="microphone_listening" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'review.recorded'
+                   x-speech-trigger-id = 'microphone_listening'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
             </div>
             
           </div>
@@ -61,10 +81,43 @@
               </div>
             </div>
             
-            <div ng-show="current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'translating'" class='padding_1em'>
+            <div ng-show="current_point.reviewed_skill == 'speaking'" class='padding_1em'>
+              {{current_point.main_example.meaning}}
+              <div class="recorded" ng-show="review.recorded">
+                <em ng-show="!states.show_reminding">
+                  <small>
+                    {{review.recorded}}
+                  </small>
+                </em>
+                <em ng-show="states.show_reminding">
+                  <small x-word-diff-many left_obj="review.recorded" x-right_objs="states.example_alternatives">
+                  </small>
+                </em>
+              </div>
+            </div>
+            
+            <div ng-show="current_point.reviewed_skill == 'translating'" class='padding_1em'>
               {{current_point.main_example.meaning}}
             </div>
             
+          </div>
+          
+          <div class='alert' ng-show="current_point.reviewed_skill == 'listening' && (review.recorded || review.first_listening )">
+            <!--<div id="first_listening" ng-show='review.first_listening'>
+              <i class="fa fa-volume-up calm" ng-click="play_sound_for_first_listening();">
+              </i>
+            </div>-->
+            <div class="recorded" ng-show="review.recorded">
+                <em ng-show="!states.show_reminding">
+                  <small>
+                    {{review.recorded}}
+                  </small>
+                </em>
+                <em ng-show="states.show_reminding">
+                  <small x-word-diff-many left_obj="review.recorded" x-right_objs="states.example_alternatives">
+                  </small>
+                </em>
+            </div>
           </div>
           
           <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
@@ -77,17 +130,16 @@
                 (Xem hình minh họa)
               </a>
             </div>
-            <div ng-show="current_point.reviewed_skill == 'speaking'">
+            <div ng-show="current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'listening'">
               {{current_point.main_example.content}}
             </div>
-            <div ng-show="current_point.reviewed_skill == 'translating'">
+            <div class='recorded' ng-show="current_point.reviewed_skill == 'translating'">
               <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
             </div>
           </div>
           
           <div ng-show="current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'translating' " style='margin-top: 0.5em'>
             <div>
-              <!--<a id='wrong_answer_tooltip' title='Không đúng, hãy thử lại'></a>-->
               <label class="item item-input" id='point_spelling' >
                 <input type="text" ng-model='states.spelling' >
               </label>
