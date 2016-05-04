@@ -1,8 +1,9 @@
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
-  asset_host: 'http://localhost:3000/'
+  api_endpoint: 'http://192.168.100.4:3000/',
+  asset_host: 'http://192.168.100.4:3000/',
+  run_on_test_device: true
 });
 
 
@@ -1691,7 +1692,7 @@ app.controller('ReviewCtrl', [
         return;
       }
       $scope.states.show_reminding = false;
-      $scope.review.recorded = null;
+      $scope.states.recorded = null;
       if ($scope.current_point.reviewed_skill === 'spelling') {
         check_spelling();
       } else if ($scope.current_point.reviewed_skill === 'grammar') {
@@ -1723,12 +1724,12 @@ app.controller('ReviewCtrl', [
         set_correct_grammar_answer();
       }
       reviewTracker.record_reminding();
-      if ($scope.current_point.reviewed_skill !== 'grammar' && $scope.current_point.reviewed_skill !== 'translating') {
+      if ($scope.current_point.reviewed_skill === 'spelling' && $scope.current_point.reviewed_skill !== 'speaking') {
         return play_sound();
       }
     };
     check_first_listening = function() {
-      if ($scope.review.first_listening) {
+      if ($scope.states.first_listening) {
         $scope.play_sound_for_first_listening();
         return true;
       } else {
@@ -1819,7 +1820,7 @@ app.controller('ReviewCtrl', [
     };
     $scope.play_sound_for_first_listening = function() {
       play_sound();
-      return $scope.review.first_listening = false;
+      return $scope.states.first_listening = false;
     };
     $scope.play_sound = play_sound;
     change_phase = function() {
@@ -1857,11 +1858,11 @@ app.controller('ReviewCtrl', [
       if ($scope.review.phase_ended) {
         return;
       }
-      $scope.review.first_listening = ((ref = $scope.current_point) != null ? ref.reviewed_skill : void 0) !== 'listening' && point.reviewed_skill === 'listening';
+      $scope.states.first_listening = ((ref = $scope.current_point) != null ? ref.reviewed_skill : void 0) !== 'listening' && point.reviewed_skill === 'listening';
       $scope.states.chosen_answer_id = null;
       $scope.states.current_point_id = point.id;
       $scope.current_point = point;
-      if ($scope.current_point.reviewed_skill === 'listening' && !$scope.review.first_listening) {
+      if ($scope.current_point.reviewed_skill === 'listening' && !$scope.states.first_listening) {
         return play_sound();
       }
     };
@@ -1882,11 +1883,8 @@ app.controller('ReviewCtrl', [
         $scope.total_points = response.data.total_points;
         $scope.due_points = response.data.due_points;
         stored_data.review_data.points = response.data.points;
-        init_review(stored_data.review_data, false);
-        $scope.current_point = reviewTracker.current_point();
-        if ($scope.current_point.reviewed_skill === 'listening') {
-          return play_sound();
-        }
+        init_review(stored_data.review_data, true);
+        return $scope.current_point = reviewTracker.current_point();
       }, function(response) {
         return load_review_data_from_server();
       });
@@ -3261,9 +3259,9 @@ app.factory('reviewedSkillBuilder', function() {
     ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
       var cloned_point, i, j, len, len1, point, points_with_reviewed_skill, ref, ref1, reviewed_skill, reviewed_skills, reviewed_skills_for_mode;
       reviewed_skills_for_mode = {
-        reviewing: ['spelling', 'speaking'],
-        reviewing_early: ['spelling', 'speaking'],
-        learning: ['spelling', 'speaking']
+        reviewing: ['listening'],
+        reviewing_early: ['listening'],
+        learning: ['listening']
       };
       reviewed_skills = reviewed_skills_for_mode[for_mode];
       points_with_reviewed_skill = [];

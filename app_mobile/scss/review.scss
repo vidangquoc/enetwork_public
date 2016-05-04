@@ -53,7 +53,7 @@ div#current_score{
   font-size: 0.8em;
 }
 
-#current_point em.point_type{
+em.point_type{
   font-size: 0.8em
 }
 
@@ -83,9 +83,29 @@ div#current_score{
   
 }
 
-#review_pane{  
+#review_pane{
+  
   .big-icon{
     font-size: 2em;
     cursor: pointer;
-  }  
+  }
+  
+  .spelling{
+    margin-top: 0.5em
+  }
+  
+  #speaker{
+    margin-right: 0.7em;
+  }
+  
+  #first_listening{
+    text-align: center;
+  }
+  
+  #first_listening i{
+    font-size: 4em;
+    line-height: 1em;
+    cursor: pointer
+  }
+  
 }

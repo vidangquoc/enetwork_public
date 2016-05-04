@@ -8,61 +8,36 @@
       <div id='review_pane' ng-show='review_active' >
         
         <div x-shake='review.shake_pane'>
-        
-          <div class='alert alert-info'>
-            
-            <div ng-show="current_point.reviewed_skill == 'spelling'">
+          
+          <div  ng-show="current_point.reviewed_skill == 'spelling'">
+            <div class='alert alert-info'>
               Nhập và đọc từ tiếng anh của:
             </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'grammar'">
-              Hãy chọn câu trả lời đúng:
-            </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'translating'">
-              Hãy dịch câu sau sang tiếng Anh:
-            </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'speaking'">
-              Đọc câu tiếng anh tương ứng với câu sau:
-              <span id="microphone_speaking" class="pull-right big-icon">
-                <i class="icon"
-                   x-speech
-                   x-speech-model = 'review.recorded'
-                   x-speech-trigger-id = 'microphone_speaking'
-                   x-speech-active-classes = 'ion-ios-mic assertive'
-                   x-speech-inactive-classes = 'ion-ios-mic calm'
-                   x-speech-unavailable-classes = 'ion-ios-mic-off'
-                ></i>
-              </span>
-            </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'listening'">
-              Nghe và lập lại những gì bạn nghe thấy
-              <span id="microphone_listening" class="pull-right big-icon">
-                <i class="icon"
-                   x-speech
-                   x-speech-model = 'review.recorded'
-                   x-speech-trigger-id = 'microphone_listening'
-                   x-speech-active-classes = 'ion-ios-mic assertive'
-                   x-speech-inactive-classes = 'ion-ios-mic calm'
-                   x-speech-unavailable-classes = 'ion-ios-mic-off'
-                ></i>
-              </span>
-            </div>
-            
-          </div>
-          
-          <div id='current_point' ng-show="current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'">
-            
-            <div ng-show="current_point.reviewed_skill == 'spelling'" class='padding_1em'>              
+            <div class='padding_1em'>
               {{current_point.meaning}}
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
               </em>
             </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'grammar'">
+            <div ng-show='states.show_reminding' class='alert alert-warning' >
+              {{current_point.split_content || current_point.content}}
+              <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
+              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' >
+                (Xem hình minh họa)
+              </a>
+            </div>
+            <div class='spelling'>
+              <label class="item item-input">
+                <input type="text" ng-model='states.spelling' >
+              </label>
+            </div>
+          </div>
+          
+          <div  ng-show="current_point.reviewed_skill == 'grammar'">
+            <div class='alert alert-info'>
+              Hãy chọn câu trả lời đúng:
+            </div>
+            <div>
               <div class='padding'>
                 <h4>{{current_point.question.content}}</h4>
               </div>
@@ -80,72 +55,91 @@
                 </a>
               </div>
             </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'speaking'" class='padding_1em'>
+          </div>
+          
+          <div  ng-show="current_point.reviewed_skill == 'translating'">
+            <div class='alert alert-info'>
+              Hãy dịch câu sau sang tiếng Anh:
+            </div>
+            <div class='padding_1em'>
               {{current_point.main_example.meaning}}
-              <div class="recorded" ng-show="review.recorded">
-                <em ng-show="!states.show_reminding">
-                  <small>
-                    {{review.recorded}}
-                  </small>
-                </em>
-                <em ng-show="states.show_reminding">
-                  <small x-word-diff-many left_obj="review.recorded" x-right_objs="states.example_alternatives">
-                  </small>
-                </em>
+            </div>
+            <div class='alert alert-warning'  ng-show='states.show_reminding'>
+              <div class='recorded'>
+                <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
               </div>
             </div>
-            
-            <div ng-show="current_point.reviewed_skill == 'translating'" class='padding_1em'>
-              {{current_point.main_example.meaning}}
-            </div>
-            
-          </div>
-          
-          <div class='alert' ng-show="current_point.reviewed_skill == 'listening' && (review.recorded || review.first_listening )">
-            <!--<div id="first_listening" ng-show='review.first_listening'>
-              <i class="fa fa-volume-up calm" ng-click="play_sound_for_first_listening();">
-              </i>
-            </div>-->
-            <div class="recorded" ng-show="review.recorded">
-                <em ng-show="!states.show_reminding">
-                  <small>
-                    {{review.recorded}}
-                  </small>
-                </em>
-                <em ng-show="states.show_reminding">
-                  <small x-word-diff-many left_obj="review.recorded" x-right_objs="states.example_alternatives">
-                  </small>
-                </em>
-            </div>
-          </div>
-          
-          <div id='reminded_content' ng-show='states.show_reminding' class='alert alert-warning' >
-            <div ng-show="current_point.reviewed_skill == 'spelling'">
-              <span>
-                {{current_point.split_content || current_point.content}}
-              </span>
-              <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
-              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' class="" >
-                (Xem hình minh họa)
-              </a>
-            </div>
-            <div ng-show="current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'listening'">
-              {{current_point.main_example.content}}
-            </div>
-            <div class='recorded' ng-show="current_point.reviewed_skill == 'translating'">
-              <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
-            </div>
-          </div>
-          
-          <div ng-show="current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'translating' " style='margin-top: 0.5em'>
-            <div>
+            <div class='spelling'>
               <label class="item item-input" id='point_spelling' >
                 <input type="text" ng-model='states.spelling' >
               </label>
             </div>
           </div>
+          
+          <div  ng-show="current_point.reviewed_skill == 'speaking'">
+            <div class='alert alert-info'>
+              Đọc câu tiếng anh tương ứng với câu sau:
+              <span id="microphone_speaking" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'states.recorded'
+                   x-speech-trigger-id = 'microphone_speaking'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
+            </div>
+            <div class='padding_1em'>
+              {{current_point.main_example.meaning}}
+              <div class="recorded" ng-show="states.recorded">
+                <em ng-show="!states.show_reminding">
+                  {{states.recorded}}
+                </em>
+                <em ng-show="states.show_reminding" x-word-diff-many left_obj="states.recorded" x-right_objs="states.example_alternatives">
+                </em>
+              </div>
+            </div>
+            <div ng-show="states.show_reminding" class='alert alert-warning' >
+              {{current_point.main_example.content}}
+            </div>
+          </div>
         
+          <div ng-show="current_point.reviewed_skill == 'listening' ">
+            <div class='alert alert-info' style='vertical-align:middle'>
+              Nghe và lập lại những gì bạn nghe thấy
+              <span id="microphone_listening" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'states.recorded'
+                   x-speech-trigger-id = 'microphone_listening'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
+              <span id='speaker' class='pull-right big-icon' ng-show='!states.first_listening' ng-click='play_sound()'>
+                <i class='icon ion-volume-high calm'></i>
+              </span>
+            </div>
+            <div class='alert' ng-show="states.recorded || states.first_listening">
+              <div id="first_listening" ng-show='states.first_listening'>
+                <i class="calm icon ion-volume-high" ng-click="play_sound_for_first_listening();">
+                </i>
+              </div>              
+              <div class="recorded" ng-show="states.recorded">
+                  <em ng-show="!states.show_reminding">
+                    {{states.recorded}}
+                  </em>
+                  <em ng-show="states.show_reminding" x-word-diff-many left_obj="states.recorded" x-right_objs="states.example_alternatives">
+                  </em>
+              </div>
+            </div>
+            <div ng-show="states.show_reminding" class='alert alert-warning' >
+              {{current_point.main_example.content}}
+            </div>
+          </div>
+                    
         </div>
         
       </div>

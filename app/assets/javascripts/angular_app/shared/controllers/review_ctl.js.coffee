@@ -171,7 +171,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     return if check_first_listening()
     
     $scope.states.show_reminding = false
-    $scope.review.recorded = null
+    $scope.states.recorded = null
     
     if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
@@ -213,11 +213,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'translating'    
+    play_sound() if $scope.current_point.reviewed_skill == 'spelling' && $scope.current_point.reviewed_skill != 'speaking'    
   
   check_first_listening = ->
     
-    if $scope.review.first_listening
+    if $scope.states.first_listening
       
       $scope.play_sound_for_first_listening()
       
@@ -309,7 +309,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     play_sound();
     
-    $scope.review.first_listening = false;
+    $scope.states.first_listening = false;
       
   $scope.play_sound = play_sound
   
@@ -339,7 +339,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     return if $scope.review.phase_ended
     
-    $scope.review.first_listening = ($scope.current_point?.reviewed_skill != 'listening' && point.reviewed_skill == 'listening')
+    $scope.states.first_listening = ($scope.current_point?.reviewed_skill != 'listening' && point.reviewed_skill == 'listening')
     
     $scope.states.chosen_answer_id = null
     
@@ -347,7 +347,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.current_point = point
     
-    play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.review.first_listening
+    play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
 
   store_review_data = -> reviewDataStorer.store($scope.states, reviewTracker.data())
     
@@ -367,11 +367,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       stored_data.review_data.points = response.data.points
       
-      init_review(stored_data.review_data, false)
+      init_review(stored_data.review_data, true)
       
       $scope.current_point = reviewTracker.current_point()
-      
-      play_sound() if $scope.current_point.reviewed_skill == 'listening'
       
     , (response) ->
       

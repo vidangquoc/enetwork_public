@@ -9933,7 +9933,7 @@ div#current_score {
   right: 0.3em;
   font-size: 0.8em; }
 
-#current_point em.point_type {
+em.point_type {
   font-size: 0.8em; }
 
 .recorded ins {
@@ -9954,6 +9954,20 @@ div#current_score {
 
 #review_pane .big-icon {
   font-size: 2em;
+  cursor: pointer; }
+
+#review_pane .spelling {
+  margin-top: 0.5em; }
+
+#review_pane #speaker {
+  margin-right: 0.7em; }
+
+#review_pane #first_listening {
+  text-align: center; }
+
+#review_pane #first_listening i {
+  font-size: 4em;
+  line-height: 1em;
   cursor: pointer; }
 
 .translator {

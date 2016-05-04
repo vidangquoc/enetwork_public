@@ -20,7 +20,7 @@ app.factory 'reviewedSkillBuilder', ->
         
         for point in points
           
-          breake if(!point.main_example?.sound?.has_data? && reviewed_skill == 'listening')
+          break if(!point.main_example?.sound?.has_data? && reviewed_skill == 'listening')
           
           cloned_point = @clone_point(point)
           
