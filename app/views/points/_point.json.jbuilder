@@ -5,6 +5,7 @@ json.split_content point.split_content
 json.pronunciation point.pronunciation
 json.point_type point.point_type
 json.meaning point.meaning
+json.is_private point.is_private
 
 if point.sound
   json.sound do

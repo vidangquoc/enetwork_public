@@ -10,21 +10,23 @@ app.factory 'invalidPointDetector', ['serverLogger', (serverLogger) ->
         message += "Current point is undefined or null"
       else
         
-        if ! point.sound?
-          message += " no sound."
+        if ! point.is_private
         
-        if ! point.main_example?
-          message += " no main example."
-        else if ! point.main_example.sound?
-          message += " main example has no sound"
-        
-        if ! point.question?
-          message += " no question."
-        else
-          if point.question.answers.length <= 1
-            message += " question has less than two answers."        
-          if ! point.question.right_answer_id?
-            message += " question has no specified answer"
+          if ! point.sound?
+            message += " no sound."
+          
+          if ! point.main_example?
+            message += " no main example."
+          else if ! point.main_example.sound?
+            message += " main example has no sound"
+          
+          if ! point.question?
+            message += " no question."
+          else
+            if point.question.answers.length <= 1
+              message += " question has less than two answers."        
+            if ! point.question.right_answer_id?
+              message += " question has no specified answer"
           
       if message != ""
         
