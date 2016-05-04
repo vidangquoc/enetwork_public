@@ -11,6 +11,7 @@
     margin: 0;
     font-size: large;
     position: relative;
+    display: block;
   }
   
   #review_pane{
@@ -92,28 +93,27 @@
     vertical-align: middle; 
   }
   
-  .current_point em.point_type{font-size: 0.7em}
+  em.point_type{font-size: 0.7em}
     
-  .current_point li.list-group-item.wrong_status{
+  .grammar_question li.list-group-item.wrong_status{
     background-color: lightpink
   }
   
-  .current_point li.list-group-item.right_status{
+  .grammar_question li.list-group-item.right_status{
     background-color: lightgreen
   }
       
-  .current_point ul.list-group{
+  .grammar_question ul.list-group{
     margin: 10px 0px
   }
   
-  .current_point .lesson-link-container{
+  .grammar_question .lesson-link-container{
     height: 1em;
     position: relative;
   }
   
-  .current_point .lesson-link-container a{
-    position: absolute; top: 0; right: 10px; display: inline-block;
-    font-size: small;
+  .grammar_question .lesson-link-container a{
+    position: absolute; top: 0; right: 0; display: inline-block;
   }
   
   .google_search_link{
@@ -146,7 +146,7 @@
     cursor: pointer;
   }
   
-  .recorded{
+  .recorded, .translating_reminded{
     
     span {
     }

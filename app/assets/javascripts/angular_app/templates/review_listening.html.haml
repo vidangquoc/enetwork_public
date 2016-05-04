@@ -1,0 +1,32 @@
+.section.alert.alert-info.review_title
+
+	Nghe và lập lại những gì bạn nghe thấy
+                    
+	%span.pull-right.big_icon#microphone_listening
+		%i.fa{'x-speech' => true,
+					'x-speech-model' => 'states.recorded',
+					'x-speech-trigger-id' => 'microphone_listening',
+					'x-speech-active-classes' => 'fa-microphone assertive',
+					'x-speech-inactive-classes' => 'fa-microphone calm',
+					'x-speech-unavailable-classes' => 'fa-microphone-slash'}
+	
+	%span#speaker.pull-right.big_icon{"ng-click" => "play_sound()", "ng-show" => "!states.first_listening"}
+		%i.fa.fa-volume-up.calm
+
+.section{"ng-show" => "states.recorded || states.first_listening"}
+
+	%div#first_listening{"ng-show" => 'states.first_listening'}
+		%i.fa.fa-volume-up.calm{"ng-click" => "play_sound_for_first_listening();"}
+	
+	%div.recorded{"ng-show" => "states.recorded"}
+	
+		%em{"ng-show" => "!states.show_reminding"}
+			%small
+				{{states.recorded}}
+				
+		%em{"ng-show" => "states.show_reminding"}
+			%small{"x-word-diff-many" => "", :left_obj => "states.recorded", :right_objs => "states.example_alternatives"}
+			
+.section.alert.alert-warning{'ng-show' => 'states.show_reminding'}
+
+	{{current_point.main_example.content}}

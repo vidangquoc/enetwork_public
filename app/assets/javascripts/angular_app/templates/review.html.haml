@@ -4,7 +4,7 @@
 
 .col-xs-12#review_page
 
-  #display_screen{style: 'display:block', "ng-cloak" => true, "x-full-page" => true}
+  #display_screen{"ng-cloak" => true, "x-full-page" => true}
     
     #number_of_points_container
       %h5
@@ -19,129 +19,16 @@
     
     #review_pane{'ng-show' => 'review_active', 'x-shake' => 'review.shake_pane'}
     
-      %div.alert.alert-info.section
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'spelling'", src: '"templates/review_spelling.html"'}
       
-        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
-          Nhập và đọc từ tiếng anh của:
-        
-        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
-          Hãy chọn câu trả lời đúng:
-        
-        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'translating'"}
-          Hãy dịch câu sau sang tiếng Anh:
-          
-        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
-          Đọc câu tiếng anh tương ứng với câu sau:
-          
-          %span.pull-right.big_icon#microphone_speaking
-            %i.fa{'x-speech' => true,
-                  'x-speech-model' => 'states.recorded',
-                  'x-speech-trigger-id' => 'microphone_speaking',
-                  'x-speech-active-classes' => 'fa-microphone assertive',
-                  'x-speech-inactive-classes' => 'fa-microphone',
-                  'x-speech-unavailable-classes' => 'fa-microphone-slash'}
-        
-        %div.review_title{"ng-show" => "current_point.reviewed_skill == 'listening'"}
-          Nghe và lập lại những gì bạn nghe thấy
-                    
-          %span.pull-right.big_icon#microphone_listening
-            %i.fa{'x-speech' => true,
-                  'x-speech-model' => 'states.recorded',
-                  'x-speech-trigger-id' => 'microphone_listening',
-                  'x-speech-active-classes' => 'fa-microphone assertive',
-                  'x-speech-inactive-classes' => 'fa-microphone calm',
-                  'x-speech-unavailable-classes' => 'fa-microphone-slash'}
-          
-          %span#speaker.pull-right.big_icon{"ng-click" => "play_sound()", "ng-show" => "!states.first_listening"}
-            %i.fa.fa-volume-up.calm
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'grammar'",src: '"templates/review_grammar.html"'}
             
-      .current_point.section{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating' || current_point.reviewed_skill == 'speaking'"}
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'translating'",src: '"templates/review_translating.html"'}
       
-        %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
-                    
-          {{current_point.meaning}}
-          
-          %em.point_type{"ng-show" => "point_types[current_point.point_type]"}
-            ( {{point_types[current_point.point_type]}} )
-          
-        %div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
-        
-          %div
-            {{current_point.question.content}}
-            
-          %ul.list-group
-            %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.id == $parent.states.answer_with_right_status_id, 'wrong_status': answer.id == $parent.states.answer_with_wrong_status_id}"}
-              %label
-                %input{type: 'radio',
-                  'ng-model' => '$parent.states.chosen_answer_id',
-                  'name' => 'chosen_anser_id',
-                  'value' => '{{answer.id}}',
-                  id: "answer_{{answer.id}}",
-                  "x-prevent-defaults"=>"keydown.enetwork keyup.enetwork keypress.enetwork"}
-                {{answer.content}}
-                
-          %div.lesson-link-container
-            %a{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
-              Tìm câu trả lời
-        
-        %div{"ng-show" => "current_point.reviewed_skill == 'speaking'"}
-        
-          {{current_point.main_example.meaning}}
-          
-          .recorded{"ng-show" => "states.recorded"}
-          
-            %em{"ng-show" => "!states.show_reminding"}
-              %small {{states.recorded}}
-                
-            %em{"ng-show" => "states.show_reminding"}
-              %small{"x-word-diff-many" => "", :left_obj => "states.recorded", :right_objs => "states.example_alternatives"}    
-          
-        %div{"ng-show" => "current_point.reviewed_skill == 'translating'"}
-          {{current_point.main_example.meaning}}
-    
-      .current_point.section{"ng-show" => "current_point.reviewed_skill == 'listening' && (states.recorded || states.first_listening )"}
-        
-        %div#first_listening{"ng-show" => 'states.first_listening'}
-          %i.fa.fa-volume-up.calm{"ng-click" => "play_sound_for_first_listening();"}
-        
-        %div.recorded{"ng-show" => "states.recorded"}
-        
-          %em{"ng-show" => "!states.show_reminding"}
-            %small
-              {{states.recorded}}
-              
-          %em{"ng-show" => "states.show_reminding"}
-            %small{"x-word-diff-many" => "", :left_obj => "states.recorded", :right_objs => "states.example_alternatives"}      
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'speaking'",src: '"templates/review_speaking.html"'}
       
-      #reminded_content.alert.alert-warning.section{'ng-show' => 'states.show_reminding'}
-      
-        %div{"ng-show" => "current_point.reviewed_skill == 'spelling'"}
-          
-          %span
-            {{current_point.split_content || current_point.content}}
-            
-          %span{"ng-show" => "current_point.pronunciation"} /{{current_point.pronunciation}}/
-          
-          %a.google_search_link{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
-            
-            (Xem hình minh họa)
-          
-        %div{"ng-show" => "current_point.reviewed_skill == 'speaking' || current_point.reviewed_skill == 'listening'"}
-          
-          {{current_point.main_example.content}}
-          
-        %div{"ng-show" => "current_point.reviewed_skill == 'translating'"}
-        
-          %span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"} AAAA
-        
-      .spelling_section{"ng-show" => "current_point.reviewed_skill == 'spelling' || current_point.reviewed_skill == 'translating'"}
-      
-        %div.form-group{style: 'position: relative'}
-        
-          %input#point_spelling.form-control{"ng-model" => 'states.spelling', autocomlete: 'off'}
-          
-          %a#wrong_answer_tooltip{title: 'Không đúng, hãy thử lại'}     
-
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'listening'",src: '"templates/review_listening.html"'}  
+                        
   #bottom_btns
     %a#remind_btn.btn.btn-lg.btn-large-font.btn-primary{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'previous_point()'}
       %i.fa.fa-arrow-left
@@ -151,14 +38,12 @@
       %i.fa.fa-arrow-right
 
  
-  /Teaser Modal
   %teaser_update_modal{ "data" => 'teaser_data',
                         "visible" => "review.teaser_updater_shown",
                         "x-after-show" => "disable_window_keyup()",
                         "x-before-hide" => 'enable_window_keyup()',
                         "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}
   
-  /New Level Modal
   %new_level_modal{ "new_level" => 'new_level',
                     "visible" => "review.new_level_shown",
                     "x-after-show" => "disable_window_keyup()",

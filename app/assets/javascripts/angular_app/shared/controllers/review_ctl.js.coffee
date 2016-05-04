@@ -213,7 +213,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.current_point.reviewed_skill == 'spelling' && $scope.current_point.reviewed_skill != 'speaking'    
+    play_sound() if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking'    
   
   check_first_listening = ->
     

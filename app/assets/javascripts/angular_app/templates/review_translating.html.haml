@@ -1,0 +1,14 @@
+.section.alert.alert-info.review_title
+	Hãy dịch câu sau sang tiếng Anh:
+
+.section
+	{{current_point.main_example.meaning}}
+	
+.section.translating_reminded.alert.alert-warning{'ng-show' => 'states.show_reminding'}
+
+	%span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"}
+
+.spelling_section.form-group
+
+	%input.form-control{"ng-model" => 'states.spelling', autocomlete: 'off'}                      
+	

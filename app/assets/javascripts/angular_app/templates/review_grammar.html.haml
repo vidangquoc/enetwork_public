@@ -1,0 +1,24 @@
+.section.alert.alert-info.review_title
+	Hãy chọn câu trả lời đúng:
+
+.section.grammar_question
+
+	%div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
+
+		%div
+			{{current_point.question.content}}
+			
+		%ul.list-group
+			%li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.id == $parent.states.answer_with_right_status_id, 'wrong_status': answer.id == $parent.states.answer_with_wrong_status_id}"}
+				%label
+					%input{type: 'radio',
+						'ng-model' => '$parent.states.chosen_answer_id',
+						'name' => 'chosen_anser_id',
+						'value' => '{{answer.id}}',
+						id: "answer_{{answer.id}}",
+						"x-prevent-defaults"=>"keydown.enetwork keyup.enetwork keypress.enetwork"}
+					{{answer.content}}
+					
+		%div.lesson-link-container
+			%a.btn.btn-lg.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
+				Tìm Câu Trả Lời

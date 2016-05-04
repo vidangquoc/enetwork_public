@@ -1,0 +1,23 @@
+.section.alert.alert-info.review_title
+	Nhập và đọc từ tiếng anh của:
+
+.section
+
+	{{current_point.meaning}}
+	
+	%em.point_type{"ng-show" => "point_types[current_point.point_type]"}
+		( {{point_types[current_point.point_type]}} )  
+
+.section.alert.alert-warning{'ng-show' => 'states.show_reminding'}
+
+	{{current_point.split_content || current_point.content}}
+		
+	%span{"ng-show" => "current_point.pronunciation"} /{{current_point.pronunciation}}/
+	
+	%a.google_search_link{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
+		
+		(Xem hình minh họa)
+
+.spelling_section.form-group
+
+	%input#point_spelling.form-control{"ng-model" => 'states.spelling', autocomlete: 'off'}                      
