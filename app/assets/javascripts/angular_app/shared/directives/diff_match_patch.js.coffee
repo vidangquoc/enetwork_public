@@ -120,25 +120,39 @@ angular.module('diff-match-patch', []).factory('dmp', ->
     wordsToCharsMunge = (text) ->
       text = text.replace(/\s/, ' ')
       chars = ''
-      # Walk the text, pulling out a substring for each word.
-      # text.split('\n') would would temporarily double our memory footprint.
-      # Modifying text would create many large strings to garbage collect.
-      wordStart = 0
-      wordEnd = -1
-      # Keeping our own length variable is faster than looking it up.
+      
       wordArrayLength = wordArray.length
-      while wordEnd < text.length - 1
-        wordEnd = text.indexOf(' ', wordStart)
-        if wordEnd == -1
-          wordEnd = text.length - 1
-        word = text.substring(wordStart, wordEnd + 1)
-        wordStart = wordEnd + 1
+      #while wordEnd < text.length - 1
+      #  wordEnd = text.indexOf(' ', wordStart)
+      #  if wordEnd == -1
+      #    wordEnd = text.length - 1
+      #  word = text.substring(wordStart, wordEnd + 1)
+      #  wordStart = wordEnd + 1
+      #  if (if wordHash.hasOwnProperty then wordHash.hasOwnProperty(word) else wordHash[word] != undefined)
+      #    chars += String.fromCharCode(wordHash[word])
+      #  else
+      #    chars += String.fromCharCode(wordArrayLength)
+      #    wordHash[word] = wordArrayLength
+      #    wordArray[wordArrayLength++] = word
+      
+      #while wordEnd < text.length - 1
+        #wordEnd = text.indexOf(' ', wordStart)
+        #if wordEnd == -1
+        #  wordEnd = text.length - 1
+        #word = text.substring(wordStart, wordEnd + 1)
+        #wordStart = wordEnd + 1
+      
+      words = text.split(/([\s|\.\?\,\!\:\"\'])/)
+      
+      for word in words when word != ""
+        
         if (if wordHash.hasOwnProperty then wordHash.hasOwnProperty(word) else wordHash[word] != undefined)
           chars += String.fromCharCode(wordHash[word])
         else
           chars += String.fromCharCode(wordArrayLength)
           wordHash[word] = wordArrayLength
           wordArray[wordArrayLength++] = word
+      
       chars
                   
     chars1 = wordsToCharsMunge(text1)
@@ -242,10 +256,23 @@ angular.module('diff-match-patch', []).factory('dmp', ->
         ''
     createWordDiffHtml: (left, right, options) ->
       if assertArgumentsIsStrings(left, right)
+        
         diffs = diffWords(left, right)
         charsToWords diffs.diffs, diffs.wordArray
+        
+        case_insensitive_diffs = []
+        for operation, index in diffs.diffs
+          previous_operation = diffs.diffs[index - 1]
+          next_operation = diffs.diffs[index + 1]
+          if operation[0] == -1 && next_operation? && operation[1].toLowerCase() == next_operation[1].toLowerCase()
+            operation[0] = 0
+          if operation[0] == +1 && previous_operation? && operation[1].toLowerCase() == previous_operation[1].toLowerCase()
+            continue
+          case_insensitive_diffs.push(operation)
+          
+        new diff_match_patch().diff_cleanupSemantic(case_insensitive_diffs)
         # Eliminate freak matches (e.g. blank lines)
-        createHtmlFromDiffs diffs.diffs, displayType.INSDEL, options
+        createHtmlFromDiffs case_insensitive_diffs, displayType.INSDEL, options
       else
         ''
     findNearestDiff: (source, dests, prioritizedDest) ->

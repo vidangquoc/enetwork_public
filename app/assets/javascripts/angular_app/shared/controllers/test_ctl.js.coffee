@@ -32,11 +32,13 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
     console.log('refreshing...')
     $timeout( ( -> $scope.$broadcast('scroll.refreshComplete') ), 2000)
   
-  $scope.source = "I am a docmor."
+  #$scope.source = "i am a doctor, she is an architect. Are you a student?"
+  $scope.source = "he doesn't know why you're settling bottle"
   
-  $scope.dest = "I'm a doctor"  
+  $scope.dest = "I am a doctor, she is a architect Are you an student?"  
     
-  $scope.dests = ['I love your', 'I lova your']
+  #$scope.dests = ["I am a doctor, she is a architect Are you an student?"]
+  $scope.dests = ["I love you 373 times more than I can say"]
   
   $scope.test = {}
     
