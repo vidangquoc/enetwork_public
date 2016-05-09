@@ -1,16 +1,42 @@
 class UserPointsController < ApplicationController
     
+  #def init_review
+  #  
+  #  @around_levels = current_user.level.around_levels
+  #  
+  #  @number_of_learnt_points = current_user.user_points.size
+  #  
+  #  @number_of_due_points = current_user.user_points.due.size
+  #  
+  #  if @number_of_due_points > 0    
+  #    @points = get_points_to_review
+  #    @mode = 'reviewing'
+  #  else
+  #    @points = get_new_points_to_learn
+  #    if @points.count > 0
+  #      @mode = 'learning'
+  #    else
+  #      @points = get_points_to_review_early
+  #      @mode = 'reviewing_early'
+  #    end
+  #  end
+  #  
+  #  render template: "user_points/init_review.json"
+  #  
+  #end
+  
   def init_review
     
     @around_levels = current_user.level.around_levels
     
-    @number_of_learnt_points = current_user.user_points.size
+    @number_of_learnt_points = current_user.reviews.size
     
-    @number_of_due_points = current_user.user_points.due.size
+    @number_of_due_points = current_user.review_skills.due.size
     
     if @number_of_due_points > 0    
       @points = get_points_to_review
       @mode = 'reviewing'
+      Log.debug @points.inspect
     else
       @points = get_new_points_to_learn
       if @points.count > 0
@@ -29,10 +55,12 @@ class UserPointsController < ApplicationController
     
     mode = params[:mode]
     
+    Log.debug params[:reminded_times]
+    
     if mode == 'reviewing'
       
       @process_review_result = current_user.process_review(params[:reminded_times])
-      @number_of_due_points = current_user.user_points.due.size
+      @number_of_due_points = current_user.review_skills.due.size
       
       if @number_of_due_points == 0
       
@@ -79,9 +107,9 @@ class UserPointsController < ApplicationController
     
       @around_levels = current_user.reload.level.around_levels
       
-      @number_of_learnt_points = current_user.user_points.size
+      @number_of_learnt_points = current_user.reviews.size
       
-      @number_of_due_points = current_user.user_points.due.size
+      @number_of_due_points = current_user.review_skills.due.size
   
       @points = Point.get_by_ids(point_ids)
       

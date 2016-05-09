@@ -64,7 +64,11 @@ class User < ActiveRecord::Base
   has_many :taken_tests, :dependent => :destroy
   #
   has_many :user_points, :autosave => true, :dependent => :destroy
-  has_many :points, :through => :user_points
+  #has_many :points, :through => :user_points
+  
+  has_many :reviews, :autosave => true, :dependent => :destroy
+  has_many :points, :through => :reviews
+  has_many :review_skills, through: :reviews
   #
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   #
@@ -79,24 +83,30 @@ class User < ActiveRecord::Base
   
   mount_uploader :avatar, AvatarUploader
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
-  
-  def points_for_review(number_of_points)    
-    user_point_ids = user_points.due.limit(number_of_points).map(&:id)
-    Point
+    
+  def points_for_review(number_of_points)
+    
+    review_skill_ids = review_skills.due.joins(:review).where(["reviews.is_active = ?", true]).limit(number_of_points).map(&:id)
+    
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
     .includes_for_review
-    .joins(:user_points)
-    .where(['user_points.id IN (?)', user_point_ids])
-    .shuffle
+    .joins(:review_skills)
+    .where(['review_skills.id IN (?)', review_skill_ids])
+    
   end
-  
+    
   def points_for_review_early(number_of_points)
-    user_point_ids = user_points.where(["last_reviewed_date < ?", Date.today]).order('review_due_date ASC').limit(number_of_points).map(&:id)
-    Point
+    
+    review_skill_ids = review_skills.joins(:review)
+                      .where(["reviews.is_active = ? AND review_skills.last_reviewed_date < ?", true, Date.today])
+                      .order('review_skills.review_due_date ASC')
+                      .limit(number_of_points).map(&:id)
+    
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id as skill_id")
     .includes_for_review
-    .joins(:user_points)
-    .where(['user_points.id IN (?)', user_point_ids])
-    .order('user_points.review_due_date ASC')
-    .shuffle
+    .joins(:review_skills)
+    .where(['review_skills.id IN (?)', review_skill_ids])
+    
   end
     
   def new_points_to_learn(number_of_points = 10)
@@ -108,8 +118,8 @@ class User < ActiveRecord::Base
     Point
     .includes_for_review
     .joins(lesson: :syllabus)
-    .joins("LEFT OUTER JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{self.id}")
-    .where(['user_points.point_id IS NULL']) #excludes points already be in user's bag
+    .joins("LEFT OUTER JOIN reviews ON reviews.point_id = points.id AND reviews.user_id = #{self.id}")
+    .where(['reviews.point_id IS NULL']) #excludes points already be in user's bag
     .where(['syllabuses.syllabus_order > ? OR (syllabuses.syllabus_order = ? AND lessons.position >= ?)',
             current_syllabus.syllabus_order,
             current_syllabus.syllabus_order,
@@ -162,7 +172,7 @@ class User < ActiveRecord::Base
     end
   end
   
-  def activate    
+  def activate
     update_attribute :status, STATUSES.fetch(:active)
   end    
   
@@ -222,10 +232,10 @@ class User < ActiveRecord::Base
     
     return 0 if point_ids.instance_of?(Array) && point_ids.empty?
     
-    query = user_points
+    query = review_skills
     
     if point_ids.instance_of?(Array) && point_ids.any?
-      query = query.where(point_id: point_ids)
+      query = query.where(['reviews.point_id IN (?)', point_ids])
     end
     
     query.sum("IF(effectively_reviewed_times <= 10, effectively_reviewed_times, 10)")
@@ -236,17 +246,33 @@ class User < ActiveRecord::Base
     
     old_level = self.level
     score_change = 0
+    changed_skills = []
     
     review_data.each_pair do |point_id, reminded_times|
-      user_point = user_points.detect{ |point| point.point_id == point_id.to_i }
-      score_change += user_point.process_review(reminded_times.to_i) if ! user_point.nil?
+      
+      reminded_times.each do |skill_code, times|
+        
+        review_skill = self.review_skills.includes(:review).detect do |sk|
+          sk.review.point_id == point_id.to_i && sk.skill ==  ReviewSkill::SKILLS[skill_code.to_sym]
+        end
+        
+        if !review_skill.nil?
+          score_change += review_skill.process_review(times.to_i)
+          changed_skills.push review_skill
+        end
+        
+      end
+      
     end
     
     self.score = self.score + score_change
     
     self.level = Level.get_level_for_score(self.score)
     
-    save!(validate: false)
+    self.class.transaction do
+      save!(validate: false)
+      changed_skills.map(&:save!)
+    end
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
@@ -289,27 +315,60 @@ class User < ActiveRecord::Base
       inverse_friendships.where(user_id: other_user.id).destroy_all
     end
   end
-  
+    
   private
+  
+  #def find_valid_points_and_put_to_bag(point_ids)
+  #  
+  #  built_items = []
+  #  
+  #  valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
+  #  .where(['user_points.point_id IS NULL'])
+  #  .where(id: point_ids)
+  #  .where(['is_valid =?', true])
+  #  .map(&:id)
+  #    
+  #  valid_ids.each do |point_id|
+  #    user_point = UserPoint.new user_id: self.id, point_id: point_id
+  #    user_point.process_review(0)
+  #    built_items.push user_point
+  #  end
+  #  
+  #  UserPoint.import built_items
+  #  
+  #  added_score = calculate_score(valid_ids)
+  #  
+  #  self.score = self.score + added_score
+  #  
+  #  self.level = Level.get_level_for_score(self.score)
+  #  
+  #  self.current_lesson = Point.find_highest_lesson_in_points(valid_ids) || self.current_lesson
+  #  
+  #  save!(validate: false)
+  #  
+  #  [added_score, valid_ids]
+  #  
+  #end
   
   def find_valid_points_and_put_to_bag(point_ids)
     
-    built_items = []
+    built_reviews = []
     
-    valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
-    .where(['user_points.point_id IS NULL'])
+    valid_ids = Point.joins("LEFT OUTER JOIN reviews ON points.id = reviews.point_id AND reviews.user_id = #{self.id}")
+    .where(['reviews.point_id IS NULL'])
     .where(id: point_ids)
     .where(['is_valid =?', true])
     .map(&:id)
       
     valid_ids.each do |point_id|
-      user_point = UserPoint.new user_id: self.id, point_id: point_id
-      user_point.process_review(0)
-      built_items.push user_point
+      review = Review.new user_id: self.id, point_id: point_id, is_active: true
+      built_reviews.push review
     end
     
-    UserPoint.import built_items
+    Review.import built_reviews
     
+    ReviewSkill.import( self.reviews.where(point_id: point_ids).map { |review| ReviewSkill.build_skills_for_review(review.id) }.flatten )
+
     added_score = calculate_score(valid_ids)
     
     self.score = self.score + added_score
@@ -401,6 +460,10 @@ class User < ActiveRecord::Base
   
   def points_of_current_lesson_added?
     ! self.user_points.select('id').where(["point_id IN (?)", current_lesson.points.map(&:id)]).first.nil?
+  end
+  
+  def reviewed_skill_select_clause
+    "CASE " + ReviewSkill::SKILLS.map{|key, value| " WHEN review_skills.skill = #{value} THEN '#{key}' "}.join('') + " END"
   end
   
 end

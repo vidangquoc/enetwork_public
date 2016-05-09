@@ -34,19 +34,19 @@ app.factory 'reviewTracker', ->
       
       previous_big_turn = @big_turn
       
-      @_next();
+      @_next()
       
-      @_next() if @current_point().id == previous_point.id && @big_turn == previous_big_turn #skip to next point if the current point is the previous point in the same big turn
-      
+      @_next() if @current_point().id == previous_point.id && @current_point().reviewed_skill == previous_point.reviewed_skill && @big_turn == previous_big_turn #skip to next point if the current point is the previous point in the same big turn
+        
       @current_point()
     
     previous_point: -> @_previous(); @current_point()
     
     record_reminding: ->
       
-      @reminded_indexes[@turn.toString()] = [] if @turn.toString() not of @reminded_indexes    
+      @reminded_indexes[@turn] = [] if @turn not of @reminded_indexes    
           
-      @reminded_indexes[@turn.toString()].push(@current_index) if @current_index not in @reminded_indexes[@turn.toString()]    
+      @reminded_indexes[@turn].push(@current_index) if @current_index not in @reminded_indexes[@turn]    
         
     reminded_times: ->
       
@@ -56,13 +56,25 @@ app.factory 'reviewTracker', ->
       
         for index in indexes
           
-          id = @points[index].id
+          point = @points[index]
         
-          if ( id of reminded_times ) then reminded_times[id.toString()] += 1 else reminded_times[id] = 1          
-      
+          if reminded_times[point.id]?
+            
+            if(reminded_times[point.id][point.reviewed_skill]?)
+              reminded_times[point.id][point.reviewed_skill] += 1
+            else
+              reminded_times[point.id][point.reviewed_skill] = 1
+            
+          else
+            
+            reminded_times[point.id] = {}
+            reminded_times[point.id][point.reviewed_skill] = 1
+            
       for point in @points
-      
-        reminded_times[point.id] = 0 if point.id not of reminded_times
+        
+        reminded_times[point.id] = {} if !reminded_times[point.id]?
+        
+        reminded_times[point.id][point.reviewed_skill] = 0 if ! reminded_times[point.id][point.reviewed_skill]?
         
       reminded_times
       

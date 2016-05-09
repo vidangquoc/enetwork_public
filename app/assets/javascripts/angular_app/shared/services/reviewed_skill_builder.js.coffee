@@ -6,31 +6,37 @@ app.factory 'reviewedSkillBuilder', ->
   
     build: (points, for_mode) ->
       
-      reviewed_skills_for_mode = {
-        reviewing: ['spelling', 'listening']
-        reviewing_early: ['spelling', 'listening'],
-        learning: ['spelling', 'grammar', 'listening'],
-      }
-      
-      reviewed_skills = reviewed_skills_for_mode[for_mode]
-      
       points_with_reviewed_skill = []
       
-      for reviewed_skill in reviewed_skills
+      for point in points
         
-        for point in points
+        if ! point.reviewed_skill?
           
-          break if(!point.main_example?.sound?.has_data? && reviewed_skill == 'listening')
+          points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
           
-          cloned_point = @clone_point(point)
+          points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
+        
+        else
           
-          cloned_point.reviewed_skill = reviewed_skill
+          points_with_reviewed_skill.push(point)
           
-          points_with_reviewed_skill.push(cloned_point)
+      points_groupped_by_skill = []
+      
+      for reviewed_skill in ['spelling', 'grammar', 'translating', 'speaking', 'listening']    
+        
+        for point in points_with_reviewed_skill
+        
+          points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
+      
+      points_groupped_by_skill  
           
-      points_with_reviewed_skill    
     
-    clone_point: (point) -> JSON.parse(JSON.stringify(point))      
+    clone_point_for_skill: (point, skill) ->
+      
+      point = JSON.parse(JSON.stringify(point))
+      
+      point.reviewed_skill = skill
+      
+      point
         
-  
   new ReviewedSkillBuilder()

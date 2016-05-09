@@ -349,7 +349,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
 
-  store_review_data = -> reviewDataStorer.store($scope.states, reviewTracker.data())
+  store_review_data = ->
+    
+    $scope.review_times = reviewTracker.reminded_times();
+    
+    reviewDataStorer.store($scope.states, reviewTracker.data())
     
   restore_review_data = ->  
     
@@ -375,7 +379,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
       
-  review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
+  review_data_available_in_local_storage = -> return false; #reviewDataStorer.review_data_available()
   
   detect_if_reviewing_points_are_submited_somewhere_else = ->
     

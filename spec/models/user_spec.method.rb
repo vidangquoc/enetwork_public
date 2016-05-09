@@ -10,31 +10,101 @@ describe User do
     @user.reload
   end
   
+  #describe 'points_for_review' do
+  #  
+  #  before :each do
+  #    @user.has_10_user_points(:assoc).belongs_to(10.Points)
+  #  end
+  #  
+  #   it 'does not get new points' do
+  #    expect(@user.points_for_review(5).count).to be 0
+  #  end
+  #  
+  #  it 'does not get undue points' do
+  #    @user.user_points.update_all review_due_date: DateTime.now.tomorrow.to_date # do not user Date.tomorrow here, there is a subtle bug with it
+  #    expect(@user.points_for_review(5).count).to be 0
+  #  end
+  #  
+  #  it 'gets the right number of points' do
+  #    @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
+  #    expect(@user.points_for_review(5).count).to be 5
+  #  end
+  #      
+  #end
+  
   describe 'points_for_review' do
     
     before :each do
-      @user.has_10_user_points(:assoc).belongs_to(10.Points)
+      @user.has_10_reviews(:assoc).belongs_to(10.Points)
+      Review.all.each do |review|
+        review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill}})
+      end
     end
     
-     it 'does not get new points' do
-      expect(@user.points_for_review(5).count).to be 0
-    end
-    
-    it 'does not get undue points' do
-      @user.user_points.update_all review_due_date: DateTime.now.tomorrow.to_date # do not user Date.tomorrow here, there is a subtle bug with it
-      expect(@user.points_for_review(5).count).to be 0
-    end
-    
-    it 'gets the right number of points' do
-      @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
+    it 'gets the right number of reviewed skills' do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date # do not use Date.yesterday here, there is a subtle bug with it
       expect(@user.points_for_review(5).count).to be 5
     end
-        
+    
+    it 'does not get new points' do
+      @user.review_skills.update_all review_due_date: DateTime.now.tomorrow.to_date
+      3.Points
+      expect(@user.points_for_review(5).count).to be 0
+    end
+    
+    it 'does not get undue reviewed skills' do
+      @user.review_skills.update_all review_due_date: DateTime.now.tomorrow.to_date
+      expect(@user.points_for_review(5).count).to be 0
+    end
+    
+    it 'does not get skills that parent reviews are inactive' do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
+      Review.update_all is_active: false
+      expect(@user.points_for_review(5).count).to be 0
+    end
+    
+    it "returns skill name instead of skill code" do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
+      expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review(5).first.reviewed_skill
+    end
+    
   end
+  
+  #describe 'points_for_review_early' do
+  #  
+  #  before :each do
+  #    
+  #    data = [
+  #      {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day},
+  #      {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day},
+  #      {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today},
+  #      {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day},
+  #      {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day}
+  #    ]
+  #     
+  #    @up4, @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+  #    
+  #  end
+  #  
+  #  it 'gets the right number of points' do
+  #    expect(@user.points_for_review_early(3).count).to be 3
+  #  end
+  #  
+  #  it 'favors points small review_due_date' do
+  #    expect(@user.points_for_review_early(3).map(&:id).sort).to eq [@up1.id, @up2.id, @up3.id].sort
+  #  end
+  #  
+  #  it 'excludes points that has already reviewed today' do
+  #    expect(@user.points_for_review_early(3).map(&:id).sort).not_to include(@reviewed_today.id)
+  #  end
+  #  
+  #end
   
   describe 'points_for_review_early' do
     
     before :each do
+            
+      review = @user.has_2_reviews(:assoc).belongs_to(2.Points).first
       
       data = [
         {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day},
@@ -44,20 +114,20 @@ describe User do
         {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day}
       ]
        
-      @up4, @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      @sk4, @sk1, @reviewed_today, @sk2, @sk3 = review.has_review_skills(data, :assoc)
       
     end
     
-    it 'gets the right number of points' do
+    it 'gets the right number of reviewed skills' do
       expect(@user.points_for_review_early(3).count).to be 3
     end
     
-    it 'favors points small review_due_date' do
-      expect(@user.points_for_review_early(3).map(&:id).sort).to eq [@up1.id, @up2.id, @up3.id].sort
+    it 'favors skills with smaller review_due_date' do
+      expect(@user.points_for_review_early(3).map(&:skill_id).sort).to eq [@sk1.id, @sk2.id, @sk3.id].sort
     end
     
     it 'excludes points that has already reviewed today' do
-      expect(@user.points_for_review_early(3).map(&:id).sort).not_to include(@reviewed_today.id)
+      expect(@user.points_for_review_early(3).map(&:skill_id).sort).not_to include(@reviewed_today.id)
     end
     
   end
@@ -86,7 +156,7 @@ describe User do
       
       point1   = @user.current_lesson.points.sample
       point2 = @user.current_lesson.next_active.points.sample
-      @user.has_user_points([{point_id: point1.id}, {point_id: point2.id}])
+      @user.has_reviews([{point_id: point1.id}, {point_id: point2.id}])
       new_points_to_learn_ids = @user.new_points_to_learn(1000).map(&:id)
       
       expect(new_points_to_learn_ids & [point1.id, point2.id]).to eq []
@@ -160,28 +230,12 @@ describe User do
       
     end
     
-    it 'considers added points to be learnt' do
-      
-      @user.put_points_to_bag(@point_ids)
-      
-      @user.user_points.each do |user_point|
-        
-        expect(user_point.effectively_reviewed_times).to be 1
-        expect(user_point.review_due_date).to eq Date.today + 4
-        expect(user_point.reviewed_times).to be 1
-        expect(user_point.last_reviewed_date).to eq Date.today
-        expect(user_point.reminded_times).to be 0
-        
-      end
-      
-    end
-    
     it 'does not add the same point twice' do
       
       @user.put_points_to_bag(@point_ids)
       @user.put_points_to_bag([@point1.id])
       
-      expect(@user.user_points.size).to be 2
+      expect(@user.points.size).to be 2
       
     end
     
@@ -190,20 +244,40 @@ describe User do
       @point1.update_attribute :is_valid, false
       @user.put_points_to_bag(@point_ids)
       
-      expect(@user.user_points.map(&:point_id)).not_to include(@point1.id)
+      expect(@user.points.map(&:id)).not_to include(@point1.id)
+      
+    end
+    
+    it 'considers added points to be learnt' do
+      
+      @user.put_points_to_bag(@point_ids)
+      
+      review_id = @user.reviews.first
+      
+      ReviewSkill::SKILLS.values.each do |skill|
+        
+        review_skill = ReviewSkill.find_by skill: skill, review_id: review_id
+        expect(review_skill).not_to be nil
+        expect(review_skill.effectively_reviewed_times).to be 1
+        expect(review_skill.reviewed_times).to be 1
+        expect(review_skill.last_reviewed_date).to eq Date.today
+        expect(review_skill.reminded_times).to be 0        
+        expect(review_skill.review_due_date).to be > Date.today
+        
+      end
       
     end
     
     it "updates user's score" do
-      expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(2)
+      expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(10)
     end
     
     it "returns added score" do
       result = @user.put_points_to_bag(@point_ids)
-      expect(result[:added_score]).to be 2
+      expect(result[:added_score]).to be 10
     end
     
-    context "points put to the user's point bag have gotten from a lesson different from current lesson" do
+    context "points put to the user's point bag that have been gotten from a lesson different from current lesson" do
       
       it "updates the user's current lesson" do
         
@@ -255,12 +329,12 @@ describe User do
     
     it "provides necessary data for notifications to be sent correctly" do
       
-      (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 3])
+      (@friend1, @friend2, @friend3 = 3.Users).serial_update(score: [1, 2, 30])
       [@level1, @level2, @level3].serial_update(highest_score: [2, 4, 6])
       @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
       @user.update_attributes(score: 1, level: @level1)
       
-      result = @user.put_points_to_bag(@point_ids) # + 2 score after being processed
+      result = @user.put_points_to_bag(@point_ids) # + 10 score after being processed
       
       expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
       
@@ -668,6 +742,56 @@ describe User do
     
   end
   
+  #describe 'calculate_score' do
+  #  
+  #  before :each do
+  #    
+  #    @point1, @point2, @point3 = 3.Points
+  #    
+  #    @data = [
+  #      {:effectively_reviewed_times => 0, point_id: @point1.id},
+  #      {:effectively_reviewed_times => 1, point_id: @point2.id},
+  #      {:effectively_reviewed_times => 2, point_id: @point3.id}
+  #    ]
+  #    
+  #  end
+  #  
+  #  it "calculate user's score by summing up effective review times of user points" do
+  #    
+  #    @user.has_user_points(@data)
+  #    
+  #    expect(@user.calculate_score).to be 3
+  #    
+  #  end
+  #  
+  #  it "ignores effective review times which is greater than 10" do
+  #    
+  #    @data.push({:effectively_reviewed_times => 11})
+  #    
+  #    @user.has_user_points(@data)
+  #    
+  #    expect(@user.calculate_score).to be 13
+  #    
+  #  end
+  #  
+  #  it "accepts an array of point ids to calculate score" do
+  #    
+  #    @user.has_user_points(@data, :assoc)
+  #    
+  #    expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
+  #    
+  #  end
+  #  
+  #  it "returns 0 if an empty array is passed in" do
+  #    
+  #    @user.has_user_points(@data, :assoc)
+  #    
+  #    expect(@user.calculate_score([])).to be 0
+  #    
+  #  end
+  #
+  #end
+
   describe 'calculate_score' do
     
     before :each do
@@ -675,16 +799,18 @@ describe User do
       @point1, @point2, @point3 = 3.Points
       
       @data = [
-        {:effectively_reviewed_times => 0, point_id: @point1.id},
-        {:effectively_reviewed_times => 1, point_id: @point2.id},
-        {:effectively_reviewed_times => 2, point_id: @point3.id}
+        {:effectively_reviewed_times => 0},
+        {:effectively_reviewed_times => 1},
+        {:effectively_reviewed_times => 2}
       ]
+      
+      @review, @review1, @review2 = @user.has_reviews([{point_id: @point1.id}, {point_id: @point2.id}, {point_id: @point3.id}], :assoc)
       
     end
     
     it "calculate user's score by summing up effective review times of user points" do
       
-      @user.has_user_points(@data)
+      @review.has_review_skills(@data)
       
       expect(@user.calculate_score).to be 3
       
@@ -694,7 +820,7 @@ describe User do
       
       @data.push({:effectively_reviewed_times => 11})
       
-      @user.has_user_points(@data)
+      @review.has_review_skills(@data)
       
       expect(@user.calculate_score).to be 13
       
@@ -702,7 +828,9 @@ describe User do
     
     it "accepts an array of point ids to calculate score" do
       
-      @user.has_user_points(@data, :assoc)
+      @review.has_review_skills [{:effectively_reviewed_times => 0}]
+      @review1.has_review_skills [{:effectively_reviewed_times => 1}]
+      @review2.has_review_skills [{:effectively_reviewed_times => 2}]
       
       expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
       
@@ -721,58 +849,59 @@ describe User do
   describe 'process_review' do
     
     before :each do
-      
-      @data = [
-        {:effectively_reviewed_times => 0},        
-        {:effectively_reviewed_times => 1},
-        {:effectively_reviewed_times => 2},
-        {:effectively_reviewed_times => 3},
-        {:effectively_reviewed_times => 4},
-        {:effectively_reviewed_times => 5},
-        {:effectively_reviewed_times => 6},
-        {:effectively_reviewed_times => 7},
-        {:effectively_reviewed_times => 8},
-        {:effectively_reviewed_times => 9},
-        {:effectively_reviewed_times => 10},
-        {:effectively_reviewed_times => 11},
-        {:effectively_reviewed_times => 12}
-      ]
-       
-      (@up0, @up1, @user_point2, @up3, @up4, @up5, @up6, @up7, @up8, @up9, @up10, @up11, @up12 = @user.has_user_points(@data, :assoc))
-      .belongs_to( @data.count.Points )
-      
+            
       @level1, @level2, @level3 = 3.Levels
       
       @user.update_attribute :level_id, @level1.id
       
+      @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to 2.Points
+      
+      @sk1_0, @sk1_1, @sk1_2, @sk1_3, @sk1_4 = @review1.has_review_skills([
+        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {:effectively_reviewed_times => 4, skill: ReviewSkill::SKILLS.fetch(:listening)}
+      ], :assoc)
+      
+      @sk2_0, @sk2_1, @sk2_2, @sk2_3, @sk2_4 = @review2.has_review_skills([
+        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {:effectively_reviewed_times => 4, skill: ReviewSkill::SKILLS.fetch(:listening)}
+      ], :assoc)
+      
     end
     
-    it 'sets effective review times correctly' do
+    it 'sets effectively reviewed times correctly' do
       
       review_data = {
-        @up0.point_id => 0,
-        @up1.point_id => 1,
-        @user_point2.point_id => 2,
-        @up3.point_id => 3
+        @review1.point_id => {ReviewSkill::SKILLS.fetch(:spelling) => 0, ReviewSkill::SKILLS.fetch(:grammar) => 1},
+        @review2.point_id => {ReviewSkill::SKILLS.fetch(:translating) => 2, ReviewSkill::SKILLS.fetch(:speaking) => 3},
       }
       
       @user.process_review(review_data)
       
-      expect(@up0.reload.effectively_reviewed_times).to be 1
-      expect(@up1.reload.effectively_reviewed_times).to be 2
-      expect(@user_point2.reload.effectively_reviewed_times).to be 2
-      expect(@up3.reload.effectively_reviewed_times).to be 1
+      expect(@sk1_0.reload.effectively_reviewed_times).to be 1
+      expect(@sk1_1.reload.effectively_reviewed_times).to be 2
+      expect(@sk2_2.reload.effectively_reviewed_times).to be 2
+      expect(@sk2_3.reload.effectively_reviewed_times).to be 1
           
     end
     
     it "updates user's core" do
-      
+            
       review_data = {
-        @up0.point_id => 0, # + 1 score after being processed
-        @up1.point_id => 1, # + 1 score after being processed
-        @user_point2.point_id => 2, # + 0 score after being processed
-        @up3.point_id => 3, # - 2 score after being processed
-        @up4.point_id => 4, # - 3 score after being processed
+        @review1.point_id => {
+          ReviewSkill::SKILLS.fetch(:spelling) => 0, # + 1 score after being processed
+          ReviewSkill::SKILLS.fetch(:grammar) => 1 # + 1 score after being processed
+        },
+        @review2.point_id => {
+          ReviewSkill::SKILLS.fetch(:translating) => 2, # + 0 score after being processed
+          ReviewSkill::SKILLS.fetch(:speaking) => 3, # - 2 score after being processed
+          ReviewSkill::SKILLS.fetch(:listening) => 4, # - 3 score after being processed
+        }
       }
       
       expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
@@ -782,8 +911,10 @@ describe User do
     it "returns score change" do
       
       review_data = {
-        @up0.point_id => 0, # + 1 score after being processed
-        @up1.point_id => 1, # + 1 score after being processed
+        @review1.point_id => {
+          ReviewSkill::SKILLS.fetch(:spelling) => 0, # + 1 score after being processed
+          ReviewSkill::SKILLS.fetch(:grammar) => 1 # + 1 score after being processed
+        }
       }
       
       result = @user.process_review(review_data)
@@ -796,8 +927,10 @@ describe User do
       before :each do                  
         
         @review_data = {
-          @up0.point_id => 0, # + 1 score after being processed
-          @up1.point_id => 1, # + 1 score after being processed          
+          @review1.point_id => {
+            ReviewSkill::SKILLS.fetch(:spelling) => 0, # + 1 score after being processed
+            ReviewSkill::SKILLS.fetch(:grammar) => 1 # + 1 score after being processed
+          }
         }
         
       end
@@ -827,7 +960,9 @@ describe User do
       
       it "returns -1 if user's level has gone down" do
         @review_data = {
-          @up3.point_id => 3, # - 2 score after being processed
+          @review2.point_id => {
+            ReviewSkill::SKILLS.fetch(:speaking) => 3, # - 2 score after being processed
+          }
         }
         @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
         result = @user.process_review(@review_data)
@@ -839,8 +974,10 @@ describe User do
     it "creates a 'ReviewPoint' action and returns the action id" do
       
       review_data = {
-        @up0.point_id => 0, # + 1 score after being processed
-        @up1.point_id => 1, # + 1 score after being processed          
+        @review1.point_id => {
+          ReviewSkill::SKILLS.fetch(:spelling) => 0, # + 1 score after being processed
+          ReviewSkill::SKILLS.fetch(:grammar) => 1 # + 1 score after being processed
+        }
       }
       
       result = @user.process_review(review_data)
@@ -858,8 +995,10 @@ describe User do
       @user.update_attributes(score: 1, level: @level1)
       
       review_data = {
-        @up0.point_id => 0, # + 1 score after being processed
-        @up1.point_id => 1, # + 1 score after being processed          
+        @review1.point_id => {
+          ReviewSkill::SKILLS.fetch(:spelling) => 0, # + 1 score after being processed
+          ReviewSkill::SKILLS.fetch(:grammar) => 1 # + 1 score after being processed
+        }
       }
       
       result = @user.process_review(review_data)

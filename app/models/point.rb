@@ -40,7 +40,9 @@ class Point < ActiveRecord::Base
   
   has_many :questions, dependent: :destroy  
   has_many :examples, dependent: :destroy
-  has_many :user_points, dependent: :destroy  
+  has_many :user_points, dependent: :destroy
+  has_many :reviews, dependent: :destroy
+  has_many :review_skills, through: :reviews
   has_many :variations, class_name: 'WordVariation', dependent: :destroy
   has_many :valid_questions, -> {where :is_valid => true}, :class_name => 'Question'
   has_one :first_example, :class_name => 'Example', :foreign_key => 'point_id'

@@ -18,7 +18,7 @@
     %show_level{"data" => "level_data"}
     
     #review_pane{'ng-show' => 'review_active', 'x-shake' => 'review.shake_pane'}
-    
+      
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'spelling'", src: '"templates/review_spelling.html"'}
       
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'grammar'",src: '"templates/review_grammar.html"'}

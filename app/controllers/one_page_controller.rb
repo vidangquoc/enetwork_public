@@ -10,7 +10,6 @@ class OnePageController < ApplicationController
   private
   
   def ssl_configured?
-    return true
     Rails.env.production?
   end
   
