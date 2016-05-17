@@ -201,9 +201,9 @@ class User < ActiveRecord::Base
     
   end
   
-  def has_due_points?
-    user_points.due.any?
-  end
+  #def has_due_points?
+  #  user_points.due.any?
+  #end
   
   def top_friends(max=10)    
     ids = friends.select('users.id').map(&:id).push(self.id)

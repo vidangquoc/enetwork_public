@@ -1,4 +1,12 @@
 class ReviewSkill < ActiveRecord::Base
+  
+  SPACING_FACTORS = {
+    spelling:     2,
+    grammar:      2.5,
+    translating:  3,
+    speaking:     3.5,
+    listening:    2.2
+  }
     
   SKILLS = {
     spelling:     0,
@@ -61,7 +69,7 @@ class ReviewSkill < ActiveRecord::Base
   end  
   
   def update_review_due_date()
-    self.review_due_date = Date.today + 2**(effectively_reviewed_times + 1)
+    self.review_due_date = Date.today + spacing_factor**(effectively_reviewed_times + 1)
   end
   
   def increase_reviewed_times()
@@ -74,6 +82,13 @@ class ReviewSkill < ActiveRecord::Base
   
   def update_reminded_times(reminded_times)
     self.reminded_times += reminded_times
+  end
+  
+  private
+  
+  def spacing_factor
+    skill_symbol = ReviewSkill::SKILLS.find{|key, value| value == self.skill}.first
+    ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
   end
   
 end

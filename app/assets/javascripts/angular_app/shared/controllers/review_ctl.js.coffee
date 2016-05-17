@@ -379,7 +379,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
       
-  review_data_available_in_local_storage = -> return false; #reviewDataStorer.review_data_available()
+  review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
   
   detect_if_reviewing_points_are_submited_somewhere_else = ->
     

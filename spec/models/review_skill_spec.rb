@@ -84,14 +84,25 @@ describe ReviewSkill do
     
     describe 'update_review_due_date' do
         
-      it 'updates review_due_date according to effectively_reviewed_times' do
-                           
-        effectively_reviewed_times = [1, 2, 3,  4,  5 ]
-        review_due_date_from_today = [4, 8, 16, 32, 64]
+      it 'updates review_due_date for spelling skill according to effectively_reviewed_times' do
         
-        effectively_reviewed_times.zip(review_due_date_from_today).each do |times, days|         
-          @review_skill.effectively_reviewed_times = times
-          expect {@review_skill.update_review_due_date}.to change(@review_skill, :review_due_date).to(Date.today + days.days)         
+        [:spelling, :grammar, :translating, :speaking, :listening].each do |skill_symbol|
+          
+          spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
+          
+          data = {
+            1 => spacing_factor**(1+1),
+            2 => spacing_factor**(2+1),
+            3 => spacing_factor**(3+1),
+            4 => spacing_factor**(4+1),
+            5 => spacing_factor**(5+1),
+          }
+          
+          data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
+            review_skill = ReviewSkill.new skill: ReviewSkill::SKILLS.fetch(skill_symbol) , effectively_reviewed_times: effectively_reviewed_times
+            expect {review_skill.update_review_due_date}.to change(review_skill, :review_due_date).to(Date.today + review_due_date_from_today.days)         
+          end
+          
         end
         
       end         

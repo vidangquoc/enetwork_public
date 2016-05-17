@@ -1,30 +1,5 @@
 class UserPointsController < ApplicationController
-    
-  #def init_review
-  #  
-  #  @around_levels = current_user.level.around_levels
-  #  
-  #  @number_of_learnt_points = current_user.user_points.size
-  #  
-  #  @number_of_due_points = current_user.user_points.due.size
-  #  
-  #  if @number_of_due_points > 0    
-  #    @points = get_points_to_review
-  #    @mode = 'reviewing'
-  #  else
-  #    @points = get_new_points_to_learn
-  #    if @points.count > 0
-  #      @mode = 'learning'
-  #    else
-  #      @points = get_points_to_review_early
-  #      @mode = 'reviewing_early'
-  #    end
-  #  end
-  #  
-  #  render template: "user_points/init_review.json"
-  #  
-  #end
-  
+      
   def init_review
     
     @around_levels = current_user.level.around_levels
@@ -35,8 +10,7 @@ class UserPointsController < ApplicationController
     
     if @number_of_due_points > 0    
       @points = get_points_to_review
-      @mode = 'reviewing'
-      Log.debug @points.inspect
+      @mode = 'reviewing'      
     else
       @points = get_new_points_to_learn
       if @points.count > 0
@@ -54,8 +28,6 @@ class UserPointsController < ApplicationController
   def process_review
     
     mode = params[:mode]
-    
-    Log.debug params[:reminded_times]
     
     if mode == 'reviewing'
       
@@ -134,15 +106,15 @@ class UserPointsController < ApplicationController
   private
     
   def get_points_to_review
-    current_user.points_for_review(Constants.reviewing_number_of_points)
+    current_user.points_for_review(Constants.number_of_skills_for_reviewing)
   end
   
   def get_new_points_to_learn
-    current_user.new_points_to_learn(Constants.reviewing_number_of_points)
+    current_user.new_points_to_learn(Constants.number_of_new_points_to_learn)
   end
   
   def get_points_to_review_early
-    current_user.points_for_review_early(Constants.reviewing_number_of_points)
+    current_user.points_for_review_early(Constants.number_of_skills_for_reviewing)
   end
   
 end

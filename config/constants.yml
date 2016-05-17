@@ -20,22 +20,19 @@ yahoo_mail_contacts:
     consumer_id: dj0yJmk9eHJoNE96YkdBNFhtJmQ9WVdrOVVVdzFhVGg2TkhVbWNHbzlPVGN3TURnd05qWXkmcz1jb25zdW1lcnNlY3JldCZ4PTZm
     consumer_secret: 0fd12382795f69cd71a1bde317103178fe02eee0
     
-reviewing_number_of_points:
-  production: 10
-  development: 15
-  test: 10
+number_of_new_points_to_learn:
+  production: 7
+  development: 3
+  test: 3
+  
+number_of_skills_for_reviewing:
+  production: 15
+  development: 6
+  test: 6
     
 system_email: Encake<no-reply@encake.com>
 
 domain: encake.com
-
-max_questions_for_lesson_test: 20
-
-lesson_test_passing_percent: 80
-
-allowed_time_per_question: 30
-
-allowed_to_retake_test_after: 1
 
 push_notification_key:
   production:
