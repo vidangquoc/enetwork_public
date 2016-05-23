@@ -23,8 +23,10 @@ app.factory 'reviewTracker', ->
     data: ->
       
       point_ids = (point.id for point in @points)
+       
+      skills = ([point.id, point.reviewed_skill]  for point in @points)
       
-      {point_ids: point_ids, turn: @turn, big_turn: @big_turn, reminded_indexes: @reminded_indexes, current_index: @current_index}
+      {point_ids: point_ids, skills: skills, turn: @turn, big_turn: @big_turn, reminded_indexes: @reminded_indexes, current_index: @current_index}
           
     current_point: -> @points[@current_index]
       

@@ -9,29 +9,7 @@ describe User do
     @user.belongs_to Level.one
     @user.reload
   end
-  
-  #describe 'points_for_review' do
-  #  
-  #  before :each do
-  #    @user.has_10_user_points(:assoc).belongs_to(10.Points)
-  #  end
-  #  
-  #   it 'does not get new points' do
-  #    expect(@user.points_for_review(5).count).to be 0
-  #  end
-  #  
-  #  it 'does not get undue points' do
-  #    @user.user_points.update_all review_due_date: DateTime.now.tomorrow.to_date # do not user Date.tomorrow here, there is a subtle bug with it
-  #    expect(@user.points_for_review(5).count).to be 0
-  #  end
-  #  
-  #  it 'gets the right number of points' do
-  #    @user.user_points.update_all review_due_date: DateTime.now.yesterday.to_date # do not user Date.yesterday here, there is a subtle bug with it
-  #    expect(@user.points_for_review(5).count).to be 5
-  #  end
-  #      
-  #end
-  
+    
   describe 'points_for_review' do
     
     before :each do
@@ -69,37 +47,7 @@ describe User do
     end
     
   end
-  
-  #describe 'points_for_review_early' do
-  #  
-  #  before :each do
-  #    
-  #    data = [
-  #      {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day},
-  #      {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day},
-  #      {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today},
-  #      {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day},
-  #      {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day}
-  #    ]
-  #     
-  #    @up4, @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
-  #    
-  #  end
-  #  
-  #  it 'gets the right number of points' do
-  #    expect(@user.points_for_review_early(3).count).to be 3
-  #  end
-  #  
-  #  it 'favors points small review_due_date' do
-  #    expect(@user.points_for_review_early(3).map(&:id).sort).to eq [@up1.id, @up2.id, @up3.id].sort
-  #  end
-  #  
-  #  it 'excludes points that has already reviewed today' do
-  #    expect(@user.points_for_review_early(3).map(&:id).sort).not_to include(@reviewed_today.id)
-  #  end
-  #  
-  #end
-  
+    
   describe 'points_for_review_early' do
     
     before :each do
@@ -130,6 +78,73 @@ describe User do
       expect(@user.points_for_review_early(3).map(&:skill_id).sort).not_to include(@reviewed_today.id)
     end
     
+  end
+  
+  describe 'load_points_by_skills' do
+    
+    before :each do
+            
+      @level1, @level2, @level3 = 3.Levels
+      
+      @user.update_attribute :level_id, @level1.id
+      
+      @point1, @point2 = 2.Points
+      
+      @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to [@point1, @point2]
+      
+      @review1.has_review_skills([
+        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {skill: ReviewSkill::SKILLS.fetch(:listening)}
+      ], :assoc)
+      
+      @review2.has_review_skills([
+        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {skill: ReviewSkill::SKILLS.fetch(:listening)}
+      ], :assoc)
+      
+    end
+    
+    it 'loads the right skills' do
+        
+      points = @user.load_points_by_skills([[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+      
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'spelling'], [@point2.id, 'grammar']]
+      
+    end
+    
+    it 'returns skills in the correct order' do
+      
+      points = @user.load_points_by_skills([[@point2.id, 'grammar'], [@point1.id, 'spelling']])
+      
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point2.id, 'grammar'], [@point1.id, 'spelling']]
+      
+    end
+    
+    it 'does not load skills of other users' do
+      
+      user2 = User.one
+      
+      user2.update_attribute :level_id, @level1.id
+      
+      review = user2.has_1_reviews(:assoc).belongs_to([@point1]).first
+      
+      review.has_review_skills([
+        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:grammar)},
+      ], :assoc)
+      
+      points = @user.load_points_by_skills([[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+      
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'spelling'], [@point2.id, 'grammar']]      
+      
+    end
+      
   end
   
   describe 'new_points_to_learn' do
@@ -838,7 +853,7 @@ describe User do
     
     it "returns 0 if an empty array is passed in" do
       
-      @user.has_user_points(@data, :assoc)
+      @user.has_review_skills(@data, :assoc)
       
       expect(@user.calculate_score([])).to be 0
       
@@ -1043,31 +1058,43 @@ describe User do
       
     end
     
-  end  
-  
-  describe 'today_reviewed_points_exist' do
+  end 
+    
+  describe 'today_reviewed_skills_exist' do
     
     before :each do
       
-      data = [
-        {:last_reviewed_date => Date.today - 1.day},
-        {:last_reviewed_date => Date.today},
-        {:last_reviewed_date => Date.today - 2.day},
-        {:last_reviewed_date => Date.today - 3.day}
-      ]
-       
-      @up1, @reviewed_today, @up2, @up3 = @user.has_user_points(data, :assoc).belongs_to( data.count.Points, :assoc)
+      @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to(2.Points)
+      
+      @review1.has_review_skills([
+        {skill: ReviewSkill::SKILLS[:spelling], :last_reviewed_date => Date.today - 1.day},
+        {skill: ReviewSkill::SKILLS[:grammar], :last_reviewed_date => Date.today}
+      ]);
+      
+      @review2.has_review_skills([
+        {skill: ReviewSkill::SKILLS[:translating], :last_reviewed_date => Date.today - 2.day},
+        {skill: ReviewSkill::SKILLS[:speaking], :last_reviewed_date => Date.today - 3.day},
+        {skill: ReviewSkill::SKILLS[:listening], :last_reviewed_date => Date.today - 4.day}
+      ]);
       
       @point_not_in_bag = 1.Point.first
       
     end
     
-    it 'returns true if there is at least one point already reviewed today' do
-      expect(@user.today_reviewed_points_exist?([@up1.id, @reviewed_today.id, @up2.id])).to be true
+    it 'returns true if there is at least one skill already reviewed today' do
+      expect(@user.today_reviewed_skills_exist?([
+        [@review1.point_id, "grammar"], #this skill has been reviewed today
+        [@review1.point_id, "spelling"], 
+        [@review2.point_id, "translating"]
+      ])).to be true
     end
     
-    it 'returns false if there are no points already reviewed today' do
-      expect(@user.today_reviewed_points_exist?([ @up1.id, @up2.id, @up3.id, @point_not_in_bag.id])).to be false
+    it 'returns false if there are no skills already reviewed today' do
+      expect(@user.today_reviewed_skills_exist?([
+        [@review1.point_id, "spelling"],
+        [@review2.point_id, "translating"],
+        [@point_not_in_bag.id, "spelling"]
+      ])).to be false
     end
     
   end

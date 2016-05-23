@@ -9,23 +9,24 @@ app.factory 'reviewedSkillBuilder', ->
       points_with_reviewed_skill = []
       
       for point in points
+                
+        if point.reviewed_skill? && point.reviewed_skill
+          
+          points_with_reviewed_skill.push(point)
         
-        if ! point.reviewed_skill?
+        else
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
-        
-        else
           
-          points_with_reviewed_skill.push(point)
           
       points_groupped_by_skill = []
       
       for reviewed_skill in ['spelling', 'grammar', 'translating', 'speaking', 'listening']    
         
         for point in points_with_reviewed_skill
-        
+          
           points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
       
       points_groupped_by_skill  

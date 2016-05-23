@@ -58,7 +58,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         
   load_review_data_from_server = ->
     
-    httpApi.get('/user_points/init_review').then (response)->
+    httpApi.get('/reviews/init_review').then (response)->
         
       $scope.states.mode = response.data.mode
       
@@ -69,17 +69,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       $scope.total_points = response.data.total_points
       
       $scope.states.show_reminding = false
-      
+              
       init_review({points: response.data.points})
       
   init_review = (data, points_restored = false) ->
     
     register_sounds(data.points)
-    
+  
     data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode)
     
     reviewTracker.reset(data, change_phase)
-          
+            
     $scope.review_active = true
     
     $scope.enable_window_keyup()
@@ -100,7 +100,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.disable_window_keyup()
     
-    httpApi.post( '/user_points/process_review', reminded_times: reviewTracker.reminded_times(), mode: $scope.states.mode )
+    httpApi.post( '/reviews/process_review', reminded_times: reviewTracker.reminded_times(), mode: $scope.states.mode )
     
     .then (response) =>
       
@@ -351,15 +351,13 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
 
   store_review_data = ->
     
-    $scope.review_times = reviewTracker.reminded_times();
-    
     reviewDataStorer.store($scope.states, reviewTracker.data())
     
   restore_review_data = ->  
     
     stored_data = reviewDataStorer.restore()
     
-    httpApi.post('/user_points/load_reviewing_points', point_ids: stored_data.review_data.point_ids).then (response)->
+    httpApi.post('/reviews/load_points_being_reivewed', mode: stored_data.states.mode, skills: stored_data.review_data.skills).then (response)->
       
       $scope.states = stored_data.states
   
@@ -379,17 +377,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       load_review_data_from_server()
       
-  review_data_available_in_local_storage = -> reviewDataStorer.review_data_available()
+  review_data_available_in_local_storage = -> return reviewDataStorer.review_data_available()
   
-  detect_if_reviewing_points_are_submited_somewhere_else = ->
-    
-    httpApi.post('/user_points/today_reviewed_points_exist', point_ids: reviewTracker.data().point_ids).then (response) ->
-      
-      if response.data.exist
-      
-        reviewDataStorer.clear()
-        
-        $scope.logout()
+  #detect_if_reviewing_points_are_submited_somewhere_else = ->
+  #  
+  #  httpApi.post('/reviews/today_reviewed_skills_exist', point_ids: reviewTracker.data().point_ids).then (response) ->
+  #    
+  #    if response.data.exist
+  #    
+  #      reviewDataStorer.clear()
+  #      
+  #      $scope.logout()
         
   #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used
   $timeout -> init_page()

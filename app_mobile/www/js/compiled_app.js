@@ -41,9 +41,8 @@ app.run(function($ionicPlatform) {
 app.constant("Constants", {
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://192.168.100.4:3000/',
-  asset_host: 'http://192.168.100.4:3000/',
-  run_on_test_device: true
+  api_endpoint: 'http://localhost:3000/',
+  asset_host: 'http://localhost:3000/'
 });
 
 
@@ -1583,7 +1582,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, detect_if_reviewing_points_are_submited_somewhere_else, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1624,7 +1623,7 @@ app.controller('ReviewCtrl', [
       }, true);
     };
     load_review_data_from_server = function() {
-      return httpApi.get('/user_points/init_review').then(function(response) {
+      return httpApi.get('/reviews/init_review').then(function(response) {
         $scope.states.mode = response.data.mode;
         $scope.level_data = {
           around_levels: response.data.around_levels,
@@ -1659,7 +1658,7 @@ app.controller('ReviewCtrl', [
       }
       $scope.review_active = false;
       $scope.disable_window_keyup();
-      return httpApi.post('/user_points/process_review', {
+      return httpApi.post('/reviews/process_review', {
         reminded_times: reviewTracker.reminded_times(),
         mode: $scope.states.mode
       }).then((function(_this) {
@@ -1764,7 +1763,7 @@ app.controller('ReviewCtrl', [
         set_correct_grammar_answer();
       }
       reviewTracker.record_reminding();
-      if ($scope.current_point.reviewed_skill === 'spelling' && $scope.current_point.reviewed_skill !== 'speaking') {
+      if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking') {
         return play_sound();
       }
     };
@@ -1912,8 +1911,9 @@ app.controller('ReviewCtrl', [
     restore_review_data = function() {
       var stored_data;
       stored_data = reviewDataStorer.restore();
-      return httpApi.post('/user_points/load_reviewing_points', {
-        point_ids: stored_data.review_data.point_ids
+      return httpApi.post('/reviews/load_points_being_reivewed', {
+        mode: stored_data.states.mode,
+        skills: stored_data.review_data.skills
       }).then(function(response) {
         $scope.states = stored_data.states;
         $scope.level_data = {
@@ -1931,16 +1931,6 @@ app.controller('ReviewCtrl', [
     };
     review_data_available_in_local_storage = function() {
       return reviewDataStorer.review_data_available();
-    };
-    detect_if_reviewing_points_are_submited_somewhere_else = function() {
-      return httpApi.post('/user_points/today_reviewed_points_exist', {
-        point_ids: reviewTracker.data().point_ids
-      }).then(function(response) {
-        if (response.data.exist) {
-          reviewDataStorer.clear();
-          return $scope.logout();
-        }
-      });
     };
     return $timeout(function() {
       return init_page();
@@ -1984,9 +1974,9 @@ app.controller('TestCtrl', [
         return $scope.$broadcast('scroll.refreshComplete');
       }), 2000);
     };
-    $scope.source = "I am a docmor.";
-    $scope.dest = "I'm a doctor";
-    $scope.dests = ['I love your', 'I lova your'];
+    $scope.source = "he doesn't know why you're settling bottle";
+    $scope.dest = "I am a doctor, she is a architect Are you an student?";
+    $scope.dests = ["I love you 373 times more than I can say"];
     $scope.test = {};
     return $scope.test.s_model = 'AAA';
   }
@@ -2146,25 +2136,21 @@ angular.module('diff-match-patch', []).factory('dmp', function() {
      * @private
      */
     wordsToCharsMunge = function(text) {
-      var chars, word, wordArrayLength, wordEnd, wordStart;
+      var chars, i, len, word, wordArrayLength, words;
       text = text.replace(/\s/, ' ');
       chars = '';
-      wordStart = 0;
-      wordEnd = -1;
       wordArrayLength = wordArray.length;
-      while (wordEnd < text.length - 1) {
-        wordEnd = text.indexOf(' ', wordStart);
-        if (wordEnd === -1) {
-          wordEnd = text.length - 1;
-        }
-        word = text.substring(wordStart, wordEnd + 1);
-        wordStart = wordEnd + 1;
-        if ((wordHash.hasOwnProperty ? wordHash.hasOwnProperty(word) : wordHash[word] !== void 0)) {
-          chars += String.fromCharCode(wordHash[word]);
-        } else {
-          chars += String.fromCharCode(wordArrayLength);
-          wordHash[word] = wordArrayLength;
-          wordArray[wordArrayLength++] = word;
+      words = text.split(/([\s|\.\?\,\!\:\"\'])/);
+      for (i = 0, len = words.length; i < len; i++) {
+        word = words[i];
+        if (word !== "") {
+          if ((wordHash.hasOwnProperty ? wordHash.hasOwnProperty(word) : wordHash[word] !== void 0)) {
+            chars += String.fromCharCode(wordHash[word]);
+          } else {
+            chars += String.fromCharCode(wordArrayLength);
+            wordHash[word] = wordArrayLength;
+            wordArray[wordArrayLength++] = word;
+          }
         }
       }
       return chars;
@@ -2291,11 +2277,26 @@ angular.module('diff-match-patch', []).factory('dmp', function() {
       }
     },
     createWordDiffHtml: function(left, right, options) {
-      var diffs;
+      var case_insensitive_diffs, diffs, i, index, len, next_operation, operation, previous_operation, ref;
       if (assertArgumentsIsStrings(left, right)) {
         diffs = diffWords(left, right);
         charsToWords(diffs.diffs, diffs.wordArray);
-        return createHtmlFromDiffs(diffs.diffs, displayType.INSDEL, options);
+        case_insensitive_diffs = [];
+        ref = diffs.diffs;
+        for (index = i = 0, len = ref.length; i < len; index = ++i) {
+          operation = ref[index];
+          previous_operation = diffs.diffs[index - 1];
+          next_operation = diffs.diffs[index + 1];
+          if (operation[0] === -1 && (next_operation != null) && operation[1].toLowerCase() === next_operation[1].toLowerCase()) {
+            operation[0] = 0;
+          }
+          if (operation[0] === +1 && (previous_operation != null) && operation[1].toLowerCase() === previous_operation[1].toLowerCase()) {
+            continue;
+          }
+          case_insensitive_diffs.push(operation);
+        }
+        new diff_match_patch().diff_cleanupSemantic(case_insensitive_diffs);
+        return createHtmlFromDiffs(case_insensitive_diffs, displayType.INSDEL, options);
       } else {
         return '';
       }
@@ -2550,6 +2551,566 @@ app.service('HttpResponseErrorInterceptor', [
 ]).config([
   '$httpProvider', function($httpProvider) {
     return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
+  }
+]);
+
+app.factory('date', [
+  function() {
+    return {
+      current_timestamp: function() {
+        return Date.now();
+      },
+      add_days: function(timestamp, days) {
+        return new Date(timestamp + days * 24 * 60 * 60 * 1000).getTime();
+      }
+    };
+  }
+]);
+
+app.factory('gateKeeper', [
+  '$injector', function($injector) {
+    var $q, $rootScope, $state, $timeout, Auth, GateKeeper;
+    $q = $injector.get('$q');
+    $timeout = $injector.get('$timeout');
+    $state = $injector.get('$state');
+    Auth = $injector.get('Auth');
+    $rootScope = $injector.get('$rootScope');
+    GateKeeper = (function() {
+      function GateKeeper() {}
+
+      GateKeeper.prototype.check = function() {
+        var deferred;
+        deferred = $q.defer();
+        Auth.currentUser().then(function(user) {
+          $rootScope.currentUser = user;
+          return deferred.resolve();
+        }, function() {
+          $timeout(function() {
+            return $state.go('anonymous.login');
+          });
+          return deferred.reject;
+        });
+        return deferred.promise;
+      };
+
+      return GateKeeper;
+
+    })();
+    return new GateKeeper();
+  }
+]);
+
+app.factory("httpApi", [
+  '$http', 'Constants', function($http, Constants) {
+    var api_url, httpApi, remove_slashes_at_the_beginning;
+    httpApi = function(config) {
+      config.url = api_url(config.url);
+      return $http(config);
+    };
+    httpApi.get = function(url, config) {
+      return $http.get(api_url(url), config);
+    };
+    httpApi.post = function(url, data, config) {
+      return $http.post(api_url(url), data, config);
+    };
+    httpApi.put = function(url, data, config) {
+      return $http.put(api_url(url), data, config);
+    };
+    httpApi["delete"] = function(url, config) {
+      return $http["delete"](api_url(url), config);
+    };
+    remove_slashes_at_the_beginning = function(url) {
+      return url.replace(/^(\s)*(\/)*/, '');
+    };
+    api_url = function(url) {
+      return Constants.api_endpoint + remove_slashes_at_the_beginning(url);
+    };
+    return httpApi;
+  }
+]);
+
+app.factory('invalidPointDetector', [
+  'serverLogger', function(serverLogger) {
+    var InvalidPointDetector;
+    InvalidPointDetector = (function() {
+      function InvalidPointDetector() {}
+
+      InvalidPointDetector.prototype.detect = function(point) {
+        var message;
+        message = "";
+        if (point == null) {
+          message += "Current point is undefined or null";
+        } else {
+          if (!point.is_private) {
+            if (point.sound == null) {
+              message += " no sound.";
+            }
+            if (point.main_example == null) {
+              message += " no main example.";
+            } else if (point.main_example.sound == null) {
+              message += " main example has no sound";
+            }
+            if (point.question == null) {
+              message += " no question.";
+            } else {
+              if (point.question.answers.length <= 1) {
+                message += " question has less than two answers.";
+              }
+              if (point.question.right_answer_id == null) {
+                message += " question has no specified answer";
+              }
+            }
+          }
+        }
+        if (message !== "") {
+          message = "Invalid point {id: " + (point != null ? point.id : void 0) + ", content: " + (point != null ? point.content : void 0) + "}." + message;
+          return serverLogger.log(message);
+        }
+      };
+
+      return InvalidPointDetector;
+
+    })();
+    return new InvalidPointDetector();
+  }
+]);
+
+app.factory('platform', [
+  '$injector', function($injector) {
+    var PlatForm;
+    PlatForm = (function() {
+      function PlatForm() {}
+
+      PlatForm.prototype.is_mobile_app = function() {
+        return $injector.has('$ionicPlatform');
+      };
+
+      PlatForm.prototype.is_web_app = function() {
+        return !this.is_mobile_app();
+      };
+
+      return PlatForm;
+
+    })();
+    return new PlatForm();
+  }
+]);
+
+app.factory('reviewDataStorer', [
+  '$injector', function($injector) {
+    var $filter, $rootScope, ReviewDataStorer, localStorageService, serverLogger;
+    $filter = $injector.get('$filter');
+    $rootScope = $injector.get('$rootScope');
+    serverLogger = $injector.get('serverLogger');
+    localStorageService = $injector.get('localStorageService');
+    if (!localStorageService.isSupported) {
+      serverLogger.log("Local Storage is not supported");
+    }
+    ReviewDataStorer = (function() {
+      function ReviewDataStorer() {}
+
+      ReviewDataStorer.prototype.store = function(states, data) {
+        if (this.local_storage_supported()) {
+          return localStorageService.set(this.storage_key(), {
+            valid_date: this.format_date(new Date()),
+            states: states,
+            review_data: data
+          });
+        }
+      };
+
+      ReviewDataStorer.prototype.restore = function() {
+        if (this.local_storage_supported()) {
+          return localStorageService.get(this.storage_key());
+        }
+      };
+
+      ReviewDataStorer.prototype.review_data_available = function() {
+        var ref, stored_data;
+        if (this.local_storage_supported()) {
+          stored_data = localStorageService.get(this.storage_key());
+          return ((stored_data != null ? stored_data.valid_date : void 0) != null) && stored_data.valid_date === this.format_date(new Date()) && ((ref = stored_data.review_data.point_ids) != null ? ref.length : void 0) > 0;
+        } else {
+          return false;
+        }
+      };
+
+      ReviewDataStorer.prototype.clear = function() {
+        return localStorageService.remove(this.storage_key(), null);
+      };
+
+      ReviewDataStorer.prototype.local_storage_supported = function() {
+        return localStorageService.isSupported;
+      };
+
+      ReviewDataStorer.prototype.storage_key = function() {
+        return 'review_data_of_user_' + $rootScope.currentUser.id;
+      };
+
+      ReviewDataStorer.prototype.format_date = function(date) {
+        return $filter('date')(date, 'MM/dd/yyyy');
+      };
+
+      return ReviewDataStorer;
+
+    })();
+    return new ReviewDataStorer();
+  }
+]);
+
+app.factory('reviewInactivityDetector', [
+  '$injector', function($injector) {
+    var $interval, ReviewInactivityDetector, date;
+    $interval = $injector.get('$interval');
+    date = $injector.get('date');
+    ReviewInactivityDetector = (function() {
+      function ReviewInactivityDetector() {}
+
+      ReviewInactivityDetector.prototype.last_active_at = date.current_timestamp();
+
+      ReviewInactivityDetector.prototype.interval = null;
+
+      ReviewInactivityDetector.prototype.callback = null;
+
+      ReviewInactivityDetector.prototype.start = function(callback) {
+        this.callback = callback;
+        if (typeof interval === "undefined" || interval === null) {
+          return this.interval = $interval((function(_this) {
+            return function() {
+              return _this.detect_inactivity();
+            };
+          })(this), 1000);
+        }
+      };
+
+      ReviewInactivityDetector.prototype.track_last_activitiy = function() {
+        return this.last_active_at = date.current_timestamp();
+      };
+
+      ReviewInactivityDetector.prototype.detect_inactivity = function() {
+        if (date.current_timestamp() - this.last_active_at > 120 * 1000) {
+          this.last_active_at = date.current_timestamp();
+          if (this.callback != null) {
+            return this.callback();
+          }
+        }
+      };
+
+      ReviewInactivityDetector.prototype.stop = function() {
+        $interval.cancel(this.interval);
+        this.interval = null;
+        return this.callback = null;
+      };
+
+      return ReviewInactivityDetector;
+
+    })();
+    return new ReviewInactivityDetector();
+  }
+]);
+
+var indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; };
+
+app.factory('reviewTracker', function() {
+  var ReviewTracker;
+  ReviewTracker = (function() {
+    function ReviewTracker() {
+      this.reset({
+        points: []
+      });
+    }
+
+    ReviewTracker.prototype.reset = function(data, end_turn) {
+      this.points = data.points;
+      this.turn = data.turn || 1;
+      this.big_turn = data.big_turn || 1;
+      this.reminded_indexes = data.reminded_indexes || {};
+      this.end_turn = end_turn || null;
+      return this.current_index = data.current_index || 0;
+    };
+
+    ReviewTracker.prototype.data = function() {
+      var point, point_ids, skills;
+      point_ids = (function() {
+        var j, len, ref, results;
+        ref = this.points;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          point = ref[j];
+          results.push(point.id);
+        }
+        return results;
+      }).call(this);
+      skills = (function() {
+        var j, len, ref, results;
+        ref = this.points;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          point = ref[j];
+          results.push([point.id, point.reviewed_skill]);
+        }
+        return results;
+      }).call(this);
+      return {
+        point_ids: point_ids,
+        skills: skills,
+        turn: this.turn,
+        big_turn: this.big_turn,
+        reminded_indexes: this.reminded_indexes,
+        current_index: this.current_index
+      };
+    };
+
+    ReviewTracker.prototype.current_point = function() {
+      return this.points[this.current_index];
+    };
+
+    ReviewTracker.prototype.next_point = function() {
+      var previous_big_turn, previous_point;
+      previous_point = this.current_point();
+      previous_big_turn = this.big_turn;
+      this._next();
+      if (this.current_point().id === previous_point.id && this.current_point().reviewed_skill === previous_point.reviewed_skill && this.big_turn === previous_big_turn) {
+        this._next();
+      }
+      return this.current_point();
+    };
+
+    ReviewTracker.prototype.previous_point = function() {
+      this._previous();
+      return this.current_point();
+    };
+
+    ReviewTracker.prototype.record_reminding = function() {
+      var ref;
+      if (!(this.turn in this.reminded_indexes)) {
+        this.reminded_indexes[this.turn] = [];
+      }
+      if (ref = this.current_index, indexOf.call(this.reminded_indexes[this.turn], ref) < 0) {
+        return this.reminded_indexes[this.turn].push(this.current_index);
+      }
+    };
+
+    ReviewTracker.prototype.reminded_times = function() {
+      var index, indexes, j, k, len, len1, point, ref, ref1, reminded_times, turn;
+      reminded_times = {};
+      ref = this.reminded_indexes;
+      for (turn in ref) {
+        indexes = ref[turn];
+        for (j = 0, len = indexes.length; j < len; j++) {
+          index = indexes[j];
+          point = this.points[index];
+          if (reminded_times[point.id] != null) {
+            if ((reminded_times[point.id][point.reviewed_skill] != null)) {
+              reminded_times[point.id][point.reviewed_skill] += 1;
+            } else {
+              reminded_times[point.id][point.reviewed_skill] = 1;
+            }
+          } else {
+            reminded_times[point.id] = {};
+            reminded_times[point.id][point.reviewed_skill] = 1;
+          }
+        }
+      }
+      ref1 = this.points;
+      for (k = 0, len1 = ref1.length; k < len1; k++) {
+        point = ref1[k];
+        if (reminded_times[point.id] == null) {
+          reminded_times[point.id] = {};
+        }
+        if (reminded_times[point.id][point.reviewed_skill] == null) {
+          reminded_times[point.id][point.reviewed_skill] = 0;
+        }
+      }
+      return reminded_times;
+    };
+
+    ReviewTracker.prototype.point_count = function() {
+      return this.points.length;
+    };
+
+    ReviewTracker.prototype._next = function() {
+      var active_indexes, i, index, j, ref, ref1;
+      index = this.current_index + 1;
+      active_indexes = this._active_indexes();
+      while (true) {
+        for (i = j = ref = index, ref1 = this.points.length; ref <= ref1 ? j < ref1 : j > ref1; i = ref <= ref1 ? ++j : --j) {
+          if (indexOf.call(active_indexes, i) >= 0) {
+            index = i;
+            break;
+          }
+        }
+        if (index < this.points.length && indexOf.call(active_indexes, index) >= 0) {
+          break;
+        } else {
+          if ((this.reminded_indexes[this.turn.toString()] == null) || this.reminded_indexes[this.turn.toString()].length === 0) {
+            if (this.end_turn != null) {
+              this.end_turn(this.big_turn);
+            }
+            this.big_turn += 1;
+          }
+          this.turn += 1;
+          index = 0;
+        }
+      }
+      return this.current_index = index;
+    };
+
+    ReviewTracker.prototype._previous = function() {
+      var active_indexes, index, results;
+      index = this.current_index;
+      active_indexes = this._active_indexes();
+      results = [];
+      while (index > 0) {
+        index -= 1;
+        if (indexOf.call(active_indexes, index) >= 0) {
+          this.current_index = index;
+          break;
+        } else {
+          results.push(void 0);
+        }
+      }
+      return results;
+    };
+
+    ReviewTracker.prototype._active_indexes = function() {
+      var active_indexes, index, point;
+      active_indexes = this.reminded_indexes[(this.turn - 1).toString()];
+      if (active_indexes == null) {
+        active_indexes = (function() {
+          var j, len, ref, results;
+          ref = this.points;
+          results = [];
+          for (index = j = 0, len = ref.length; j < len; index = ++j) {
+            point = ref[index];
+            results.push(index);
+          }
+          return results;
+        }).call(this);
+      }
+      return active_indexes;
+    };
+
+    return ReviewTracker;
+
+  })();
+  return new ReviewTracker();
+});
+
+'use strict';
+app.factory('reviewedSkillBuilder', function() {
+  var ReviewedSkillBuilder;
+  ReviewedSkillBuilder = (function() {
+    function ReviewedSkillBuilder() {}
+
+    ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
+      var i, j, k, len, len1, len2, point, points_groupped_by_skill, points_with_reviewed_skill, ref, reviewed_skill;
+      points_with_reviewed_skill = [];
+      for (i = 0, len = points.length; i < len; i++) {
+        point = points[i];
+        if ((point.reviewed_skill != null) && point.reviewed_skill) {
+          points_with_reviewed_skill.push(point);
+        } else {
+          points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'spelling'));
+          points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+        }
+      }
+      points_groupped_by_skill = [];
+      ref = ['spelling', 'grammar', 'translating', 'speaking', 'listening'];
+      for (j = 0, len1 = ref.length; j < len1; j++) {
+        reviewed_skill = ref[j];
+        for (k = 0, len2 = points_with_reviewed_skill.length; k < len2; k++) {
+          point = points_with_reviewed_skill[k];
+          if (point.reviewed_skill === reviewed_skill) {
+            points_groupped_by_skill.push(point);
+          }
+        }
+      }
+      return points_groupped_by_skill;
+    };
+
+    ReviewedSkillBuilder.prototype.clone_point_for_skill = function(point, skill) {
+      point = JSON.parse(JSON.stringify(point));
+      point.reviewed_skill = skill;
+      return point;
+    };
+
+    return ReviewedSkillBuilder;
+
+  })();
+  return new ReviewedSkillBuilder();
+});
+
+app.factory('serverLogger', [
+  '$injector', function($injector) {
+    var $location, ServerLogger, deviceDetector, httpApi;
+    httpApi = $injector.get('httpApi');
+    deviceDetector = $injector.get('deviceDetector');
+    $location = $injector.get('$location');
+    ServerLogger = (function() {
+      function ServerLogger() {}
+
+      ServerLogger.prototype.log = function(content) {
+        var device_info;
+        device_info = "URL: " + $location.url();
+        device_info += " | Device: " + deviceDetector.device;
+        device_info += " | OS: " + deviceDetector.os;
+        device_info += " | OS Version: " + deviceDetector.os_version;
+        device_info += " | Browser: " + deviceDetector.browser;
+        device_info += " | Browser Version: " + deviceDetector.browser_version;
+        httpApi.post("logs", {
+          content: content,
+          type: 'Javascript',
+          device: device_info
+        }, {
+          ignore_response_error_interceptor: true
+        });
+        return typeof console !== "undefined" && console !== null ? console.log(content) : void 0;
+      };
+
+      ServerLogger.prototype.log_error = function(message) {
+        return this.log(message);
+      };
+
+      return ServerLogger;
+
+    })();
+    return new ServerLogger();
+  }
+]);
+
+app.factory('Uploader', [
+  'Upload', 'Constants', function(Upload, Constants) {
+    var Uploader;
+    Uploader = (function() {
+      function Uploader() {}
+
+      Uploader.prototype.upload = function(config) {
+        config.url = Constants.api_endpoint + config.url;
+        this._strip_null_values(config.data);
+        return Upload.upload(config);
+      };
+
+      Uploader.prototype._strip_null_values = function(object) {
+        var key, results, value;
+        results = [];
+        for (key in object) {
+          value = object[key];
+          if (value === null) {
+            results.push(delete object[key]);
+          } else if (typeof value === "object") {
+            results.push(this._strip_null_values(value));
+          } else {
+            results.push(void 0);
+          }
+        }
+        return results;
+      };
+
+      return Uploader;
+
+    })();
+    return new Uploader();
   }
 ]);
 
@@ -2867,538 +3428,3 @@ app.service('HttpResponseErrorInterceptor', [
   'use strict';
   return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
 })();
-
-app.factory('date', [
-  function() {
-    return {
-      current_timestamp: function() {
-        return Date.now();
-      },
-      add_days: function(timestamp, days) {
-        return new Date(timestamp + days * 24 * 60 * 60 * 1000).getTime();
-      }
-    };
-  }
-]);
-
-app.factory('gateKeeper', [
-  '$injector', function($injector) {
-    var $q, $rootScope, $state, $timeout, Auth, GateKeeper;
-    $q = $injector.get('$q');
-    $timeout = $injector.get('$timeout');
-    $state = $injector.get('$state');
-    Auth = $injector.get('Auth');
-    $rootScope = $injector.get('$rootScope');
-    GateKeeper = (function() {
-      function GateKeeper() {}
-
-      GateKeeper.prototype.check = function() {
-        var deferred;
-        deferred = $q.defer();
-        Auth.currentUser().then(function(user) {
-          $rootScope.currentUser = user;
-          return deferred.resolve();
-        }, function() {
-          $timeout(function() {
-            return $state.go('anonymous.login');
-          });
-          return deferred.reject;
-        });
-        return deferred.promise;
-      };
-
-      return GateKeeper;
-
-    })();
-    return new GateKeeper();
-  }
-]);
-
-app.factory("httpApi", [
-  '$http', 'Constants', function($http, Constants) {
-    var api_url, httpApi, remove_slashes_at_the_beginning;
-    httpApi = function(config) {
-      config.url = api_url(config.url);
-      return $http(config);
-    };
-    httpApi.get = function(url, config) {
-      return $http.get(api_url(url), config);
-    };
-    httpApi.post = function(url, data, config) {
-      return $http.post(api_url(url), data, config);
-    };
-    httpApi.put = function(url, data, config) {
-      return $http.put(api_url(url), data, config);
-    };
-    httpApi["delete"] = function(url, config) {
-      return $http["delete"](api_url(url), config);
-    };
-    remove_slashes_at_the_beginning = function(url) {
-      return url.replace(/^(\s)*(\/)*/, '');
-    };
-    api_url = function(url) {
-      return Constants.api_endpoint + remove_slashes_at_the_beginning(url);
-    };
-    return httpApi;
-  }
-]);
-
-app.factory('invalidPointDetector', [
-  'serverLogger', function(serverLogger) {
-    var InvalidPointDetector;
-    InvalidPointDetector = (function() {
-      function InvalidPointDetector() {}
-
-      InvalidPointDetector.prototype.detect = function(point) {
-        var message;
-        message = "";
-        if (point == null) {
-          message += "Current point is undefined or null";
-        } else {
-          if (point.sound == null) {
-            message += " no sound.";
-          }
-          if (point.main_example == null) {
-            message += " no main example.";
-          } else if (point.main_example.sound == null) {
-            message += " main example has no sound";
-          }
-          if (point.question == null) {
-            message += " no question.";
-          } else {
-            if (point.question.answers.length <= 1) {
-              message += " question has less than two answers.";
-            }
-            if (point.question.right_answer_id == null) {
-              message += " question has no specified answer";
-            }
-          }
-        }
-        if (message !== "") {
-          message = "Invalid point {id: " + (point != null ? point.id : void 0) + ", content: " + (point != null ? point.content : void 0) + "}." + message;
-          return serverLogger.log(message);
-        }
-      };
-
-      return InvalidPointDetector;
-
-    })();
-    return new InvalidPointDetector();
-  }
-]);
-
-app.factory('platform', [
-  '$injector', function($injector) {
-    var PlatForm;
-    PlatForm = (function() {
-      function PlatForm() {}
-
-      PlatForm.prototype.is_mobile_app = function() {
-        return $injector.has('$ionicPlatform');
-      };
-
-      PlatForm.prototype.is_web_app = function() {
-        return !this.is_mobile_app();
-      };
-
-      return PlatForm;
-
-    })();
-    return new PlatForm();
-  }
-]);
-
-app.factory('reviewDataStorer', [
-  '$injector', function($injector) {
-    var $filter, $rootScope, ReviewDataStorer, localStorageService, serverLogger;
-    $filter = $injector.get('$filter');
-    $rootScope = $injector.get('$rootScope');
-    serverLogger = $injector.get('serverLogger');
-    localStorageService = $injector.get('localStorageService');
-    if (!localStorageService.isSupported) {
-      serverLogger.log("Local Storage is not supported");
-    }
-    ReviewDataStorer = (function() {
-      function ReviewDataStorer() {}
-
-      ReviewDataStorer.prototype.store = function(states, data) {
-        if (this.local_storage_supported()) {
-          return localStorageService.set(this.storage_key(), {
-            valid_date: this.format_date(new Date()),
-            states: states,
-            review_data: data
-          });
-        }
-      };
-
-      ReviewDataStorer.prototype.restore = function() {
-        if (this.local_storage_supported()) {
-          return localStorageService.get(this.storage_key());
-        }
-      };
-
-      ReviewDataStorer.prototype.review_data_available = function() {
-        var ref, stored_data;
-        if (this.local_storage_supported()) {
-          stored_data = localStorageService.get(this.storage_key());
-          return ((stored_data != null ? stored_data.valid_date : void 0) != null) && stored_data.valid_date === this.format_date(new Date()) && ((ref = stored_data.review_data.point_ids) != null ? ref.length : void 0) > 0;
-        } else {
-          return false;
-        }
-      };
-
-      ReviewDataStorer.prototype.clear = function() {
-        return localStorageService.remove(this.storage_key(), null);
-      };
-
-      ReviewDataStorer.prototype.local_storage_supported = function() {
-        return localStorageService.isSupported;
-      };
-
-      ReviewDataStorer.prototype.storage_key = function() {
-        return 'review_data_of_user_' + $rootScope.currentUser.id;
-      };
-
-      ReviewDataStorer.prototype.format_date = function(date) {
-        return $filter('date')(date, 'MM/dd/yyyy');
-      };
-
-      return ReviewDataStorer;
-
-    })();
-    return new ReviewDataStorer();
-  }
-]);
-
-app.factory('reviewInactivityDetector', [
-  '$injector', function($injector) {
-    var $interval, ReviewInactivityDetector, date;
-    $interval = $injector.get('$interval');
-    date = $injector.get('date');
-    ReviewInactivityDetector = (function() {
-      function ReviewInactivityDetector() {}
-
-      ReviewInactivityDetector.prototype.last_active_at = date.current_timestamp();
-
-      ReviewInactivityDetector.prototype.interval = null;
-
-      ReviewInactivityDetector.prototype.callback = null;
-
-      ReviewInactivityDetector.prototype.start = function(callback) {
-        this.callback = callback;
-        if (typeof interval === "undefined" || interval === null) {
-          return this.interval = $interval((function(_this) {
-            return function() {
-              return _this.detect_inactivity();
-            };
-          })(this), 1000);
-        }
-      };
-
-      ReviewInactivityDetector.prototype.track_last_activitiy = function() {
-        return this.last_active_at = date.current_timestamp();
-      };
-
-      ReviewInactivityDetector.prototype.detect_inactivity = function() {
-        if (date.current_timestamp() - this.last_active_at > 120 * 1000) {
-          this.last_active_at = date.current_timestamp();
-          if (this.callback != null) {
-            return this.callback();
-          }
-        }
-      };
-
-      ReviewInactivityDetector.prototype.stop = function() {
-        $interval.cancel(this.interval);
-        this.interval = null;
-        return this.callback = null;
-      };
-
-      return ReviewInactivityDetector;
-
-    })();
-    return new ReviewInactivityDetector();
-  }
-]);
-
-var indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; };
-
-app.factory('reviewTracker', function() {
-  var ReviewTracker;
-  ReviewTracker = (function() {
-    function ReviewTracker() {
-      this.reset({
-        points: []
-      });
-    }
-
-    ReviewTracker.prototype.reset = function(data, end_turn) {
-      this.points = data.points;
-      this.turn = data.turn || 1;
-      this.big_turn = data.big_turn || 1;
-      this.reminded_indexes = data.reminded_indexes || {};
-      this.end_turn = end_turn || null;
-      return this.current_index = data.current_index || 0;
-    };
-
-    ReviewTracker.prototype.data = function() {
-      var point, point_ids;
-      point_ids = (function() {
-        var j, len, ref, results;
-        ref = this.points;
-        results = [];
-        for (j = 0, len = ref.length; j < len; j++) {
-          point = ref[j];
-          results.push(point.id);
-        }
-        return results;
-      }).call(this);
-      return {
-        point_ids: point_ids,
-        turn: this.turn,
-        big_turn: this.big_turn,
-        reminded_indexes: this.reminded_indexes,
-        current_index: this.current_index
-      };
-    };
-
-    ReviewTracker.prototype.current_point = function() {
-      return this.points[this.current_index];
-    };
-
-    ReviewTracker.prototype.next_point = function() {
-      var previous_big_turn, previous_point;
-      previous_point = this.current_point();
-      previous_big_turn = this.big_turn;
-      this._next();
-      if (this.current_point().id === previous_point.id && this.big_turn === previous_big_turn) {
-        this._next();
-      }
-      return this.current_point();
-    };
-
-    ReviewTracker.prototype.previous_point = function() {
-      this._previous();
-      return this.current_point();
-    };
-
-    ReviewTracker.prototype.record_reminding = function() {
-      var ref;
-      if (!(this.turn.toString() in this.reminded_indexes)) {
-        this.reminded_indexes[this.turn.toString()] = [];
-      }
-      if (ref = this.current_index, indexOf.call(this.reminded_indexes[this.turn.toString()], ref) < 0) {
-        return this.reminded_indexes[this.turn.toString()].push(this.current_index);
-      }
-    };
-
-    ReviewTracker.prototype.reminded_times = function() {
-      var id, index, indexes, j, k, len, len1, point, ref, ref1, reminded_times, turn;
-      reminded_times = {};
-      ref = this.reminded_indexes;
-      for (turn in ref) {
-        indexes = ref[turn];
-        for (j = 0, len = indexes.length; j < len; j++) {
-          index = indexes[j];
-          id = this.points[index].id;
-          if (id in reminded_times) {
-            reminded_times[id.toString()] += 1;
-          } else {
-            reminded_times[id] = 1;
-          }
-        }
-      }
-      ref1 = this.points;
-      for (k = 0, len1 = ref1.length; k < len1; k++) {
-        point = ref1[k];
-        if (!(point.id in reminded_times)) {
-          reminded_times[point.id] = 0;
-        }
-      }
-      return reminded_times;
-    };
-
-    ReviewTracker.prototype.point_count = function() {
-      return this.points.length;
-    };
-
-    ReviewTracker.prototype._next = function() {
-      var active_indexes, i, index, j, ref, ref1;
-      index = this.current_index + 1;
-      active_indexes = this._active_indexes();
-      while (true) {
-        for (i = j = ref = index, ref1 = this.points.length; ref <= ref1 ? j < ref1 : j > ref1; i = ref <= ref1 ? ++j : --j) {
-          if (indexOf.call(active_indexes, i) >= 0) {
-            index = i;
-            break;
-          }
-        }
-        if (index < this.points.length && indexOf.call(active_indexes, index) >= 0) {
-          break;
-        } else {
-          if ((this.reminded_indexes[this.turn.toString()] == null) || this.reminded_indexes[this.turn.toString()].length === 0) {
-            if (this.end_turn != null) {
-              this.end_turn(this.big_turn);
-            }
-            this.big_turn += 1;
-          }
-          this.turn += 1;
-          index = 0;
-        }
-      }
-      return this.current_index = index;
-    };
-
-    ReviewTracker.prototype._previous = function() {
-      var active_indexes, index, results;
-      index = this.current_index;
-      active_indexes = this._active_indexes();
-      results = [];
-      while (index > 0) {
-        index -= 1;
-        if (indexOf.call(active_indexes, index) >= 0) {
-          this.current_index = index;
-          break;
-        } else {
-          results.push(void 0);
-        }
-      }
-      return results;
-    };
-
-    ReviewTracker.prototype._active_indexes = function() {
-      var active_indexes, index, point;
-      active_indexes = this.reminded_indexes[(this.turn - 1).toString()];
-      if (active_indexes == null) {
-        active_indexes = (function() {
-          var j, len, ref, results;
-          ref = this.points;
-          results = [];
-          for (index = j = 0, len = ref.length; j < len; index = ++j) {
-            point = ref[index];
-            results.push(index);
-          }
-          return results;
-        }).call(this);
-      }
-      return active_indexes;
-    };
-
-    return ReviewTracker;
-
-  })();
-  return new ReviewTracker();
-});
-
-'use strict';
-app.factory('reviewedSkillBuilder', function() {
-  var ReviewedSkillBuilder;
-  ReviewedSkillBuilder = (function() {
-    function ReviewedSkillBuilder() {}
-
-    ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
-      var cloned_point, i, j, len, len1, point, points_with_reviewed_skill, ref, ref1, reviewed_skill, reviewed_skills, reviewed_skills_for_mode;
-      reviewed_skills_for_mode = {
-        reviewing: ['listening'],
-        reviewing_early: ['listening'],
-        learning: ['listening']
-      };
-      reviewed_skills = reviewed_skills_for_mode[for_mode];
-      points_with_reviewed_skill = [];
-      for (i = 0, len = reviewed_skills.length; i < len; i++) {
-        reviewed_skill = reviewed_skills[i];
-        for (j = 0, len1 = points.length; j < len1; j++) {
-          point = points[j];
-          if ((((ref = point.main_example) != null ? (ref1 = ref.sound) != null ? ref1.has_data : void 0 : void 0) == null) && reviewed_skill === 'listening') {
-            breake;
-          }
-          cloned_point = this.clone_point(point);
-          cloned_point.reviewed_skill = reviewed_skill;
-          points_with_reviewed_skill.push(cloned_point);
-        }
-      }
-      return points_with_reviewed_skill;
-    };
-
-    ReviewedSkillBuilder.prototype.clone_point = function(point) {
-      return JSON.parse(JSON.stringify(point));
-    };
-
-    return ReviewedSkillBuilder;
-
-  })();
-  return new ReviewedSkillBuilder();
-});
-
-app.factory('serverLogger', [
-  '$injector', function($injector) {
-    var $location, ServerLogger, deviceDetector, httpApi;
-    httpApi = $injector.get('httpApi');
-    deviceDetector = $injector.get('deviceDetector');
-    $location = $injector.get('$location');
-    ServerLogger = (function() {
-      function ServerLogger() {}
-
-      ServerLogger.prototype.log = function(content) {
-        var device_info;
-        device_info = "URL: " + $location.url();
-        device_info += " | Device: " + deviceDetector.device;
-        device_info += " | OS: " + deviceDetector.os;
-        device_info += " | OS Version: " + deviceDetector.os_version;
-        device_info += " | Browser: " + deviceDetector.browser;
-        device_info += " | Browser Version: " + deviceDetector.browser_version;
-        httpApi.post("logs", {
-          content: content,
-          type: 'Javascript',
-          device: device_info
-        }, {
-          ignore_response_error_interceptor: true
-        });
-        return typeof console !== "undefined" && console !== null ? console.log(content) : void 0;
-      };
-
-      ServerLogger.prototype.log_error = function(message) {
-        return this.log(message);
-      };
-
-      return ServerLogger;
-
-    })();
-    return new ServerLogger();
-  }
-]);
-
-app.factory('Uploader', [
-  'Upload', 'Constants', function(Upload, Constants) {
-    var Uploader;
-    Uploader = (function() {
-      function Uploader() {}
-
-      Uploader.prototype.upload = function(config) {
-        config.url = Constants.api_endpoint + config.url;
-        this._strip_null_values(config.data);
-        return Upload.upload(config);
-      };
-
-      Uploader.prototype._strip_null_values = function(object) {
-        var key, results, value;
-        results = [];
-        for (key in object) {
-          value = object[key];
-          if (value === null) {
-            results.push(delete object[key]);
-          } else if (typeof value === "object") {
-            results.push(this._strip_null_values(value));
-          } else {
-            results.push(void 0);
-          }
-        }
-        return results;
-      };
-
-      return Uploader;
-
-    })();
-    return new Uploader();
-  }
-]);

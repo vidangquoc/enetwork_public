@@ -1,4 +1,4 @@
-class UserPointsController < ApplicationController
+class ReviewsController < ApplicationController
       
   def init_review
     
@@ -8,17 +8,28 @@ class UserPointsController < ApplicationController
     
     @number_of_due_points = current_user.review_skills.due.size
     
-    if @number_of_due_points > 0    
+    if @number_of_due_points > 0
+      
       @points = get_points_to_review
-      @mode = 'reviewing'      
+      
+      @mode = 'reviewing'
+      
     else
+      
       @points = get_new_points_to_learn
+      
       if @points.count > 0
+        
         @mode = 'learning'
+        
       else
+        
         @points = get_points_to_review_early
+        
         @mode = 'reviewing_early'
+        
       end
+      
     end
     
     render template: "user_points/init_review.json"
@@ -71,21 +82,33 @@ class UserPointsController < ApplicationController
   
   end
 
-  def load_reviewing_points
+  def load_points_being_reivewed
     
-    point_ids = params[:point_ids]
+    @mode = params[:mode]
     
-    if ! current_user.today_reviewed_points_exist?(point_ids)
+    skills = params[:skills]
+    
+    if ! current_user.today_reviewed_skills_exist?(skills)
     
       @around_levels = current_user.reload.level.around_levels
       
       @number_of_learnt_points = current_user.reviews.size
       
       @number_of_due_points = current_user.review_skills.due.size
-  
-      @points = Point.get_by_ids(point_ids)
       
-      render template: "user_points/load_reviewing_points.json"
+      if @mode == 'learning'
+        
+        point_ids = skills.map{|skill| skill[0]}.uniq
+        
+        @points = Point.get_by_ids(point_ids)              
+        
+      else
+        
+        @points = current_user.load_points_by_skills(skills)
+      
+      end
+      
+      render template: "user_points/init_review.json"
       
     else
       
@@ -95,13 +118,13 @@ class UserPointsController < ApplicationController
     
   end
   
-  def today_reviewed_points_exist
-    if current_user.today_reviewed_points_exist?(params[:point_ids])
-      render json: {exist: true}
-    else
-      render json: {exist: false}
-    end
-  end
+  #def today_reviewed_skills_exist
+  #  if current_user.today_reviewed_skills_exist?(params[:point_ids])
+  #    render json: {exist: true}
+  #  else
+  #    render json: {exist: false}
+  #  end
+  #end
     
   private
     

@@ -46,12 +46,12 @@ Enetwork::Application.routes.draw do
   resources :user_actions, only: [] do
     post :update_teaser
   end
-  resources :user_points, only: [] do
+  resources :reviews, only: [] do
     collection do
       get :init_review
       post :process_review
-      post :load_reviewing_points
-      post :today_reviewed_points_exist
+      match :load_points_being_reivewed, via: [:post, :get]
+      match :today_reviewed_skills_exist, via: [:post, :get]
     end
   end
   resources :friend_teasers, only: [:index]

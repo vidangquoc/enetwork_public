@@ -6,7 +6,7 @@ json.pronunciation point.pronunciation
 json.point_type point.point_type
 json.meaning point.meaning
 json.is_private point.is_private
-json.reviewed_skill point.reviewed_skill rescue nil
+json.reviewed_skill "#{point.reviewed_skill rescue nil}"
 
 if point.sound
   json.sound do

@@ -59,12 +59,6 @@ class User < ActiveRecord::Base
   has_many :inverse_friends, :through => :inverse_friendships, :source => :user
   #
   belongs_to :level
-  has_many :current_questions, :through => :level, :source => :questions
-  #
-  has_many :taken_tests, :dependent => :destroy
-  #
-  has_many :user_points, :autosave => true, :dependent => :destroy
-  #has_many :points, :through => :user_points
   
   has_many :reviews, :autosave => true, :dependent => :destroy
   has_many :points, :through => :reviews
@@ -76,9 +70,7 @@ class User < ActiveRecord::Base
   
   scope :best_studying, -> { order('score DESC') }  
   scope :with_ids, ->(ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
-    
-  #validate :validate_birthday, :on => :update
-       
+ 
   before_create :create_confirmation_hash, :initialize_level, :initialize_current_lesson
   
   mount_uploader :avatar, AvatarUploader
@@ -107,6 +99,24 @@ class User < ActiveRecord::Base
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])
     
+  end
+  
+  def load_points_by_skills(skills)
+    
+    condition = skills.map{|point_id, skill_symbol| "(reviews.point_id = #{point_id.to_i} AND review_skills.skill = #{ReviewSkill::SKILLS[skill_symbol.to_sym]})" }.join(' OR ')
+    
+    review_skill_ids = review_skills.where([condition]).map(&:id)
+    
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
+    .includes_for_review
+    .joins(:review_skills)
+    .where(['review_skills.id IN (?)', review_skill_ids])    
+    .sort_by{|point| skills.index{|sk| sk[0] == point.id && sk[1] == point.reviewed_skill} }
+    
+  end
+  
+  def find_index_of_skill(skill, skill_arr)
+    skill_arr.index{}
   end
     
   def new_points_to_learn(number_of_points = 10)
@@ -200,11 +210,7 @@ class User < ActiveRecord::Base
     }
     
   end
-  
-  #def has_due_points?
-  #  user_points.due.any?
-  #end
-  
+    
   def top_friends(max=10)    
     ids = friends.select('users.id').map(&:id).push(self.id)
     User.best_studying.with_ids(ids).limit(max)
@@ -296,11 +302,12 @@ class User < ActiveRecord::Base
   def name
     (if middle_name.present? then middle_name + ' ' + first_name else last_name + ' ' + first_name end).squeeze(' ')
   end
-  
-  def today_reviewed_points_exist?(point_ids)
-    user_points.where(['last_reviewed_date >= ?', Date.today]).where(point_id: point_ids).any?
+    
+  def today_reviewed_skills_exist?(skills)
+    condition = skills.map{|point_id, skill_symbol| "(reviews.point_id = #{point_id.to_i} AND review_skills.skill = #{ReviewSkill::SKILLS[skill_symbol.to_sym]})" }.join(' OR ')
+    review_skills.where([condition]).where(['review_skills.last_reviewed_date = ?', Date.today]).any?
   end
-  
+    
   def friend_add(other_user)
     add_user_as_a_friend(other_user)
   end
@@ -317,39 +324,7 @@ class User < ActiveRecord::Base
   end
     
   private
-  
-  #def find_valid_points_and_put_to_bag(point_ids)
-  #  
-  #  built_items = []
-  #  
-  #  valid_ids = Point.joins("LEFT OUTER JOIN user_points ON points.id = user_points.point_id AND user_points.user_id = #{self.id}")
-  #  .where(['user_points.point_id IS NULL'])
-  #  .where(id: point_ids)
-  #  .where(['is_valid =?', true])
-  #  .map(&:id)
-  #    
-  #  valid_ids.each do |point_id|
-  #    user_point = UserPoint.new user_id: self.id, point_id: point_id
-  #    user_point.process_review(0)
-  #    built_items.push user_point
-  #  end
-  #  
-  #  UserPoint.import built_items
-  #  
-  #  added_score = calculate_score(valid_ids)
-  #  
-  #  self.score = self.score + added_score
-  #  
-  #  self.level = Level.get_level_for_score(self.score)
-  #  
-  #  self.current_lesson = Point.find_highest_lesson_in_points(valid_ids) || self.current_lesson
-  #  
-  #  save!(validate: false)
-  #  
-  #  [added_score, valid_ids]
-  #  
-  #end
-  
+    
   def find_valid_points_and_put_to_bag(point_ids)
     
     built_reviews = []
@@ -426,21 +401,7 @@ class User < ActiveRecord::Base
   def create_confirmation_hash    
     self.confirmation_hash = Digest::SHA1.hexdigest(email+hashed_password)    
   end
-  
-  def prepare_birthday
-    begin
-      unless birthday_year.blank? # in order to avoid Year like 0000
-        self.birthday = Date.new(self.birthday_year.to_i, self.birthday_month.to_i, self.birthday_day.to_i)
-      end
-        rescue ArgumentError
-      false
-    end
-  end  
-  
-  def validate_birthday
-    errors.add(:birthday, "Birthday is invalid") unless prepare_birthday
-  end   
-  
+    
   def generate_salt    
     seeds =  [(0..9),('a'..'z'),('A'..'Z')].map{|i| i.to_a}.flatten
     (0..15).map{ seeds[rand(seeds.length)]  }.join          
