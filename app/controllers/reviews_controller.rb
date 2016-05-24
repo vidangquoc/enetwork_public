@@ -32,7 +32,7 @@ class ReviewsController < ApplicationController
       
     end
     
-    render template: "user_points/init_review.json"
+    render template: "reviews/init_review.json"
     
   end
   
@@ -78,7 +78,7 @@ class ReviewsController < ApplicationController
     
     @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
     
-    render template: "user_points/process_review.json"
+    render template: "reviews/process_review.json"
   
   end
 
@@ -108,7 +108,7 @@ class ReviewsController < ApplicationController
       
       end
       
-      render template: "user_points/init_review.json"
+      render template: "reviews/init_review.json"
       
     else
       
