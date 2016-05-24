@@ -247,7 +247,13 @@ class << Point
     if ! already_exist
       transaction do
         review = Review.create point_id: point_id, user_id: user_id
-        ReviewSkill.import ReviewSkill.build_skills_for_review(review.id)
+        review_skills = ReviewSkill.build_skills_for_review(review.id).select{|sk| sk.skill != ReviewSkill::SKILLS.fetch(:grammar)}
+        review_skills.each do |sk|
+          if sk.skill == ReviewSkill::SKILLS.fetch(:listening)
+            sk.is_active = false
+          end
+        end
+        ReviewSkill.import review_skills
       end
     end
   end

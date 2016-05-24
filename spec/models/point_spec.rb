@@ -318,9 +318,24 @@ describe Point do
       end
       
       it 'adds the newly created point to user bag' do
+        
         @user.belongs_to Level.one
         Point.save_by_user_with_example @user.id, @built_point
         expect(@user.reviews.map(&:point_id)).to include(Point.first.id)
+        
+        expect(@user.review_skills.count).to be 4
+        spelling_skill = @user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)]).first
+        grammar_skill = @user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:grammar)]).first
+        translating_skill = @user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:translating)]).first
+        speaking_skill = @user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:speaking)]).first
+        listening_skill = @user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:listening)]).first
+        
+        expect(spelling_skill.is_active).to be true
+        expect(grammar_skill).to be nil
+        expect(translating_skill.is_active).to be true
+        expect(speaking_skill.is_active).to be true
+        expect(listening_skill.is_active).to be false
+        
       end
       
     end

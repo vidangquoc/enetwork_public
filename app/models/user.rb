@@ -78,7 +78,13 @@ class User < ActiveRecord::Base
     
   def points_for_review(number_of_points)
     
-    review_skill_ids = review_skills.due.joins(:review).where(["reviews.is_active = ? AND review_skills.is_mastered = ?", true, false]).limit(number_of_points).map(&:id)
+    review_skill_ids = review_skills
+                      .due
+                      .joins(:review)
+                      .where(["reviews.is_active = ?", true])
+                      .where(["review_skills.is_mastered = ?", false])
+                      .where(["review_skills.is_active = ?", true])
+                      .limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
     .includes_for_review
@@ -92,6 +98,7 @@ class User < ActiveRecord::Base
     review_skill_ids = review_skills.joins(:review)
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.is_mastered = ?", false])
+                      .where(["review_skills.is_active = ?", true])
                       .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
                       .limit(number_of_points).map(&:id)
