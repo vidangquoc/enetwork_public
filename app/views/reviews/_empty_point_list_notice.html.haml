@@ -1,0 +1,28 @@
+:css
+
+  .jumbotron .btn{margin-bottom: 5px}
+    
+#empty_point_list_notice.jumbotron
+  
+  %p.well
+  
+    - if @total_points > 0
+      
+      Tuyệt, bạn không có mục cần ôn!
+      
+    - else
+    
+      Dữ liệu của bạn đang trống. Để có dữ liệu bạn cần phải làm bài kiểm.
+      Sau khi vượt qua bài kiểm các mục cần nhớ sẽ được thêm vào dữ liệu của bạn.
+      
+  %p
+    
+    .row
+              
+      .col-sm-3
+      
+        %a{href: lesson_path(current_user.current_lesson), class: 'btn btn-primary btn-lg btn-block'} Xem bài học
+      
+      /.col-sm-3
+       
+      /  %a{href: test_path, class: 'btn btn-primary btn-lg btn-block'} Làm bài kiểm

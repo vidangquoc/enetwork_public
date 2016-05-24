@@ -78,7 +78,7 @@ class User < ActiveRecord::Base
     
   def points_for_review(number_of_points)
     
-    review_skill_ids = review_skills.due.joins(:review).where(["reviews.is_active = ?", true]).limit(number_of_points).map(&:id)
+    review_skill_ids = review_skills.due.joins(:review).where(["reviews.is_active = ? AND review_skills.is_mastered = ?", true, false]).limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
     .includes_for_review
@@ -90,7 +90,9 @@ class User < ActiveRecord::Base
   def points_for_review_early(number_of_points)
     
     review_skill_ids = review_skills.joins(:review)
-                      .where(["reviews.is_active = ? AND review_skills.last_reviewed_date < ?", true, Date.today])
+                      .where(["reviews.is_active = ?", true])
+                      .where(["review_skills.is_mastered = ?", false])
+                      .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
                       .limit(number_of_points).map(&:id)
     
@@ -115,10 +117,6 @@ class User < ActiveRecord::Base
     
   end
   
-  def find_index_of_skill(skill, skill_arr)
-    skill_arr.index{}
-  end
-    
   def new_points_to_learn(number_of_points = 10)
     
     current_lesson.reload #this line is here to prevent a strange error (current_lesson contains only id and position attributes)
@@ -186,11 +184,11 @@ class User < ActiveRecord::Base
     update_attribute :status, STATUSES.fetch(:active)
   end    
   
-  def put_points_to_bag(point_ids = [])
+  def put_points_to_bag(point_ids = [], mastered_skills = [])
     
     old_level = self.level
     
-    added_score, valid_ids = find_valid_points_and_put_to_bag(point_ids)
+    added_score, valid_ids = find_valid_points_and_put_to_bag(point_ids, mastered_skills)
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
@@ -248,7 +246,7 @@ class User < ActiveRecord::Base
     
   end
   
-  def process_review(review_data)
+  def process_review(review_data, mastered_skills = [])
     
     old_level = self.level
     score_change = 0
@@ -256,15 +254,26 @@ class User < ActiveRecord::Base
     
     review_data.each_pair do |point_id, reminded_times|
       
-      reminded_times.each do |skill_code, times|
+      reminded_times.each do |skill_symbol, times|
         
         review_skill = self.review_skills.includes(:review).detect do |sk|
-          sk.review.point_id == point_id.to_i && sk.skill ==  ReviewSkill::SKILLS[skill_code.to_sym]
+          sk.review.point_id == point_id.to_i && sk.skill ==  ReviewSkill::SKILLS[skill_symbol.to_sym]
         end
         
         if !review_skill.nil?
+          
           score_change += review_skill.process_review(times.to_i)
+          
+          is_mastered = mastered_skills.any? {|msk|
+            msk[0].to_i == point_id.to_i && msk[1].to_sym ==  skill_symbol.to_sym
+          }
+          
+          if is_mastered
+            review_skill.is_mastered = true
+          end
+          
           changed_skills.push review_skill
+          
         end
         
       end
@@ -325,7 +334,7 @@ class User < ActiveRecord::Base
     
   private
     
-  def find_valid_points_and_put_to_bag(point_ids)
+  def find_valid_points_and_put_to_bag(point_ids, mastered_skills)
     
     built_reviews = []
     
@@ -342,7 +351,15 @@ class User < ActiveRecord::Base
     
     Review.import built_reviews
     
-    ReviewSkill.import( self.reviews.where(point_id: point_ids).map { |review| ReviewSkill.build_skills_for_review(review.id) }.flatten )
+    review_skills = self.reviews.where(point_id: point_ids).map { |review| ReviewSkill.build_skills_for_review(review.id) }.flatten
+    
+    ReviewSkill.import( review_skills )
+    
+    self.review_skills.includes(:review).each do |skill|
+      if mastered_skills.any?{|point_id, skill_symbol| skill.review.point_id == point_id && skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol.to_sym)}
+        skill.update_attribute :is_mastered, true
+      end      
+    end
 
     added_score = calculate_score(valid_ids)
     

@@ -20,9 +20,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.review = {}
     
     $scope.states = {}
-  
-    $scope.states.spelling = ''
     
+    $scope.states.spelling = '' 
+      
     $scope.states.mode  = null
   
     $scope.review_active = false;
@@ -74,6 +74,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   init_review = (data, points_restored = false) ->
     
+    $scope.states.mastered_skills = []
+    
     register_sounds(data.points)
   
     data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode)
@@ -100,7 +102,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.disable_window_keyup()
     
-    httpApi.post( '/reviews/process_review', reminded_times: reviewTracker.reminded_times(), mode: $scope.states.mode )
+    httpApi.post( '/reviews/process_review', reminded_times: reviewTracker.reminded_times(), mastered_skills: $scope.states.mastered_skills, mode: $scope.states.mode )
     
     .then (response) =>
       
@@ -166,7 +168,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   switch_to_reviewing_early_mode =-> $scope.states.mode = 'reviewing_early'
     
-  $scope.next_point = ->
+  $scope.next_point =->
     
     return if check_first_listening()
     
@@ -186,6 +188,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       display_point reviewTracker.next_point()
     
     invalidPointDetector.detect $scope.current_point
+    
+  next_point_without_checking = -> display_point reviewTracker.next_point()
     
   $scope.previous_point = ->
     
@@ -215,6 +219,12 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     play_sound() if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking'    
   
+  $scope.mark_as_mastered = ->
+    
+    $scope.states.mastered_skills.push([$scope.current_point.id, $scope.current_point.reviewed_skill])
+    
+    next_point_without_checking()
+    
   check_first_listening = ->
     
     if $scope.states.first_listening

@@ -41,6 +41,11 @@ describe User do
       expect(@user.points_for_review(5).count).to be 0
     end
     
+    it "does not get skills that is already mastered" do
+      @user.review_skills.update_all is_mastered: true
+      expect(@user.points_for_review(5).count).to be 0
+    end
+    
     it "returns skill name instead of skill code" do
       @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
       expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review(5).first.reviewed_skill
@@ -75,7 +80,18 @@ describe User do
     end
     
     it 'excludes points that has already reviewed today' do
-      expect(@user.points_for_review_early(3).map(&:skill_id).sort).not_to include(@reviewed_today.id)
+      expect(@user.points_for_review_early(5).map(&:skill_id).sort).not_to include(@reviewed_today.id)
+    end
+    
+    it 'does not get skills that parent reviews are inactive' do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
+      Review.update_all is_active: false
+      expect(@user.points_for_review_early(5).count).to be 0
+    end
+    
+    it "does not get skills that is already mastered" do
+      @user.review_skills.update_all is_mastered: true
+      expect(@user.points_for_review_early(5).count).to be 0
     end
     
   end
@@ -261,6 +277,18 @@ describe User do
       
       expect(@user.points.map(&:id)).not_to include(@point1.id)
       
+    end
+    
+    it 'sets is_mastered attribute of the skills correctly if mastered_kills parameter is passed' do
+      @user.put_points_to_bag(@point_ids, [[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+      expect(
+        @user
+        .review_skills
+        .where(['reviews.point_id = ?', @point1.id])
+        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:spelling)])
+        .first
+        .is_mastered
+      ).to be true
     end
     
     it 'considers added points to be learnt' do
@@ -903,6 +931,21 @@ describe User do
       expect(@sk2_2.reload.effectively_reviewed_times).to be 2
       expect(@sk2_3.reload.effectively_reviewed_times).to be 1
           
+    end
+    
+    it 'sets is_mastered attribute of the skills correctly if mastered_kills parameter is passed' do
+      
+      review_data = {
+        @review1.point_id => {:spelling => 0, :grammar => 1}
+      }
+      
+      mastered_kills = [[@review1.point_id, "spelling"]]
+      
+      @user.process_review(review_data, mastered_kills)
+      
+      expect(@sk1_0.reload.is_mastered).to be true
+      expect(@sk1_1.reload.is_mastered).to be false
+      
     end
     
     it "updates user's core" do

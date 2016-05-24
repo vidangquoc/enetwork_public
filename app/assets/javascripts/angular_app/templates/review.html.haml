@@ -18,7 +18,7 @@
     %show_level{"data" => "level_data"}
     
     #review_pane{'ng-show' => 'review_active', 'x-shake' => 'review.shake_pane'}
-      
+    
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'spelling'", src: '"templates/review_spelling.html"'}
       
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'grammar'",src: '"templates/review_grammar.html"'}
@@ -34,7 +34,7 @@
         %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true", "ng-show" => "current_point.reviewed_skill == 'grammar'"}
           Tìm Câu Trả Lời
         
-        %a.btn.btn-warning.btn-primary{"ng-click" => "already_master()"} Đã Vững  
+        %a.btn.btn-warning.btn-primary{"ng-click" => "mark_as_mastered()", "ng-show" => '!states.first_listening'} Đã Vững  
                         
   #bottom_btns
     %a#remind_btn.btn.btn-lg.btn-large-font.btn-primary{title: 'Nhận trợ giúp', 'ng-show' => 'review_active' ,'ng-click' => 'previous_point()'}

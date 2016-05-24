@@ -40,9 +40,13 @@ class ReviewsController < ApplicationController
     
     mode = params[:mode]
     
+    reminded_times = params[:reminded_times]
+    
+    mastered_skills = params[:mastered_skills] || []
+    
     if mode == 'reviewing'
       
-      @process_review_result = current_user.process_review(params[:reminded_times])
+      @process_review_result = current_user.process_review(reminded_times, mastered_skills)
       @number_of_due_points = current_user.review_skills.due.size
       
       if @number_of_due_points == 0
@@ -58,7 +62,7 @@ class ReviewsController < ApplicationController
     elsif mode == 'learning'
       
       @number_of_due_points = 0
-      @process_review_result = current_user.put_points_to_bag(params[:reminded_times].keys)
+      @process_review_result = current_user.put_points_to_bag(reminded_times.keys, mastered_skills)
       @number_of_learnt_points = params[:reminded_times].keys.count
       
       @new_points_to_learn = get_new_points_to_learn
@@ -71,7 +75,7 @@ class ReviewsController < ApplicationController
       
       @number_of_due_points = 0
       @new_points_to_learn = []
-      @process_review_result = current_user.process_review(params[:reminded_times])
+      @process_review_result = current_user.process_review(reminded_times, mastered_skills)
       @points_to_review = get_points_to_review_early
       
     end

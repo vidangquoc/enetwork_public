@@ -1,0 +1,193 @@
+@import "onepage_variables";
+
+#review_page{
+  padding: 0px;
+}
+
+#review_page{
+
+  #display_screen {
+    padding: 0;
+    margin: 0;
+    font-size: large;
+    position: relative;
+    display: block;
+  }
+  
+  #review_pane{
+    display: inline-block;
+    width: 100%;
+    max-width: 600px;
+    padding: 0px 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+  }
+  
+  #number_of_points_container{
+    position: absolute;
+    top: 0;
+    right: 3px;  
+  }
+  
+  #level_container{
+    position: absolute;
+    top: 5px;
+    left: 3px;
+  }
+  
+  #level_container div{
+    width: 1em;
+    height: 1em; 
+    float: left;  
+  }
+  
+  #current_level img, #next_level img{
+    width: 100%;
+    height: 100%;
+    vertical-align: top;
+  }
+  
+  div#level_progress{  
+    width: 10em;
+    height: 0.9em;
+    margin-top: 0.1em;
+    border: solid rgb(188, 232, 241) 1px;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;  
+  }
+  
+  div#current_score{
+    height: 0.9em;
+    padding-left: 0.3em;
+    font-size: 0.8em;
+  }
+  
+  #level_progress div{
+    background-color: green;
+    border-radius: 2px;
+    -moz-border-radius: 2px;
+    -webkit-border-radius: 2px;
+    height: 100%;
+  }
+  
+  #beloved{display: none}
+  
+  #bottom_navbar form.navbar-form{
+    margin: 0px;
+    border: 0px;
+    padding: 6px 0px;
+    width: 100%
+  }
+  
+  #bottom_navbar form.navbar-form .form-group{
+    margin: 0px;
+    text-align: center;
+    display: block
+  }
+  
+  #bottom_navbar .btn{
+    vertical-align: middle; 
+  }
+  
+  em.point_type{font-size: 0.7em}
+    
+  .grammar_question li.list-group-item.wrong_status{
+    background-color: lightpink
+  }
+  
+  .grammar_question li.list-group-item.right_status{
+    background-color: lightgreen
+  }
+      
+  .grammar_question ul.list-group{
+    margin: 10px 0px
+  }
+  
+  .google_search_link{
+    font-size: small
+  }
+  
+  #teasersModal .well{
+    margin-bottom: 0;
+  }
+  
+  #teasersModal .list-group{
+    margin-bottom: 0
+  }
+  
+  #teasersModal .modal-footer{
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  
+  #bottom_btns{
+    position: absolute;
+    bottom: 3px;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .big_icon i{
+    font-size: 1.4em;
+    cursor: pointer;
+  }
+  
+  .recorded, .translating_reminded{
+    
+    span {
+    }
+    
+    ins {
+      color: $calm;
+      text-decoration: none;
+    }
+    
+    del {
+      color: $assertive;
+      font-size: small;
+    }
+    
+  }
+    
+  .section {
+    margin: 0;
+    border-radius: 0;
+    padding: 0.9em;
+    border: none;
+  }
+  
+  .spelling_section{
+    margin-bottom: 0px;
+    /*padding-top: 2px;*/    
+  }
+  
+  .spelling_section input{
+    border-radius: 0;
+  }
+  
+  .actions_section{
+    padding-top: 15px;
+    text-align: right;
+  }
+  
+  #speaker{
+    padding-right: 0.8em;
+  }
+  
+  #first_listening{
+    text-align: center;
+  }
+  
+  #first_listening i{
+    font-size: 4em;
+    line-height: 1em;
+    cursor: pointer
+  }
+  
+}
+
