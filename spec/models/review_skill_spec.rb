@@ -5,7 +5,7 @@ describe ReviewSkill do
   describe "methods:" do
     
     before :each do
-      @review_skill = UserPoint.one
+      @review_skill = FactoryGirl.create :review_skill, skill: 0
     end
     
     describe 'update_effectively_reviewed_times:' do
@@ -109,6 +109,40 @@ describe ReviewSkill do
       
     end
     
+    describe 'randomize_review_due_date' do
+      
+      it "adds a randomness to review due date" do
+        
+        due_date = Date.today + 10.days
+        date_diffs = []
+        
+        100.times do
+          review_skill = ReviewSkill.new review_due_date: due_date  
+          review_skill.randomize_review_due_date
+          date_diffs.push (review_skill.review_due_date - due_date).to_i
+        end
+        
+        expect(date_diffs.uniq.sort).to eq [-1, 0, 1]
+        
+      end
+      
+      it "does not cause review due date to be less than tomorrow" do
+        
+        due_date = Date.tomorrow
+        date_diffs = []
+        
+        100.times do
+          review_skill = ReviewSkill.new review_due_date: due_date  
+          review_skill.randomize_review_due_date
+          date_diffs.push (review_skill.review_due_date - due_date).to_i
+        end
+        
+        expect(date_diffs.uniq.sort).to eq [0, 1]
+        
+      end
+      
+    end
+    
     describe 'increase_reviewed_times' do
       
       it 'increases reviewed_times by 1' do        
@@ -128,11 +162,12 @@ describe ReviewSkill do
     describe 'process_review' do
       
       it 'calls the right methods' do
-        allow(@review_skill).to receive(:update_effectively_reviewed_times).with(0)
-        allow(@review_skill).to receive :update_review_due_date
-        allow(@review_skill).to receive :increase_reviewed_times
-        allow(@review_skill).to receive :update_last_reviewed_date
-        allow(@review_skill).to receive(:update_reminded_times).with(0)
+        expect(@review_skill).to receive(:update_effectively_reviewed_times).with(0)
+        expect(@review_skill).to receive :update_review_due_date
+        expect(@review_skill).to receive :randomize_review_due_date
+        expect(@review_skill).to receive :increase_reviewed_times
+        expect(@review_skill).to receive :update_last_reviewed_date
+        expect(@review_skill).to receive(:update_reminded_times).with(0)
         @review_skill.process_review(0)
       end
       

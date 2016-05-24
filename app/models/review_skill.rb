@@ -22,9 +22,10 @@ class ReviewSkill < ActiveRecord::Base
   
   belongs_to :review
   
-  def process_review(reminded_times)
+  def process_review(reminded_times)    
     effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times)    
     update_review_due_date
+    randomize_review_due_date
     increase_reviewed_times
     update_last_reviewed_date
     update_reminded_times(reminded_times)
@@ -70,6 +71,11 @@ class ReviewSkill < ActiveRecord::Base
   
   def update_review_due_date()
     self.review_due_date = Date.today + spacing_factor**(effectively_reviewed_times + 1)
+  end
+  
+  def randomize_review_due_date
+    self.review_due_date += [-1, 0, 1].sample.days
+    self.review_due_date = Date.tomorrow if self.review_due_date < Date.tomorrow
   end
   
   def increase_reviewed_times()
