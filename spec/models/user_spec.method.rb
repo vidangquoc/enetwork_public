@@ -106,6 +106,41 @@ describe User do
     
   end
   
+  describe 'number_of_due_points' do
+    
+    before :each do
+      @user.has_5_reviews(:assoc).belongs_to(5.Points)
+      Review.all.each do |review|
+        review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill}})
+      end
+    end
+    
+    it "counts the number of reviews" do
+      expect(@user.number_of_due_points).to be 5
+    end
+    
+    it 'does not count inactive reviews' do
+      @user.reviews.limit(2).update_all is_active: false
+      expect(@user.number_of_due_points).to be 3
+    end
+    
+    it 'excludes reviews that have no active skills' do
+      @user.reviews.first.review_skills.update_all is_active: false
+      expect(@user.number_of_due_points).to be 4
+    end
+    
+    it 'excludes reviews that have only mastered skills' do
+      @user.reviews.first.review_skills.update_all is_mastered: true
+      expect(@user.number_of_due_points).to be 4
+    end
+    
+    it 'excludes that have no due skills' do
+      @user.reviews.first.review_skills.update_all(review_due_date: Date.today + 10.day)
+      expect(@user.number_of_due_points).to be 4
+    end
+    
+  end  
+  
   describe 'load_points_by_skills' do
     
     before :each do
@@ -622,34 +657,6 @@ describe User do
     end
     
   end  
-  
-  #describe 'has_due_points?' do
-  #  
-  #  before :each do
-  #    
-  #    @user.belongs_to Level.one
-  #    
-  #    @user.belongs_to_current_lesson Lesson.one.has_3_points
-  #          
-  #    @user.put_points_to_bag(Lesson.first.points.map(&:id))
-  #    
-  #  end
-  #  
-  #  it 'returns true if user has at least one due points' do
-  #                      
-  #    @user.user_points.first.update_attribute :review_due_date, Date.today
-  #    
-  #    expect(@user.has_due_points?).to be true
-  #    
-  #  end
-  #  
-  #  it 'returns false if user has at least one due points' do              
-  #    
-  #    expect(@user.has_due_points?).to be false
-  #    
-  #  end
-  #  
-  #end
   
   describe 'top_friends' do
     

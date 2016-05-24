@@ -6,7 +6,7 @@ class ReviewsController < ApplicationController
     
     @number_of_learnt_points = current_user.reviews.size
     
-    @number_of_due_points = current_user.review_skills.due.size
+    @number_of_due_points = current_user.number_of_due_points
     
     if @number_of_due_points > 0
       
@@ -47,7 +47,7 @@ class ReviewsController < ApplicationController
     if mode == 'reviewing'
       
       @process_review_result = current_user.process_review(reminded_times, mastered_skills)
-      @number_of_due_points = current_user.review_skills.due.size
+      @number_of_due_points = current_user.number_of_due_points
       
       if @number_of_due_points == 0
       
@@ -98,7 +98,7 @@ class ReviewsController < ApplicationController
       
       @number_of_learnt_points = current_user.reviews.size
       
-      @number_of_due_points = current_user.review_skills.due.size
+      @number_of_due_points = current_user.number_of_due_points
       
       if @mode == 'learning'
         

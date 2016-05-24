@@ -4,7 +4,9 @@ app.factory 'reviewedSkillBuilder', ->
   
   class ReviewedSkillBuilder
   
-    build: (points, for_mode) ->
+    build: (points) ->
+      
+      console.log points
       
       points_with_reviewed_skill = []
       
@@ -28,6 +30,8 @@ app.factory 'reviewedSkillBuilder', ->
         for point in points_with_reviewed_skill
           
           points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
+      
+      console.log points_groupped_by_skill
       
       points_groupped_by_skill  
           

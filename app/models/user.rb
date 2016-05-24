@@ -338,6 +338,15 @@ class User < ActiveRecord::Base
       inverse_friendships.where(user_id: other_user.id).destroy_all
     end
   end
+  
+  def number_of_due_points
+    review_skills
+    .due
+    .where(['reviews.is_active = ?', true])
+    .where(['review_skills.is_active = ?', true])
+    .where(['review_skills.is_mastered = ?', false])
+    .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
+  end
     
   private
     
