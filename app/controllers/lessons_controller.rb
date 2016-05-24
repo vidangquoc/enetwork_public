@@ -18,10 +18,6 @@ class LessonsController < ApplicationController
     
     @lesson = Lesson.find params[:id]
     
-    @points = @lesson.points.includes(:main_example).order('position ASC')
-    
-    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
-    
     @lesson.process_content_for_show
     
     render json: @lesson

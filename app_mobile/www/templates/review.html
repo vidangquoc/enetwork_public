@@ -48,12 +48,7 @@
                 >
                   {{answer.content}}
                 </ion-radio>
-              </ion-list>
-              <div class='padding text-center'>
-                <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id}}' class='button button-calm'>
-                  Tìm câu trả lời
-                </a>
-              </div>
+              </ion-list>              
             </div>
           </div>
           
@@ -138,6 +133,18 @@
             <div ng-show="states.show_reminding" class='alert alert-warning' >
               {{current_point.main_example.content}}
             </div>
+          </div>
+          
+          <div class='padding text-right' style='padding-right: 0'>
+            <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id}}'
+              class='button button-calm'
+              ng-show="current_point.reviewed_skill == 'grammar'"
+            >
+              Tìm câu trả lời
+            </a>
+            <a class='button button-assertive' ng-click="mark_as_mastered()" ng-show='!states.first_listening'>
+              Đã Vững        
+            </a>
           </div>
                     
         </div>

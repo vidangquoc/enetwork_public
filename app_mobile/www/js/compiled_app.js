@@ -1582,7 +1582,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1641,6 +1641,7 @@ app.controller('ReviewCtrl', [
       if (points_restored == null) {
         points_restored = false;
       }
+      $scope.states.mastered_skills = [];
       register_sounds(data.points);
       data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode);
       reviewTracker.reset(data, change_phase);
@@ -1660,6 +1661,7 @@ app.controller('ReviewCtrl', [
       $scope.disable_window_keyup();
       return httpApi.post('/reviews/process_review', {
         reminded_times: reviewTracker.reminded_times(),
+        mastered_skills: $scope.states.mastered_skills,
         mode: $scope.states.mode
       }).then((function(_this) {
         return function(response) {
@@ -1746,6 +1748,9 @@ app.controller('ReviewCtrl', [
       }
       return invalidPointDetector.detect($scope.current_point);
     };
+    next_point_without_checking = function() {
+      return display_point(reviewTracker.next_point());
+    };
     $scope.previous_point = function() {
       $scope.states.show_reminding = false;
       $scope.states.spelling = '';
@@ -1766,6 +1771,10 @@ app.controller('ReviewCtrl', [
       if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking') {
         return play_sound();
       }
+    };
+    $scope.mark_as_mastered = function() {
+      $scope.states.mastered_skills.push([$scope.current_point.id, $scope.current_point.reviewed_skill]);
+      return next_point_without_checking();
     };
     check_first_listening = function() {
       if ($scope.states.first_listening) {
@@ -2554,6 +2563,321 @@ app.service('HttpResponseErrorInterceptor', [
   }
 ]);
 
+
+/**! 
+ * @license angular-flash v0.1.14
+ * Copyright (c) 2013 William L. Bunselmeyer. https://github.com/wmluke/angular-flash
+ * License: MIT
+ */
+
+/* global angular */
+(function() {
+  'use strict';
+  var Flash, dismissSubscriberCount, subscriberCount;
+  subscriberCount = 0;
+  dismissSubscriberCount = 0;
+  Flash = function(options) {
+    var _error, _error_next, _info, _info_next, _next, _notify, _options, _self, _success, _success_next, _type, _warn, _warn_next;
+    _options = angular.extend({
+      id: null,
+      subscribers: {},
+      dismissSubscribers: {},
+      classnames: {
+        error: [],
+        warn: [],
+        info: [],
+        success: []
+      }
+    }, options);
+    _self = this;
+    _success = void 0;
+    _success_next = void 0;
+    _info = void 0;
+    _info_next = void 0;
+    _warn = void 0;
+    _warn_next = void 0;
+    _error = void 0;
+    _error_next = void 0;
+    _type = void 0;
+    _next = false;
+    _notify = function(type, message) {
+      if ((message == null) || message === '') {
+        return;
+      }
+      angular.forEach(_options.subscribers, function(subscriber) {
+        var matchesId, matchesType;
+        matchesType = !subscriber.type || subscriber.type === type;
+        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id;
+        if (matchesType && matchesId) {
+          return subscriber.cb(message, type);
+        }
+      });
+    };
+    this.clean = function() {
+      _success = null;
+      _info = null;
+      _warn = null;
+      _error = null;
+      return _type = null;
+    };
+    this.apply_nexts = function() {
+      if (_success_next !== null) {
+        _self.success = _success_next;
+        _success_next = null;
+      }
+      if (_info_next !== null) {
+        _self.info = _info_next;
+        _info_next = null;
+      }
+      if (_warn_next !== null) {
+        _self.warn = _warn_next;
+        _warn_next = null;
+      }
+      if (_error_next !== null) {
+        _self.error = _error_next;
+        _error_next = null;
+      }
+    };
+    this.subscribe_dismiss = function(subscriber, id) {
+      dismissSubscriberCount += 1;
+      _options.dismissSubscribers[dismissSubscriberCount] = {
+        cb: subscriber,
+        id: id
+      };
+      return dismissSubscriberCount;
+    };
+    this.unsubscribe_dismiss = function(handle) {
+      delete _options.dismissSubscribers[handle];
+    };
+    this.subscribe = function(subscriber, type, id) {
+      subscriberCount += 1;
+      _options.subscribers[subscriberCount] = {
+        cb: subscriber,
+        type: type,
+        id: id
+      };
+      return subscriberCount;
+    };
+    this.unsubscribe = function(handle) {
+      delete _options.subscribers[handle];
+    };
+    this.to = function(id) {
+      var options;
+      options = angular.copy(_options);
+      options.id = id;
+      return new Flash(options);
+    };
+    this.dismiss = function(id) {
+      angular.forEach(_options.dismissSubscribers, function(subscriber) {
+        var matchesId;
+        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id || id === ':all';
+        if (matchesId) {
+          subscriber.cb();
+        }
+      });
+    };
+    Object.defineProperty(this, 'next', {
+      get: function() {
+        _next = true;
+        return _self;
+      }
+    });
+    Object.defineProperty(this, 'success', {
+      get: function() {
+        return _success;
+      },
+      set: function(message) {
+        if (_next) {
+          _success_next = message;
+          _next = false;
+        } else {
+          _success = message;
+          _type = 'success';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'info', {
+      get: function() {
+        return _info;
+      },
+      set: function(message) {
+        if (_next) {
+          _info_next = message;
+          _next = false;
+        } else {
+          _info = message;
+          _type = 'info';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'warn', {
+      get: function() {
+        return _warn;
+      },
+      set: function(message) {
+        if (_next) {
+          _warn_next = message;
+          _next = false;
+        } else {
+          _warn = message;
+          _type = 'warn';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'error', {
+      get: function() {
+        return _error;
+      },
+      set: function(message) {
+        if (_next) {
+          _error_next = message;
+          _next = false;
+        } else {
+          _error = message;
+          _type = 'error';
+          _notify(_type, message);
+        }
+      }
+    });
+    Object.defineProperty(this, 'type', {
+      get: function() {
+        return _type;
+      }
+    });
+    Object.defineProperty(this, 'message', {
+      get: function() {
+        if (_type) {
+          return _self[_type];
+        } else {
+          return null;
+        }
+      }
+    });
+    Object.defineProperty(this, 'classnames', {
+      get: function() {
+        return _options.classnames;
+      }
+    });
+    Object.defineProperty(this, 'id', {
+      get: function() {
+        return _options.id;
+      }
+    });
+  };
+  angular.module('angular-flash.service', []).provider('flash', function() {
+    var _self;
+    _self = this;
+    this.errorClassnames = ['alert-danger'];
+    this.warnClassnames = ['alert-warn'];
+    this.infoClassnames = ['alert-info'];
+    this.successClassnames = ['alert-success'];
+    this.$get = function() {
+      return new Flash({
+        classnames: {
+          error: _self.errorClassnames,
+          warn: _self.warnClassnames,
+          info: _self.infoClassnames,
+          success: _self.successClassnames
+        }
+      });
+    };
+  }).run([
+    '$rootScope', 'flash', function($rootScope, flash) {
+      $rootScope.$on('$stateChangeSuccess', function() {
+        flash.error = '';
+        flash.success = '';
+        flash.info = '';
+        flash.dismiss(':all');
+        flash.apply_nexts();
+      });
+    }
+  ]);
+})();
+
+
+/* global angular */
+
+(function() {
+  var flashAlertDirective, isBlank;
+  isBlank = function(str) {
+    if (str === null || str === void 0) {
+      str = '';
+    }
+    return /^\s*$/.test(str);
+  };
+  flashAlertDirective = function(flash, $timeout) {
+    return {
+      scope: true,
+      link: function($scope, element, attr) {
+        var dismissSubscribeHandle, removeAlertClasses, show, subscribeHandle, timeoutHandle;
+        $scope.alert_shown = false;
+        timeoutHandle = void 0;
+        subscribeHandle = void 0;
+        dismissSubscribeHandle = void 0;
+        removeAlertClasses = function() {
+          var classnames;
+          classnames = [].concat(flash.classnames.error, flash.classnames.warn, flash.classnames.info, flash.classnames.success);
+          return angular.forEach(classnames, function(clazz) {
+            return element.removeClass(clazz);
+          });
+        };
+        show = function(message, type) {
+          var delay;
+          if (timeoutHandle) {
+            $timeout.cancel(timeoutHandle);
+          }
+          $scope.flash.type = type;
+          $scope.flash.message = message;
+          removeAlertClasses();
+          angular.forEach(flash.classnames[type], function(clazz) {
+            return element.addClass(clazz);
+          });
+          if (!isBlank(attr.activeClass)) {
+            element.addClass(attr.activeClass);
+          }
+          delay = Number(attr.duration || 5000);
+          if (delay > 0) {
+            timeoutHandle = $timeout($scope.hide, delay);
+          }
+          return $scope.alert_shown = true;
+        };
+        $scope.flash = {};
+        $scope.hide = function() {
+          removeAlertClasses();
+          return $scope.alert_shown = false;
+        };
+        $scope.$watch('alert_shown', function(value) {
+          if (!isBlank(attr.activeClass)) {
+            return element.toggleClass(attr.activeClass, value);
+          }
+        });
+        $scope.$on('$destroy', function() {
+          flash.clean();
+          flash.unsubscribe(subscribeHandle);
+          return flash.unsubscribe_dismiss(dismissSubscribeHandle);
+        });
+        subscribeHandle = flash.subscribe(show, attr.flashAlert, attr.id);
+        dismissSubscribeHandle = flash.subscribe_dismiss($scope.hide, attr.id);
+
+        /**
+         * Fixes timing issues: display the last flash message sent before this directive subscribed.
+         */
+        if (attr.flashAlert && flash[attr.flashAlert]) {
+          show(flash[attr.flashAlert], attr.flashAlert);
+        }
+        if (!attr.flashAlert && flash.message) {
+          return show(flash.message, flash.type);
+        }
+      }
+    };
+  };
+  'use strict';
+  return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
+})();
+
 app.factory('date', [
   function() {
     return {
@@ -3113,318 +3437,3 @@ app.factory('Uploader', [
     return new Uploader();
   }
 ]);
-
-
-/**! 
- * @license angular-flash v0.1.14
- * Copyright (c) 2013 William L. Bunselmeyer. https://github.com/wmluke/angular-flash
- * License: MIT
- */
-
-/* global angular */
-(function() {
-  'use strict';
-  var Flash, dismissSubscriberCount, subscriberCount;
-  subscriberCount = 0;
-  dismissSubscriberCount = 0;
-  Flash = function(options) {
-    var _error, _error_next, _info, _info_next, _next, _notify, _options, _self, _success, _success_next, _type, _warn, _warn_next;
-    _options = angular.extend({
-      id: null,
-      subscribers: {},
-      dismissSubscribers: {},
-      classnames: {
-        error: [],
-        warn: [],
-        info: [],
-        success: []
-      }
-    }, options);
-    _self = this;
-    _success = void 0;
-    _success_next = void 0;
-    _info = void 0;
-    _info_next = void 0;
-    _warn = void 0;
-    _warn_next = void 0;
-    _error = void 0;
-    _error_next = void 0;
-    _type = void 0;
-    _next = false;
-    _notify = function(type, message) {
-      if ((message == null) || message === '') {
-        return;
-      }
-      angular.forEach(_options.subscribers, function(subscriber) {
-        var matchesId, matchesType;
-        matchesType = !subscriber.type || subscriber.type === type;
-        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id;
-        if (matchesType && matchesId) {
-          return subscriber.cb(message, type);
-        }
-      });
-    };
-    this.clean = function() {
-      _success = null;
-      _info = null;
-      _warn = null;
-      _error = null;
-      return _type = null;
-    };
-    this.apply_nexts = function() {
-      if (_success_next !== null) {
-        _self.success = _success_next;
-        _success_next = null;
-      }
-      if (_info_next !== null) {
-        _self.info = _info_next;
-        _info_next = null;
-      }
-      if (_warn_next !== null) {
-        _self.warn = _warn_next;
-        _warn_next = null;
-      }
-      if (_error_next !== null) {
-        _self.error = _error_next;
-        _error_next = null;
-      }
-    };
-    this.subscribe_dismiss = function(subscriber, id) {
-      dismissSubscriberCount += 1;
-      _options.dismissSubscribers[dismissSubscriberCount] = {
-        cb: subscriber,
-        id: id
-      };
-      return dismissSubscriberCount;
-    };
-    this.unsubscribe_dismiss = function(handle) {
-      delete _options.dismissSubscribers[handle];
-    };
-    this.subscribe = function(subscriber, type, id) {
-      subscriberCount += 1;
-      _options.subscribers[subscriberCount] = {
-        cb: subscriber,
-        type: type,
-        id: id
-      };
-      return subscriberCount;
-    };
-    this.unsubscribe = function(handle) {
-      delete _options.subscribers[handle];
-    };
-    this.to = function(id) {
-      var options;
-      options = angular.copy(_options);
-      options.id = id;
-      return new Flash(options);
-    };
-    this.dismiss = function(id) {
-      angular.forEach(_options.dismissSubscribers, function(subscriber) {
-        var matchesId;
-        matchesId = !_options.id && !subscriber.id || subscriber.id === _options.id || id === ':all';
-        if (matchesId) {
-          subscriber.cb();
-        }
-      });
-    };
-    Object.defineProperty(this, 'next', {
-      get: function() {
-        _next = true;
-        return _self;
-      }
-    });
-    Object.defineProperty(this, 'success', {
-      get: function() {
-        return _success;
-      },
-      set: function(message) {
-        if (_next) {
-          _success_next = message;
-          _next = false;
-        } else {
-          _success = message;
-          _type = 'success';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'info', {
-      get: function() {
-        return _info;
-      },
-      set: function(message) {
-        if (_next) {
-          _info_next = message;
-          _next = false;
-        } else {
-          _info = message;
-          _type = 'info';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'warn', {
-      get: function() {
-        return _warn;
-      },
-      set: function(message) {
-        if (_next) {
-          _warn_next = message;
-          _next = false;
-        } else {
-          _warn = message;
-          _type = 'warn';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'error', {
-      get: function() {
-        return _error;
-      },
-      set: function(message) {
-        if (_next) {
-          _error_next = message;
-          _next = false;
-        } else {
-          _error = message;
-          _type = 'error';
-          _notify(_type, message);
-        }
-      }
-    });
-    Object.defineProperty(this, 'type', {
-      get: function() {
-        return _type;
-      }
-    });
-    Object.defineProperty(this, 'message', {
-      get: function() {
-        if (_type) {
-          return _self[_type];
-        } else {
-          return null;
-        }
-      }
-    });
-    Object.defineProperty(this, 'classnames', {
-      get: function() {
-        return _options.classnames;
-      }
-    });
-    Object.defineProperty(this, 'id', {
-      get: function() {
-        return _options.id;
-      }
-    });
-  };
-  angular.module('angular-flash.service', []).provider('flash', function() {
-    var _self;
-    _self = this;
-    this.errorClassnames = ['alert-danger'];
-    this.warnClassnames = ['alert-warn'];
-    this.infoClassnames = ['alert-info'];
-    this.successClassnames = ['alert-success'];
-    this.$get = function() {
-      return new Flash({
-        classnames: {
-          error: _self.errorClassnames,
-          warn: _self.warnClassnames,
-          info: _self.infoClassnames,
-          success: _self.successClassnames
-        }
-      });
-    };
-  }).run([
-    '$rootScope', 'flash', function($rootScope, flash) {
-      $rootScope.$on('$stateChangeSuccess', function() {
-        flash.error = '';
-        flash.success = '';
-        flash.info = '';
-        flash.dismiss(':all');
-        flash.apply_nexts();
-      });
-    }
-  ]);
-})();
-
-
-/* global angular */
-
-(function() {
-  var flashAlertDirective, isBlank;
-  isBlank = function(str) {
-    if (str === null || str === void 0) {
-      str = '';
-    }
-    return /^\s*$/.test(str);
-  };
-  flashAlertDirective = function(flash, $timeout) {
-    return {
-      scope: true,
-      link: function($scope, element, attr) {
-        var dismissSubscribeHandle, removeAlertClasses, show, subscribeHandle, timeoutHandle;
-        $scope.alert_shown = false;
-        timeoutHandle = void 0;
-        subscribeHandle = void 0;
-        dismissSubscribeHandle = void 0;
-        removeAlertClasses = function() {
-          var classnames;
-          classnames = [].concat(flash.classnames.error, flash.classnames.warn, flash.classnames.info, flash.classnames.success);
-          return angular.forEach(classnames, function(clazz) {
-            return element.removeClass(clazz);
-          });
-        };
-        show = function(message, type) {
-          var delay;
-          if (timeoutHandle) {
-            $timeout.cancel(timeoutHandle);
-          }
-          $scope.flash.type = type;
-          $scope.flash.message = message;
-          removeAlertClasses();
-          angular.forEach(flash.classnames[type], function(clazz) {
-            return element.addClass(clazz);
-          });
-          if (!isBlank(attr.activeClass)) {
-            element.addClass(attr.activeClass);
-          }
-          delay = Number(attr.duration || 5000);
-          if (delay > 0) {
-            timeoutHandle = $timeout($scope.hide, delay);
-          }
-          return $scope.alert_shown = true;
-        };
-        $scope.flash = {};
-        $scope.hide = function() {
-          removeAlertClasses();
-          return $scope.alert_shown = false;
-        };
-        $scope.$watch('alert_shown', function(value) {
-          if (!isBlank(attr.activeClass)) {
-            return element.toggleClass(attr.activeClass, value);
-          }
-        });
-        $scope.$on('$destroy', function() {
-          flash.clean();
-          flash.unsubscribe(subscribeHandle);
-          return flash.unsubscribe_dismiss(dismissSubscribeHandle);
-        });
-        subscribeHandle = flash.subscribe(show, attr.flashAlert, attr.id);
-        dismissSubscribeHandle = flash.subscribe_dismiss($scope.hide, attr.id);
-
-        /**
-         * Fixes timing issues: display the last flash message sent before this directive subscribed.
-         */
-        if (attr.flashAlert && flash[attr.flashAlert]) {
-          show(flash[attr.flashAlert], attr.flashAlert);
-        }
-        if (!attr.flashAlert && flash.message) {
-          return show(flash.message, flash.type);
-        }
-      }
-    };
-  };
-  'use strict';
-  return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
-})();
