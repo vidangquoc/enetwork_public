@@ -199,11 +199,11 @@ class << Point
     
     raise "Invalid value for search_in" if ! [:all, :user_bag, :added_by_user].include?(search_in)
     
-    query = Point.select('points.*, IF(user_points.id IS NULL, 0, 1) AS is_in_bag')
-    query = query.joins("LEFT JOIN user_points ON user_points.point_id = points.id AND user_points.user_id = #{user_id}")
+    query = Point.select('points.*, IF(reviews.id IS NULL, 0, 1) AS is_in_bag')
+    query = query.joins("LEFT JOIN reviews ON reviews.point_id = points.id AND reviews.user_id = #{user_id}")
     query = query.where(["points.is_private = ? OR (points.is_private = ? AND points.adding_user_id = ?)", false, true, user_id])
     query = query.where(["points.content like ?", "%#{content}%"]) if !content.blank?
-    query = query.where(['user_points.user_id = ?', user_id]) if search_in == :user_bag
+    query = query.where(['reviews.user_id = ?', user_id]) if search_in == :user_bag
     query = query.where(adding_user_id: user_id) if search_in == :added_by_user
     
     query
@@ -243,11 +243,12 @@ class << Point
   end
   
   def add_point_for_user(point_id, user_id)
-    already_exist = UserPoint.where(point_id: point_id, user_id: user_id).any?
+    already_exist = Review.where(point_id: point_id, user_id: user_id).any?
     if ! already_exist
-      user_point = UserPoint.new point_id: point_id, user_id: user_id
-      user_point.process_review(0)
-      user_point.save!
+      transaction do
+        review = Review.create point_id: point_id, user_id: user_id
+        ReviewSkill.import ReviewSkill.build_skills_for_review(review.id)
+      end
     end
   end
   

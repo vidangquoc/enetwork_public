@@ -111,20 +111,7 @@ class << ReviewSkill
 
     review_skill = ReviewSkill.new review_id: review_id, skill: skill
     review_skill.process_review(0)
-    
-    case skill
-    when ReviewSkill::SKILLS[:spelling]
-      review_skill.review_due_date = Date.today + 4
-    when ReviewSkill::SKILLS[:grammar]
-      review_skill.review_due_date = Date.today + 4
-    when ReviewSkill::SKILLS[:translating]
-      review_skill.review_due_date = Date.today + 4
-    when ReviewSkill::SKILLS[:speaking]
-      review_skill.review_due_date = Date.today + 4
-    when ReviewSkill::SKILLS[:listening]
-      review_skill.review_due_date = Date.today + 4
-    end
-    
+        
     review_skill
     
   end

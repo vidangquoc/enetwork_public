@@ -183,8 +183,8 @@ describe Point do
         
         p1, p2 = Point.create_2
         
-        @user.has_user_points [{point_id: p1.id}]
-        @other_user.has_user_points [{point_id: p2.id}]
+        @user.has_reviews [{point_id: p1.id}]
+        @other_user.has_reviews [{point_id: p2.id}]
         
         points = Point.search_by_user(@user.id)
         
@@ -209,7 +209,7 @@ describe Point do
             {content: 'in user bag and added by user', adding_user_id: @user.id},
           ])
           
-          @user.has_user_points([{point_id: @in_user_bag.id}, {point_id: @in_user_bag_and_added_by_user.id}])
+          @user.has_reviews([{point_id: @in_user_bag.id}, {point_id: @in_user_bag_and_added_by_user.id}])
           
         end
         
@@ -320,7 +320,7 @@ describe Point do
       it 'adds the newly created point to user bag' do
         @user.belongs_to Level.one
         Point.save_by_user_with_example @user.id, @built_point
-        expect(@user.user_points.map(&:point_id)).to include(Point.first.id)
+        expect(@user.reviews.map(&:point_id)).to include(Point.first.id)
       end
       
     end
@@ -334,29 +334,18 @@ describe Point do
       
       it 'adds the point to user bag' do
         Point.add_point_for_user(@point.id, @user.id)
-        user_point = UserPoint.first
-        expect(user_point).not_to be nil
-        expect(user_point.user_id).to be @user.id
-        expect(user_point.point_id).to be @point.id
+        review = Review.first
+        expect(review).not_to be nil
+        expect(review.user_id).to be @user.id
+        expect(review.point_id).to be @point.id
       end
       
       it 'does not add point that is already in user bag' do
-        UserPoint.create point_id: @point.id, user_id: @user.id,review_due_date: Date.today - 1.day
         Point.add_point_for_user(@point.id, @user.id)
-        expect(UserPoint.count).to be 1
-        expect(UserPoint.first.review_due_date).to eq Date.today - 1.day
-      end
-      
-      it 'considers added points to be learnt' do
         Point.add_point_for_user(@point.id, @user.id)
-        user_point = UserPoint.first
-        expect(user_point.effectively_reviewed_times).to be 1
-        expect(user_point.review_due_date).to eq Date.today + 4
-        expect(user_point.reviewed_times).to be 1
-        expect(user_point.last_reviewed_date).to eq Date.today
-        expect(user_point.reminded_times).to be 0
+        expect(Review.count).to be 1
       end
-      
+          
     end
     
   end
