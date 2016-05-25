@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160524135627) do
+ActiveRecord::Schema.define(version: 20160525101228) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -217,6 +217,7 @@ ActiveRecord::Schema.define(version: 20160524135627) do
     t.text     "possible_pronunciations"
     t.boolean  "is_private",              default: false
     t.integer  "adding_user_id"
+    t.boolean  "is_supporting",           default: false
   end
 
   add_index "points", ["content"], name: "index_points_on_content", using: :btree

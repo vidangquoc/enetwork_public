@@ -263,13 +263,25 @@ describe User do
       
     end
     
-    it "does not get invalid points" do
+    it "does not get points that are invalid and are not supporting" do
       
       invalid_point = @user.current_lesson.points.sample
-      invalid_point.update_attribute :is_valid, false
+      invalid_point.update_attributes is_valid: false, is_supporting: false
       ids_of_new_points_to_learn = @user.new_points_to_learn(100).map(&:id)
       
       expect(ids_of_new_points_to_learn).not_to include(invalid_point.id)
+      
+    end
+    
+    it "gets valid or supporting points" do
+      
+      valid_point, supporting_point = @user.current_lesson.points.sample(2)
+      valid_point.update_attributes is_valid: true, is_supporting: false
+      supporting_point.update_attributes is_valid: false, is_supporting: true
+      ids_of_new_points_to_learn = @user.new_points_to_learn(100).map(&:id)
+      
+      expect(ids_of_new_points_to_learn).to include(valid_point.id)
+      expect(ids_of_new_points_to_learn).to include(supporting_point.id)
       
     end
     
@@ -315,12 +327,23 @@ describe User do
       
     end
     
-    it 'does not add invalid points' do
+    it 'does not add points that are invalid and not supporting' do
       
-      @point1.update_attribute :is_valid, false
+      @point1.update_attributes is_valid: false, is_supporting: false
       @user.put_points_to_bag(@point_ids)
       
       expect(@user.points.map(&:id)).not_to include(@point1.id)
+      
+    end
+    
+    it 'add valid points and supporting points' do
+      
+      @point1.update_attributes is_valid: true, is_supporting: false
+      @point2.update_attributes is_valid: false, is_supporting: true
+      @user.put_points_to_bag(@point_ids)
+      
+      expect(@user.points.map(&:id)).to include(@point1.id)
+      expect(@user.points.map(&:id)).to include(@point2.id)
       
     end
     
@@ -340,7 +363,7 @@ describe User do
       
       @user.put_points_to_bag(@point_ids)
       
-      review_id = @user.reviews.first
+      review_id = @user.reviews.first.id
       
       ReviewSkill::SKILLS.values.each do |skill|
         
@@ -353,6 +376,36 @@ describe User do
         expect(review_skill.review_due_date).to be > Date.today
         
       end
+      
+    end
+    
+    it 'adds review skills correctly for valid points' do
+      
+      @point1.update_attributes is_valid: true, is_supporting: true
+      @point2.update_attributes is_valid: true, is_supporting: true
+      @user.put_points_to_bag(@point_ids)
+      review = @user.reviews.first
+      
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:spelling)).any?).to be true
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:grammar)).any?).to be true
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:speaking)).any?).to be true
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:translating)).any?).to be true
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:listening)).any?).to be true
+      
+    end
+    
+    it 'adds review skills correctly for supporting points' do
+      
+      @point1.update_attributes is_valid: false, is_supporting: true
+      @point2.update_attributes is_valid: false, is_supporting: true
+      @user.put_points_to_bag(@point_ids)
+      review = @user.reviews.first
+      
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:spelling)).any?).to be true
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:grammar)).any?).to be false
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:speaking)).any?).to be false
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:translating)).any?).to be false
+      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:listening)).any?).to be false
       
     end
     

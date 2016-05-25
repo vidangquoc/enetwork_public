@@ -6,8 +6,6 @@ app.factory 'reviewedSkillBuilder', ->
   
     build: (points) ->
       
-      console.log points
-      
       points_with_reviewed_skill = []
       
       for point in points
@@ -20,7 +18,9 @@ app.factory 'reviewedSkillBuilder', ->
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
           
-          points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
+          if point.question?
+          
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
           
           
       points_groupped_by_skill = []
@@ -30,8 +30,6 @@ app.factory 'reviewedSkillBuilder', ->
         for point in points_with_reviewed_skill
           
           points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
-      
-      console.log points_groupped_by_skill
       
       points_groupped_by_skill  
           

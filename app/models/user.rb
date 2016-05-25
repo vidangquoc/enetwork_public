@@ -141,7 +141,7 @@ class User < ActiveRecord::Base
             current_lesson.position
           ])
     .where(['lessons.active = ?', true])
-    .where(['points.is_valid = ?', true])
+    .where(['points.is_valid = ? OR points.is_supporting = ?', true, true])
     .where(['points.is_private = ?', false])
     .order('syllabuses.syllabus_order ASC, lessons.position ASC, points.position ASC')
     .limit(number_of_points)
@@ -357,7 +357,7 @@ class User < ActiveRecord::Base
     valid_ids = Point.joins("LEFT OUTER JOIN reviews ON points.id = reviews.point_id AND reviews.user_id = #{self.id}")
     .where(['reviews.point_id IS NULL'])
     .where(id: point_ids)
-    .where(['is_valid =?', true])
+    .where(['is_valid = ? OR is_supporting = ?', true, true])
     .map(&:id)
       
     valid_ids.each do |point_id|
@@ -367,7 +367,18 @@ class User < ActiveRecord::Base
     
     Review.import built_reviews
     
-    review_skills = self.reviews.where(point_id: point_ids).map { |review| ReviewSkill.build_skills_for_review(review.id) }.flatten
+    review_skills = []
+    
+    self.reviews.includes(:point).where(point_id: point_ids).map { |review|
+      skills = ReviewSkill.build_skills_for_review(review.id)
+      if review.point.is_valid #valid points
+        review_skills.push(skills)
+      else #supporting points
+        review_skills.push(skills.select{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:spelling)})
+      end      
+    }
+    
+    review_skills = review_skills.flatten
     
     ReviewSkill.import( review_skills )
     
