@@ -92,7 +92,13 @@ class Lesson < ActiveRecord::Base
       
         words.each do |key, word_data|
           
-          point = points.build(content: word_data['word']['content'], split_content: word_data['word']['split_content'], meaning: word_data['word']['meaning'], point_type: word_data['word']['type'])
+          point = points.build(
+                                content: word_data['word']['content'],
+                                split_content: word_data['word']['split_content'],
+                                meaning: word_data['word']['meaning'],
+                                point_type: word_data['word']['type'],
+                                is_supporting: word_data['word']['is_supporting'] || false
+                              )
           point.save(validate: false)
           
           if !word_data['example'].nil?
@@ -192,7 +198,7 @@ class Lesson < ActiveRecord::Base
             .compact
            
     words.each do |word|
-      if Point.find_by(content:word).nil? and WordVariation.find_by(content:word).nil?
+      if Point.find_by(content:word, is_private: false).nil? and WordVariation.find_by(content:word).nil?
         new_words.push(word)
       end    
     end

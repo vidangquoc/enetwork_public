@@ -84,7 +84,13 @@ describe Lesson do
       
       it 'does not highlight existing words' do
         @lesson.content= "existed new"
-        expect(@lesson.highlight_new_words_in_content).not_to be include("<highlight>existed</highlight>")
+        expect(@lesson.highlight_new_words_in_content).not_to include("<highlight>existed</highlight>")
+      end
+      
+      it 'highlight existing private words' do
+        @lesson.content= "existed new"
+        Point.where({content: 'existed'}).update_all is_private: true
+        expect(@lesson.highlight_new_words_in_content).to include("<highlight>existed</highlight>")
       end
       
       it 'does not highlight words that exist in list of word variations' do
@@ -250,6 +256,7 @@ describe Lesson do
         expect(word1.content).to eq('love')
         expect(word1.meaning).to eq('yêu')
         expect(word1.point_type).to eq('v')
+        expect(word1.is_supporting).to be true
                 
         example1      = word1.main_example
         expect(example1.content).to eq('I love you')

@@ -3,6 +3,7 @@ love:
     content: love
     meaning: yêu
     type: v
+    is_supporting: true
   example:
     content: I love you
     meaning: Tôi yêu em
