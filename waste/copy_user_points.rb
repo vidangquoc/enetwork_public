@@ -32,8 +32,8 @@ class UserPoint < ActiveRecord::Base
   
 end
 
-#UserPoint.all.each do |up|
-#  self.copy
-#end
+UserPoint.all.each do |up|
+  up.copy
+end
 
 
