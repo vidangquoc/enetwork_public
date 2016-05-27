@@ -1,11 +1,11 @@
 class ReviewSkill < ActiveRecord::Base
   
   SPACING_FACTORS = {
-    spelling:     2,
-    grammar:      2.5,
-    translating:  3,
-    speaking:     3.5,
-    listening:    2.2
+    spelling:     2.5,
+    grammar:      6,
+    translating:  6,
+    speaking:     6,
+    listening:    2.5
   }
     
   SKILLS = {
