@@ -23,6 +23,8 @@ class UserPoint < ActiveRecord::Base
         )
         
       end
+      
+      destroy
     
     end
     
