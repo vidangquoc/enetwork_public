@@ -49,7 +49,9 @@ end
 if point.first_valid_question
   json.question do
     json.id point.first_valid_question.id
+    json.question_type point.first_valid_question.question_type
     json.content point.first_valid_question.content
+    json.answer point.first_valid_question.answer
     json.right_answer_id point.first_valid_question.right_answer_id
     json.answers point.first_valid_question.answers do |answer|
       json.id answer.id

@@ -189,5 +189,13 @@
     cursor: pointer
   }
   
+  .answer_input{
+    border-right: none;
+    border-left: none;
+    border-top: none;
+    border-bottom: 1px lightgray solid;
+    color: darkgray;
+    width: 4em
+  }  
 }
 

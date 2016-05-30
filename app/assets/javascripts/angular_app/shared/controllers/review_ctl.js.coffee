@@ -178,7 +178,10 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
     else if $scope.current_point.reviewed_skill == 'grammar'
-      check_grammar_answer()
+      if($scope.current_point.question.question_type == 'choosing')
+        check_grammar_answer_of_choosing_type()
+      else
+        check_grammar_answer_of_filling_in_type()
     else if $scope.current_point.reviewed_skill == 'translating'
       check_translating()
     else if $scope.current_point.reviewed_skill == 'speaking'
@@ -213,7 +216,13 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     else if $scope.current_point.reviewed_skill == 'grammar'
       
-      set_correct_grammar_answer()
+      if($scope.current_point.question.question_type == 'choosing')
+      
+        set_correct_grammar_answer_of_choosing_type()
+        
+      else
+        
+        set_correct_grammar_answer_of_filling_in_type()
       
     reviewTracker.record_reminding()
     
@@ -266,15 +275,15 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   translating_correct =-> $scope.current_point.main_example.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
-  check_grammar_answer  =->
+  check_grammar_answer_of_choosing_type  =->
     
-    clear_grammar_answer_statuses()  
+    clear_grammar_answer_statuses_of_choosing_type()  
     
     if ! $scope.states.chosen_answer_id?
       
       shake_review_pane()
       
-    else if right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) != $scope.current_point.question.right_answer_id
+    else if right_answer_of_choosing_type_exist() && parseInt($scope.states.chosen_answer_id, 10) != $scope.current_point.question.right_answer_id
       
       $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id 
       shake_review_pane()
@@ -283,20 +292,31 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       display_point reviewTracker.next_point()
   
-  clear_grammar_answer_statuses =->
+  check_grammar_answer_of_filling_in_type = ->
+    
+    if($scope.states.answer == $scope.current_point.question.answer)
+      display_point reviewTracker.next_point()
+    else
+      shake_review_pane()
+  
+  clear_grammar_answer_statuses_of_choosing_type =->
     
     $scope.states.answer_with_wrong_status_id = null
     $scope.states.answer_with_right_status_id = null
   
-  set_correct_grammar_answer =->
+  set_correct_grammar_answer_of_choosing_type =->
     
-    clear_grammar_answer_statuses()
+    clear_grammar_answer_statuses_of_choosing_type()
     
     $scope.states.chosen_answer_id = $scope.current_point.question.right_answer_id
     
     $scope.states.answer_with_right_status_id = $scope.current_point.question.right_answer_id
     
-  right_answer_exist =->
+  set_correct_grammar_answer_of_filling_in_type =->
+    
+    $scope.states.answer = $scope.current_point.question.answer
+    
+  right_answer_of_choosing_type_exist =->
     
     right_answer = (answer for answer in $scope.current_point.question.answers  when answer.id is $scope.current_point.question.right_answer_id)[0]
     
