@@ -80,7 +80,7 @@ class User < ActiveRecord::Base
     
     review_skill_ids = review_skills
                       .due
-                      .joins(:review)
+                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.is_mastered = ?", false])
                       .where(["review_skills.is_active = ?", true])
@@ -95,7 +95,8 @@ class User < ActiveRecord::Base
     
   def points_for_review_early(number_of_points)
     
-    review_skill_ids = review_skills.joins(:review)
+    review_skill_ids = review_skills
+                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.is_mastered = ?", false])
                       .where(["review_skills.is_active = ?", true])

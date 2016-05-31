@@ -20,7 +20,7 @@ class ReviewSkill < ActiveRecord::Base
   
   scope :undue, ->{where ['review_due_date > ?', Date.today]}
   
-  belongs_to :review
+  belongs_to :review, autosave: true
   
   def process_review(reminded_times)    
     effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times)    
@@ -29,6 +29,7 @@ class ReviewSkill < ActiveRecord::Base
     increase_reviewed_times
     update_last_reviewed_date
     update_reminded_times(reminded_times)
+    update_current_skill_of_parent_review
     effectively_reviewed_times_change
   end  
   
@@ -88,6 +89,18 @@ class ReviewSkill < ActiveRecord::Base
   
   def update_reminded_times(reminded_times)
     self.reminded_times += reminded_times
+  end
+  
+  def update_current_skill_of_parent_review
+    if self.effectively_reviewed_times >= 3
+      if(self.skill == SKILLS.fetch(:grammar))
+        self.review.current_skill = SKILLS.fetch(:translating)
+      elsif(self.skill == SKILLS.fetch(:translating))
+        self.review.current_skill = SKILLS.fetch(:speaking)
+      elsif(self.skill == SKILLS.fetch(:speaking))
+        self.review.current_skill = SKILLS.fetch(:listening)
+      end
+    end
   end
   
   private

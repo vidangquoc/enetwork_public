@@ -158,6 +158,32 @@ describe ReviewSkill do
       end
           
     end
+    
+    describe 'update_current_skill_of_parent_review' do
+      
+      before :each do
+        @review_skill.belongs_to Review.one
+      end
+      
+      it "changes current_skill attribute of parent review from 'grammar' to 'translating'" do
+        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:grammar), effectively_reviewed_times: 3
+        @review_skill.update_current_skill_of_parent_review
+        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:translating)
+      end
+      
+      it "changes current_skill attribute of parent review from 'translating' to 'speaking'" do
+        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:translating), effectively_reviewed_times: 3
+        @review_skill.update_current_skill_of_parent_review
+        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:speaking)
+      end
+      
+      it "changes current_skill attribute of parent review from 'speaking' to 'listening'" do
+        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:speaking), effectively_reviewed_times: 3
+        @review_skill.update_current_skill_of_parent_review
+        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:listening)
+      end
+      
+    end
         
     describe 'process_review' do
       
@@ -166,8 +192,9 @@ describe ReviewSkill do
         expect(@review_skill).to receive :update_review_due_date
         expect(@review_skill).to receive :randomize_review_due_date
         expect(@review_skill).to receive :increase_reviewed_times
-        expect(@review_skill).to receive :update_last_reviewed_date
+        expect(@review_skill).to receive :update_last_reviewed_date 
         expect(@review_skill).to receive(:update_reminded_times).with(0)
+        expect(@review_skill).to receive :update_current_skill_of_parent_review
         @review_skill.process_review(0)
       end
       
@@ -190,7 +217,7 @@ describe ReviewSkill do
         
       end
       
-    end       
+    end
     
   end
   
