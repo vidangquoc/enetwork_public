@@ -1582,7 +1582,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer, check_spelling, check_translating, clear_grammar_answer_statuses, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_exist, serverLogger, set_correct_grammar_answer, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1737,7 +1737,11 @@ app.controller('ReviewCtrl', [
       if ($scope.current_point.reviewed_skill === 'spelling') {
         check_spelling();
       } else if ($scope.current_point.reviewed_skill === 'grammar') {
-        check_grammar_answer();
+        if ($scope.current_point.question.question_type === 'choosing') {
+          check_grammar_answer_of_choosing_type();
+        } else {
+          check_grammar_answer_of_filling_in_type();
+        }
       } else if ($scope.current_point.reviewed_skill === 'translating') {
         check_translating();
       } else if ($scope.current_point.reviewed_skill === 'speaking') {
@@ -1765,7 +1769,11 @@ app.controller('ReviewCtrl', [
       if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking' || $scope.current_point.reviewed_skill === 'translating' || $scope.current_point.reviewed_skill === 'listening') {
         $scope.states.show_reminding = true;
       } else if ($scope.current_point.reviewed_skill === 'grammar') {
-        set_correct_grammar_answer();
+        if ($scope.current_point.question.question_type === 'choosing') {
+          set_correct_grammar_answer_of_choosing_type();
+        } else {
+          set_correct_grammar_answer_of_filling_in_type();
+        }
       }
       reviewTracker.record_reminding();
       if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking') {
@@ -1810,27 +1818,37 @@ app.controller('ReviewCtrl', [
     translating_correct = function() {
       return $scope.current_point.main_example.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
     };
-    check_grammar_answer = function() {
-      clear_grammar_answer_statuses();
+    check_grammar_answer_of_choosing_type = function() {
+      clear_grammar_answer_statuses_of_choosing_type();
       if ($scope.states.chosen_answer_id == null) {
         return shake_review_pane();
-      } else if (right_answer_exist() && parseInt($scope.states.chosen_answer_id, 10) !== $scope.current_point.question.right_answer_id) {
+      } else if (right_answer_of_choosing_type_exist() && parseInt($scope.states.chosen_answer_id, 10) !== $scope.current_point.question.right_answer_id) {
         $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id;
         return shake_review_pane();
       } else {
         return display_point(reviewTracker.next_point());
       }
     };
-    clear_grammar_answer_statuses = function() {
+    check_grammar_answer_of_filling_in_type = function() {
+      if ($scope.states.answer === $scope.current_point.question.answer) {
+        return display_point(reviewTracker.next_point());
+      } else {
+        return shake_review_pane();
+      }
+    };
+    clear_grammar_answer_statuses_of_choosing_type = function() {
       $scope.states.answer_with_wrong_status_id = null;
       return $scope.states.answer_with_right_status_id = null;
     };
-    set_correct_grammar_answer = function() {
-      clear_grammar_answer_statuses();
+    set_correct_grammar_answer_of_choosing_type = function() {
+      clear_grammar_answer_statuses_of_choosing_type();
       $scope.states.chosen_answer_id = $scope.current_point.question.right_answer_id;
       return $scope.states.answer_with_right_status_id = $scope.current_point.question.right_answer_id;
     };
-    right_answer_exist = function() {
+    set_correct_grammar_answer_of_filling_in_type = function() {
+      return $scope.states.answer = $scope.current_point.question.answer;
+    };
+    right_answer_of_choosing_type_exist = function() {
       var answer, right_answer;
       right_answer = ((function() {
         var i, len, ref, results;
@@ -2007,6 +2025,30 @@ app.config([
         };
       }
     ]);
+  }
+]);
+
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2439,6 +2481,26 @@ app.directive('dynamic', [
   }
 ]);
 
+app.directive('insertInput', [
+  '$compile', function($compile) {
+    return {
+      restrict: 'A',
+      scope: {
+        content: '=',
+        linkInputTo: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('content', function() {
+          if ((scope.content != null)) {
+            element.html(scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' />"));
+            return $compile(element.contents())(scope);
+          }
+        });
+      }
+    };
+  }
+]);
+
 app.directive('speech', [
   'dmp', '$rootScope', '$timeout', function(dmp, $rootScope, $timeout) {
     return {
@@ -2536,30 +2598,6 @@ app.directive('svSrc', [
         });
       }
     };
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -3327,7 +3365,7 @@ app.factory('reviewedSkillBuilder', function() {
   ReviewedSkillBuilder = (function() {
     function ReviewedSkillBuilder() {}
 
-    ReviewedSkillBuilder.prototype.build = function(points, for_mode) {
+    ReviewedSkillBuilder.prototype.build = function(points) {
       var i, j, k, len, len1, len2, point, points_groupped_by_skill, points_with_reviewed_skill, ref, reviewed_skill;
       points_with_reviewed_skill = [];
       for (i = 0, len = points.length; i < len; i++) {
@@ -3336,7 +3374,9 @@ app.factory('reviewedSkillBuilder', function() {
           points_with_reviewed_skill.push(point);
         } else {
           points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'spelling'));
-          points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+          if (point.question != null) {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+          }
         }
       }
       points_groupped_by_skill = [];

@@ -34,14 +34,17 @@
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'grammar'">
-            <div class='alert alert-info'>
+            <div class='alert alert-info' ng-show="current_point.question.question_type=='choosing'">
               Hãy chọn câu trả lời đúng:
+            </div>
+            <div class='alert alert-info' ng-show="current_point.question.question_type=='filling_in'">
+              Hãy nhập dạng đúng của từ trong ngoặc:
             </div>
             <div>
               <div class='padding'>
-                <h4>{{current_point.question.content}}</h4>
+                <h4 x-insert-input x-content="current_point.question.content" x-link-input-to="states.answer"></h4>
               </div>
-              <ion-list>
+              <ion-list ng-if = "current_point.question.question_type=='choosing'">
                 <ion-radio
                   ng-repeat='answer in current_point.question.answers track by answer.id'
                   ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}'
@@ -143,7 +146,7 @@
               Tìm câu trả lời
             </a>
             <a class='button button-assertive' ng-click="mark_as_mastered()" ng-show='!states.first_listening'>
-              Đã Vững        
+              Đã Nắm Vững        
             </a>
           </div>
                     

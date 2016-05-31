@@ -9970,6 +9970,15 @@ em.point_type {
   line-height: 1em;
   cursor: pointer; }
 
+#review_pane .answer_input {
+  font-size: 1em;
+  border-right: none;
+  border-left: none;
+  border-top: none;
+  border-bottom: 1px lightgray solid;
+  color: darkgray;
+  width: 4em; }
+
 .translator {
   position: relative;
   display: inline-block;
