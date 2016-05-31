@@ -5,7 +5,7 @@ json.split_content point.split_content
 json.pronunciation point.pronunciation
 json.point_type point.point_type
 json.meaning point.meaning
-json.is_private point.is_private
+json.is_valid point.is_valid
 json.reviewed_skill "#{point.reviewed_skill rescue nil}"
 
 if point.sound

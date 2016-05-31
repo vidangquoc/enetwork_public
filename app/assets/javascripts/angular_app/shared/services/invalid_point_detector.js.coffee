@@ -10,7 +10,7 @@ app.factory 'invalidPointDetector', ['serverLogger', (serverLogger) ->
         message += "Current point is undefined or null"
       else
         
-        if ! point.is_private
+        if point.is_valid
         
           if ! point.sound?
             message += " no sound."
