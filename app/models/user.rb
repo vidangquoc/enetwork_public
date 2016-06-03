@@ -83,7 +83,6 @@ class User < ActiveRecord::Base
                       .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.is_mastered = ?", false])
-                      .where(["review_skills.is_active = ?", true])
                       .limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
@@ -99,7 +98,6 @@ class User < ActiveRecord::Base
                       .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.is_mastered = ?", false])
-                      .where(["review_skills.is_active = ?", true])
                       .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
                       .limit(number_of_points).map(&:id)
@@ -347,7 +345,6 @@ class User < ActiveRecord::Base
     review_skills
     .due
     .where(['reviews.is_active = ?', true])
-    .where(['review_skills.is_active = ?', true])
     .where(['review_skills.is_mastered = ?', false])
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end

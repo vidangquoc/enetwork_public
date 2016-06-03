@@ -51,11 +51,6 @@ describe User do
       expect(@user.points_for_review(5).count).to be 0
     end
     
-    it "does not get inactive skills" do
-      @user.review_skills.update_all is_active: false
-      expect(@user.points_for_review(5).count).to be 0
-    end
-    
     it "returns skill name instead of skill code" do
       @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
       expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review(5).first.reviewed_skill
@@ -128,11 +123,6 @@ describe User do
       expect(@user.points_for_review_early(5).count).to be 0
     end
     
-    it "does not get inactive skills" do
-      @user.review_skills.update_all is_active: false
-      expect(@user.points_for_review_early(5).count).to be 0
-    end
-    
   end
   
   describe 'number_of_due_points' do
@@ -152,12 +142,7 @@ describe User do
       @user.reviews.limit(2).update_all is_active: false
       expect(@user.number_of_due_points).to be 3
     end
-    
-    it 'excludes reviews that have no active skills' do
-      @user.reviews.first.review_skills.update_all is_active: false
-      expect(@user.number_of_due_points).to be 4
-    end
-    
+        
     it 'excludes reviews that have only mastered skills' do
       @user.reviews.first.review_skills.update_all is_mastered: true
       expect(@user.number_of_due_points).to be 4
