@@ -317,6 +317,11 @@ describe User do
       
     end
     
+    it "sets current_skill of the new review to 'grammar'" do
+      @user.put_points_to_bag(@point_ids)
+      expect(@user.reviews.first.current_skill).to be ReviewSkill::SKILLS.fetch(:grammar)
+    end
+    
     it 'does not add the same point twice' do
       
       @user.put_points_to_bag(@point_ids)
