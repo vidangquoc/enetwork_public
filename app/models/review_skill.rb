@@ -30,7 +30,7 @@ class ReviewSkill < ActiveRecord::Base
     update_last_reviewed_date
     update_reminded_times(reminded_times)
     update_current_skill_of_parent_review
-    effectively_reviewed_times_change
+    return effectively_reviewed_times_change
   end  
   
   def update_effectively_reviewed_times(reminded_times)
@@ -114,11 +114,31 @@ end
 
 class << ReviewSkill
   
-  def build_skills_for_review(review_id)
-    ReviewSkill::SKILLS.values.map do |skill|
-      build_skill(review_id, skill)
+  def build_skills_for_review(review)
+    
+    skills_to_build = []
+    
+    if review.point.is_private
+      skills_to_build = [:spelling]
+    elsif review.point.is_valid
+      skills_to_build = [
+                          :spelling,
+                          :grammar,
+                          :translating,
+                          :speaking,
+                          :listening
+                        ]
+    elsif review.point.is_supporting
+      skills_to_build = [:spelling]
     end
+    
+    skills_to_build.map do |skill|
+      build_skill(review.id, ReviewSkill::SKILLS.fetch(skill))
+    end
+    
   end
+  
+  private
   
   def build_skill(review_id, skill)
 

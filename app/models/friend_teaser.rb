@@ -8,7 +8,6 @@ class << FriendTeaser
     teaser = FriendTeaser.find(teaser_id) rescue nil
     if !teaser.nil?
       teaser.selected_times = teaser.selected_times + 1
-      Log.debug teaser.selected_times
       teaser.save!
     end
   end

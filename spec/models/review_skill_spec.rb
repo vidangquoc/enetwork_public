@@ -219,6 +219,76 @@ describe ReviewSkill do
       
     end
     
+    describe "Class#build_skills_for_review" do
+      
+      it 'builds skills correctly for supporting points' do
+        
+        @point = Point.one
+        @point.update_attributes is_valid: false, is_supporting: true
+        @review = Review.one.belongs_to @point
+        
+        skills = ReviewSkill.build_skills_for_review(@review)
+        
+        expected = {
+          spelling: true,
+          grammar: false,
+          speaking: false,
+          translating: false,
+          listening: false
+        }
+        
+        expected.each_pair do |skill_symbol, built|
+          expect(skills.any?{|skill| skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol)}).to be built  
+        end
+        
+      end
+      
+      it 'builds skills correctly for valid points' do
+        
+        @point = Point.one
+        @point.update_attributes is_valid: true, is_supporting: true
+        @review = Review.one.belongs_to @point
+        
+        skills = ReviewSkill.build_skills_for_review(@review)
+        
+        expected = {
+          spelling: true,
+          grammar: true,
+          speaking: true,
+          translating: true,
+          listening: true
+        }
+        
+        expected.each_pair do |skill_symbol, built|
+          expect(skills.any?{|skill| skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol)}).to be built  
+        end
+        
+      end
+      
+      it 'builds skills correctly for supporting points' do
+        
+        @point = Point.one
+        @point.update_attributes is_valid: false, is_supporting: true
+        @review = Review.one.belongs_to @point
+        
+        skills = ReviewSkill.build_skills_for_review(@review)
+        
+        expected = {
+          spelling: true,
+          grammar: false,
+          speaking: false,
+          translating: false,
+          listening: false
+        }
+        
+        expected.each_pair do |skill_symbol, built|
+          expect(skills.any?{|skill| skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol)}).to be built  
+        end  
+        
+      end
+      
+    end
+    
   end
   
 end

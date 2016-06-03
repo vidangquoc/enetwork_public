@@ -278,6 +278,9 @@ class User < ActiveRecord::Base
           
           if is_mastered
             review_skill.is_mastered = true
+            if skill_symbol.to_sym == :grammar
+              review_skill.review.current_skill = ReviewSkill::SKILLS.fetch(:translating)
+            end
           end
           
           changed_skills.push review_skill
@@ -368,18 +371,9 @@ class User < ActiveRecord::Base
     
     Review.import built_reviews
     
-    review_skills = []
-    
-    self.reviews.includes(:point).where(point_id: point_ids).map { |review|
-      skills = ReviewSkill.build_skills_for_review(review.id)
-      if review.point.is_valid #valid points
-        review_skills.push(skills)
-      else #supporting points
-        review_skills.push(skills.select{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:spelling)})
-      end      
-    }
-    
-    review_skills = review_skills.flatten
+    review_skills = self.reviews.includes(:point).where(point_id: point_ids).map { |review|
+      ReviewSkill.build_skills_for_review(review)      
+    }.flatten
     
     ReviewSkill.import( review_skills )
     
