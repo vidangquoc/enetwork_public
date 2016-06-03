@@ -82,7 +82,6 @@ class User < ActiveRecord::Base
                       .due
                       .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
-                      .where(["review_skills.is_mastered = ?", false])
                       .limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
@@ -97,7 +96,6 @@ class User < ActiveRecord::Base
     review_skill_ids = review_skills
                       .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
                       .where(["reviews.is_active = ?", true])
-                      .where(["review_skills.is_mastered = ?", false])
                       .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
                       .limit(number_of_points).map(&:id)
@@ -268,18 +266,9 @@ class User < ActiveRecord::Base
         
         if !review_skill.nil?
           
-          score_change += review_skill.process_review(times.to_i)
-          
-          is_mastered = mastered_skills.any? {|msk|
-            msk[0].to_i == point_id.to_i && msk[1].to_sym ==  skill_symbol.to_sym
-          }
-          
-          if is_mastered
-            review_skill.is_mastered = true
-            if skill_symbol.to_sym == :grammar
-              review_skill.review.current_skill = ReviewSkill::SKILLS.fetch(:translating)
-            end
-          end
+          is_mastered = mastered_skills.any? {|msk| msk[0].to_i == point_id.to_i && msk[1].to_sym ==  skill_symbol.to_sym }
+                    
+          score_change += review_skill.process_review(times.to_i, is_mastered)
           
           changed_skills.push review_skill
           
@@ -345,7 +334,6 @@ class User < ActiveRecord::Base
     review_skills
     .due
     .where(['reviews.is_active = ?', true])
-    .where(['review_skills.is_mastered = ?', false])
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end
     
@@ -369,17 +357,13 @@ class User < ActiveRecord::Base
     Review.import built_reviews
     
     review_skills = self.reviews.includes(:point).where(point_id: point_ids).map { |review|
-      ReviewSkill.build_skills_for_review(review)      
+      mastered_skill_symbols = mastered_skills.map{|point_id, skill_symbol| review.point_id == point_id ? skill_symbol.to_sym : nil}.compact
+      Log.debug mastered_skill_symbols
+      ReviewSkill.build_skills_for_review(review, mastered_skill_symbols)      
     }.flatten
     
     ReviewSkill.import( review_skills )
-    
-    self.review_skills.includes(:review).each do |skill|
-      if mastered_skills.any?{|point_id, skill_symbol| skill.review.point_id == point_id && skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol.to_sym)}
-        skill.update_attribute :is_mastered, true
-      end      
-    end
-
+        
     added_score = calculate_score(valid_ids)
     
     self.score = self.score + added_score

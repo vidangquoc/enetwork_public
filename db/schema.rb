@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160603092712) do
+ActiveRecord::Schema.define(version: 20160603095702) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -258,7 +258,6 @@ ActiveRecord::Schema.define(version: 20160603092712) do
     t.integer "reminded_times",             limit: 2, default: 0
     t.date    "review_due_date"
     t.date    "last_reviewed_date"
-    t.boolean "is_mastered",                          default: false
   end
 
   create_table "reviews", force: true do |t|

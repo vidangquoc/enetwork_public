@@ -70,6 +70,12 @@ describe ReviewSkill do
         expect(@review_skill.update_effectively_reviewed_times(3)).to equal(-4)
       end
       
+      it "sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed" do
+        is_mastered = true
+        @review_skill.update_effectively_reviewed_times(0, is_mastered)
+        expect(@review_skill.effectively_reviewed_times).to eq 10
+      end
+      
     end
     
     describe 'update_reminded_times' do
@@ -188,14 +194,14 @@ describe ReviewSkill do
     describe 'process_review' do
       
       it 'calls the right methods' do
-        expect(@review_skill).to receive(:update_effectively_reviewed_times).with(0)
+        expect(@review_skill).to receive(:update_effectively_reviewed_times).with(0, true)
         expect(@review_skill).to receive :update_review_due_date
         expect(@review_skill).to receive :randomize_review_due_date
         expect(@review_skill).to receive :increase_reviewed_times
         expect(@review_skill).to receive :update_last_reviewed_date 
         expect(@review_skill).to receive(:update_reminded_times).with(0)
         expect(@review_skill).to receive :update_current_skill_of_parent_review
-        @review_skill.process_review(0)
+        @review_skill.process_review(0, true)
       end
       
       it "returns the change of score" do
@@ -221,11 +227,16 @@ describe ReviewSkill do
     
     describe "Class#build_skills_for_review" do
       
-      it 'builds skills correctly for supporting points' do
+      before :each do
         
         @point = Point.one
-        @point.update_attributes is_valid: false, is_supporting: true
         @review = Review.one.belongs_to @point
+        
+      end
+      
+      it 'builds skills correctly for supporting points' do
+        
+        @point.update_attributes is_valid: false, is_supporting: true
         
         skills = ReviewSkill.build_skills_for_review(@review)
         
@@ -245,9 +256,7 @@ describe ReviewSkill do
       
       it 'builds skills correctly for valid points' do
         
-        @point = Point.one
         @point.update_attributes is_valid: true, is_supporting: true
-        @review = Review.one.belongs_to @point
         
         skills = ReviewSkill.build_skills_for_review(@review)
         
@@ -267,9 +276,7 @@ describe ReviewSkill do
       
       it 'builds skills correctly for supporting points' do
         
-        @point = Point.one
         @point.update_attributes is_valid: false, is_supporting: true
-        @review = Review.one.belongs_to @point
         
         skills = ReviewSkill.build_skills_for_review(@review)
         
@@ -284,6 +291,18 @@ describe ReviewSkill do
         expected.each_pair do |skill_symbol, built|
           expect(skills.any?{|skill| skill.skill == ReviewSkill::SKILLS.fetch(skill_symbol)}).to be built  
         end  
+        
+      end
+      
+      it "sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed" do
+        
+        @point.update_attributes is_valid: true
+        
+        skills = ReviewSkill.build_skills_for_review(@review, [:spelling, :grammar])
+        
+        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 10
+        
+        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:grammar)}.effectively_reviewed_times).to be 10
         
       end
       

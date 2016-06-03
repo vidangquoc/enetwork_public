@@ -46,11 +46,6 @@ describe User do
       expect(@user.points_for_review(5).count).to be 0
     end
     
-    it "does not get skills that is already mastered" do
-      @user.review_skills.update_all is_mastered: true
-      expect(@user.points_for_review(5).count).to be 0
-    end
-    
     it "returns skill name instead of skill code" do
       @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
       expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review(5).first.reviewed_skill
@@ -117,12 +112,7 @@ describe User do
       Review.update_all is_active: false
       expect(@user.points_for_review_early(5).count).to be 0
     end
-    
-    it "does not get skills that is already mastered" do
-      @user.review_skills.update_all is_mastered: true
-      expect(@user.points_for_review_early(5).count).to be 0
-    end
-    
+        
   end
   
   describe 'number_of_due_points' do
@@ -141,12 +131,7 @@ describe User do
     it 'does not count inactive reviews' do
       @user.reviews.limit(2).update_all is_active: false
       expect(@user.number_of_due_points).to be 3
-    end
-        
-    it 'excludes reviews that have only mastered skills' do
-      @user.reviews.first.review_skills.update_all is_mastered: true
-      expect(@user.number_of_due_points).to be 4
-    end
+    end          
     
     it 'excludes that have no due skills' do
       @user.reviews.first.review_skills.update_all(review_due_date: Date.today + 10.day)
@@ -361,7 +346,7 @@ describe User do
       
     end
     
-    it 'sets is_mastered attribute of the skills correctly if mastered_kills parameter is passed' do
+    it 'sets the number of effectively reviewed times of the skills to 10 if mastered_kills parameter is passed' do
       @user.put_points_to_bag(@point_ids, [[@point1.id, 'spelling'], [@point2.id, 'grammar']])
       expect(
         @user
@@ -369,8 +354,8 @@ describe User do
         .where(['reviews.point_id = ?', @point1.id])
         .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:spelling)])
         .first
-        .is_mastered
-      ).to be true
+        .effectively_reviewed_times
+      ).to be 10
     end
     
     it 'considers added points to be learnt' do
@@ -1030,8 +1015,8 @@ describe User do
       expect(@grammar_1.review.current_skill).to be ReviewSkill::SKILLS.fetch(:translating)
       
     end
-    
-    it 'sets is_mastered attribute of the skills correctly if mastered_kills parameter is passed' do
+  
+    it 'sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed' do
       
       review_data = {
         @review1.point_id => {:spelling => 0, :grammar => 1}
@@ -1041,8 +1026,7 @@ describe User do
       
       @user.process_review(review_data, mastered_kills)
       
-      expect(@spelling_1.reload.is_mastered).to be true
-      expect(@grammar_1.reload.is_mastered).to be false
+      expect(@spelling_1.reload.effectively_reviewed_times).to be 10
       
     end
         

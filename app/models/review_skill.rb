@@ -22,8 +22,8 @@ class ReviewSkill < ActiveRecord::Base
   
   belongs_to :review, autosave: true
   
-  def process_review(reminded_times)    
-    effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times)    
+  def process_review(reminded_times, is_mastered = false)    
+    effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times, is_mastered)    
     update_review_due_date
     randomize_review_due_date
     increase_reviewed_times
@@ -33,11 +33,15 @@ class ReviewSkill < ActiveRecord::Base
     return effectively_reviewed_times_change
   end  
   
-  def update_effectively_reviewed_times(reminded_times)
+  def update_effectively_reviewed_times(reminded_times, is_mastered = false)
     
     old_effectively_reviewed_times = self.effectively_reviewed_times
     
-    if last_reviewed_date.nil? || last_reviewed_date < Date.today
+    if is_mastered
+      
+      self.effectively_reviewed_times = 10
+      
+    elsif last_reviewed_date.nil? || last_reviewed_date < Date.today
       
       if (reminded_times == 0 or reminded_times == 1)
         
@@ -71,7 +75,12 @@ class ReviewSkill < ActiveRecord::Base
   end  
   
   def update_review_due_date()
-    self.review_due_date = Date.today + spacing_factor**(effectively_reviewed_times + 1)
+    due_date = Date.today + spacing_factor**(effectively_reviewed_times + 1)
+    one_hundred_years_from_now = Date.today + 1000.years
+    if due_date > one_hundred_years_from_now
+      due_date = one_hundred_years_from_now
+    end
+    self.review_due_date = due_date
   end
   
   def randomize_review_due_date
@@ -114,7 +123,7 @@ end
 
 class << ReviewSkill
   
-  def build_skills_for_review(review)
+  def build_skills_for_review(review, mastered_skills = [])
     
     skills_to_build = []
     
@@ -133,17 +142,19 @@ class << ReviewSkill
     end
     
     skills_to_build.map do |skill|
-      build_skill(review.id, ReviewSkill::SKILLS.fetch(skill))
+      is_mastered = mastered_skills.any?{|sk| sk == skill}
+      build_skill(review.id, ReviewSkill::SKILLS.fetch(skill), is_mastered)
     end
     
   end
   
   private
   
-  def build_skill(review_id, skill)
-
+  def build_skill(review_id, skill, is_mastered = false)
+    
     review_skill = ReviewSkill.new review_id: review_id, skill: skill
-    review_skill.process_review(0)
+    
+    review_skill.process_review(0, is_mastered)
         
     review_skill
     
