@@ -273,7 +273,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   spelling_correct =-> $scope.current_point.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
-  translating_correct =-> $scope.current_point.main_example.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
+  translating_correct =->
+    
+    example_content = strip_periods($scope.current_point.main_example.content)
+    
+    input = strip_periods($scope.states.spelling)
+    
+    input == example_content
+  
+  strip_periods = (content)->
+    
+    content.replace(/[.,?!:;'"]+/g, '').toLowerCase().replace(/\s+/g,' ').replace(/\s+$/, '').replace(/^\s+/, '')
   
   check_grammar_answer_of_choosing_type  =->
     

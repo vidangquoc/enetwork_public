@@ -1582,7 +1582,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1816,7 +1816,13 @@ app.controller('ReviewCtrl', [
       return $scope.current_point.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
     };
     translating_correct = function() {
-      return $scope.current_point.main_example.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
+      var example_content, input;
+      example_content = strip_periods($scope.current_point.main_example.content);
+      input = strip_periods($scope.states.spelling);
+      return input === example_content;
+    };
+    strip_periods = function(content) {
+      return content.replace(/[.,?!:;'"]+/g, '').toLowerCase().replace(/\s+/g, ' ').replace(/\s+$/, '').replace(/^\s+/, '');
     };
     check_grammar_answer_of_choosing_type = function() {
       clear_grammar_answer_statuses_of_choosing_type();
@@ -2025,30 +2031,6 @@ app.config([
         };
       }
     ]);
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2601,6 +2583,30 @@ app.directive('svSrc', [
   }
 ]);
 
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
+  }
+]);
+
 
 /**! 
  * @license angular-flash v0.1.14
@@ -3003,7 +3009,7 @@ app.factory('invalidPointDetector', [
         if (point == null) {
           message += "Current point is undefined or null";
         } else {
-          if (!point.is_private) {
+          if (point.is_valid) {
             if (point.sound == null) {
               message += " no sound.";
             }
