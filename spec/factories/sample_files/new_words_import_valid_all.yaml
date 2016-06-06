@@ -1,6 +1,6 @@
 love:
   word:
-    content: love
+    content: love    
     meaning: yêu
     type: v
     is_supporting: true
@@ -8,7 +8,8 @@ love:
     content: I love you
     meaning: Tôi yêu em
   question:
-    content: I __ you
+    content: I {...} you
+    question_type: filling_in
     answers: love| loves| loved
     right_answer: love
   variations: loving| loved
@@ -22,7 +23,8 @@ hate:
     content: I hate you
     meaning: Tôi ghét bạn
   question:
-    content: I __ you
+    content: I {...} you
+    question_type: filling_in
     answers: hate| hates| hated
     right_answer: hate
   variations: hating| hated

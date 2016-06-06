@@ -263,7 +263,8 @@ describe Lesson do
         expect(example1.meaning).to eq('Tôi yêu em')
         
         question1     = word1.questions.first
-        expect(question1.content).to eq('I __ you')
+        expect(question1.content).to eq('I {...} you')
+        expect(question1.question_type).to eq('filling_in')
         expect(question1.answers.map(&:content).join(',')).to eq('love,loves,loved')
         
         right_answer1 = question1.right_answer                            
@@ -287,7 +288,7 @@ describe Lesson do
         
       end
       
-      it 'imports works without an example' do
+      it 'imports words without an example' do
         
         result = @lesson.import_new_words(imported_file_path 'new_words_import_no_examples.yaml')
         expect(result[:status]).to be :ok

@@ -47,233 +47,6 @@ app.controller("RemindConfirmingRegistrationCtrl", [
   }
 ]);
 
-app.directive('articleLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.attr('href', '#/lessons/' + attrs.articleId);
-      }
-    };
-  }
-]);
-
-app.directive('focus', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        focus: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('focus', function() {
-          return $timeout(function() {
-            return element[0].focus();
-          }, 500);
-        });
-      }
-    };
-  }
-]);
-
-app.directive('fullPage', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      link: function(scope, element) {
-        var resize_to_full;
-        resize_to_full = function() {
-          var top_navbar, viewport_height;
-          top_navbar = 44;
-          viewport_height = $(window).height();
-          return element.css({
-            height: viewport_height - top_navbar
-          }).show();
-        };
-        $(window).on('resize.enetwork load.enetwork', function() {
-          return resize_to_full();
-        });
-        scope.$on("$destroy", function() {
-          return $(window).off('resize.enetwork load.enetwork');
-        });
-        return resize_to_full();
-      }
-    };
-  }
-]);
-
-app.directive('illustratingImageLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.on('click', function() {
-          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
-        });
-      }
-    };
-  }
-]);
-
-app.directive('newLevelModal', [
-  '$ionicModal', function($ionicModal) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        new_level: '=newLevel'
-      },
-      link: function(scope, element, attrs) {
-        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
-          scope: scope,
-          animation: 'slide-in-up'
-        }).then(function(modal) {
-          scope.$on('$destroy', function() {
-            return modal.remove();
-          });
-          scope.$on('modal.hidden', function() {
-            return scope.visible = false;
-          });
-          scope.$on('modal.removed', function() {
-            return scope.visible = false;
-          });
-          scope.$watch('visible', function(value) {
-            if (value == null) {
-              return;
-            }
-            return modal[value ? 'show' : 'hide']();
-          });
-          return scope.hide_modal = function() {
-            return modal.hide();
-          };
-        });
-      }
-    };
-  }
-]);
-
-app.directive('shake', [
-  '$animate', '$timeout', function($animate, $timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        shake: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('shake', function(value) {
-          if (value) {
-            $animate.addClass(element, 'animated shake');
-            return $timeout(function() {
-              $animate.removeClass(element, 'animated shake');
-              return scope.shake = false;
-            }, 1000);
-          }
-        });
-      }
-    };
-  }
-]);
-
-app.directive('showLevel', [
-  function() {
-    return {
-      restrict: 'E',
-      templateUrl: 'templates/show_level.html',
-      replace: true,
-      scope: {
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        var update_level;
-        scope.$watch('data', (function() {
-          return update_level();
-        }), true);
-        return update_level = function() {
-          if (scope.data != null) {
-            return scope.current_level = scope.data.around_levels[1];
-          }
-        };
-      }
-    };
-  }
-]);
-
-app.directive('teaserUpdateModal', [
-  '$ionicModal', 'httpApi', '$timeout', function($ionicModal, httpApi, $timeout) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        scope.teasers = [];
-        return httpApi.get("friend_teasers").then(function(response) {
-          scope.teasers = response.data;
-          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
-            scope: scope,
-            animation: 'slide-in-up'
-          }).then(function(modal) {
-            var update_teaser;
-            scope.$on('$destroy', function() {
-              return modal.remove();
-            });
-            scope.$on('modal.hidden', function() {
-              if (scope.visible) {
-                scope.visible = false;
-                return update_teaser();
-              }
-            });
-            scope.$on('modal.removed', function() {
-              return scope.visible = false;
-            });
-            scope.$watch('visible', function(value) {
-              if (value) {
-                modal.show();
-                return $timeout(function() {
-                  if (scope.data.selected_teaser_id == null) {
-                    return scope.data.selected_teaser_id = scope.teasers[0].id;
-                  }
-                });
-              } else {
-                return modal.hide();
-              }
-            });
-            scope.hide_modal = function() {
-              return modal.hide();
-            };
-            return update_teaser = function() {
-              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
-                teaser_id: scope.data.selected_teaser_id
-              });
-            };
-          });
-        });
-      }
-    };
-  }
-]);
-
-app.directive('translator', function() {
-  return {
-    restrict: 'C',
-    replace: true,
-    link: function(scope, element, attrs) {
-      var $tooltip_trigger;
-      element.append($('<div>').addClass('mark'));
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
-      element.append($tooltip_trigger);
-      element.attr('title', '');
-      return $tooltip_trigger.powerTip({
-        placement: 'nw-alt',
-        fadeInTime: 0,
-        offset: 8,
-        smartPlacement: true
-      });
-    }
-  };
-});
-
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
     var $cordovaPush, $rootScope, Constants, PushNotificationAndroid, pushNotificationCommon, serverLogger;
@@ -955,173 +728,232 @@ app.factory('soundHandlerWebTest', [
 
 
 
-app.config([
-  'AuthProvider', 'Constants', function(AuthProvider, Constants) {
-    AuthProvider.loginPath(Constants.api_endpoint + 'sessions');
-    AuthProvider.logoutPath(Constants.api_endpoint + 'sessions/detroy');
-    return AuthProvider.registerPath(Constants.api_endpoint + 'users');
+app.directive('articleLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.attr('href', '#/lessons/' + attrs.articleId);
+      }
+    };
   }
 ]);
 
-app.config([
-  'flashProvider', function(flashProvider) {
-    flashProvider.errorClassnames.push("alert-danger");
-    flashProvider.warnClassnames.push("alert-warning");
-    flashProvider.infoClassnames.push("alert-info");
-    return flashProvider.successClassnames.push("alert-success");
+app.directive('focus', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        focus: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('focus', function() {
+          return $timeout(function() {
+            return element[0].focus();
+          }, 500);
+        });
+      }
+    };
   }
 ]);
 
-app.config([
-  "$httpProvider", function($httpProvider) {
-    $httpProvider.defaults.useXDomain = true;
-    delete $httpProvider.defaults.headers.common["X-Requested-With"];
-    $httpProvider.defaults.headers.common["Accept"] = "application/json";
-    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
+app.directive('fullPage', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      link: function(scope, element) {
+        var resize_to_full;
+        resize_to_full = function() {
+          var top_navbar, viewport_height;
+          top_navbar = 44;
+          viewport_height = $(window).height();
+          return element.css({
+            height: viewport_height - top_navbar
+          }).show();
+        };
+        $(window).on('resize.enetwork load.enetwork', function() {
+          return resize_to_full();
+        });
+        scope.$on("$destroy", function() {
+          return $(window).off('resize.enetwork load.enetwork');
+        });
+        return resize_to_full();
+      }
+    };
   }
 ]);
 
-app.config([
-  '$stateProvider', '$urlRouterProvider', function($stateProvider, $urlRouterProvider) {
-    var wait_cordova;
-    wait_cordova = [
-      '$injector', function($injector) {
-        var deferred;
-        if ($injector.has('$ionicPlatform')) {
-          deferred = $injector.get('$q').defer();
-          $injector.get('$ionicPlatform').ready(function() {
-            return deferred.resolve();
+app.directive('illustratingImageLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.on('click', function() {
+          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
+        });
+      }
+    };
+  }
+]);
+
+app.directive('newLevelModal', [
+  '$ionicModal', function($ionicModal) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        new_level: '=newLevel'
+      },
+      link: function(scope, element, attrs) {
+        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
+          scope: scope,
+          animation: 'slide-in-up'
+        }).then(function(modal) {
+          scope.$on('$destroy', function() {
+            return modal.remove();
           });
-          return deferred.promise;
-        }
+          scope.$on('modal.hidden', function() {
+            return scope.visible = false;
+          });
+          scope.$on('modal.removed', function() {
+            return scope.visible = false;
+          });
+          scope.$watch('visible', function(value) {
+            if (value == null) {
+              return;
+            }
+            return modal[value ? 'show' : 'hide']();
+          });
+          return scope.hide_modal = function() {
+            return modal.hide();
+          };
+        });
       }
-    ];
-    $stateProvider.state('logged', {
-      abstract: true,
-      templateUrl: 'templates/layouts/logged.html',
-      controller: 'LoggedLayoutCtrl',
-      resolve: {
-        cordova: wait_cordova,
-        authenticate: [
-          'gateKeeper', function(gateKeeper) {
-            return gateKeeper.check();
-          }
-        ]
-      }
-    }).state('logged.review', {
-      url: '/review',
-      views: {
-        'logged_content': {
-          templateUrl: 'templates/review.html',
-          controller: 'ReviewCtrl'
-        }
-      }
-    }).state('logged.lesson', {
-      url: '/lessons/:lesson_id?show_back',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/lesson.html",
-          controller: 'LessonCtrl'
-        }
-      }
-    }).state('logged.article', {
-      url: '/articles/:lesson_id',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/lesson.html",
-          controller: 'LessonShowCtrl'
-        }
-      }
-    }).state('logged.friends', {
-      url: '/friends',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/friends.html",
-          controller: 'FriendsCtrl'
-        }
-      }
-    }).state('logged.profile', {
-      url: '/profile',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/profile.html",
-          controller: 'ProfileCtrl'
-        }
-      }
-    }).state('logged.version', {
-      url: '/version',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/app_version.html",
-          controller: 'AppVersionCtrl'
-        }
-      }
-    }).state('logged.points', {
-      url: '/points',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/points.html",
-          controller: 'PointsCtrl'
-        }
-      }
-    }).state('logged.add_point', {
-      url: '/add_point?content',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/point.html",
-          controller: 'PointCtrl'
-        }
-      }
-    }).state('logged.edit_point', {
-      url: '/edit_point?point_id',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/point.html",
-          controller: 'PointCtrl'
-        }
-      }
-    }).state('anonymous', {
-      abstract: true,
-      templateUrl: 'templates/layouts/anonymous.html',
-      resolve: {
-        cordova: wait_cordova
-      }
-    }).state('anonymous.login', {
-      url: '/login?email',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/login.html',
-          controller: 'LoginCtrl'
-        }
-      }
-    }).state('anonymous.register', {
-      url: '/register?show_back',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/register.html',
-          controller: 'RegisterCtrl'
-        }
-      }
-    }).state('anonymous.recover_password', {
-      url: '/recover_password?email&show_back',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/recover_password.html',
-          controller: 'RecoverPasswordCtrl'
-        }
-      }
-    }).state('anonymous.test', {
-      url: '/test',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/test.html',
-          controller: 'TestCtrl'
-        }
-      }
-    });
-    return $urlRouterProvider.otherwise('/review');
+    };
   }
 ]);
+
+app.directive('shake', [
+  '$animate', '$timeout', function($animate, $timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        shake: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('shake', function(value) {
+          if (value) {
+            $animate.addClass(element, 'animated shake');
+            return $timeout(function() {
+              $animate.removeClass(element, 'animated shake');
+              return scope.shake = false;
+            }, 1000);
+          }
+        });
+      }
+    };
+  }
+]);
+
+app.directive('showLevel', [
+  function() {
+    return {
+      restrict: 'E',
+      templateUrl: 'templates/show_level.html',
+      replace: true,
+      scope: {
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        var update_level;
+        scope.$watch('data', (function() {
+          return update_level();
+        }), true);
+        return update_level = function() {
+          if (scope.data != null) {
+            return scope.current_level = scope.data.around_levels[1];
+          }
+        };
+      }
+    };
+  }
+]);
+
+app.directive('teaserUpdateModal', [
+  '$ionicModal', 'httpApi', '$timeout', function($ionicModal, httpApi, $timeout) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        scope.teasers = [];
+        return httpApi.get("friend_teasers").then(function(response) {
+          scope.teasers = response.data;
+          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
+            scope: scope,
+            animation: 'slide-in-up'
+          }).then(function(modal) {
+            var update_teaser;
+            scope.$on('$destroy', function() {
+              return modal.remove();
+            });
+            scope.$on('modal.hidden', function() {
+              if (scope.visible) {
+                scope.visible = false;
+                return update_teaser();
+              }
+            });
+            scope.$on('modal.removed', function() {
+              return scope.visible = false;
+            });
+            scope.$watch('visible', function(value) {
+              if (value) {
+                modal.show();
+                return $timeout(function() {
+                  if (scope.data.selected_teaser_id == null) {
+                    return scope.data.selected_teaser_id = scope.teasers[0].id;
+                  }
+                });
+              } else {
+                return modal.hide();
+              }
+            });
+            scope.hide_modal = function() {
+              return modal.hide();
+            };
+            return update_teaser = function() {
+              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
+                teaser_id: scope.data.selected_teaser_id
+              });
+            };
+          });
+        });
+      }
+    };
+  }
+]);
+
+app.directive('translator', function() {
+  return {
+    restrict: 'C',
+    replace: true,
+    link: function(scope, element, attrs) {
+      var $tooltip_trigger;
+      element.append($('<div>').addClass('mark'));
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
+      element.append($tooltip_trigger);
+      element.attr('title', '');
+      return $tooltip_trigger.powerTip({
+        placement: 'nw-alt',
+        fadeInTime: 0,
+        offset: 8,
+        smartPlacement: true
+      });
+    }
+  };
+});
 
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
@@ -1972,6 +1804,174 @@ app.controller('TestCtrl', [
     $scope.dests = ["I love you 373 times more than I can say"];
     $scope.test = {};
     return $scope.test.s_model = 'AAA';
+  }
+]);
+
+app.config([
+  'AuthProvider', 'Constants', function(AuthProvider, Constants) {
+    AuthProvider.loginPath(Constants.api_endpoint + 'sessions');
+    AuthProvider.logoutPath(Constants.api_endpoint + 'sessions/detroy');
+    return AuthProvider.registerPath(Constants.api_endpoint + 'users');
+  }
+]);
+
+app.config([
+  'flashProvider', function(flashProvider) {
+    flashProvider.errorClassnames.push("alert-danger");
+    flashProvider.warnClassnames.push("alert-warning");
+    flashProvider.infoClassnames.push("alert-info");
+    return flashProvider.successClassnames.push("alert-success");
+  }
+]);
+
+app.config([
+  "$httpProvider", function($httpProvider) {
+    $httpProvider.defaults.useXDomain = true;
+    delete $httpProvider.defaults.headers.common["X-Requested-With"];
+    $httpProvider.defaults.headers.common["Accept"] = "application/json";
+    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
+  }
+]);
+
+app.config([
+  '$stateProvider', '$urlRouterProvider', function($stateProvider, $urlRouterProvider) {
+    var wait_cordova;
+    wait_cordova = [
+      '$injector', function($injector) {
+        var deferred;
+        if ($injector.has('$ionicPlatform')) {
+          deferred = $injector.get('$q').defer();
+          $injector.get('$ionicPlatform').ready(function() {
+            return deferred.resolve();
+          });
+          return deferred.promise;
+        }
+      }
+    ];
+    $stateProvider.state('logged', {
+      abstract: true,
+      templateUrl: 'templates/layouts/logged.html',
+      controller: 'LoggedLayoutCtrl',
+      resolve: {
+        cordova: wait_cordova,
+        authenticate: [
+          'gateKeeper', function(gateKeeper) {
+            return gateKeeper.check();
+          }
+        ]
+      }
+    }).state('logged.review', {
+      url: '/review',
+      views: {
+        'logged_content': {
+          templateUrl: 'templates/review.html',
+          controller: 'ReviewCtrl'
+        }
+      }
+    }).state('logged.lesson', {
+      url: '/lessons/:lesson_id?show_back',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/lesson.html",
+          controller: 'LessonCtrl'
+        }
+      }
+    }).state('logged.article', {
+      url: '/articles/:lesson_id',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/lesson.html",
+          controller: 'LessonShowCtrl'
+        }
+      }
+    }).state('logged.friends', {
+      url: '/friends',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/friends.html",
+          controller: 'FriendsCtrl'
+        }
+      }
+    }).state('logged.profile', {
+      url: '/profile',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/profile.html",
+          controller: 'ProfileCtrl'
+        }
+      }
+    }).state('logged.version', {
+      url: '/version',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/app_version.html",
+          controller: 'AppVersionCtrl'
+        }
+      }
+    }).state('logged.points', {
+      url: '/points',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/points.html",
+          controller: 'PointsCtrl'
+        }
+      }
+    }).state('logged.add_point', {
+      url: '/add_point?content',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
+    }).state('logged.edit_point', {
+      url: '/edit_point?point_id',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
+    }).state('anonymous', {
+      abstract: true,
+      templateUrl: 'templates/layouts/anonymous.html',
+      resolve: {
+        cordova: wait_cordova
+      }
+    }).state('anonymous.login', {
+      url: '/login?email',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/login.html',
+          controller: 'LoginCtrl'
+        }
+      }
+    }).state('anonymous.register', {
+      url: '/register?show_back',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/register.html',
+          controller: 'RegisterCtrl'
+        }
+      }
+    }).state('anonymous.recover_password', {
+      url: '/recover_password?email&show_back',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/recover_password.html',
+          controller: 'RecoverPasswordCtrl'
+        }
+      }
+    }).state('anonymous.test', {
+      url: '/test',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/test.html',
+          controller: 'TestCtrl'
+        }
+      }
+    });
+    return $urlRouterProvider.otherwise('/review');
   }
 ]);
 

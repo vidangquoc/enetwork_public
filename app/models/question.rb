@@ -1,5 +1,11 @@
 class Question < ActiveRecord::Base 
   
+  TYPES =  {
+    choosing: "Choosing",
+    filling_in: "Filling In",
+    filling_in_right_form: "Filling In Right Form"
+  }
+  
   validates :content, {
     :presence => true    
   }
@@ -7,6 +13,17 @@ class Question < ActiveRecord::Base
   validates :point_id, {
     :presence => true    
   }
+  
+  validates :question_type, {
+    :presence => true,
+    :inclusion => {:in => TYPES.keys.map(&:to_s)}
+  }
+  
+  validates :answer, {
+    :presence => true, if: ->{ question_type == 'filling_in' || question_type == 'filling_in_right_form'}
+  }
+  
+  validate :validate_content
   
   belongs_to :point
   has_many :answers
@@ -16,7 +33,8 @@ class Question < ActiveRecord::Base
   
   accepts_nested_attributes_for :answers
   
-  after_update :right_answer_changed
+  after_create :update_validity
+  after_update :check_validity
   after_destroy :tell_parent_point_to_update_validity
   
   def self.for_lesson_test(lesson)      
@@ -40,7 +58,7 @@ class Question < ActiveRecord::Base
   
   def update_validity
     
-    if right_answer
+    if (question_type == 'choosing' && right_answer) || question_type == 'filling_in' || question_type == 'filling_in_right_form'
       
       update_column :is_valid, true #skip callbacks
       
@@ -88,10 +106,18 @@ class Question < ActiveRecord::Base
     
   end
   
-  def right_answer_changed
+  def check_validity
     
-    update_validity if right_answer_id_changed?
+    update_validity if right_answer_id_changed? or question_type_changed?
   
-  end 
+  end
+
+  def validate_content
+    if question_type == 'filling_in' || question_type == 'filling_in_right_form'
+      if self.content !~ /\{\.\.\.\}/
+        errors.add(:content, 'Không tìm thấy chuỗi {...} trong nội dung câu hỏi')
+      end
+    end
+  end
   
 end

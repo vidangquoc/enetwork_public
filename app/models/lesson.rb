@@ -99,21 +99,37 @@ class Lesson < ActiveRecord::Base
                                 point_type: word_data['word']['type'],
                                 is_supporting: word_data['word']['is_supporting'] || false
                               )
-          point.save(validate: false)
+          if !point.save()
+            raise "Point is invalid: #{point.errors.messages.first}. Point: #{poin.inspect}"
+          end
           
           if !word_data['example'].nil?
             example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
-            example.save(validate: false)
+            if(!example.save())
+              raise "Example is invalid: #{example.errors.messages.first}. Example: #{example.inspect}"
+            end
           end 
           
           if !word_data['question'].nil?
-            question = point.questions.build(content: word_data['question']['content'], right_answer_explanation: word_data['question']['right_answer_explanation'])
-            question.save(validate: false)
+            question = point.questions.build(
+                                              content: word_data['question']['content'],
+                                              question_type: word_data['question']['question_type'],                                              
+                                              right_answer_explanation: word_data['question']['right_answer_explanation'],
+                                            )
             
+            if question.question_type != 'choosing'
+              question.answer = word_data['question']['right_answer']
+            end
+            
+            if !question.save()
+              raise "Question is invalid: #{question.errors.messages.first}, Question: #{question.inspect}"
+            end
+
             word_data['question']['answers'].to_s.split('|').map(&:strip).each do |answer_content|
-              answer = question.answers.create content: answer_content
+              answer = question.answers.create! content: answer_content
               question.update_attribute(:right_answer, answer) if answer_content == word_data['question']['right_answer']
             end
+            
           end
                     
           word_data['variations'].to_s.split('|').map(&:strip).each do |variation|

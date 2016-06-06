@@ -350,7 +350,7 @@ class User < ActiveRecord::Base
     .map(&:id)
       
     valid_ids.each do |point_id|
-      review = Review.new user_id: self.id, point_id: point_id, is_active: true
+      review = Review.new user_id: self.id, point_id: point_id, is_active: true, current_skill: ReviewSkill::SKILLS.fetch(:grammar)
       built_reviews.push review
     end
     
@@ -358,7 +358,6 @@ class User < ActiveRecord::Base
     
     review_skills = self.reviews.includes(:point).where(point_id: point_ids).map { |review|
       mastered_skill_symbols = mastered_skills.map{|point_id, skill_symbol| review.point_id == point_id ? skill_symbol.to_sym : nil}.compact
-      Log.debug mastered_skill_symbols
       ReviewSkill.build_skills_for_review(review, mastered_skill_symbols)      
     }.flatten
     

@@ -35,10 +35,13 @@
           
           <div  ng-show="current_point.reviewed_skill == 'grammar'">
             <div class='alert alert-info' ng-show="current_point.question.question_type=='choosing'">
-              Hãy chọn câu trả lời đúng:
+              Chọn câu trả lời đúng:
+            </div>
+            <div class='alert alert-info' ng-show="current_point.question.question_type=='filling_in_right_form'">
+              Nhập dạng đúng của từ trong ngoặc:
             </div>
             <div class='alert alert-info' ng-show="current_point.question.question_type=='filling_in'">
-              Hãy nhập dạng đúng của từ trong ngoặc:
+              Điền từ thích hợp vào ô trống:
             </div>
             <div>
               <div class='padding'>
@@ -57,7 +60,7 @@
           
           <div  ng-show="current_point.reviewed_skill == 'translating'">
             <div class='alert alert-info'>
-              Hãy dịch câu sau sang tiếng Anh:
+              Dịch sang tiếng Anh:
             </div>
             <div class='padding_1em'>
               {{current_point.main_example.meaning}}
@@ -105,7 +108,7 @@
         
           <div ng-show="current_point.reviewed_skill == 'listening' ">
             <div class='alert alert-info' style='vertical-align:middle'>
-              Nghe và lập lại những gì bạn nghe thấy
+              Nghe và lập lại
               <span id="microphone_listening" class="pull-right big-icon">
                 <i class="icon"
                    x-speech

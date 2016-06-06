@@ -14,7 +14,60 @@ describe Question do
     
     it { should validate_presence_of(:content) }
     
-    it { should validate_presence_of(:point_id) }       
+    it { should validate_presence_of(:point_id) }
+    
+    it { should validate_presence_of(:question_type) }
+    
+    it "validates 'answer' attribute correctly" do
+      
+      question = Question.one
+      
+      question.question_type = 'choosing'
+      question.answer = ''
+      expect(question.valid?).to be true
+      
+      question.question_type = 'filling_in'
+      question.answer = ''
+      expect(question.valid?).to be false
+      
+      question.question_type = 'filling_in_right_form'
+      question.answer = ''
+      expect(question.valid?).to be false
+      
+    end
+    
+    it "ensures that content of questions of filling_in types contains {...}" do
+      
+      question = FactoryGirl.build :question
+      
+      ['filling_in', 'filling_in_right_form'].each do |type|
+        question.question_type = type
+        question.content = "This is invalid"
+        expect(question.valid?).to be false
+      end
+      
+      ['filling_in', 'filling_in_right_form'].each do |type|
+        question.question_type = type
+        question.content = "This {...} is valid"
+        expect(question.valid?).to be true
+      end
+      
+    end
+    
+    it "does not require that content of questions of choosing type contains {...} " do
+      
+      question = FactoryGirl.build :question
+      
+      question.question_type = 'choosing'
+      question.content = "This is content"
+      expect(question.valid?).to be true
+    
+      question.content = "This content contains {...}"
+      expect(question.valid?).to be true
+      
+    end
+    
+    it {should validate_inclusion_of(:question_type).in_array(Question::TYPES.keys.map(&:to_s))}
   
   end  
   
@@ -88,17 +141,35 @@ describe Question do
       
     end
     
-    describe 'update_validity method' do
+    describe 'update_validity' do
       
-      it 'update is_valid attribute to true if question has a right answer' do
-        question = Question.one        
-        question.right_answer = Answer.one
-        expect{ question.update_validity }.to change(question, :is_valid).from(false).to(true)
+      context "question_type is choosing" do
+        
+        it 'update is_valid attribute to true if question has a right answer' do
+          question = Question.one
+          question.question_type = 'choosing'
+          question.right_answer = Answer.one
+          expect{ question.update_validity }.to change(question, :is_valid).from(false).to(true)
+        end
+        
+        it 'update is_valid attribute to false if question does not have a right answer' do
+          question = Question.one(:factory => :valid_question).has_2_answers
+          question.is_valid = true
+          question.question_type = 'choosing'
+          question.save
+          expect{ question.update_validity }.to change(question, :is_valid).from(true).to(false)
+        end
+        
       end
       
-      it 'update is_valid attribute to false if question does not have a right answer' do
-        question = Question.one(:factory => :valid_question).has_2_answers
-        expect{ question.update_validity }.to change(question, :is_valid).from(true).to(false)
+      context "question_type is filling_in for filling_in_right_form" do
+        
+        it 'update is_valid attribute to true if true' do
+          question = Question.one
+          question.question_type = 'filling_in'
+          expect{ question.update_validity }.to change(question, :is_valid).from(false).to(true)
+        end
+        
       end
       
       it "triggers parent point to update it's validity" do
@@ -127,14 +198,32 @@ describe Question do
     
     context 'right_answer changes' do
       
-      it "update it's validity" do
+      it "updates validity" do
         question = Question.one
         answer = Answer.one
         question.right_answer = answer
         expect_any_instance_of(Question).to receive(:update_validity)
         question.save
       end
+            
+    end
+    
+    context 'question_type changes' do
       
+      it "updates validity" do
+        question = Question.one
+        question.question_type = 'filling_in'
+        expect_any_instance_of(Question).to receive(:update_validity)
+        question.save
+      end
+      
+    end
+    
+    context 'after_create' do
+      it "updates validity" do
+        expect_any_instance_of(Question).to receive(:update_validity)
+        FactoryGirl.build(:question).save!
+      end
     end
     
   end

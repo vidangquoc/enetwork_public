@@ -134,6 +134,13 @@ vi:
               blank : Hãy nhập câu hỏi
             point_id:
               blank: Hãy chọn điểm nhớ
+            question_type:
+              blank: Hãy chọn kiểu câu hỏi
+            answer:
+              blank: Hãy nhập câu trả lời
+            question_type:
+              blank: Hãy chọn kiểu câu hỏi
+              inclusion: Sai kiểu câu hỏi
         
         sound:
           attributes:
