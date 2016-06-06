@@ -15,6 +15,12 @@ class ReviewSkill < ActiveRecord::Base
     speaking:     30,
     listening:    40
   }
+
+  SKILLS_TO_BUILD = {
+    private:    [:spelling, :translating, :speaking],
+    supporting: [:spelling],
+    valid:      [:spelling, :grammar, :translating, :speaking, :listening]
+  }
   
   scope :due, ->{where ['review_due_date <= ?', Date.today]}
   
@@ -31,7 +37,7 @@ class ReviewSkill < ActiveRecord::Base
     update_reminded_times(reminded_times)
     update_current_skill_of_parent_review
     return effectively_reviewed_times_change
-  end  
+  end
   
   def update_effectively_reviewed_times(reminded_times, is_mastered = false)
     
@@ -125,20 +131,12 @@ class << ReviewSkill
   
   def build_skills_for_review(review, mastered_skills = [])
     
-    skills_to_build = []
-    
-    if review.point.is_private
-      skills_to_build = [:spelling]
+    skills_to_build = if review.point.is_private
+      ReviewSkill::SKILLS_TO_BUILD[:private]
     elsif review.point.is_valid
-      skills_to_build = [
-                          :spelling,
-                          :grammar,
-                          :translating,
-                          :speaking,
-                          :listening
-                        ]
+      ReviewSkill::SKILLS_TO_BUILD[:valid]
     elsif review.point.is_supporting
-      skills_to_build = [:spelling]
+      ReviewSkill::SKILLS_TO_BUILD[:supporting]
     end
     
     skills_to_build.map do |skill|

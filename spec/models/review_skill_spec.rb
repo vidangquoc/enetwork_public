@@ -274,17 +274,17 @@ describe ReviewSkill do
         
       end
       
-      it 'builds skills correctly for supporting points' do
+      it 'builds skills correctly for private points' do
         
-        @point.update_attributes is_valid: false, is_supporting: true
+        @point.update_attributes is_valid: false, is_supporting: false, is_private: true
         
         skills = ReviewSkill.build_skills_for_review(@review)
         
         expected = {
           spelling: true,
           grammar: false,
-          speaking: false,
-          translating: false,
+          speaking: true,
+          translating: true,
           listening: false
         }
         
