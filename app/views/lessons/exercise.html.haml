@@ -1,14 +1,9 @@
 = include_javascript 'lessons/exercise'
-= include_stylesheet 'shared/beloved'
 
 :javascript
 
   var questions = #{@questions.to_json.html_safe}
   var number_of_questions = questions.length
-
-:css
-
-  #beloved{min-height: 400px; max-width: 580px; margin-left: -10px; overflow:hidden; display:none}
 
 .well
 
@@ -28,9 +23,9 @@
       
         .question{id: "question_#{question.id}", 'data-id' => question.id, style: 'display:none'}
         
-          %h4= question.content
+          %h4= raw question.content.gsub('{...}', "<input class='answer-#{question.id}' style='width: 6em' />")
           
-          %ul.list-group
+          %ul.list-group{style: "#{question.question_type != 'choosing' ? 'display: none' : ''}"}
           
             - question.answers.each do |answer|
             
@@ -46,11 +41,13 @@
     
       %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
       
-        %button#previous_btn.btn.btn-primary.btn-lg.btn-large-font.pull-left.icon-arrow-left{type: 'button'}
+        %button#previous_btn.btn.btn-primary.btn-lg.btn-large-font.pull-left{type: 'button'}
+          %i.fa.fa-arrow-left
         
         %span.badge#question_number{style: 'margin-top: 12px'}                
         
-        %button#next_btn.btn.btn-primary.btn-lg.btn-large-font.pull-right.icon-arrow-right{type: 'button'}
+        %button#next_btn.btn.btn-primary.btn-lg.btn-large-font.pull-right{type: 'button'}
+          %i.fa.fa-arrow-right
         
         %button.btn.btn-primary.btn-lg.pull-right{id: 'finish_exercise_btn', type: 'button', style: 'display:none'} Hoàn tất
         
@@ -58,11 +55,5 @@
     
       %div.col-sm-6.col-md-4{style: 'height: 40px;text-align:center'}
       
-        %a.btn.btn-primary.pull-left{href: exercise_lesson_path(@lesson)} Làm lại bài tập
+        %a.btn.btn-primary.pull-left{href: exercise_lesson_path(@lesson)} Làm lại bài tập    
   
-  #beloved
-    = render 'shared/beloved'
-    
-    %div{style: 'text-align:center; margin-top: 20px'}
-    
-      %a#view_exercise_result_btn.btn.btn-primary Xem kết quả

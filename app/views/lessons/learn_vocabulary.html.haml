@@ -40,11 +40,12 @@
       
         .col-lg-12
         
-          %a#point_choosing_confirm_btn.btn-large-font.btn.btn-primary.icon-arrow-right
+          %a#point_choosing_confirm_btn.btn-large-font.btn.btn-primary
+            %i.fa.fa-arrow-right
           
           %span#poin_choosing_notice.alert.alert-error.alert-dismissible{style: 'display: none'}
           
-            %span.icon-exclamation-sign
+            %span
             
               Hãy chọn ít nhất một từ.
           
@@ -69,9 +70,11 @@
             
         .form-group
         
-          %a#remind_btn.btn.btn-primary.btn-warning.btn-large-font.icon-question
+          %a#remind_btn.btn.btn-primary.btn-warning.btn-large-font
+            %i.fa.fa-question
         
-          %a#next_point_btn.btn.btn-primary.btn-large-font.icon-arrow-right
+          %a#next_point_btn.btn.btn-primary.btn-large-font
+            %i.fa.fa-arrow-right
           
           %span.badge#point_number
                
@@ -85,6 +88,4 @@
         %div
           %a.btn.btn-primary#continue_learning_btn Học tiếp
           %a.btn.btn-primary#stop_learning_btn Kết thúc
-
-  #beloved
-    = render 'shared/beloved'
+  

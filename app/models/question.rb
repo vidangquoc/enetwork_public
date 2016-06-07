@@ -36,22 +36,7 @@ class Question < ActiveRecord::Base
   after_create :update_validity
   after_update :check_validity
   after_destroy :tell_parent_point_to_update_validity
-  
-  def self.for_lesson_test(lesson)      
     
-    number_of_questions = Constants.max_questions_for_lesson_test
-    
-    points = Point.select("id").includes(:questions).where(["lesson_id = ?", lesson.id]).sample(number_of_questions)
-       
-    question_ids = points.map do |point|
-      valid_question = point.questions.select{|question| question.is_valid }.sample
-      valid_question.nil? ? nil : valid_question.id
-    end
-       
-    where(['id IN (?)', question_ids.compact])
-    
-  end
-  
   def random_wrong_answer
     answers.select {|answer| answer.id != right_answer_id }.sample
   end
@@ -85,21 +70,7 @@ class Question < ActiveRecord::Base
     end
     explanation
   end
-  
-  #def self.percent_of_test_questions_from_current_level(user)       
-  #  
-  #  case user.level.number
-  #    
-  #  when 1
-  #          100  
-  #  when 2
-  #          50
-  #  else
-  #          Constants.questions_for_test.percent_from_current_level
-  #  end
-  #  
-  #end
-  
+    
   def tell_parent_point_to_update_validity
     
     point.update_validity if point
@@ -118,6 +89,25 @@ class Question < ActiveRecord::Base
         errors.add(:content, 'Không tìm thấy chuỗi {...} trong nội dung câu hỏi')
       end
     end
+  end
+  
+end
+
+class << Question
+  
+  def for_lesson_test(lesson)          
+    
+    points = Point.select("id").includes(:questions).where(["lesson_id = ?", lesson.id])
+       
+    question_ids = points.map do |point|
+      valid_question = point.questions.select{|question| question.is_valid }.first
+      valid_question.nil? ? nil : valid_question.id
+    end
+       
+    query = where(['questions.id IN (?)', question_ids.compact]).joins(:point).order("points.position ASC")
+    
+    query
+    
   end
   
 end

@@ -15,11 +15,5 @@ app.directive 'insertInput',[ '$compile', ($compile) ->
           element.html scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' />")
           
           $compile(element.contents()) scope
-      
-          #scope.input = scope.linkInputTo || ""
-          
-      #scope.$watch 'input', ->
-        
-      #  scope.linkInputTo = scope.input
-
+                
 ]

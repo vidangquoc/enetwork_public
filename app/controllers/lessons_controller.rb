@@ -20,7 +20,14 @@ class LessonsController < ApplicationController
     
     @lesson.process_content_for_show
     
-    render json: @lesson
+    respond_to do |format|
+      format.json do
+        render json: @lesson
+      end
+      format.html do
+        render
+      end
+    end
     
   end
   
@@ -30,7 +37,10 @@ class LessonsController < ApplicationController
     
     @points = @lesson.points.includes(:main_example).order('position ASC')
     
-    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
+    @questions = Question.for_lesson_test(@lesson)
+                .includes(:answers)
+                .includes(:grammar_point)
+                .includes(:right_answer_explanation).to_a
     
   end
   
@@ -46,8 +56,11 @@ class LessonsController < ApplicationController
     
     @lesson = Lesson.find params[:id]      
     
-    @questions = Question.for_lesson_test(@lesson).includes(:answers).includes(:grammar_point).includes(:right_answer_explanation).to_a
-    
+    @questions = Question.for_lesson_test(@lesson)
+                .includes(:answers)
+                .includes(:grammar_point)
+                .includes(:right_answer_explanation).to_a
+                  
   end
     
   private

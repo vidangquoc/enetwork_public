@@ -1,7 +1,7 @@
 #= require jquery.powertip/jquery.powertip
 #= require user_points/review/review_tracker
 #= require ../user_points/review/sound_handler
-#= require shared/beloved
+#= equire shared/beloved
 
 'use strict'
 
@@ -11,7 +11,7 @@ $ ->
       
   initialize_point_choosing show_points_for_choosing()
   
-  initializeBeloved()
+  #initializeBeloved()
       
       
 initialize_point_choosing = (valid_points)->
@@ -90,7 +90,7 @@ initialize_learning = (chosen_points)->
     
     $(this).powerTip('hide').data('shown', false)
   
-  $('#wrong_answer_tooltip').tooltip
+  $('#wrong_answer_tooltip').powerTip
   
     trigger: 'manual'
         
@@ -98,7 +98,7 @@ initialize_learning = (chosen_points)->
   
   .keyup (event)-> check_correctness() if event.which == 13
   
-  .focus -> $('#wrong_answer_tooltip').tooltip('hide')
+  .focus -> $('#wrong_answer_tooltip').powerTip('hide')
   
   .focus()
 
@@ -110,9 +110,9 @@ initialize_learning = (chosen_points)->
     
     $('#learning_canvas').hide()
     
-    $('#beloved').show()
+    #$('#beloved').show()
        
-    getCompliment for_task: 'learn_vocabulary'
+    #getCompliment for_task: 'learn_vocabulary'
   
 show_points_for_choosing = -> 
   
@@ -164,10 +164,10 @@ check_correctness = ->
     
     clearTimeout($('#wrong_answer_tooltip').data('timeout_id')) if $('#wrong_answer_tooltip').data('timeout_id')?
     
-    $('#wrong_answer_tooltip').tooltip('show')
+    $('#wrong_answer_tooltip').powerTip('show')
     
     $('#wrong_answer_tooltip').data 'timeout_id', setTimeout ->
-      $('#wrong_answer_tooltip').tooltip('hide')
+      $('#wrong_answer_tooltip').powerTip('hide')
     , 2500
     
     index_tracker.record_reminding()

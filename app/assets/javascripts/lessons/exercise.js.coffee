@@ -1,5 +1,4 @@
 #= require user_points/review/review_tracker
-#= require shared/beloved
 
 'use strict'
 
@@ -11,22 +10,10 @@ $ ->
   
   $('#previous_btn').on 'click', -> move_question(-1)  
     
-  $('.answer_explanation').popover trigger: 'hover click'
-  
   $('#finish_exercise_btn').on 'click', ->
     
-    $('#exercise,#beloved').toggle()
-    
-    $('#view_exercise_result_btn').show()
-  
-    getCompliment(for_task: 'do_exercise', for_correctness_percentage: Math.round(correct_number_of_answers()*100/questions.length))
-    
-  $('#view_exercise_result_btn').on 'click', ->
-    
     show_result()
-    
-    $('#exercise,#beloved').toggle() 
-   
+      
   initialize_exercise()
       
 initialize_exercise = ->
@@ -69,9 +56,17 @@ show_result = ->
     if !has_right_answer(question)
       
       $('#question_' + question.id).show()
-      $('label[for=answer_' + question.right_answer_id + ']').css({color: 'green'})
-      $('label[for=answer_' + chosen_answer_id + ']').css({color:'red', textDecoration: 'line-through'}) if chosen_answer_id?
-  
+      
+      if question.question_type == 'choosing'
+        
+        $('label[for=answer_' + question.right_answer_id + ']').css({color: 'green'})
+        $('label[for=answer_' + chosen_answer_id + ']').css({color:'red', textDecoration: 'line-through'}) if chosen_answer_id?
+      
+      else
+        
+        $('#question_' + question.id).append("<div style='color: green'>" + question.answer + "</div>")        
+        
+        
   if correct_number_of_answers() == questions.length
     $('#result_notice_100_percent').show();
   else
@@ -92,7 +87,15 @@ correct_number_of_answers = ->
   correct_number
   
 has_right_answer = (question)->
-
-  chosen_answer_id = $('input[name=chosen_answer_id_for_question_' + question.id + ']:checked').val()
   
-  chosen_answer_id? && parseInt(chosen_answer_id) == question.right_answer_id
+  if question.question_type == 'choosing'
+
+    chosen_answer_id = $('input[name=chosen_answer_id_for_question_' + question.id + ']:checked').val()
+    
+    chosen_answer_id? && parseInt(chosen_answer_id) == question.right_answer_id
+  
+  else
+    
+    answer = $('.answer-' + question.id).val()
+    
+    answer == question.answer
