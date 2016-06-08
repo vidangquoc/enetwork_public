@@ -10,4 +10,8 @@ class ExampleAlternative < ActiveRecord::Base
     :presence => true
   }
   
+  def mark_for_destruction=(value)    
+    mark_for_destruction() if value.to_i == 1
+  end
+  
 end

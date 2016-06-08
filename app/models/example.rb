@@ -7,6 +7,8 @@ class Example < ActiveRecord::Base
   belongs_to :grammar_point
   has_many :alternatives, class_name: 'ExampleAlternative'
   
+  accepts_nested_attributes_for :alternatives
+  
   validates :content, {
     :presence => true
   }

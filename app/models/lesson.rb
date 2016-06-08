@@ -20,6 +20,7 @@ class Lesson < ActiveRecord::Base
   has_many :right_answer_explanations
   has_many :points
   has_many :questions, :through => :points
+  has_many :examples, :through => :points
   
   scope :active, -> { where ["active = ?", true] }
   scope :within_syllabus, ->(syllabus_id) { where ["syllabus_id = ?", syllabus_id] }
