@@ -86,6 +86,13 @@ vi:
               blank: Hãy chọn điểm nhớ
             grammar_point_id:
               blank: Hãy chọn điểm ngữ pháp
+        
+        example_alternative:
+          attributes:
+            example_id:
+              blank: Hãy chọn ví dụ
+            content:
+              blank: Hãy nhập nội dung
               
         lesson:
           attributes:

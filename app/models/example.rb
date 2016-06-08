@@ -5,6 +5,7 @@ class Example < ActiveRecord::Base
   belongs_to :point
   belongs_to :sound
   belongs_to :grammar_point
+  has_many :alternatives, class_name: 'ExampleAlternative'
   
   validates :content, {
     :presence => true

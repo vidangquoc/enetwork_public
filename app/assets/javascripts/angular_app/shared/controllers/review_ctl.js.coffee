@@ -210,6 +210,10 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.states.example_alternatives = [$scope.current_point.main_example.content]
       
+    for alternative in $scope.current_point.main_example.alternatives
+      
+      $scope.states.example_alternatives.push(alternative.content)
+      
     if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking' || $scope.current_point.reviewed_skill == 'translating' || $scope.current_point.reviewed_skill == 'listening'
       
       $scope.states.show_reminding = true
@@ -275,11 +279,27 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   translating_correct =->
     
-    example_content = strip_periods($scope.current_point.main_example.content)
+    correct_sentences = [$scope.current_point.main_example.content]
+      
+    for alternative in $scope.current_point.main_example.alternatives
+      
+      correct_sentences.push(alternative.content)
     
-    input = strip_periods($scope.states.spelling)
+    correct = false
     
-    input == example_content
+    strip_input = strip_periods($scope.states.spelling)
+    
+    for sentence in correct_sentences
+    
+      strip_sentence = strip_periods(sentence)
+    
+      if strip_input == strip_sentence
+        
+        correct = true
+        
+        break
+    
+    correct    
   
   strip_periods = (content)->
     

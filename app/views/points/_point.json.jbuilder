@@ -40,6 +40,10 @@ if point.main_example
         json.lesson_id point.main_example.grammar_point.lesson_id
       end
     end
+    
+    json.alternatives point.main_example.alternatives.to_a do |alternative|
+      json.content alternative.content
+    end
   
   end
   

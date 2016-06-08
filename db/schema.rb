@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160603095702) do
+ActiveRecord::Schema.define(version: 20160608044002) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -114,6 +114,13 @@ ActiveRecord::Schema.define(version: 20160603095702) do
 
   add_index "espinita_audits", ["auditable_id", "auditable_type"], name: "index_espinita_audits_on_auditable_id_and_auditable_type", using: :btree
   add_index "espinita_audits", ["user_id", "user_type"], name: "index_espinita_audits_on_user_id_and_user_type", using: :btree
+
+  create_table "example_alternatives", force: true do |t|
+    t.integer  "example_id"
+    t.string   "content"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "examples", force: true do |t|
     t.integer  "point_id"
