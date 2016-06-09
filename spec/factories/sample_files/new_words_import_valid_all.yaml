@@ -7,6 +7,7 @@ love:
   example:
     content: I love you
     meaning: Tôi yêu em
+    alternatives: I love her | I love him
   question:
     content: I {...} you
     question_type: filling_in
@@ -22,6 +23,7 @@ hate:
   example:
     content: I hate you
     meaning: Tôi ghét bạn
+    alternatives: I love her | I love him
   question:
     content: I {...} you
     question_type: filling_in

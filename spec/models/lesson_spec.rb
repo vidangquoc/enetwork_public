@@ -261,6 +261,7 @@ describe Lesson do
         example1      = word1.main_example
         expect(example1.content).to eq('I love you')
         expect(example1.meaning).to eq('Tôi yêu em')
+        expect(example1.alternatives.map(&:content).join(',')).to eq('I love her,I love him')
         
         question1     = word1.questions.first
         expect(question1.content).to eq('I {...} you')

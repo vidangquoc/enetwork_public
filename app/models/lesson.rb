@@ -101,13 +101,18 @@ class Lesson < ActiveRecord::Base
                                 is_supporting: word_data['word']['is_supporting'] || false
                               )
           if !point.save()
-            raise "Point is invalid: #{point.errors.messages.first}. Point: #{poin.inspect}"
+            raise "Point is invalid: #{point.errors.messages.first}. Point: #{point.inspect}"
           end
           
           if !word_data['example'].nil?
             example = point.examples.build(content: word_data['example']['content'], meaning: word_data['example']['meaning'])
             if(!example.save())
               raise "Example is invalid: #{example.errors.messages.first}. Example: #{example.inspect}"
+            end
+            if !word_data['example']['alternatives'].nil?
+              word_data['example']['alternatives'].to_s.split('|').map(&:strip).each do |alternative|
+                example.alternatives.create! content: alternative
+              end
             end
           end 
           
