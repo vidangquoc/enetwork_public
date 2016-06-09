@@ -14,6 +14,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewDataStorer      = $injector.get('reviewDataStorer')
   #reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   reviewedSkillBuilder = $injector.get('reviewedSkillBuilder')
+  exampleAlternativeParser = $injector.get('exampleAlternativeParser')
   
   init_page = ->
     
@@ -283,7 +284,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     for alternative in $scope.current_point.main_example.alternatives
       
-      correct_sentences.push(alternative.content)
+      for parsed_alternative in exampleAlternativeParser.parse(alternative.content)
+        
+        correct_sentences.push(parsed_alternative)
     
     correct = false
     

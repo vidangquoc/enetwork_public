@@ -3,6 +3,10 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $http = $injector.get('$http')
   $timeout = $injector.get('$timeout')
   invalidPointDetector = $injector.get('invalidPointDetector')
+  exampleAlternativeParser = $injector.get('exampleAlternativeParser')
+  
+  #console.log exampleAlternativeParser.parse("Ta la {dai | ca | ta} dai ca la {ta | dai | ca}")
+  console.log exampleAlternativeParser.parse("Ta la dai ca")
   
   $scope.show_loader = ->
     $scope.loader_shown = true
