@@ -190,4 +190,14 @@ namespace :db do
   end
     
 end
+
+namespace :cache do
+    
+  desc "Clear cache files"
+  task clear: :environment do
+    Cache::Cleaner.clear_index
+  end
+  
+end
+    
   
