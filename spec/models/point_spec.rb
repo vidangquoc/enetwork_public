@@ -323,7 +323,7 @@ describe Point do
         Point.save_by_user_with_example @user.id, @built_point
         
         expect(@user.reviews.map(&:point_id)).to include(Point.first.id)        
-        expect(@user.review_skills.count).to be 1
+        expect(@user.review_skills.count).to be 3
         expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)]).any?).to be true              
         
       end

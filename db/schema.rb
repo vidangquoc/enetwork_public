@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160608044002) do
+ActiveRecord::Schema.define(version: 20160610002609) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -273,6 +273,8 @@ ActiveRecord::Schema.define(version: 20160608044002) do
     t.boolean "is_active",               default: true
     t.integer "current_skill", limit: 1
   end
+
+  add_index "reviews", ["user_id", "point_id", "is_active"], name: "index_reviews_on_user_id_and_point_id_and_is_active", using: :btree
 
   create_table "right_answer_explanations", force: true do |t|
     t.integer "lesson_id"
