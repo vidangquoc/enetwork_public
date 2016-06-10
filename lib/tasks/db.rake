@@ -196,6 +196,7 @@ namespace :cache do
   desc "Clear cache files"
   task clear: :environment do
     Cache::Cleaner.clear_index
+    Cache::Cleaner.clear_point_types
   end
   
 end

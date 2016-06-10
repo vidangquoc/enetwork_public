@@ -1,5 +1,7 @@
 class PointsController < ApplicationController
   
+  caches_page :types
+  
   def index
     number_of_items = 20
     page = params[:page].to_i
