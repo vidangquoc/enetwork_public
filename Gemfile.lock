@@ -1,5 +1,6 @@
-PATH
-  remote: ../db_context
+GIT
+  remote: git@github.com:vidaica/db_context.git
+  revision: 7d4c260706005fc54a4351df28d2d71944881e8d
   specs:
     db_context (0.0.1)
       activerecord (>= 3.2.0)
