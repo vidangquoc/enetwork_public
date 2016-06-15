@@ -77,7 +77,7 @@ class User < ActiveRecord::Base
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
     
   def points_for_review(number_of_points)
-    
+
     review_skill_ids = review_skills
                       .due
                       .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
@@ -85,7 +85,6 @@ class User < ActiveRecord::Base
                       .limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
-    .includes_for_review
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])
     
@@ -101,7 +100,6 @@ class User < ActiveRecord::Base
                       .limit(number_of_points).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id as skill_id")
-    .includes_for_review
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])
     
@@ -114,7 +112,6 @@ class User < ActiveRecord::Base
     review_skill_ids = review_skills.where([condition]).map(&:id)
     
     Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
-    .includes_for_review
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])    
     .sort_by{|point| skills.index{|sk| sk[0] == point.id && sk[1] == point.reviewed_skill} }
@@ -128,7 +125,6 @@ class User < ActiveRecord::Base
     current_syllabus = current_lesson.syllabus
     
     Point
-    .includes_for_review
     .joins(lesson: :syllabus)
     .joins("LEFT OUTER JOIN reviews ON reviews.point_id = points.id AND reviews.user_id = #{self.id}")
     .where(['reviews.point_id IS NULL']) #excludes points already be in user's bag
@@ -142,7 +138,6 @@ class User < ActiveRecord::Base
     .where(['points.is_private = ?', false])
     .order('syllabuses.syllabus_order ASC, lessons.position ASC, points.position ASC')
     .limit(number_of_points)
-    .to_a
     
   end  
     

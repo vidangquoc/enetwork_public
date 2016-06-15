@@ -35,7 +35,8 @@ class Question < ActiveRecord::Base
   
   after_create :update_validity
   after_update :check_validity
-  after_destroy :tell_parent_point_to_update_validity
+  after_destroy :tell_parent_point_to_update_validity, :touch_point
+  after_save :touch_point
     
   def random_wrong_answer
     answers.select {|answer| answer.id != right_answer_id }.sample
@@ -89,6 +90,10 @@ class Question < ActiveRecord::Base
         errors.add(:content, 'Không tìm thấy chuỗi {...} trong nội dung câu hỏi')
       end
     end
+  end
+  
+  def touch_point
+    point.update_attribute :updated_at, DateTime.now if point
   end
   
 end

@@ -129,6 +129,17 @@ describe Example do
         end
         
       end
+      
+      it 'updates parent point' do
+        
+        @example = FactoryGirl.build :example                   
+        @example.point = @point
+        @point.update_attribute :updated_at, Date.today - 1.day
+        @example.save
+        
+        expect(@point.reload.updated_at.to_date).to eq Date.today
+        
+      end
             
     end
         
@@ -136,6 +147,16 @@ describe Example do
       
       before :each do
         @example = Example.one
+      end
+      
+      it 'updates parent point' do
+        
+        @example.update_attribute :point, @point
+        @point.update_attribute :updated_at, Date.today - 1.day
+        @example.save
+        
+        expect(@point.reload.updated_at.to_date).to eq Date.today
+        
       end
                                     
       context 'content changes' do
@@ -195,8 +216,18 @@ describe Example do
         example1.destroy        
       end
       
+      it "touch parent point" do
+        
+        example = Example.one       
+        example.update_attribute :point, @point
+        @point.update_attribute :updated_at, Date.today - 10.day
+        example.destroy
+        expect(@point.reload.updated_at.to_date).to eq Date.today
+        
+      end
+      
     end
-    
+        
   end
   
 end

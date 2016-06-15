@@ -45,4 +45,26 @@ describe GrammarPoint do
    
   end
   
+  describe 'callbacks' do
+    
+    describe 'after updating' do
+      
+      it 'touch child examples' do
+        
+        grammar_point = GrammarPoint.one
+        example = Example.one.belongs_to grammar_point
+        example.update_attribute :updated_at, Date.today - 10.days
+        
+        grammar_point.examples.reload
+        
+        grammar_point.update_attribute :updated_at, Date.today
+        
+        expect(example.reload.updated_at.to_date).to eq Date.today
+        
+      end
+      
+    end
+        
+  end
+  
 end

@@ -194,6 +194,18 @@ describe Question do
         question1.destroy
       end
       
+      it 'updates parent point' do
+        
+        point = Point.one
+        question = FactoryGirl.create :question
+        question.update_attribute :point, point
+        point.update_attribute :updated_at, Date.today - 10.day
+        question.destroy
+        
+        expect(point.reload.updated_at.to_date).to eq DateTime.now.utc.to_date
+        
+      end
+      
     end
     
     context 'right_answer changes' do
@@ -220,10 +232,40 @@ describe Question do
     end
     
     context 'after_create' do
+      
       it "updates validity" do
         expect_any_instance_of(Question).to receive(:update_validity)
         FactoryGirl.build(:question).save!
       end
+      
+      it 'updates parent point' do
+        
+        point = Point.one
+        question = FactoryGirl.build :question
+        question.point = point
+        point.update_attribute :updated_at, Date.today - 10.day
+        question.save!
+        
+        expect(point.reload.updated_at.to_date).to eq DateTime.now.utc.to_date
+        
+      end
+      
+    end
+    
+    context 'after updating' do
+      
+      it 'updates parent point' do
+        
+        point = Point.one
+        question = FactoryGirl.create :question
+        question.update_attribute :point, point
+        point.update_attribute :updated_at, Date.today - 10.day
+        question.save!
+        
+        expect(point.reload.updated_at.to_date).to eq DateTime.now.utc.to_date
+        
+      end
+      
     end
     
   end

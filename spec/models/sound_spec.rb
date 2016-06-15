@@ -174,53 +174,40 @@ describe Sound do
            
     end
     
-    #context 'after updating' do
-    #  
-    #  it 'expires sound cache if sound data change' do
-    #           
-    #    sound = Sound.create(:for_content => 'love')
-    #            
-    #    expect(sound.mp3).not_to be nil
-    #    
-    #    cache_file_path = create_page_cache_for_sound(sound)
-    #            
-    #    sound.update_attribute :mp3, "new mp3 content"
-    #            
-    #    expect(File.exists? cache_file_path).to be false
-    #                    
-    #  end
-    #        
-    #end
+    context 'after updating' do
+      
+      it 'touches child points' do
+        
+        sound = Sound.one
+        point = Point.one.belongs_to sound
+        point.update_attribute :updated_at, Date.today - 10.days
+        
+        sound.points.reload
+        
+        sound.update_attribute :updated_at, Date.today
+        
+        expect(point.reload.updated_at.to_date).to eq Date.today
+        
+      end
+      
+      it 'touches child examples' do
+        
+        sound = Sound.one
+
+        example = Example.one.belongs_to sound
+
+        example.update_attribute :updated_at, Date.today - 10.days
+        
+        sound.examples.reload
+        
+        sound.update_attribute :updated_at, Date.today
+                
+        expect(example.reload.updated_at.to_date).to eq Date.today
+        
+      end
+      
+    end
     
   end
   
 end
-
-#def create_page_cache_for_sound(sound)
-#  
-#  cache_file_path = cache_file_path_for_sound(sound)
-#         
-#  FileUtils.mkdir_p File.dirname(cache_file_path)
-#
-#  File.open(cache_file_path, 'wb'){|file| file.write(sound.mp3)}
-#  
-#  cache_file_path
-#  
-#end
-#
-#def cache_file_path_for_sound(sound)
-#  
-#  cache_file_path = Rails.application.routes.url_helpers.url_for(
-#                                                    controller: 'sounds',
-#                                                    action: 'show',
-#                                                    id: sound.id,
-#                                                    version: sound.updated_at.to_i,
-#                                                    format: 'mp3',
-#                                                    only_path: true
-#                                                    )
-#        
-#  cache_file_path = Rails.public_path.join( cache_file_path.sub(/^\//, '') ).to_s
-#  
-#  cache_file_path
-#  
-#end

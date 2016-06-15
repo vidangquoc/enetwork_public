@@ -23,8 +23,8 @@ class Example < ActiveRecord::Base
   
   after_create :check_if_first_example
   after_update :check_if_content_changed
-  after_save :check_to_set_as_main_example
-  after_destroy :tell_parent_point_to_update_validity
+  after_save :check_to_set_as_main_example, :touch_point
+  after_destroy :tell_parent_point_to_update_validity, :touch_point
   
   def is_main
     point && point.main_example_id == id
@@ -94,6 +94,10 @@ class Example < ActiveRecord::Base
     
     point.update_validity if point
     
+  end
+  
+  def touch_point
+    point.update_attribute :updated_at, DateTime.now if point
   end
     
 end

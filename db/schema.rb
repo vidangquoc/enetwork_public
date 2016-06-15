@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160610002609) do
+ActiveRecord::Schema.define(version: 20160613081310) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -129,6 +129,7 @@ ActiveRecord::Schema.define(version: 20160610002609) do
     t.integer  "sound_id"
     t.integer  "grammar_point_id"
     t.datetime "deleted_at"
+    t.datetime "updated_at"
   end
 
   add_index "examples", ["deleted_at"], name: "index_examples_on_deleted_at", using: :btree
@@ -152,6 +153,7 @@ ActiveRecord::Schema.define(version: 20160610002609) do
     t.integer  "lesson_id"
     t.string   "content"
     t.datetime "deleted_at"
+    t.datetime "updated_at"
   end
 
   add_index "grammar_points", ["deleted_at"], name: "index_grammar_points_on_deleted_at", using: :btree
@@ -225,6 +227,7 @@ ActiveRecord::Schema.define(version: 20160610002609) do
     t.boolean  "is_private",              default: false
     t.integer  "adding_user_id"
     t.boolean  "is_supporting",           default: false
+    t.datetime "updated_at"
   end
 
   add_index "points", ["content"], name: "index_points_on_content", using: :btree

@@ -38,7 +38,7 @@ class Point < ActiveRecord::Base
   belongs_to :sound2, :class_name => 'Sound', :foreign_key => 'sound2_id'
   belongs_to :main_example, :class_name => 'Example', :foreign_key => 'main_example_id'
   
-  has_many :questions, dependent: :destroy  
+  has_many :questions, dependent: :destroy
   has_many :examples, dependent: :destroy
   has_many :reviews, dependent: :destroy
   has_many :review_skills, through: :reviews
@@ -49,7 +49,7 @@ class Point < ActiveRecord::Base
   
   accepts_nested_attributes_for :main_example
   
-  scope :includes_for_review, -> { includes(:sound).includes(main_example: [:sound, :grammar_point]).includes(first_valid_question: :answers) }
+  scope :includes_for_review, -> { includes(:sound).includes(main_example: [:sound, :grammar_point, :alternatives]).includes(first_valid_question: :answers) }
   
   scope :includes_for_search_by_user, -> { includes(:sound).includes(main_example: [:sound]) }
   
@@ -83,6 +83,23 @@ class Point < ActiveRecord::Base
       
     end
     
+  end
+  
+  def as_json(options = {})
+    super(
+      only: [:id, :sound_id, :content, :split_content, :pronunciation, :point_type, :meaning, :is_valid, :reviewed_skill],
+      include: {
+        sound: {only: [:id, :updated_at]},
+        main_example: {
+          only: [:id, :sound_id, :content, :meaning],
+          include: {
+            sound: {only: [:id, :updated_at]},
+            grammar_point: {only: [:lesson_id]},
+            alternatives: {only: [:content]}
+          }
+        }
+      },
+    )
   end
   
   private

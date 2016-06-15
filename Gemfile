@@ -37,6 +37,7 @@ gem 'execjs'
 
 # To use Jbuilder templates for JSON
 gem 'jbuilder'
+gem "oj" #for faster json rendering
 gem 'daemons-rails'
 gem 'premailer-rails'
 gem 'angular-rails-templates'
@@ -69,8 +70,8 @@ group :test, :development do
   gem 'faker'
   gem "thin"# fast ruby on rails server  
   gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
-  gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
-  #gem "db_context", :path => '../db_context'
+  #gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
+  gem "db_context", :path => '../db_context'
   gem 'better_errors'
   gem 'binding_of_caller'
   gem 'bullet'

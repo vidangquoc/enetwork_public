@@ -5,8 +5,11 @@ class Sound < ActiveRecord::Base
     :uniqueness => {:case_sensitive => false}
   }
   
+  has_many :points
+  has_many :examples
+  
   after_create :schedule_fetching_sound
-  after_update :expire_sound_cache
+  after_update :expire_sound_cache, :touch_points, :touch_examples
   
   def fetch_data
     
@@ -71,5 +74,13 @@ class Sound < ActiveRecord::Base
     end    
   end
   handle_asynchronously :expire_sound_cache
+  
+  def touch_points
+    points.each {|point| point.update_attribute :updated_at, DateTime.now }
+  end
+  
+  def touch_examples
+    examples.each {|example| example.update_attribute :updated_at, DateTime.now }
+  end
   
 end

@@ -1,6 +1,5 @@
-GIT
-  remote: git@github.com:vidaica/db_context.git
-  revision: 7d4c260706005fc54a4351df28d2d71944881e8d
+PATH
+  remote: ../db_context
   specs:
     db_context (0.0.1)
       activerecord (>= 3.2.0)
@@ -223,6 +222,7 @@ GEM
     net-ssh (2.9.2)
     nokogiri (1.6.6.2)
       mini_portile (~> 0.6.0)
+    oj (2.15.1)
     omnicontacts (0.3.5)
       json
       rack
@@ -408,6 +408,7 @@ DEPENDENCIES
   mini_magick
   mysql2
   nokogiri
+  oj
   omnicontacts
   parallel_tests
   poltergeist

@@ -8,6 +8,8 @@ class GrammarPoint < ActiveRecord::Base
   
   has_many :examples
   
+  after_update :touch_examples  
+  
   def self.the_grammar_point_with_the_less_examples(excluded_grammar_point_ids=[])
     
     query = GrammarPoint
@@ -25,6 +27,12 @@ class GrammarPoint < ActiveRecord::Base
     
     grammar_point.nil? ? nil : GrammarPoint.find(grammar_point.id)
     
+  end
+  
+  private
+  
+  def touch_examples
+    examples.each {|example| example.update_attribute :updated_at, DateTime.now }
   end
   
 end
