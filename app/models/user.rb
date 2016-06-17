@@ -99,7 +99,7 @@ class User < ActiveRecord::Base
                       .order('review_skills.review_due_date ASC')
                       .limit(number_of_points).map(&:id)
     
-    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id as skill_id")
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id AS skill_id")
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])
     
@@ -111,7 +111,7 @@ class User < ActiveRecord::Base
     
     review_skill_ids = review_skills.where([condition]).map(&:id)
     
-    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id AS skill_id")
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])    
     .sort_by{|point| skills.index{|sk| sk[0] == point.id && sk[1] == point.reviewed_skill} }
@@ -245,7 +245,7 @@ class User < ActiveRecord::Base
     
   end
   
-  def process_review(review_data, mastered_skills = [])
+  def process_review(review_data)
     
     Log.start_tracking_time
     
@@ -259,8 +259,6 @@ class User < ActiveRecord::Base
     Log.mark("initialized")
     
     review_data.each do |skill_id, reminded_times, is_mastered|  
-      
-      is_mastered ||= false
       
       review_skill = self.review_skills.find(skill_id) rescue nil
       
@@ -280,9 +278,12 @@ class User < ActiveRecord::Base
     
     self.level = Level.get_level_for_score(self.score)
     
-    self.class.transaction do
+    transaction do
+      
       save!(validate: false)
+      
       changed_skills.map(&:save!)
+      
       action = UserReviewPointAction.create(
                                               user_id: self.id,
                                               data:{
@@ -292,6 +293,7 @@ class User < ActiveRecord::Base
                                                   number_of_reviewed_items: review_data.length
                                                 }
                                             )
+      
     end
     
     Log.mark("saved to database")
@@ -339,6 +341,7 @@ class User < ActiveRecord::Base
     review_skills
     .due
     .where(['reviews.is_active = ?', true])
+    .where(['reviews.current_skill = review_skills.skill'])
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end
     

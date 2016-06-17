@@ -1,4 +1,5 @@
 json.reviewed_skill "#{point.reviewed_skill rescue nil}"
+json.skill_id "#{point.skill_id rescue nil}"
 
 json.cache! point do
 

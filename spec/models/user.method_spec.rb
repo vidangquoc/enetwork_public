@@ -135,6 +135,7 @@ describe User do
     before :each do
       @user.has_5_reviews(:assoc).belongs_to(5.Points)
       Review.all.each do |review|
+        review.update_attribute :current_skill, ReviewSkill::SKILLS.fetch(:translating)
         review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill}})
       end
     end
@@ -148,11 +149,24 @@ describe User do
       expect(@user.number_of_due_points).to be 3
     end          
     
-    it 'excludes that have no due skills' do
+    it 'excludes reviews that have no due skills' do
       @user.reviews.first.review_skills.update_all(review_due_date: Date.today + 10.day)
       expect(@user.number_of_due_points).to be 4
     end
     
+    it 'excludes reviews that have both spelling skill and current skill undue' do
+      
+      review = @user.reviews.first
+      
+      grammar_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:grammar)}
+      current_skill = review.review_skills.detect{|sk| sk.skill == review.current_skill}
+      
+      grammar_skill.update_attribute :review_due_date, Date.today + 10.day
+      current_skill.update_attribute :review_due_date, Date.today + 10.day
+      
+      expect(@user.number_of_due_points).to be 4
+      
+    end
     
   end  
   
@@ -1011,7 +1025,7 @@ describe User do
             
       review_data = [
         [@spelling_1.id, 0],
-        [@grammar_1.id, 1],      
+        [@grammar_1.id, 1],
         [@translating_2.id, 2],
         [@speaking_2.id, 3],        
       ]

@@ -95,9 +95,23 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       display_point reviewTracker.current_point()
   
-  window.prepare_reminded_times = ->
-    console.log reviewTracker.reminded_times()
-    console.log $scope.states.mastered_skills
+  prepare_reminded_times = ->
+
+    reminded_times = reviewTracker.reminded_times()
+    
+    for item in reminded_times
+      
+      is_mastered = false
+      
+      for mastered_skill in $scope.states.mastered_skills
+        
+        if item.point_id == mastered_skill[0] && item.skill_symbol == mastered_skill[1]
+          
+          is_mastered = true
+          
+      item.is_mastered = is_mastered
+    
+    reminded_times  
   
     
   finish_review =->
@@ -108,7 +122,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.disable_window_keyup()
     
-    httpApi.post( '/reviews/process_review', reminded_times: reviewTracker.reminded_times(), mastered_skills: $scope.states.mastered_skills, mode: $scope.states.mode )
+    httpApi.post( '/reviews/process_review', reminded_times: prepare_reminded_times(), mode: $scope.states.mode )
     
     .then (response) =>
       
