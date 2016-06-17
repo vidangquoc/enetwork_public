@@ -250,6 +250,7 @@ class User < ActiveRecord::Base
     old_level = self.level
     score_change = 0
     changed_skills = []
+    action = nil
     
     review_data.each_pair do |point_id, reminded_times|
       
@@ -280,17 +281,16 @@ class User < ActiveRecord::Base
     self.class.transaction do
       save!(validate: false)
       changed_skills.map(&:save!)
+      action = UserReviewPointAction.create(
+                                              user_id: self.id,
+                                              data:{
+                                                  old_level_id: old_level.id,
+                                                  new_level_id: self.level.id,
+                                                  score_change: score_change,
+                                                  number_of_reviewed_items: review_data.length
+                                                }
+                                            )
     end
-    
-    action = UserReviewPointAction.create(
-                                            user_id: self.id,
-                                            data:{
-                                                old_level_id: old_level.id,
-                                                new_level_id: self.level.id,
-                                                score_change: score_change,
-                                                number_of_reviewed_items: review_data.length
-                                              }
-                                          )
     
     {
       score_change: score_change,
