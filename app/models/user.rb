@@ -247,16 +247,10 @@ class User < ActiveRecord::Base
   
   def process_review(review_data)
     
-    Log.start_tracking_time
-    
-    Log.mark("start")
-    
     old_level = self.level
     score_change = 0
     changed_skills = []
     action = nil
-    
-    Log.mark("initialized")
     
     review_data.each do |skill_id, reminded_times, is_mastered|  
       
@@ -272,8 +266,6 @@ class User < ActiveRecord::Base
       
     end
         
-    Log.mark("calculated score")
-    
     self.score = self.score + score_change
     
     self.level = Level.get_level_for_score(self.score)
@@ -296,21 +288,13 @@ class User < ActiveRecord::Base
       
     end
     
-    Log.mark("saved to database")
-    
-    result = {
+    {
       score_change: score_change,
       level_changed: self.level.highest_score <=> old_level.highest_score,
       overcome_friends: action.overcome_friends.map(&:name),
       action_id: action.id
     }
     
-    Log.mark("end")
-    
-    Log.end_tracking_time("process_review_time_tracking")
-    
-    result
-      
   end
   
   def name
