@@ -42,13 +42,11 @@ class ReviewsController < ApplicationController
     
     reminded_times = params[:reminded_times]
     
-    mastered_skills = params[:mastered_skills] || []
-    
     if mode == 'reviewing'
       
       reminded_times = reminded_times.map{|item| [item['skill_id'], item['reminded_times'], item['is_mastered']]}
       
-      @process_review_result = current_user.process_review(reminded_times, mastered_skills)
+      @process_review_result = current_user.process_review(reminded_times)
       @number_of_due_points = current_user.number_of_due_points
       
       if @number_of_due_points == 0
