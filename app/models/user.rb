@@ -84,7 +84,7 @@ class User < ActiveRecord::Base
                       .where(["reviews.is_active = ?", true])
                       .limit(number_of_points).map(&:id)
     
-    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill")
+    Point.select("points.*, #{reviewed_skill_select_clause} AS reviewed_skill, review_skills.id as skill_id")
     .joins(:review_skills)
     .where(['review_skills.id IN (?)', review_skill_ids])
     
@@ -247,32 +247,34 @@ class User < ActiveRecord::Base
   
   def process_review(review_data, mastered_skills = [])
     
+    Log.start_tracking_time
+    
+    Log.mark("start")
+    
     old_level = self.level
     score_change = 0
     changed_skills = []
     action = nil
     
-    review_data.each_pair do |point_id, reminded_times|
+    Log.mark("initialized")
+    
+    review_data.each do |skill_id, reminded_times, is_mastered|  
       
-      reminded_times.each do |skill_symbol, times|
+      is_mastered ||= false
+      
+      review_skill = self.review_skills.find(skill_id) rescue nil
+      
+      if !review_skill.nil?
         
-        review_skill = self.review_skills.includes(:review).detect do |sk|
-          sk.review.point_id == point_id.to_i && sk.skill ==  ReviewSkill::SKILLS[skill_symbol.to_sym]
-        end
+        score_change += review_skill.process_review(reminded_times.to_i, is_mastered)
         
-        if !review_skill.nil?
-          
-          is_mastered = mastered_skills.any? {|msk| msk[0].to_i == point_id.to_i && msk[1].to_sym ==  skill_symbol.to_sym }
-                    
-          score_change += review_skill.process_review(times.to_i, is_mastered)
-          
-          changed_skills.push review_skill
-          
-        end
+        changed_skills.push review_skill
         
       end
       
     end
+        
+    Log.mark("calculated score")
     
     self.score = self.score + score_change
     
@@ -292,12 +294,20 @@ class User < ActiveRecord::Base
                                             )
     end
     
-    {
+    Log.mark("saved to database")
+    
+    result = {
       score_change: score_change,
       level_changed: self.level.highest_score <=> old_level.highest_score,
       overcome_friends: action.overcome_friends.map(&:name),
       action_id: action.id
     }
+    
+    Log.mark("end")
+    
+    Log.end_tracking_time("process_review_time_tracking")
+    
+    result
       
   end
   

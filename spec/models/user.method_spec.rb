@@ -51,6 +51,11 @@ describe User do
       expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review(5).first.reviewed_skill
     end
     
+    it "returns skill id" do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
+      expect(@user.points_for_review(5).map(&:skill_id) - @user.review_skills.map(&:id)).to eq []
+    end
+    
   end
     
   describe 'points_for_review_early' do
@@ -112,6 +117,16 @@ describe User do
       Review.update_all is_active: false
       expect(@user.points_for_review_early(5).count).to be 0
     end
+    
+    it "returns skill name instead of skill code" do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date + 2.days
+      expect(ReviewSkill::SKILLS.keys.map(&:to_s)).to include @user.points_for_review_early(5).first.reviewed_skill
+    end
+    
+    it "returns skill id" do
+      @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date + 2.days
+      expect(@user.points_for_review_early(5).map(&:skill_id) - @user.review_skills.map(&:id)).to eq []
+    end
         
   end
   
@@ -137,6 +152,7 @@ describe User do
       @user.reviews.first.review_skills.update_all(review_due_date: Date.today + 10.day)
       expect(@user.number_of_due_points).to be 4
     end
+    
     
   end  
   
@@ -992,11 +1008,13 @@ describe User do
     end
     
     it 'sets effectively reviewed times correctly' do
-      
-      review_data = {
-        @review1.point_id => {:spelling => 0, :grammar => 1},
-        @review2.point_id => {:translating => 2, :speaking => 3},
-      }
+            
+      review_data = [
+        [@spelling_1.id, 0],
+        [@grammar_1.id, 1],      
+        [@translating_2.id, 2],
+        [@speaking_2.id, 3],        
+      ]
       
       @user.process_review(review_data)
       
@@ -1011,9 +1029,9 @@ describe User do
       
       @grammar_1.update_attributes effectively_reviewed_times: 2
       
-      review_data = {
-        @review1.point_id => {:grammar => 0},
-      }
+      review_data = [
+        [@grammar_1.id, 0]
+      ]
       
       @user.process_review(review_data)
       
@@ -1023,31 +1041,26 @@ describe User do
   
     it 'sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed' do
       
-      review_data = {
-        @review1.point_id => {:spelling => 0, :grammar => 1}
-      }
+      review_data = [
+        [@spelling_1.id, 0, true],
+        [@grammar_1.id, 1, false]
+      ]
       
-      mastered_kills = [[@review1.point_id, "spelling"]]
-      
-      @user.process_review(review_data, mastered_kills)
+      @user.process_review(review_data)
       
       expect(@spelling_1.reload.effectively_reviewed_times).to be 10
       
     end
         
     it "updates user's core" do
-            
-      review_data = {
-        @review1.point_id => {
-          :spelling => 0, # + 1 score after being processed
-          :grammar => 1 # + 1 score after being processed
-        },
-        @review2.point_id => {
-          :translating => 2, # + 0 score after being processed
-          :speaking => 3, # - 2 score after being processed
-          :listening => 4, # - 3 score after being processed
-        }
-      }
+                  
+      review_data = [
+        [@spelling_1.id, 0], # + 1 score after being processed
+        [@grammar_1.id, 1], # + 1 score after being processed
+        [@translating_2.id, 2], # + 0 score after being processed
+        [@speaking_2.id, 3], # - 2 score after being processed
+        [@listening_2.id, 4] # - 3 score after being processed        
+      ]
       
       expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
       
@@ -1055,12 +1068,10 @@ describe User do
     
     it "returns score change" do
       
-      review_data = {
-        @review1.point_id => {
-          :spelling => 0, # + 1 score after being processed
-          :grammar => 1 # + 1 score after being processed
-        }
-      }
+      review_data = [
+        [@spelling_1.id, 0], # + 1 score after being processed
+        [@grammar_1.id, 1] # + 1 score after being processed
+      ]
       
       result = @user.process_review(review_data)
       expect(result[:score_change]).to be 2
@@ -1071,12 +1082,10 @@ describe User do
       
       before :each do                  
         
-        @review_data = {
-          @review1.point_id => {
-            :spelling => 0, # + 1 score after being processed
-            :grammar => 1 # + 1 score after being processed
-          }
-        }
+        @review_data = [
+          [@spelling_1.id, 0], # + 1 score after being processed
+          [@grammar_1.id, 1] # + 1 score after being processed
+        ]
         
       end
       
@@ -1104,11 +1113,9 @@ describe User do
       end
       
       it "returns -1 if user's level has gone down" do
-        @review_data = {
-          @review2.point_id => {
-            :speaking => 3, # - 2 score after being processed
-          }
-        }
+        @review_data = [
+          [@speaking_2.id, 3] # - 2 score after being processed
+        ]
         @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
         result = @user.process_review(@review_data)
         expect(result[:level_changed]).to equal(-1)
@@ -1118,12 +1125,10 @@ describe User do
     
     it "creates a 'ReviewPoint' action and returns the action id" do
       
-      review_data = {
-        @review1.point_id => {
-          :spelling => 0, # + 1 score after being processed
-          :grammar => 1 # + 1 score after being processed
-        }
-      }
+      review_data = [
+        [@spelling_1.id, 0], # + 1 score after being processed
+        [@grammar_1.id, 1] # + 1 score after being processed
+      ]
       
       result = @user.process_review(review_data)
       
@@ -1139,12 +1144,10 @@ describe User do
       @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
       @user.update_attributes(score: 1, level: @level1)
       
-      review_data = {
-        @review1.point_id => {
-          :spelling => 0, # + 1 score after being processed
-          :grammar => 1 # + 1 score after being processed
-        }
-      }
+      review_data = [
+        [@spelling_1.id, 0], # + 1 score after being processed
+        [@grammar_1.id, 1] # + 1 score after being processed
+      ]
       
       result = @user.process_review(review_data)
       

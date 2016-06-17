@@ -94,6 +94,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       $scope.review.phase_ended = false
       
       display_point reviewTracker.current_point()
+  
+  window.prepare_reminded_times = ->
+    console.log reviewTracker.reminded_times()
+    console.log $scope.states.mastered_skills
+  
     
   finish_review =->
   
