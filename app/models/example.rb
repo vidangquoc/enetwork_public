@@ -40,11 +40,13 @@ class Example < ActiveRecord::Base
     
     sound = Sound.find_by_for_content(stripped_content)
     
-    if sound.nil?
+    if sound.nil? 
       
-      new_sound = Sound.create(:for_content => stripped_content)
-      self.update_column('sound_id', new_sound.id)
-            
+      if self.point && !self.point.is_private
+        new_sound = Sound.create(:for_content => stripped_content)
+        self.update_column('sound_id', new_sound.id)
+      end
+      
     else           
       
       self.update_column('sound_id', sound.id) #skip callbacks

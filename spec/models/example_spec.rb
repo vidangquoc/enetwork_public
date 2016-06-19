@@ -28,22 +28,26 @@ describe Example do
       
       before :each do
         @example = Example.one
+        @point = Point.one
+        @example.belongs_to @point
       end
              
       it 'creates corresponding sound if none exists' do
-        
         @example.find_sound
         expect(@example.sound).not_to be nil
         expect(@example.sound.for_content).to eq(@example.content)
-        
+      end
+      
+      it 'does not create corresponding sound if parent point is private' do
+        @point.update_attribute :is_private, true
+        @example.find_sound
+        expect(@example.sound).to be nil
       end
       
       it 'connects to corresponding sound if one exists' do
-                       
         sound = Sound.create!(:for_content => @example.content)
         @example.find_sound
         expect(@example.sound.id).to be sound.id
-                
       end
       
     end
