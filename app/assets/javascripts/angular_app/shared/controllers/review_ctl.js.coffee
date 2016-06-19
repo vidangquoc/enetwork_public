@@ -347,6 +347,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   check_grammar_answer_of_filling_in_type = ->
     
     if($scope.states.answer == $scope.current_point.question.answer)
+      $scope.states.answer = ''
       display_point reviewTracker.next_point()
     else
       shake_review_pane()
