@@ -386,7 +386,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
   play_sound =->
     
-    if $scope.current_point.reviewed_skill != 'pronouncing'
+    if $scope.current_point.reviewed_skill != 'spelling' || $scope.current_point.reviewed_skill != 'pronouncing'
       soundHandler.play_sound($scope.current_point.main_example.sound) if $scope.current_point.main_example?.sound?.has_data
     else
       soundHandler.play_sound($scope.current_point.sound) if $scope.current_point.sound?.has_data
