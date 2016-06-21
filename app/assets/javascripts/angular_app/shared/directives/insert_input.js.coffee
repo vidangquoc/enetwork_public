@@ -12,7 +12,7 @@ app.directive 'insertInput',[ '$compile', ($compile) ->
         
         if(scope.content?)
           
-          element.html scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' />")
+          element.html scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' x-stop-propagating-of-back-and-forward-keys-keyup-event />")
           
           $compile(element.contents()) scope
                 
