@@ -168,7 +168,7 @@ describe ReviewSkill do
     describe 'update_current_skill_of_parent_review' do
       
       before :each do
-        @review_skill.belongs_to Review.one
+        @review_skill.belongs_to(Review.one, :assoc).belongs_to Point.one
       end
       
       it "changes current_skill attribute of parent review from 'grammar' to 'translating'" do
@@ -187,6 +187,13 @@ describe ReviewSkill do
         @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:speaking), effectively_reviewed_times: 3
         @review_skill.update_current_skill_of_parent_review
         expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:listening)
+      end
+      
+      it "does not set current_skill attribute exceed the highest skill of the point" do
+        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:speaking), effectively_reviewed_times: 3
+        @review_skill.review.point.update_attributes is_private: true
+        @review_skill.update_current_skill_of_parent_review
+        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:speaking)
       end
       
     end

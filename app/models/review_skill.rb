@@ -109,15 +109,30 @@ class ReviewSkill < ActiveRecord::Base
   end
   
   def update_current_skill_of_parent_review
-    if self.effectively_reviewed_times >= 3
-      if(self.skill == SKILLS.fetch(:grammar))
-        self.review.current_skill = SKILLS.fetch(:translating)
-      elsif(self.skill == SKILLS.fetch(:translating))
-        self.review.current_skill = SKILLS.fetch(:speaking)
-      elsif(self.skill == SKILLS.fetch(:speaking))
-        self.review.current_skill = SKILLS.fetch(:listening)
-      end
+    
+    return if self.effectively_reviewed_times < 3
+    return if self.review.current_skill.nil?
+    
+    point_type = if self.review.point.is_private?
+      :private
+    elsif self.review.point.is_valid?
+      :valid
+    else
+      :supporting
     end
+    
+    available_skills = SKILLS_TO_BUILD[point_type]
+    current_skill_symbol = ReviewSkill::SKILLS.find{|key, value| value == self.skill}.first
+    current_skill_index = available_skills.index(current_skill_symbol)
+    
+    next_skill_symbol = available_skills[current_skill_index + 1]  if ! current_skill_index.nil?
+    
+    if ! next_skill_symbol.nil?
+      self.review.current_skill = SKILLS.fetch(next_skill_symbol)
+    else
+      self.review.current_skill = self.skill
+    end
+    
   end
   
   private
