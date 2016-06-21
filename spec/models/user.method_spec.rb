@@ -24,9 +24,9 @@ describe User do
       expect(@user.points_for_review(5).count).to be 5
     end
     
-    it "only gets 'spelling' and the skill specified by parent review" do
+    it "only gets 'spelling' 'pronouncing' and the skill specified by parent review" do
       @user.reviews.update_all current_skill: ReviewSkill::SKILLS.fetch(:grammar)
-      expect(@user.points_for_review(5).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'grammar'].sort
+      expect(@user.points_for_review(5).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'pronouncing', 'grammar'].sort
     end
     
     it 'does not get new points' do
@@ -66,6 +66,7 @@ describe User do
       
       data1 = [
         {:review_due_date => Date.today + 9.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 9.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
         {:review_due_date => Date.today + 8.day, last_reviewed_date: Date.today, skill: ReviewSkill::SKILLS.fetch(:grammar)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
@@ -74,6 +75,7 @@ describe User do
       
       data2 = [
         {:review_due_date => Date.today + 7.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 7.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
         {:review_due_date => Date.today + 6.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
@@ -82,6 +84,7 @@ describe User do
       
       data3 = [
         {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
         {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
         {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
@@ -100,8 +103,8 @@ describe User do
       expect(@user.points_for_review_early(3).count).to be 3
     end
     
-    it "only gets 'spelling' and the skill specified by parent review" do
-      expect(@user.points_for_review_early(5).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'grammar'].sort
+    it "only gets 'spelling' 'pronouncing' and the skill specified by parent review" do
+      expect(@user.points_for_review_early(5).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'pronouncing', 'grammar'].sort
     end
     
     it 'favors skills with smaller review_due_date' do
@@ -183,7 +186,8 @@ describe User do
       @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to [@point1, @point2]
       
       @review1.has_review_skills([
-        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
         {skill: ReviewSkill::SKILLS.fetch(:grammar)},
         {skill: ReviewSkill::SKILLS.fetch(:translating)},
         {skill: ReviewSkill::SKILLS.fetch(:speaking)},
@@ -191,7 +195,8 @@ describe User do
       ], :assoc)
       
       @review2.has_review_skills([
-        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
         {skill: ReviewSkill::SKILLS.fetch(:grammar)},
         {skill: ReviewSkill::SKILLS.fetch(:translating)},
         {skill: ReviewSkill::SKILLS.fetch(:speaking)},
@@ -393,7 +398,7 @@ describe User do
       ).to be 10
     end
     
-    it 'considers added points to be learnt' do
+    it 'calls ReviewSkill#build_skills to build new skills' do
       
       @user.put_points_to_bag(@point_ids)
       
@@ -411,37 +416,7 @@ describe User do
         
       end
       
-    end
-    
-    it 'adds review skills correctly for valid points' do
-      
-      @point1.update_attributes is_valid: true, is_supporting: true
-      @point2.update_attributes is_valid: true, is_supporting: true
-      @user.put_points_to_bag(@point_ids)
-      review = @user.reviews.first
-      
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:spelling)).any?).to be true
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:grammar)).any?).to be true
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:speaking)).any?).to be true
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:translating)).any?).to be true
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:listening)).any?).to be true
-      
-    end
-    
-    it 'adds review skills correctly for supporting points' do
-      
-      @point1.update_attributes is_valid: false, is_supporting: true
-      @point2.update_attributes is_valid: false, is_supporting: true
-      @user.put_points_to_bag(@point_ids)
-      review = @user.reviews.first
-      
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:spelling)).any?).to be true
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:grammar)).any?).to be false
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:speaking)).any?).to be false
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:translating)).any?).to be false
-      expect(review.review_skills.where(skill: ReviewSkill::SKILLS.fetch(:listening)).any?).to be false
-      
-    end
+    end  
     
     it "updates user's score" do
       expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(10)
@@ -888,57 +863,7 @@ describe User do
     end
     
   end
-  
-  #describe 'calculate_score' do
-  #  
-  #  before :each do
-  #    
-  #    @point1, @point2, @point3 = 3.Points
-  #    
-  #    @data = [
-  #      {:effectively_reviewed_times => 0, point_id: @point1.id},
-  #      {:effectively_reviewed_times => 1, point_id: @point2.id},
-  #      {:effectively_reviewed_times => 2, point_id: @point3.id}
-  #    ]
-  #    
-  #  end
-  #  
-  #  it "calculate user's score by summing up effective review times of user points" do
-  #    
-  #    @user.has_user_points(@data)
-  #    
-  #    expect(@user.calculate_score).to be 3
-  #    
-  #  end
-  #  
-  #  it "ignores effective review times which is greater than 10" do
-  #    
-  #    @data.push({:effectively_reviewed_times => 11})
-  #    
-  #    @user.has_user_points(@data)
-  #    
-  #    expect(@user.calculate_score).to be 13
-  #    
-  #  end
-  #  
-  #  it "accepts an array of point ids to calculate score" do
-  #    
-  #    @user.has_user_points(@data, :assoc)
-  #    
-  #    expect(@user.calculate_score([@point1.id, @point2.id])).to be 1
-  #    
-  #  end
-  #  
-  #  it "returns 0 if an empty array is passed in" do
-  #    
-  #    @user.has_user_points(@data, :assoc)
-  #    
-  #    expect(@user.calculate_score([])).to be 0
-  #    
-  #  end
-  #
-  #end
-
+    
   describe 'calculate_score' do
     
     before :each do

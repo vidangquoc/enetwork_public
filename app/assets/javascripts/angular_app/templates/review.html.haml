@@ -21,6 +21,8 @@
     
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'spelling'", src: '"templates/review_spelling.html"'}
       
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'pronouncing'", src: '"templates/review_pronouncing.html"'}
+      
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'grammar'",src: '"templates/review_grammar.html"'}
             
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'translating'",src: '"templates/review_translating.html"'}

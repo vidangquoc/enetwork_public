@@ -197,6 +197,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
+    else if $scope.current_point.reviewed_skill == 'pronouncing'
+      play_sound()
+      display_point reviewTracker.next_point()
     else if $scope.current_point.reviewed_skill == 'grammar'
       if($scope.current_point.question.question_type == 'choosing')
         check_grammar_answer_of_choosing_type()
@@ -250,7 +253,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    play_sound() if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking'    
+    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'pronouncing' || $scope.current_point.reviewed_skill == 'speaking'
+      play_sound() 
   
   $scope.mark_as_mastered = ->
     
@@ -274,7 +278,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if spelling_empty() || spelling_correct() 
       
-      play_sound()
       display_point reviewTracker.next_point()
       $scope.states.spelling = ''
       
@@ -383,7 +386,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
   play_sound =->
     
-    if $scope.current_point.reviewed_skill != 'spelling'
+    if $scope.current_point.reviewed_skill != 'pronouncing'
       soundHandler.play_sound($scope.current_point.main_example.sound) if $scope.current_point.main_example?.sound?.has_data
     else
       soundHandler.play_sound($scope.current_point.sound) if $scope.current_point.sound?.has_data

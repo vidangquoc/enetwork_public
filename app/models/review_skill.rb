@@ -2,6 +2,7 @@ class ReviewSkill < ActiveRecord::Base
   
   SPACING_FACTORS = {
     spelling:     2.5,
+    pronouncing:  2.5,
     grammar:      6,
     translating:  6,
     speaking:     6,
@@ -10,6 +11,7 @@ class ReviewSkill < ActiveRecord::Base
     
   SKILLS = {
     spelling:     0,
+    pronouncing:  5,
     grammar:      10,
     translating:  20,
     speaking:     30,
@@ -17,9 +19,9 @@ class ReviewSkill < ActiveRecord::Base
   }
 
   SKILLS_TO_BUILD = {
-    private:    [:spelling, :translating, :speaking],
-    supporting: [:spelling],
-    valid:      [:spelling, :grammar, :translating, :speaking, :listening]
+    private:    [:spelling, :pronouncing, :translating, :speaking],
+    supporting: [:spelling, :pronouncing],
+    valid:      [:spelling, :pronouncing, :grammar, :translating, :speaking, :listening]
   }
   
   scope :due, ->{where ['review_due_date <= ?', Date.today]}

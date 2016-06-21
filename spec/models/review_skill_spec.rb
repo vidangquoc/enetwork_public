@@ -242,6 +242,7 @@ describe ReviewSkill do
         
         expected = {
           spelling: true,
+          pronouncing: true,
           grammar: false,
           speaking: false,
           translating: false,
@@ -262,6 +263,7 @@ describe ReviewSkill do
         
         expected = {
           spelling: true,
+          pronouncing: true,
           grammar: true,
           speaking: true,
           translating: true,
@@ -282,6 +284,7 @@ describe ReviewSkill do
         
         expected = {
           spelling: true,
+          pronouncing: true,
           grammar: false,
           speaking: true,
           translating: true,

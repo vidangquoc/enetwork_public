@@ -47,6 +47,233 @@ app.controller("RemindConfirmingRegistrationCtrl", [
   }
 ]);
 
+app.directive('articleLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.attr('href', '#/lessons/' + attrs.articleId);
+      }
+    };
+  }
+]);
+
+app.directive('focus', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        focus: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('focus', function() {
+          return $timeout(function() {
+            return element[0].focus();
+          }, 500);
+        });
+      }
+    };
+  }
+]);
+
+app.directive('fullPage', [
+  '$timeout', function($timeout) {
+    return {
+      restrict: 'A',
+      link: function(scope, element) {
+        var resize_to_full;
+        resize_to_full = function() {
+          var top_navbar, viewport_height;
+          top_navbar = 44;
+          viewport_height = $(window).height();
+          return element.css({
+            height: viewport_height - top_navbar
+          }).show();
+        };
+        $(window).on('resize.enetwork load.enetwork', function() {
+          return resize_to_full();
+        });
+        scope.$on("$destroy", function() {
+          return $(window).off('resize.enetwork load.enetwork');
+        });
+        return resize_to_full();
+      }
+    };
+  }
+]);
+
+app.directive('illustratingImageLink', [
+  function() {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.on('click', function() {
+          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
+        });
+      }
+    };
+  }
+]);
+
+app.directive('newLevelModal', [
+  '$ionicModal', function($ionicModal) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        new_level: '=newLevel'
+      },
+      link: function(scope, element, attrs) {
+        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
+          scope: scope,
+          animation: 'slide-in-up'
+        }).then(function(modal) {
+          scope.$on('$destroy', function() {
+            return modal.remove();
+          });
+          scope.$on('modal.hidden', function() {
+            return scope.visible = false;
+          });
+          scope.$on('modal.removed', function() {
+            return scope.visible = false;
+          });
+          scope.$watch('visible', function(value) {
+            if (value == null) {
+              return;
+            }
+            return modal[value ? 'show' : 'hide']();
+          });
+          return scope.hide_modal = function() {
+            return modal.hide();
+          };
+        });
+      }
+    };
+  }
+]);
+
+app.directive('shake', [
+  '$animate', '$timeout', function($animate, $timeout) {
+    return {
+      restrict: 'A',
+      scope: {
+        shake: '='
+      },
+      link: function(scope, element, attrs) {
+        return scope.$watch('shake', function(value) {
+          if (value) {
+            $animate.addClass(element, 'animated shake');
+            return $timeout(function() {
+              $animate.removeClass(element, 'animated shake');
+              return scope.shake = false;
+            }, 1000);
+          }
+        });
+      }
+    };
+  }
+]);
+
+app.directive('showLevel', [
+  function() {
+    return {
+      restrict: 'E',
+      templateUrl: 'templates/show_level.html',
+      replace: true,
+      scope: {
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        var update_level;
+        scope.$watch('data', (function() {
+          return update_level();
+        }), true);
+        return update_level = function() {
+          if (scope.data != null) {
+            return scope.current_level = scope.data.around_levels[1];
+          }
+        };
+      }
+    };
+  }
+]);
+
+app.directive('teaserUpdateModal', [
+  '$ionicModal', 'httpApi', '$timeout', function($ionicModal, httpApi, $timeout) {
+    return {
+      restrict: 'E',
+      scope: {
+        visible: '=',
+        data: '='
+      },
+      link: function(scope, element, attrs) {
+        scope.teasers = [];
+        return httpApi.get("friend_teasers").then(function(response) {
+          scope.teasers = response.data;
+          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
+            scope: scope,
+            animation: 'slide-in-up'
+          }).then(function(modal) {
+            var update_teaser;
+            scope.$on('$destroy', function() {
+              return modal.remove();
+            });
+            scope.$on('modal.hidden', function() {
+              if (scope.visible) {
+                scope.visible = false;
+                return update_teaser();
+              }
+            });
+            scope.$on('modal.removed', function() {
+              return scope.visible = false;
+            });
+            scope.$watch('visible', function(value) {
+              if (value) {
+                modal.show();
+                return $timeout(function() {
+                  if (scope.data.selected_teaser_id == null) {
+                    return scope.data.selected_teaser_id = scope.teasers[0].id;
+                  }
+                });
+              } else {
+                return modal.hide();
+              }
+            });
+            scope.hide_modal = function() {
+              return modal.hide();
+            };
+            return update_teaser = function() {
+              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
+                teaser_id: scope.data.selected_teaser_id
+              });
+            };
+          });
+        });
+      }
+    };
+  }
+]);
+
+app.directive('translator', function() {
+  return {
+    restrict: 'C',
+    replace: true,
+    link: function(scope, element, attrs) {
+      var $tooltip_trigger;
+      element.append($('<div>').addClass('mark'));
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
+      element.append($tooltip_trigger);
+      element.attr('title', '');
+      return $tooltip_trigger.powerTip({
+        placement: 'nw-alt',
+        fadeInTime: 0,
+        offset: 8,
+        smartPlacement: true
+      });
+    }
+  };
+});
+
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
     var $cordovaPush, $rootScope, Constants, PushNotificationAndroid, pushNotificationCommon, serverLogger;
@@ -728,232 +955,173 @@ app.factory('soundHandlerWebTest', [
 
 
 
-app.directive('articleLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.attr('href', '#/lessons/' + attrs.articleId);
-      }
-    };
+app.config([
+  'AuthProvider', 'Constants', function(AuthProvider, Constants) {
+    AuthProvider.loginPath(Constants.api_endpoint + 'sessions');
+    AuthProvider.logoutPath(Constants.api_endpoint + 'sessions/detroy');
+    return AuthProvider.registerPath(Constants.api_endpoint + 'users');
   }
 ]);
 
-app.directive('focus', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        focus: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('focus', function() {
-          return $timeout(function() {
-            return element[0].focus();
-          }, 500);
-        });
-      }
-    };
+app.config([
+  'flashProvider', function(flashProvider) {
+    flashProvider.errorClassnames.push("alert-danger");
+    flashProvider.warnClassnames.push("alert-warning");
+    flashProvider.infoClassnames.push("alert-info");
+    return flashProvider.successClassnames.push("alert-success");
   }
 ]);
 
-app.directive('fullPage', [
-  '$timeout', function($timeout) {
-    return {
-      restrict: 'A',
-      link: function(scope, element) {
-        var resize_to_full;
-        resize_to_full = function() {
-          var top_navbar, viewport_height;
-          top_navbar = 44;
-          viewport_height = $(window).height();
-          return element.css({
-            height: viewport_height - top_navbar
-          }).show();
-        };
-        $(window).on('resize.enetwork load.enetwork', function() {
-          return resize_to_full();
-        });
-        scope.$on("$destroy", function() {
-          return $(window).off('resize.enetwork load.enetwork');
-        });
-        return resize_to_full();
-      }
-    };
+app.config([
+  "$httpProvider", function($httpProvider) {
+    $httpProvider.defaults.useXDomain = true;
+    delete $httpProvider.defaults.headers.common["X-Requested-With"];
+    $httpProvider.defaults.headers.common["Accept"] = "application/json";
+    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
   }
 ]);
 
-app.directive('illustratingImageLink', [
-  function() {
-    return {
-      restrict: 'A',
-      link: function(scope, element, attrs) {
-        return element.on('click', function() {
-          return window.open("https://www.google.com/search?safe=active&tbm=isch&q=" + attrs.searchKey, '_self');
-        });
-      }
-    };
-  }
-]);
-
-app.directive('newLevelModal', [
-  '$ionicModal', function($ionicModal) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        new_level: '=newLevel'
-      },
-      link: function(scope, element, attrs) {
-        return $ionicModal.fromTemplateUrl('templates/new_level_modal.html', {
-          scope: scope,
-          animation: 'slide-in-up'
-        }).then(function(modal) {
-          scope.$on('$destroy', function() {
-            return modal.remove();
+app.config([
+  '$stateProvider', '$urlRouterProvider', function($stateProvider, $urlRouterProvider) {
+    var wait_cordova;
+    wait_cordova = [
+      '$injector', function($injector) {
+        var deferred;
+        if ($injector.has('$ionicPlatform')) {
+          deferred = $injector.get('$q').defer();
+          $injector.get('$ionicPlatform').ready(function() {
+            return deferred.resolve();
           });
-          scope.$on('modal.hidden', function() {
-            return scope.visible = false;
-          });
-          scope.$on('modal.removed', function() {
-            return scope.visible = false;
-          });
-          scope.$watch('visible', function(value) {
-            if (value == null) {
-              return;
-            }
-            return modal[value ? 'show' : 'hide']();
-          });
-          return scope.hide_modal = function() {
-            return modal.hide();
-          };
-        });
+          return deferred.promise;
+        }
       }
-    };
-  }
-]);
-
-app.directive('shake', [
-  '$animate', '$timeout', function($animate, $timeout) {
-    return {
-      restrict: 'A',
-      scope: {
-        shake: '='
-      },
-      link: function(scope, element, attrs) {
-        return scope.$watch('shake', function(value) {
-          if (value) {
-            $animate.addClass(element, 'animated shake');
-            return $timeout(function() {
-              $animate.removeClass(element, 'animated shake');
-              return scope.shake = false;
-            }, 1000);
+    ];
+    $stateProvider.state('logged', {
+      abstract: true,
+      templateUrl: 'templates/layouts/logged.html',
+      controller: 'LoggedLayoutCtrl',
+      resolve: {
+        cordova: wait_cordova,
+        authenticate: [
+          'gateKeeper', function(gateKeeper) {
+            return gateKeeper.check();
           }
-        });
+        ]
       }
-    };
+    }).state('logged.review', {
+      url: '/review',
+      views: {
+        'logged_content': {
+          templateUrl: 'templates/review.html',
+          controller: 'ReviewCtrl'
+        }
+      }
+    }).state('logged.lesson', {
+      url: '/lessons/:lesson_id?show_back',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/lesson.html",
+          controller: 'LessonCtrl'
+        }
+      }
+    }).state('logged.article', {
+      url: '/articles/:lesson_id',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/lesson.html",
+          controller: 'LessonShowCtrl'
+        }
+      }
+    }).state('logged.friends', {
+      url: '/friends',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/friends.html",
+          controller: 'FriendsCtrl'
+        }
+      }
+    }).state('logged.profile', {
+      url: '/profile',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/profile.html",
+          controller: 'ProfileCtrl'
+        }
+      }
+    }).state('logged.version', {
+      url: '/version',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/app_version.html",
+          controller: 'AppVersionCtrl'
+        }
+      }
+    }).state('logged.points', {
+      url: '/points',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/points.html",
+          controller: 'PointsCtrl'
+        }
+      }
+    }).state('logged.add_point', {
+      url: '/add_point?content',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
+    }).state('logged.edit_point', {
+      url: '/edit_point?point_id',
+      views: {
+        'logged_content': {
+          templateUrl: "templates/point.html",
+          controller: 'PointCtrl'
+        }
+      }
+    }).state('anonymous', {
+      abstract: true,
+      templateUrl: 'templates/layouts/anonymous.html',
+      resolve: {
+        cordova: wait_cordova
+      }
+    }).state('anonymous.login', {
+      url: '/login?email',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/login.html',
+          controller: 'LoginCtrl'
+        }
+      }
+    }).state('anonymous.register', {
+      url: '/register?show_back',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/register.html',
+          controller: 'RegisterCtrl'
+        }
+      }
+    }).state('anonymous.recover_password', {
+      url: '/recover_password?email&show_back',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/recover_password.html',
+          controller: 'RecoverPasswordCtrl'
+        }
+      }
+    }).state('anonymous.test', {
+      url: '/test',
+      views: {
+        'anonymous_content': {
+          templateUrl: 'templates/test.html',
+          controller: 'TestCtrl'
+        }
+      }
+    });
+    return $urlRouterProvider.otherwise('/review');
   }
 ]);
-
-app.directive('showLevel', [
-  function() {
-    return {
-      restrict: 'E',
-      templateUrl: 'templates/show_level.html',
-      replace: true,
-      scope: {
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        var update_level;
-        scope.$watch('data', (function() {
-          return update_level();
-        }), true);
-        return update_level = function() {
-          if (scope.data != null) {
-            return scope.current_level = scope.data.around_levels[1];
-          }
-        };
-      }
-    };
-  }
-]);
-
-app.directive('teaserUpdateModal', [
-  '$ionicModal', 'httpApi', '$timeout', function($ionicModal, httpApi, $timeout) {
-    return {
-      restrict: 'E',
-      scope: {
-        visible: '=',
-        data: '='
-      },
-      link: function(scope, element, attrs) {
-        scope.teasers = [];
-        return httpApi.get("friend_teasers").then(function(response) {
-          scope.teasers = response.data;
-          return $ionicModal.fromTemplateUrl('templates/teaser_update_modal.html', {
-            scope: scope,
-            animation: 'slide-in-up'
-          }).then(function(modal) {
-            var update_teaser;
-            scope.$on('$destroy', function() {
-              return modal.remove();
-            });
-            scope.$on('modal.hidden', function() {
-              if (scope.visible) {
-                scope.visible = false;
-                return update_teaser();
-              }
-            });
-            scope.$on('modal.removed', function() {
-              return scope.visible = false;
-            });
-            scope.$watch('visible', function(value) {
-              if (value) {
-                modal.show();
-                return $timeout(function() {
-                  if (scope.data.selected_teaser_id == null) {
-                    return scope.data.selected_teaser_id = scope.teasers[0].id;
-                  }
-                });
-              } else {
-                return modal.hide();
-              }
-            });
-            scope.hide_modal = function() {
-              return modal.hide();
-            };
-            return update_teaser = function() {
-              return httpApi.post(attrs.updateTeaserPath.replace('(action_id)', scope.data.action_id), {
-                teaser_id: scope.data.selected_teaser_id
-              });
-            };
-          });
-        });
-      }
-    };
-  }
-]);
-
-app.directive('translator', function() {
-  return {
-    restrict: 'C',
-    replace: true,
-    link: function(scope, element, attrs) {
-      var $tooltip_trigger;
-      element.append($('<div>').addClass('mark'));
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
-      element.append($tooltip_trigger);
-      element.attr('title', '');
-      return $tooltip_trigger.powerTip({
-        placement: 'nw-alt',
-        fadeInTime: 0,
-        offset: 8,
-        smartPlacement: true
-      });
-    }
-  };
-});
 
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
@@ -1374,7 +1542,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, exampleAlternativeParser, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, prepare_reminded_times, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1388,6 +1556,7 @@ app.controller('ReviewCtrl', [
     invalidPointDetector = $injector.get('invalidPointDetector');
     reviewDataStorer = $injector.get('reviewDataStorer');
     reviewedSkillBuilder = $injector.get('reviewedSkillBuilder');
+    exampleAlternativeParser = $injector.get('exampleAlternativeParser');
     init_page = function() {
       $scope.review = {};
       $scope.states = {};
@@ -1445,6 +1614,23 @@ app.controller('ReviewCtrl', [
         return display_point(reviewTracker.current_point());
       }
     };
+    prepare_reminded_times = function() {
+      var i, is_mastered, item, j, len, len1, mastered_skill, ref, reminded_times;
+      reminded_times = reviewTracker.reminded_times();
+      for (i = 0, len = reminded_times.length; i < len; i++) {
+        item = reminded_times[i];
+        is_mastered = false;
+        ref = $scope.states.mastered_skills;
+        for (j = 0, len1 = ref.length; j < len1; j++) {
+          mastered_skill = ref[j];
+          if (item.point_id === mastered_skill[0] && item.skill_symbol === mastered_skill[1]) {
+            is_mastered = true;
+          }
+        }
+        item.is_mastered = is_mastered;
+      }
+      return reminded_times;
+    };
     finish_review = function() {
       if (no_points()) {
         return;
@@ -1452,8 +1638,7 @@ app.controller('ReviewCtrl', [
       $scope.review_active = false;
       $scope.disable_window_keyup();
       return httpApi.post('/reviews/process_review', {
-        reminded_times: reviewTracker.reminded_times(),
-        mastered_skills: $scope.states.mastered_skills,
+        reminded_times: prepare_reminded_times(),
         mode: $scope.states.mode
       }).then((function(_this) {
         return function(response) {
@@ -1528,6 +1713,9 @@ app.controller('ReviewCtrl', [
       $scope.states.recorded = null;
       if ($scope.current_point.reviewed_skill === 'spelling') {
         check_spelling();
+      } else if ($scope.current_point.reviewed_skill === 'pronouncing') {
+        play_sound();
+        display_point(reviewTracker.next_point());
       } else if ($scope.current_point.reviewed_skill === 'grammar') {
         if ($scope.current_point.question.question_type === 'choosing') {
           check_grammar_answer_of_choosing_type();
@@ -1554,10 +1742,16 @@ app.controller('ReviewCtrl', [
       return display_point(reviewTracker.previous_point());
     };
     $scope.remind_point = function() {
+      var alternative, i, len, ref;
       if (check_first_listening()) {
         return;
       }
       $scope.states.example_alternatives = [$scope.current_point.main_example.content];
+      ref = $scope.current_point.main_example.alternatives;
+      for (i = 0, len = ref.length; i < len; i++) {
+        alternative = ref[i];
+        $scope.states.example_alternatives.push(alternative.content);
+      }
       if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking' || $scope.current_point.reviewed_skill === 'translating' || $scope.current_point.reviewed_skill === 'listening') {
         $scope.states.show_reminding = true;
       } else if ($scope.current_point.reviewed_skill === 'grammar') {
@@ -1568,7 +1762,7 @@ app.controller('ReviewCtrl', [
         }
       }
       reviewTracker.record_reminding();
-      if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'speaking') {
+      if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'pronouncing' || $scope.current_point.reviewed_skill === 'speaking') {
         return play_sound();
       }
     };
@@ -1586,7 +1780,6 @@ app.controller('ReviewCtrl', [
     };
     check_spelling = function() {
       if (spelling_empty() || spelling_correct()) {
-        play_sound();
         display_point(reviewTracker.next_point());
         return $scope.states.spelling = '';
       } else {
@@ -1608,10 +1801,28 @@ app.controller('ReviewCtrl', [
       return $scope.current_point.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
     };
     translating_correct = function() {
-      var example_content, input;
-      example_content = strip_periods($scope.current_point.main_example.content);
-      input = strip_periods($scope.states.spelling);
-      return input === example_content;
+      var alternative, correct, correct_sentences, i, j, k, len, len1, len2, parsed_alternative, ref, ref1, sentence, strip_input, strip_sentence;
+      correct_sentences = [$scope.current_point.main_example.content];
+      ref = $scope.current_point.main_example.alternatives;
+      for (i = 0, len = ref.length; i < len; i++) {
+        alternative = ref[i];
+        ref1 = exampleAlternativeParser.parse(alternative.content);
+        for (j = 0, len1 = ref1.length; j < len1; j++) {
+          parsed_alternative = ref1[j];
+          correct_sentences.push(parsed_alternative);
+        }
+      }
+      correct = false;
+      strip_input = strip_periods($scope.states.spelling);
+      for (k = 0, len2 = correct_sentences.length; k < len2; k++) {
+        sentence = correct_sentences[k];
+        strip_sentence = strip_periods(sentence);
+        if (strip_input === strip_sentence) {
+          correct = true;
+          break;
+        }
+      }
+      return correct;
     };
     strip_periods = function(content) {
       return content.replace(/[.,?!:;'"]+/g, '').toLowerCase().replace(/\s+/g, ' ').replace(/\s+$/, '').replace(/^\s+/, '');
@@ -1629,6 +1840,7 @@ app.controller('ReviewCtrl', [
     };
     check_grammar_answer_of_filling_in_type = function() {
       if ($scope.states.answer === $scope.current_point.question.answer) {
+        $scope.states.answer = '';
         return display_point(reviewTracker.next_point());
       } else {
         return shake_review_pane();
@@ -1672,7 +1884,7 @@ app.controller('ReviewCtrl', [
     };
     play_sound = function() {
       var ref, ref1, ref2;
-      if ($scope.current_point.reviewed_skill !== 'spelling') {
+      if ($scope.current_point.reviewed_skill !== 'pronouncing') {
         if ((ref = $scope.current_point.main_example) != null ? (ref1 = ref.sound) != null ? ref1.has_data : void 0 : void 0) {
           return soundHandler.play_sound($scope.current_point.main_example.sound);
         }
@@ -1765,10 +1977,12 @@ app.controller('ReviewCtrl', [
 
 app.controller('TestCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $http, $timeout, invalidPointDetector;
+    var $http, $timeout, exampleAlternativeParser, invalidPointDetector;
     $http = $injector.get('$http');
     $timeout = $injector.get('$timeout');
     invalidPointDetector = $injector.get('invalidPointDetector');
+    exampleAlternativeParser = $injector.get('exampleAlternativeParser');
+    console.log(exampleAlternativeParser.parse("Ta la dai ca"));
     $scope.show_loader = function() {
       return $scope.loader_shown = true;
     };
@@ -1804,174 +2018,6 @@ app.controller('TestCtrl', [
     $scope.dests = ["I love you 373 times more than I can say"];
     $scope.test = {};
     return $scope.test.s_model = 'AAA';
-  }
-]);
-
-app.config([
-  'AuthProvider', 'Constants', function(AuthProvider, Constants) {
-    AuthProvider.loginPath(Constants.api_endpoint + 'sessions');
-    AuthProvider.logoutPath(Constants.api_endpoint + 'sessions/detroy');
-    return AuthProvider.registerPath(Constants.api_endpoint + 'users');
-  }
-]);
-
-app.config([
-  'flashProvider', function(flashProvider) {
-    flashProvider.errorClassnames.push("alert-danger");
-    flashProvider.warnClassnames.push("alert-warning");
-    flashProvider.infoClassnames.push("alert-info");
-    return flashProvider.successClassnames.push("alert-success");
-  }
-]);
-
-app.config([
-  "$httpProvider", function($httpProvider) {
-    $httpProvider.defaults.useXDomain = true;
-    delete $httpProvider.defaults.headers.common["X-Requested-With"];
-    $httpProvider.defaults.headers.common["Accept"] = "application/json";
-    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
-  }
-]);
-
-app.config([
-  '$stateProvider', '$urlRouterProvider', function($stateProvider, $urlRouterProvider) {
-    var wait_cordova;
-    wait_cordova = [
-      '$injector', function($injector) {
-        var deferred;
-        if ($injector.has('$ionicPlatform')) {
-          deferred = $injector.get('$q').defer();
-          $injector.get('$ionicPlatform').ready(function() {
-            return deferred.resolve();
-          });
-          return deferred.promise;
-        }
-      }
-    ];
-    $stateProvider.state('logged', {
-      abstract: true,
-      templateUrl: 'templates/layouts/logged.html',
-      controller: 'LoggedLayoutCtrl',
-      resolve: {
-        cordova: wait_cordova,
-        authenticate: [
-          'gateKeeper', function(gateKeeper) {
-            return gateKeeper.check();
-          }
-        ]
-      }
-    }).state('logged.review', {
-      url: '/review',
-      views: {
-        'logged_content': {
-          templateUrl: 'templates/review.html',
-          controller: 'ReviewCtrl'
-        }
-      }
-    }).state('logged.lesson', {
-      url: '/lessons/:lesson_id?show_back',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/lesson.html",
-          controller: 'LessonCtrl'
-        }
-      }
-    }).state('logged.article', {
-      url: '/articles/:lesson_id',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/lesson.html",
-          controller: 'LessonShowCtrl'
-        }
-      }
-    }).state('logged.friends', {
-      url: '/friends',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/friends.html",
-          controller: 'FriendsCtrl'
-        }
-      }
-    }).state('logged.profile', {
-      url: '/profile',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/profile.html",
-          controller: 'ProfileCtrl'
-        }
-      }
-    }).state('logged.version', {
-      url: '/version',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/app_version.html",
-          controller: 'AppVersionCtrl'
-        }
-      }
-    }).state('logged.points', {
-      url: '/points',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/points.html",
-          controller: 'PointsCtrl'
-        }
-      }
-    }).state('logged.add_point', {
-      url: '/add_point?content',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/point.html",
-          controller: 'PointCtrl'
-        }
-      }
-    }).state('logged.edit_point', {
-      url: '/edit_point?point_id',
-      views: {
-        'logged_content': {
-          templateUrl: "templates/point.html",
-          controller: 'PointCtrl'
-        }
-      }
-    }).state('anonymous', {
-      abstract: true,
-      templateUrl: 'templates/layouts/anonymous.html',
-      resolve: {
-        cordova: wait_cordova
-      }
-    }).state('anonymous.login', {
-      url: '/login?email',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/login.html',
-          controller: 'LoginCtrl'
-        }
-      }
-    }).state('anonymous.register', {
-      url: '/register?show_back',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/register.html',
-          controller: 'RegisterCtrl'
-        }
-      }
-    }).state('anonymous.recover_password', {
-      url: '/recover_password?email&show_back',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/recover_password.html',
-          controller: 'RecoverPasswordCtrl'
-        }
-      }
-    }).state('anonymous.test', {
-      url: '/test',
-      views: {
-        'anonymous_content': {
-          templateUrl: 'templates/test.html',
-          controller: 'TestCtrl'
-        }
-      }
-    });
-    return $urlRouterProvider.otherwise('/review');
   }
 ]);
 
@@ -2895,6 +2941,48 @@ app.factory('date', [
   }
 ]);
 
+app.factory('exampleAlternativeParser', [
+  function() {
+    var ExampleAlternativeParser;
+    ExampleAlternativeParser = (function() {
+      function ExampleAlternativeParser() {}
+
+      ExampleAlternativeParser.prototype.parse = function(example_alternative) {
+        var match, paterns;
+        paterns = [];
+        while (match = example_alternative.match(/\{[^{}]+\}/)) {
+          paterns[paterns.length] = match[0];
+          example_alternative = example_alternative.replace(/\{[^{}]+\}/, "[" + (paterns.length - 1) + "]");
+        }
+        return this.replace_tokens([example_alternative], paterns, 0);
+      };
+
+      ExampleAlternativeParser.prototype.replace_tokens = function(initial_alternatives, paterns, at_index) {
+        var i, initial_string, j, len, len1, replace, result_strings, token, tokens;
+        if (at_index > paterns.length - 1) {
+          return initial_alternatives;
+        }
+        result_strings = [];
+        for (i = 0, len = initial_alternatives.length; i < len; i++) {
+          initial_string = initial_alternatives[i];
+          replace = paterns[at_index].replace(/^\{/, '').replace(/\}$/, '');
+          tokens = replace.split('|');
+          for (j = 0, len1 = tokens.length; j < len1; j++) {
+            token = tokens[j];
+            token = token.replace(/^ /, '').replace(/ $/, '');
+            result_strings.push(initial_string.replace("[" + at_index + "]", token));
+          }
+        }
+        return this.replace_tokens(result_strings, paterns, at_index + 1);
+      };
+
+      return ExampleAlternativeParser;
+
+    })();
+    return new ExampleAlternativeParser;
+  }
+]);
+
 app.factory('gateKeeper', [
   '$injector', function($injector) {
     var $q, $rootScope, $state, $timeout, Auth, GateKeeper;
@@ -3220,7 +3308,7 @@ app.factory('reviewTracker', function() {
     };
 
     ReviewTracker.prototype.reminded_times = function() {
-      var index, indexes, j, k, len, len1, point, ref, ref1, reminded_times, turn;
+      var index, indexes, j, k, key, len, len1, point, point_id, ref, ref1, reminded_times, reminded_times_arr, reviewed_skill, skill_id, splits, times, turn;
       reminded_times = {};
       ref = this.reminded_indexes;
       for (turn in ref) {
@@ -3228,29 +3316,37 @@ app.factory('reviewTracker', function() {
         for (j = 0, len = indexes.length; j < len; j++) {
           index = indexes[j];
           point = this.points[index];
-          if (reminded_times[point.id] != null) {
-            if ((reminded_times[point.id][point.reviewed_skill] != null)) {
-              reminded_times[point.id][point.reviewed_skill] += 1;
-            } else {
-              reminded_times[point.id][point.reviewed_skill] = 1;
-            }
+          key = point.id + "_" + point.reviewed_skill + (point.skill_id != null ? "_" + point.skill_id : "");
+          if (reminded_times[key] != null) {
+            reminded_times[key] += 1;
           } else {
-            reminded_times[point.id] = {};
-            reminded_times[point.id][point.reviewed_skill] = 1;
+            reminded_times[key] = 1;
           }
         }
       }
       ref1 = this.points;
       for (k = 0, len1 = ref1.length; k < len1; k++) {
         point = ref1[k];
-        if (reminded_times[point.id] == null) {
-          reminded_times[point.id] = {};
-        }
-        if (reminded_times[point.id][point.reviewed_skill] == null) {
-          reminded_times[point.id][point.reviewed_skill] = 0;
+        key = point.id + "_" + point.reviewed_skill + (point.skill_id != null ? "_" + point.skill_id : "");
+        if (reminded_times[key] == null) {
+          reminded_times[key] = 0;
         }
       }
-      return reminded_times;
+      reminded_times_arr = [];
+      for (key in reminded_times) {
+        times = reminded_times[key];
+        splits = key.split('_');
+        point_id = parseInt(splits[0]);
+        reviewed_skill = splits[1];
+        skill_id = parseInt(splits[2]);
+        reminded_times_arr.push({
+          point_id: point_id,
+          skill_symbol: reviewed_skill,
+          skill_id: skill_id,
+          reminded_times: times
+        });
+      }
+      return reminded_times_arr;
     };
 
     ReviewTracker.prototype.point_count = function() {
@@ -3340,13 +3436,14 @@ app.factory('reviewedSkillBuilder', function() {
           points_with_reviewed_skill.push(point);
         } else {
           points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'spelling'));
+          points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'pronouncing'));
           if (point.question != null) {
             points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
           }
         }
       }
       points_groupped_by_skill = [];
-      ref = ['spelling', 'grammar', 'translating', 'speaking', 'listening'];
+      ref = ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening'];
       for (j = 0, len1 = ref.length; j < len1; j++) {
         reviewed_skill = ref[j];
         for (k = 0, len2 = points_with_reviewed_skill.length; k < len2; k++) {

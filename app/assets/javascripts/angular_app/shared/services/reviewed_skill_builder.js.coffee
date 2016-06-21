@@ -18,6 +18,8 @@ app.factory 'reviewedSkillBuilder', ->
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
           
+          points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronouncing')
+          
           if point.question?
           
             points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
@@ -25,7 +27,7 @@ app.factory 'reviewedSkillBuilder', ->
           
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['spelling', 'grammar', 'translating', 'speaking', 'listening']    
+      for reviewed_skill in ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening']    
         
         for point in points_with_reviewed_skill
           

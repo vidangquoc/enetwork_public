@@ -80,7 +80,7 @@ class User < ActiveRecord::Base
 
     review_skill_ids = review_skills
                       .due
-                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
+                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill IN (?)", [ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)]])
                       .where(["reviews.is_active = ?", true])
                       .limit(number_of_points).map(&:id)
     
@@ -93,7 +93,7 @@ class User < ActiveRecord::Base
   def points_for_review_early(number_of_points)
     
     review_skill_ids = review_skills
-                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)])
+                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill IN (?)", [ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)]])
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
