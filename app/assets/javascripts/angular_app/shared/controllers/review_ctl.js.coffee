@@ -276,7 +276,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   check_spelling =->
     
-    if spelling_empty() || spelling_correct() 
+    if spelling_correct() 
       
       display_point reviewTracker.next_point()
       $scope.states.spelling = ''
@@ -287,7 +287,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   check_translating = ->
     
-    if spelling_empty() || translating_correct() 
+    if translating_correct() 
       
       display_point reviewTracker.next_point()
       $scope.states.spelling = ''
@@ -295,8 +295,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else
       
       shake_review_pane()
-  
-  spelling_empty =->  $scope.states.spelling == ''
   
   spelling_correct =-> $scope.current_point.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
   
