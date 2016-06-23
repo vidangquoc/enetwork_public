@@ -34,20 +34,21 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     soundHandler.setup
     
       sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'
+          
+    if review_data_available_in_local_storage() && !$stateParams.reload?
       
-    if previewing_lesson
+      restore_review_data()
+            
+    else
       
-      load_points_of_lesson_for_previewing()
-      
-    else  
-      
-      if review_data_available_in_local_storage()
-        
-        restore_review_data()
-              
-      else
+      if previewing_lesson
         
         load_review_data_from_server()
+        
+      else
+        
+        load_points_of_lesson_for_previewing()
+          
     
     set_up_watches_and_subscribers()
     
@@ -56,7 +57,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   set_up_watches_and_subscribers = ->
     
     $scope.$watch "states", ->
-      return if previewing_lesson
+      
       if $scope.review_active
         store_review_data()
     , true
