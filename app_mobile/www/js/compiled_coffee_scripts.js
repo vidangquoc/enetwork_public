@@ -1009,7 +1009,7 @@ app.config([
         ]
       }
     }).state('logged.review', {
-      url: '/review',
+      url: '/review?lesson_id&skills',
       views: {
         'logged_content': {
           templateUrl: 'templates/review.html',
@@ -1120,6 +1120,25 @@ app.config([
       }
     });
     return $urlRouterProvider.otherwise('/review');
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 
@@ -1542,10 +1561,11 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, exampleAlternativeParser, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, prepare_reminded_times, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, spelling_empty, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $stateParams, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, exampleAlternativeParser, finish_review, httpApi, init_page, init_review, invalidPointDetector, load_points_of_lesson_for_previewing, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, prepare_reminded_times, previewing_lesson, register_sounds, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
+    $stateParams = $injector.get('$stateParams');
     reviewTracker = $injector.get('reviewTracker');
     soundHandler = $injector.get('soundHandler');
     serverLogger = $injector.get('serverLogger');
@@ -1557,6 +1577,7 @@ app.controller('ReviewCtrl', [
     reviewDataStorer = $injector.get('reviewDataStorer');
     reviewedSkillBuilder = $injector.get('reviewedSkillBuilder');
     exampleAlternativeParser = $injector.get('exampleAlternativeParser');
+    previewing_lesson = $stateParams.lesson_id != null;
     init_page = function() {
       $scope.review = {};
       $scope.states = {};
@@ -1566,10 +1587,14 @@ app.controller('ReviewCtrl', [
       soundHandler.setup({
         sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'
       });
-      if (review_data_available_in_local_storage()) {
-        restore_review_data();
+      if (previewing_lesson) {
+        load_points_of_lesson_for_previewing();
       } else {
-        load_review_data_from_server();
+        if (review_data_available_in_local_storage()) {
+          restore_review_data();
+        } else {
+          load_review_data_from_server();
+        }
       }
       set_up_watches_and_subscribers();
       return httpApi.get('points/types').then(function(response) {
@@ -1578,6 +1603,9 @@ app.controller('ReviewCtrl', [
     };
     set_up_watches_and_subscribers = function() {
       return $scope.$watch("states", function() {
+        if (previewing_lesson) {
+          return;
+        }
         if ($scope.review_active) {
           return store_review_data();
         }
@@ -1598,13 +1626,34 @@ app.controller('ReviewCtrl', [
         });
       });
     };
+    load_points_of_lesson_for_previewing = function() {
+      var url;
+      url = "/reviews/load_points_of_lesson_for_previewing?lesson_id=" + $stateParams.lesson_id;
+      return httpApi.get(url).then(function(response) {
+        $scope.states.mode = response.data.mode;
+        $scope.level_data = {
+          around_levels: response.data.around_levels,
+          current_score: response.data.score
+        };
+        $scope.due_points = response.data.due_points;
+        $scope.total_points = response.data.total_points;
+        $scope.states.show_reminding = false;
+        return init_review({
+          points: response.data.points
+        });
+      });
+    };
     init_review = function(data, points_restored) {
       if (points_restored == null) {
         points_restored = false;
       }
       $scope.states.mastered_skills = [];
       register_sounds(data.points);
-      data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode);
+      if (previewing_lesson) {
+        data.points = reviewedSkillBuilder.build_for_lesson_preview(data.points, $stateParams.skills);
+      } else {
+        data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode);
+      }
       reviewTracker.reset(data, change_phase);
       $scope.review_active = true;
       $scope.enable_window_keyup();
@@ -1779,7 +1828,7 @@ app.controller('ReviewCtrl', [
       }
     };
     check_spelling = function() {
-      if (spelling_empty() || spelling_correct()) {
+      if (spelling_correct()) {
         display_point(reviewTracker.next_point());
         return $scope.states.spelling = '';
       } else {
@@ -1787,15 +1836,12 @@ app.controller('ReviewCtrl', [
       }
     };
     check_translating = function() {
-      if (spelling_empty() || translating_correct()) {
+      if (translating_correct()) {
         display_point(reviewTracker.next_point());
         return $scope.states.spelling = '';
       } else {
         return shake_review_pane();
       }
-    };
-    spelling_empty = function() {
-      return $scope.states.spelling === '';
     };
     spelling_correct = function() {
       return $scope.current_point.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
@@ -1839,7 +1885,7 @@ app.controller('ReviewCtrl', [
       }
     };
     check_grammar_answer_of_filling_in_type = function() {
-      if ($scope.states.answer === $scope.current_point.question.answer) {
+      if ($scope.states.answer.toLowerCase() === $scope.current_point.question.answer.toLowerCase()) {
         $scope.states.answer = '';
         return display_point(reviewTracker.next_point());
       } else {
@@ -1884,7 +1930,7 @@ app.controller('ReviewCtrl', [
     };
     play_sound = function() {
       var ref, ref1, ref2;
-      if ($scope.current_point.reviewed_skill !== 'pronouncing') {
+      if ($scope.current_point.reviewed_skill !== 'spelling' && $scope.current_point.reviewed_skill !== 'pronouncing') {
         if ((ref = $scope.current_point.main_example) != null ? (ref1 = ref.sound) != null ? ref1.has_data : void 0 : void 0) {
           return soundHandler.play_sound($scope.current_point.main_example.sound);
         }
@@ -1901,7 +1947,9 @@ app.controller('ReviewCtrl', [
     $scope.play_sound = play_sound;
     change_phase = function() {
       $scope.review.phase_ended = true;
-      return finish_review();
+      if (!previewing_lesson) {
+        return finish_review();
+      }
     };
     $scope.enable_window_keyup = function() {
       return $scope.window_keyup_enabled = true;
@@ -2018,25 +2066,6 @@ app.controller('TestCtrl', [
     $scope.dests = ["I love you 373 times more than I can say"];
     $scope.test = {};
     return $scope.test.s_model = 'AAA';
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
@@ -2480,7 +2509,7 @@ app.directive('insertInput', [
       link: function(scope, element, attrs) {
         return scope.$watch('content', function() {
           if ((scope.content != null)) {
-            element.html(scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' />"));
+            element.html(scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' x-stop-propagating-of-back-and-forward-keys-keyup-event />"));
             return $compile(element.contents())(scope);
           }
         });
@@ -3448,6 +3477,61 @@ app.factory('reviewedSkillBuilder', function() {
         reviewed_skill = ref[j];
         for (k = 0, len2 = points_with_reviewed_skill.length; k < len2; k++) {
           point = points_with_reviewed_skill[k];
+          if (point.reviewed_skill === reviewed_skill) {
+            points_groupped_by_skill.push(point);
+          }
+        }
+      }
+      return points_groupped_by_skill;
+    };
+
+    ReviewedSkillBuilder.prototype.build_for_lesson_preview = function(points, skills_to_build) {
+      var i, j, k, l, len, len1, len2, len3, point, points_groupped_by_skill, points_with_reviewed_skill, ref, reviewed_skill, skill;
+      if (skills_to_build === 'all') {
+        skills_to_build = ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening'];
+      } else {
+        skills_to_build = (function() {
+          var i, len, ref, results;
+          ref = skills_to_build.split(',');
+          results = [];
+          for (i = 0, len = ref.length; i < len; i++) {
+            skill = ref[i];
+            results.push(skill.replace(/^ +/).replace(/ $/));
+          }
+          return results;
+        })();
+      }
+      points_with_reviewed_skill = [];
+      for (i = 0, len = points.length; i < len; i++) {
+        point = points[i];
+        for (j = 0, len1 = skills_to_build.length; j < len1; j++) {
+          skill = skills_to_build[j];
+          if (skill === 'spelling') {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'spelling'));
+          }
+          if (skill === 'pronouncing') {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'pronouncing'));
+          }
+          if (skill === 'grammar' && (point.question != null)) {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+          }
+          if (skill === 'translating' && (point.main_example != null)) {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'translating'));
+          }
+          if (skill === 'speaking' && (point.main_example != null)) {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'speaking'));
+          }
+          if (skill === 'listening' && (point.main_example != null)) {
+            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'listening'));
+          }
+        }
+      }
+      points_groupped_by_skill = [];
+      ref = ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening'];
+      for (k = 0, len2 = ref.length; k < len2; k++) {
+        reviewed_skill = ref[k];
+        for (l = 0, len3 = points_with_reviewed_skill.length; l < len3; l++) {
+          point = points_with_reviewed_skill[l];
           if (point.reviewed_skill === reviewed_skill) {
             points_groupped_by_skill.push(point);
           }
