@@ -85,22 +85,22 @@ class Point < ActiveRecord::Base
     
   end
   
-  def as_json(options = {})
-    super(
-      only: [:id, :sound_id, :content, :split_content, :pronunciation, :point_type, :meaning, :is_valid, :reviewed_skill],
-      include: {
-        sound: {only: [:id, :updated_at]},
-        main_example: {
-          only: [:id, :sound_id, :content, :meaning],
-          include: {
-            sound: {only: [:id, :updated_at]},
-            grammar_point: {only: [:lesson_id]},
-            alternatives: {only: [:content]}
-          }
-        }
-      },
-    )
-  end
+  #def as_json(options = {})
+  #  super(
+  #    only: [:id, :sound_id, :content, :split_content, :pronunciation, :point_type, :meaning, :is_valid, :reviewed_skill],
+  #    include: {
+  #      sound: {only: [:id, :updated_at]},
+  #      main_example: {
+  #        only: [:id, :sound_id, :content, :meaning],
+  #        include: {
+  #          sound: {only: [:id, :updated_at]},
+  #          grammar_point: {only: [:lesson_id]},
+  #          alternatives: {only: [:content]}
+  #        }
+  #      }
+  #    },
+  #  )
+  #end
   
   private
   
