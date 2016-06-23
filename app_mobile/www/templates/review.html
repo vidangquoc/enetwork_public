@@ -57,7 +57,7 @@
             </div>
             <div>
               <div class='padding'>
-                <h4 x-insert-input x-content="current_point.question.content" x-link-input-to="states.answer"></h4>
+                <h4 x-insert-input x-content="current_point.question.content" x-link-input-to="states.answer" x-width-specifier="current_point.question.answer"></h4>
               </div>
               <ion-list ng-if = "current_point.question.question_type=='choosing'">
                 <ion-radio

@@ -6,6 +6,7 @@ app.directive 'insertInput',[ '$compile', '$timeout', ($compile, $timeout) ->
       content: '='
       linkInputTo: '='
       focusWhen: '='
+      widthSpecifier: '='
     
     link: (scope, element, attrs) ->          
       
@@ -23,5 +24,16 @@ app.directive 'insertInput',[ '$compile', '$timeout', ($compile, $timeout) ->
         
           element.find('.answer_input').focus()
           
-                
+      scope.$watch 'widthSpecifier', ->
+        
+        if scope.widthSpecifier?
+          
+          width = Math.ceil(scope.widthSpecifier.length/2)
+          
+          width = (if width < 4 then 4 else width)
+            
+          width = (if width > 10 then 10 else width)  
+          
+          element.find('.answer_input').css('width', width + 'em')
+
 ]
