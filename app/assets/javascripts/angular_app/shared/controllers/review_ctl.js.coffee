@@ -3,6 +3,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   $timeout        = $injector.get('$timeout')
   $filter         = $injector.get('$filter')
   $state          = $injector.get('$state')
+  $stateParams    = $injector.get('$stateParams')
   reviewTracker   = $injector.get('reviewTracker')
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
@@ -15,6 +16,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   #reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   reviewedSkillBuilder = $injector.get('reviewedSkillBuilder')
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
+  
+  previewing_lesson = $stateParams.lesson_id?
   
   init_page = ->
     
@@ -30,15 +33,21 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
     soundHandler.setup
     
-      sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
+      sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'
       
-    if review_data_available_in_local_storage()
+    if previewing_lesson
       
-      restore_review_data()
-            
-    else
+      load_points_of_lesson_for_previewing()
       
-      load_review_data_from_server()
+    else  
+      
+      if review_data_available_in_local_storage()
+        
+        restore_review_data()
+              
+      else
+        
+        load_review_data_from_server()
     
     set_up_watches_and_subscribers()
     
@@ -47,6 +56,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   set_up_watches_and_subscribers = ->
     
     $scope.$watch "states", ->
+      return if previewing_lesson
       if $scope.review_active
         store_review_data()
     , true
@@ -73,13 +83,37 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
               
       init_review({points: response.data.points})
       
+  load_points_of_lesson_for_previewing = ->
+    
+    url = "/reviews/load_points_of_lesson_for_previewing?lesson_id=" + $stateParams.lesson_id
+    
+    httpApi.get(url).then (response)->
+      
+      $scope.states.mode = response.data.mode
+      
+      $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
+      
+      $scope.due_points = response.data.due_points
+      
+      $scope.total_points = response.data.total_points
+      
+      $scope.states.show_reminding = false
+              
+      init_review({points: response.data.points})
+      
   init_review = (data, points_restored = false) ->
     
     $scope.states.mastered_skills = []
     
     register_sounds(data.points)
-  
-    data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode)
+    
+    if previewing_lesson
+      
+      data.points = reviewedSkillBuilder.build_for_lesson_preview(data.points, $stateParams.skills)
+      
+    else
+     
+      data.points = reviewedSkillBuilder.build(data.points, $scope.states.mode)
     
     reviewTracker.reset(data, change_phase)
             
@@ -401,7 +435,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.review.phase_ended = true
     
-    finish_review() 
+    finish_review() if !previewing_lesson
     
   $scope.enable_window_keyup =-> $scope.window_keyup_enabled = true
     

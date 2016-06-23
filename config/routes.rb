@@ -52,6 +52,7 @@ Enetwork::Application.routes.draw do
       post :process_review
       match :load_points_being_reivewed, via: [:post, :get]
       match :today_reviewed_skills_exist, via: [:post, :get]
+      get :load_points_of_lesson_for_previewing
     end
   end
   resources :friend_teasers, only: [:index]

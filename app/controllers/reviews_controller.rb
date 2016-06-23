@@ -127,6 +127,22 @@ class ReviewsController < ApplicationController
     
   end
   
+  def load_points_of_lesson_for_previewing
+    
+    @around_levels = current_user.reload.level.around_levels
+      
+    @number_of_learnt_points = current_user.reviews.size
+    
+    @number_of_due_points = current_user.number_of_due_points
+    
+    @mode = 'learning'
+    
+    @points = Lesson.find(params[:lesson_id]).points
+    
+    render template: "reviews/init_review.json"
+    
+  end
+  
   #def today_reviewed_skills_exist
   #  if current_user.today_reviewed_skills_exist?(params[:point_ids])
   #    render json: {exist: true}

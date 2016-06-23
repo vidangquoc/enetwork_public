@@ -19,7 +19,7 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
       ]
     }
   ).state('logged.review'
-    url: '/review'  
+    url: '/review?lesson_id&skills'  
     views: 'logged_content':
         templateUrl: 'templates/review.html'
         controller: 'ReviewCtrl'
