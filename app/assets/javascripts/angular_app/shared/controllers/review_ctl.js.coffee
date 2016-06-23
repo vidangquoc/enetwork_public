@@ -378,7 +378,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   check_grammar_answer_of_filling_in_type = ->
     
-    if($scope.states.answer.toLowerCase() == $scope.current_point.question.answer.toLowerCase())
+    answer = if $scope.states.answer? then $scope.states.answer else ''
+    
+    if(answer.toLowerCase() == $scope.current_point.question.answer.toLowerCase())
       $scope.states.answer = ''
       display_point reviewTracker.next_point()
     else
@@ -411,7 +413,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
       false
       
-  shake_review_pane = -> $scope.review.shake_pane = true
+  shake_review_pane = ->
+    
+    $scope.review.shake_pane = true
+    
+    focus_input()
     
   play_sound =->
     
@@ -460,9 +466,15 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.states.current_point_id = point.id
     
+    focus_input()
+    
     $scope.current_point = point
     
     play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
+    
+  focus_input = ->
+    
+    $scope.states.focus_input = Math.random()
 
   store_review_data = ->
     

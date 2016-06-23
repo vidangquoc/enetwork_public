@@ -14,7 +14,7 @@
   %div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
 
     %div
-      %span{"x-insert-input" => true, "x-content" => "current_point.question.content", "x-link-input-to" => "states.answer"}
+      %span{"x-insert-input" => true, "x-content" => "current_point.question.content", "x-link-input-to" => "states.answer", "x-focus-when" => "states.focus_input"}
 			
     %ul.list-group{"ng-if" => "current_point.question.question_type=='choosing'"}
       %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.id == $parent.states.answer_with_right_status_id, 'wrong_status': answer.id == $parent.states.answer_with_wrong_status_id}"}

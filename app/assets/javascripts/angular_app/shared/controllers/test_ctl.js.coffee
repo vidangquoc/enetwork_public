@@ -48,4 +48,8 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
   $scope.test.s_model = 'AAA'
   
+  $scope.content = "I love her more than {...} can say"
+  
+  $scope.answer = 'AA'
+  
 ]

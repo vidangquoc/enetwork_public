@@ -1,4 +1,4 @@
-app.directive 'windowKeyup', [ ->
+app.directive 'windowKeyup', [ '$timeout', ($timeout)->
     restrict: 'E'
     replace: true
     scope:
@@ -13,44 +13,46 @@ app.directive 'windowKeyup', [ ->
       
       last_key_code = null
       
-      $(window).off('keyup.enetwork').on 'keyup.enetwork', (event) ->
-        
-        now = time_in_milliseconds()
-        
-        if ( !last_fired? || (event.which != last_key_code) || (now - last_fired > 500) ) && scope.enabled
+      $timeout ->
+      
+        $(window).off('keyup.enetwork').on 'keyup.enetwork', (event) ->
           
-          fired = false
-        
-          if event.which == 38 && attrs.upArrow
-            
-            scope.$apply(scope.up_arrow)
-            
-            fired = true
+          now = time_in_milliseconds()
           
-          if event.which == 39 && attrs.rightArrow?
+          if ( !last_fired? || (event.which != last_key_code) || (now - last_fired > 500) ) && scope.enabled
             
-            scope.$apply(scope.right_arrow)
-            
-            fired = true
+            fired = false
           
-          if event.which == 37 && attrs.leftArrow?
+            if event.which == 38 && attrs.upArrow
+              
+              scope.$apply(scope.up_arrow)
+              
+              fired = true
             
-            scope.$apply(scope.left_arrow)
+            if event.which == 39 && attrs.rightArrow?
+              
+              scope.$apply(scope.right_arrow)
+              
+              fired = true
             
-            fired = true
-            
-          if event.which == 13 && attrs.enter?
-            
-            scope.$apply(scope.enter)
-            
-            fired = true
-            
-          if fired
-            
-            last_fired = time_in_milliseconds()
-            
-            last_key_code = event.which
-          
+            if event.which == 37 && attrs.leftArrow?
+              
+              scope.$apply(scope.left_arrow)
+              
+              fired = true
+              
+            if event.which == 13 && attrs.enter?
+              
+              scope.$apply(scope.enter)
+              
+              fired = true
+              
+            if fired
+              
+              last_fired = time_in_milliseconds()
+              
+              last_key_code = event.which
+      , 500    
         
       scope.$on "$destroy", -> $(window).off('keyup.enetwork')
       
