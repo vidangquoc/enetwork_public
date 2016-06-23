@@ -42,13 +42,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else
       
       if previewing_lesson
-        
-        load_review_data_from_server()
-        
-      else
-        
         load_points_of_lesson_for_previewing()
-          
+      else
+        load_review_data_from_server()
     
     set_up_watches_and_subscribers()
     
