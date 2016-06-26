@@ -1779,13 +1779,16 @@ app.controller('ReviewCtrl', [
       if (check_first_listening()) {
         return;
       }
-      $scope.states.example_alternatives = [$scope.current_point.main_example.content];
-      ref = $scope.current_point.main_example.alternatives;
-      for (i = 0, len = ref.length; i < len; i++) {
-        alternative = ref[i];
-        $scope.states.example_alternatives.push(alternative.content);
-      }
       $scope.states.show_reminding = true;
+      $scope.states.example_alternatives = [];
+      if ($scope.current_point.main_example != null) {
+        $scope.states.example_alternatives = [$scope.current_point.main_example.content];
+        ref = $scope.current_point.main_example.alternatives;
+        for (i = 0, len = ref.length; i < len; i++) {
+          alternative = ref[i];
+          $scope.states.example_alternatives.push(alternative.content);
+        }
+      }
       if ($scope.current_point.reviewed_skill === 'grammar') {
         if ($scope.current_point.question.question_type === 'choosing') {
           set_correct_grammar_answer_of_choosing_type();
@@ -1794,7 +1797,7 @@ app.controller('ReviewCtrl', [
         }
       }
       reviewTracker.record_reminding();
-      if ($scope.current_point.reviewed_skill === 'spelling' || $scope.current_point.reviewed_skill === 'pronouncing' || $scope.current_point.reviewed_skill === 'speaking') {
+      if (['spelling', 'pronouncing', 'speaking'].indexOf($scope.current_point.reviewed_skill) !== -1) {
         return play_sound();
       }
     };
@@ -2077,30 +2080,6 @@ app.config([
         };
       }
     ]);
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2666,6 +2645,30 @@ app.directive('svSrc', [
         });
       }
     };
+  }
+]);
+
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 

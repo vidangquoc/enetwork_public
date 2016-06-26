@@ -274,15 +274,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     return if check_first_listening()
     
-    $scope.states.example_alternatives = [$scope.current_point.main_example.content]
-      
-    for alternative in $scope.current_point.main_example.alternatives
-      
-      $scope.states.example_alternatives.push(alternative.content)
-      
-    #if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking' || $scope.current_point.reviewed_skill == 'translating' || $scope.current_point.reviewed_skill == 'listening'
-      
     $scope.states.show_reminding = true
+    
+    $scope.states.example_alternatives = []
+    
+    if $scope.current_point.main_example?  
+      
+      $scope.states.example_alternatives = [$scope.current_point.main_example.content]
+        
+      for alternative in $scope.current_point.main_example.alternatives
+        
+        $scope.states.example_alternatives.push(alternative.content)
       
     if $scope.current_point.reviewed_skill == 'grammar'
       
@@ -296,7 +298,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'pronouncing' || $scope.current_point.reviewed_skill == 'speaking'
+    if ['spelling', 'pronouncing', 'speaking'].indexOf($scope.current_point.reviewed_skill) != -1
+    
       play_sound() 
   
   $scope.mark_as_mastered = ->
