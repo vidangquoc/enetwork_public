@@ -246,13 +246,25 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     invalidPointDetector.detect $scope.current_point
     
-  next_point_without_checking = -> display_point reviewTracker.next_point()
+  next_point_without_checking = ->
     
-  $scope.previous_point = ->
+    reset_states()
+    
+    display_point reviewTracker.next_point()
+    
+  reset_states = ->
     
     $scope.states.show_reminding = false
     
+    $scope.states.recorded = null
+    
     $scope.states.spelling = ''
+    
+    $scope.states.answer = ''
+    
+  $scope.previous_point = ->
+    
+    reset_states()
     
     $scope.review.phase_ended = false
     
@@ -268,11 +280,11 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       $scope.states.example_alternatives.push(alternative.content)
       
-    if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking' || $scope.current_point.reviewed_skill == 'translating' || $scope.current_point.reviewed_skill == 'listening'
+    #if $scope.current_point.reviewed_skill == 'spelling' || $scope.current_point.reviewed_skill == 'speaking' || $scope.current_point.reviewed_skill == 'translating' || $scope.current_point.reviewed_skill == 'listening'
       
-      $scope.states.show_reminding = true
+    $scope.states.show_reminding = true
       
-    else if $scope.current_point.reviewed_skill == 'grammar'
+    if $scope.current_point.reviewed_skill == 'grammar'
       
       if($scope.current_point.question.question_type == 'choosing')
       

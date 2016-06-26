@@ -79,19 +79,19 @@ namespace :db do
         
         puts 'Finish creating invitations'
                 
-        10.TakenTests.each {|test| test.update_attributes(:user_id => user.id, :lesson_id => Lesson.first.id, created_on: (Date.today - rand(1..10).days)) }
-        
-        puts 'Finish creating taken tests'
-        
-        Compliment::FROM.keys.each do |from|
-          Compliment::FOR_TASKS.keys.each do |for_task|
-            Compliment::FOR_GENDERS.keys.each do |for_gender|
-              FactoryGirl.create :compliment, from: from, for_task: for_task, for_gender: for_gender, for_correctness_level: Compliment::CORRECTNESS_LEVELS.keys.sample
-            end
-          end
-        end
-        
-        puts 'Finish creating complements'
+        #10.TakenTests.each {|test| test.update_attributes(:user_id => user.id, :lesson_id => Lesson.first.id, created_on: (Date.today - rand(1..10).days)) }
+        #
+        #puts 'Finish creating taken tests'
+        #
+        #Compliment::FROM.keys.each do |from|
+        #  Compliment::FOR_TASKS.keys.each do |for_task|
+        #    Compliment::FOR_GENDERS.keys.each do |for_gender|
+        #      FactoryGirl.create :compliment, from: from, for_task: for_task, for_gender: for_gender, for_correctness_level: Compliment::CORRECTNESS_LEVELS.keys.sample
+        #    end
+        #  end
+        #end
+        #
+        #puts 'Finish creating complements'
         
         10.FriendTeasers
         

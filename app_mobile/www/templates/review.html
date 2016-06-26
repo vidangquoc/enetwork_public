@@ -20,11 +20,17 @@
               </em>
             </div>
             <div ng-show='states.show_reminding' class='alert alert-warning' >
-              {{current_point.split_content || current_point.content}}
+              <strong class='calm'>{{current_point.split_content || current_point.content}}</strong>
               <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
               <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' >
                 (Xem hình minh họa)
               </a>
+              <br/>
+              <span ng-show='current_point.main_example'>
+                <span class='calm small'>{{current_point.main_example.content}}</span>                
+                <br/>
+                <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
+              </span>
             </div>
             <div class='spelling'>
               <label class="item item-input">
@@ -42,7 +48,20 @@
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
               </em>
-            </div>            
+            </div>
+            <div ng-show='states.show_reminding' class='alert alert-warning' >
+              <strong class='calm'>{{current_point.split_content || current_point.content}}</strong>
+              <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
+              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' >
+                (Xem hình minh họa)
+              </a>
+              <br/>
+              <span ng-show='current_point.main_example'>
+                <span class='calm small'>{{current_point.main_example.content}}</span>                
+                <br/>
+                <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
+              </span>
+            </div>
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'grammar'">
@@ -79,7 +98,7 @@
             </div>
             <div class='alert alert-warning'  ng-show='states.show_reminding'>
               <div class='recorded'>
-                <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
+                <span class='calm' word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
               </div>
             </div>
             <div class='spelling'>
@@ -114,7 +133,7 @@
               </div>
             </div>
             <div ng-show="states.show_reminding" class='alert alert-warning' >
-              {{current_point.main_example.content}}
+              <span class='calm' >{{current_point.main_example.content}}</span>
             </div>
           </div>
         
@@ -149,7 +168,7 @@
               </div>
             </div>
             <div ng-show="states.show_reminding" class='alert alert-warning' >
-              {{current_point.main_example.content}}
+              <span class='calm'>{{current_point.main_example.content}}</span>
             </div>
           </div>
           

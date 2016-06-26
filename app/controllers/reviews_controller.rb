@@ -137,19 +137,11 @@ class ReviewsController < ApplicationController
     
     @mode = 'learning'
     
-    @points = Point.where(lesson_id: params[:lesson_id], is_private: false).where(["is_valid = ? OR is_supporting = ?", true, true])
+    @points = Point.where(lesson_id: params[:lesson_id], is_private: false).where(["is_valid = ? OR is_supporting = ?", true, true]).limit(1)
     
     render template: "reviews/init_review.json"
     
   end
-  
-  #def today_reviewed_skills_exist
-  #  if current_user.today_reviewed_skills_exist?(params[:point_ids])
-  #    render json: {exist: true}
-  #  else
-  #    render json: {exist: false}
-  #  end
-  #end
     
   private
     

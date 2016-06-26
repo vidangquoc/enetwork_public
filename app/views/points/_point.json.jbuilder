@@ -8,6 +8,7 @@ json.cache! point do
   json.content point.content
   json.split_content point.split_content
   json.pronunciation point.pronunciation
+  json.google_search_key point.google_search_key
   json.point_type point.point_type
   json.meaning point.meaning
   json.is_valid point.is_valid
