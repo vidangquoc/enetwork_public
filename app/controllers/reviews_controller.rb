@@ -137,7 +137,7 @@ class ReviewsController < ApplicationController
     
     @mode = 'learning'
     
-    @points = Point.where(lesson_id: params[:lesson_id], is_private: false).where(["is_valid = ? OR is_supporting = ?", true, true])
+    @points = Point.where(lesson_id: params[:lesson_id], is_private: false).where(["is_valid = ? OR is_supporting = ?", true, true]).limit(1)
     
     render template: "reviews/init_review.json"
     

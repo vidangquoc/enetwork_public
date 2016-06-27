@@ -6,10 +6,12 @@ FactoryGirl.define do
     
     sequence(:content) {|n| "Question #{n} contains {...}" }
     point_id 0
-    question_type 'choosing'
+    sequence(:question_type){|n|
+      Question::TYPES.keys[n%Question::TYPES.keys.length].to_s
+    }
     right_answer_explanation_id 0
     right_answer_explanation_parts "Bob; Tom; Jerry"
-    answer "An answer"
+    answer "The answer"
     
     factory :valid_question do
       is_valid true

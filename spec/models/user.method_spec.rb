@@ -65,33 +65,33 @@ describe User do
       review1, review2, review3 = @user.has_3_reviews(:assoc).belongs_to(3.Points)
       
       data1 = [
-        {:review_due_date => Date.today + 9.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 9.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
-        {:review_due_date => Date.today + 8.day, last_reviewed_date: Date.today, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today, skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {:review_due_date => Date.today + 6.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
       ]
       
       data2 = [
-        {:review_due_date => Date.today + 7.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 7.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
-        {:review_due_date => Date.today + 6.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {:review_due_date => Date.today + 6.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
       ]
       
       data3 = [
-        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
-        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
-        {:review_due_date => Date.today + 10.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
+        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:speaking)},
+        {:review_due_date => Date.today + 6.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
       ]
        
-      @spelling1, @grammar1_reviewed_today = review1.has_review_skills(data1, :assoc).first(2)
+      @spelling1, @grammar1 = review1.has_review_skills(data1, :assoc).first(2)
       @spelling2, @grammar2 = review2.has_review_skills(data2, :assoc).first(2)
       @spelling3, @grammar3 = review3.has_review_skills(data3, :assoc).first(2)
       
@@ -104,15 +104,16 @@ describe User do
     end
     
     it "only gets 'spelling' 'pronouncing' and the skill specified by parent review" do
-      expect(@user.points_for_review_early(5).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'pronouncing', 'grammar'].sort
+      expect(@user.points_for_review_early(20).map(&:reviewed_skill).uniq.sort).to eq ['spelling', 'pronouncing', 'grammar'].sort
     end
     
     it 'favors skills with smaller review_due_date' do
-      expect(@user.points_for_review_early(3).map(&:skill_id).sort).to eq [@grammar3.id, @spelling3.id, @grammar2.id].sort
+      expect(@user.points_for_review_early(3).map(&:skill_id).sort).to eq [@spelling1.id, @spelling2.id, @spelling3.id].sort
     end
     
     it 'excludes points that has already reviewed today' do
-      expect(@user.points_for_review_early(20).map(&:skill_id).sort).not_to include(@grammar1_reviewed_today.id)
+      @spelling1.update_attribute :last_reviewed_date, Date.today
+      expect(@user.points_for_review_early(20).map(&:skill_id).sort).not_to include(@spelling1)
     end
     
     it 'does not get skills that parent reviews are inactive' do
@@ -419,12 +420,12 @@ describe User do
     end  
     
     it "updates user's score" do
-      expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(10)
+      expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(12)
     end
     
     it "returns added score" do
       result = @user.put_points_to_bag(@point_ids)
-      expect(result[:added_score]).to be 10
+      expect(result[:added_score]).to be 12
     end
     
     context "points put to the user's point bag that have been gotten from a lesson different from current lesson" do

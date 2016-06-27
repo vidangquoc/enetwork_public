@@ -213,6 +213,8 @@ describe ReviewSkill do
       
       it "returns the change of score" do
         
+        @review_skill.belongs_to(Review.one, :assoc).belongs_to(Point.one)
+        
         @review_skill.update_attribute :effectively_reviewed_times, 1
         expect(@review_skill.process_review(0)).to be 1
         

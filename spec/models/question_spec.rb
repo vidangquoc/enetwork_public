@@ -154,9 +154,8 @@ describe Question do
         
         it 'update is_valid attribute to false if question does not have a right answer' do
           question = Question.one(:factory => :valid_question).has_2_answers
-          question.is_valid = true
+          expect(question.is_valid).to eq true
           question.question_type = 'choosing'
-          question.save
           expect{ question.update_validity }.to change(question, :is_valid).from(true).to(false)
         end
         
@@ -167,6 +166,7 @@ describe Question do
         it 'update is_valid attribute to true if true' do
           question = Question.one
           question.question_type = 'filling_in'
+          question.is_valid = false
           expect{ question.update_validity }.to change(question, :is_valid).from(false).to(true)
         end
         
@@ -223,7 +223,7 @@ describe Question do
     context 'question_type changes' do
       
       it "updates validity" do
-        question = Question.one
+        question = FactoryGirl.create :question, question_type: 'choosing'
         question.question_type = 'filling_in'
         expect_any_instance_of(Question).to receive(:update_validity)
         question.save
