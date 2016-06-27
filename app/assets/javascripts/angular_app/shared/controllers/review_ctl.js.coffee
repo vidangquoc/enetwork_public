@@ -306,6 +306,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.states.mastered_skills.push([$scope.current_point.id, $scope.current_point.reviewed_skill])
     
+    reviewTracker.clear_reminding()
+    
     next_point_without_checking()
     
   check_first_listening = ->
