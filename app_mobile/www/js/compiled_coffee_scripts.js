@@ -1123,25 +1123,6 @@ app.config([
   }
 ]);
 
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
-  }
-]);
-
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -2080,6 +2061,25 @@ app.controller('TestCtrl', [
     $scope.test.s_model = 'AAA';
     $scope.content = "I love her more than {...} can say";
     return $scope.answer = 'AA';
+  }
+]);
+
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
   }
 ]);
 

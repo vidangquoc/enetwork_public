@@ -10,7 +10,7 @@ FactoryGirl.define do
       File.new(Rails.root.join('spec','factories','sample_images', 'levels', "#{(n-1)%5 + 1}.png"))
     end
     
-    sequence(:highest_score){|n| n*50}
+    sequence(:highest_score){|n| n*300}
     
     factory :another_level do
     end
