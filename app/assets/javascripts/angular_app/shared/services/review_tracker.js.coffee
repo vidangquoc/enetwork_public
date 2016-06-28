@@ -52,8 +52,10 @@ app.factory 'reviewTracker', ->
       
     clear_reminding: ->
       
-      @reminded_indexes[@turn] = (index for index in @reminded_indexes[@turn] when index != @current_index)
+      if @reminded_indexes[@turn]?
         
+        @reminded_indexes[@turn] = (index for index in @reminded_indexes[@turn] when index != @current_index)
+          
     reminded_times: ->
       
       reminded_times = {}
