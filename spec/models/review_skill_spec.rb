@@ -97,11 +97,11 @@ describe ReviewSkill do
           spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
           
           data = {
-            1 => spacing_factor**(1+1),
-            2 => spacing_factor**(2+1),
-            3 => spacing_factor**(3+1),
-            4 => spacing_factor**(4+1),
-            5 => spacing_factor**(5+1),
+            1 => spacing_factor**(1-1),
+            2 => spacing_factor**(2-1),
+            3 => spacing_factor**(3-1),
+            4 => spacing_factor**(4-1),
+            5 => spacing_factor**(5-1),
           }
           
           data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
@@ -134,7 +134,7 @@ describe ReviewSkill do
       
       it "does not cause review due date to be less than tomorrow" do
         
-        due_date = Date.tomorrow
+        due_date = today.tomorrow
         date_diffs = []
         
         100.times do

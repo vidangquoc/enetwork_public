@@ -407,13 +407,17 @@ describe User do
       
       ReviewSkill::SKILLS.values.each do |skill|
         
+        
         review_skill = ReviewSkill.find_by skill: skill, review_id: review_id
+        
+        #Log.debug review_skill.review_due_date
+        
         expect(review_skill).not_to be nil
         expect(review_skill.effectively_reviewed_times).to be 1
         expect(review_skill.reviewed_times).to be 1
-        expect(review_skill.last_reviewed_date).to eq Date.today
+        expect(review_skill.last_reviewed_date).to eq today
         expect(review_skill.reminded_times).to be 0        
-        expect(review_skill.review_due_date).to be > Date.today
+        expect(review_skill.review_due_date).to be > today
         
       end
       

@@ -53,13 +53,13 @@ describe GrammarPoint do
         
         grammar_point = GrammarPoint.one
         example = Example.one.belongs_to grammar_point
-        example.update_attribute :updated_at, Date.today - 10.days
+        example.update_attribute :updated_at, today - 10.days
         
         grammar_point.examples.reload
         
-        grammar_point.update_attribute :updated_at, Date.today
+        grammar_point.update_attribute :updated_at, today
         
-        expect(example.reload.updated_at.to_date).to eq Date.today
+        expect(example.reload.updated_at.localtime.to_date).to eq today
         
       end
       

@@ -138,10 +138,10 @@ describe Example do
         
         @example = FactoryGirl.build :example                   
         @example.point = @point
-        @point.update_attribute :updated_at, Date.today - 1.day
+        @point.update_attribute :updated_at, today - 1.day
         @example.save
         
-        expect(@point.reload.updated_at.to_date).to eq Date.today
+        expect(@point.reload.updated_at.localtime.to_date).to eq today
         
       end
             
@@ -156,10 +156,10 @@ describe Example do
       it 'updates parent point' do
         
         @example.update_attribute :point, @point
-        @point.update_attribute :updated_at, Date.today - 1.day
+        @point.update_attribute :updated_at, today - 1.day
         @example.save
         
-        expect(@point.reload.updated_at.to_date).to eq Date.today
+        expect(@point.reload.updated_at.localtime.to_date).to eq Date.today
         
       end
                                     
@@ -224,9 +224,10 @@ describe Example do
         
         example = Example.one       
         example.update_attribute :point, @point
-        @point.update_attribute :updated_at, Date.today - 10.day
+        @point.update_attribute :updated_at, today - 10.day
         example.destroy
-        expect(@point.reload.updated_at.to_date).to eq Date.today
+        
+        expect(@point.reload.updated_at.localtime.to_date).to eq Date.today
         
       end
       

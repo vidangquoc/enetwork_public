@@ -83,17 +83,18 @@ class ReviewSkill < ActiveRecord::Base
   end  
   
   def update_review_due_date()
-    due_date = Date.today + spacing_factor**(effectively_reviewed_times + 1)
-    one_hundred_years_from_now = Date.today + 1000.years
-    if due_date > one_hundred_years_from_now
-      due_date = one_hundred_years_from_now
+    due_date = DateTime.now.to_date + (spacing_factor**(effectively_reviewed_times - 1)).to_i.days
+    one_thousand_years_from_now = DateTime.now.to_date + 1000.years
+    if due_date > one_thousand_years_from_now
+      due_date = one_thousand_years_from_now
     end
     self.review_due_date = due_date
   end
   
   def randomize_review_due_date
+    tomorrow = DateTime.now.to_date.tomorrow
     self.review_due_date += [-1, 0, 1].sample.days
-    self.review_due_date = Date.tomorrow if self.review_due_date < Date.tomorrow
+    self.review_due_date = tomorrow if self.review_due_date < tomorrow
   end
   
   def increase_reviewed_times()

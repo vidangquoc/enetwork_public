@@ -180,13 +180,13 @@ describe Sound do
         
         sound = Sound.one
         point = Point.one.belongs_to sound
-        point.update_attribute :updated_at, Date.today - 10.days
+        point.update_attribute :updated_at, today - 10.days
         
         sound.points.reload
         
-        sound.update_attribute :updated_at, Date.today
+        sound.update_attribute :updated_at, today
         
-        expect(point.reload.updated_at.to_date).to eq Date.today
+        expect(point.reload.updated_at.localtime.to_date).to eq Date.today
         
       end
       
@@ -196,13 +196,13 @@ describe Sound do
 
         example = Example.one.belongs_to sound
 
-        example.update_attribute :updated_at, Date.today - 10.days
+        example.update_attribute :updated_at, today - 10.days
         
         sound.examples.reload
         
         sound.update_attribute :updated_at, Date.today
                 
-        expect(example.reload.updated_at.to_date).to eq Date.today
+        expect(example.reload.updated_at.localtime.to_date).to eq Date.today
         
       end
       
