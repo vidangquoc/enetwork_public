@@ -51,16 +51,16 @@ class ReviewSkill < ActiveRecord::Base
       
     elsif last_reviewed_date.nil? || last_reviewed_date < Date.today
       
-      if (reminded_times == 0 or reminded_times == 1)
+      if (reminded_times == 0)
         
         self.effectively_reviewed_times += 1
         
-      elsif (reminded_times == 2)
+      elsif (reminded_times == 1)
         
         self.effectively_reviewed_times = 1 if self.effectively_reviewed_times == 0
         self.effectively_reviewed_times = 2 if self.effectively_reviewed_times > 2
         
-      elsif (reminded_times >= 3)
+      elsif (reminded_times >= 2)
           
         self.effectively_reviewed_times = 1
         

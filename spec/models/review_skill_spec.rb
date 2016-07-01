@@ -10,35 +10,34 @@ describe ReviewSkill do
     
     describe 'update_effectively_reviewed_times:' do
                  
-      context 'reminded_times is 0 or 1' do
+      context 'reminded_times is 0' do
           
         it 'increases effectively_reviewed_times by 1' do
-          (0..1).each do |reminded_times|            
-            expect { @review_skill.update_effectively_reviewed_times(reminded_times) }.to change(@review_skill, :effectively_reviewed_times).by(1)
-          end
+          reminded_times = 0
+          expect { @review_skill.update_effectively_reviewed_times(reminded_times) }.to change(@review_skill, :effectively_reviewed_times).by(1)
         end
         
       end
       
-      context 'reminded_times is 2' do
+      context 'reminded_times is 1' do
         
         before :each do
-          @reminded_times = 2
+          @reminded_times = 1
         end
         
-        it 'sets effectively_reviewed_times to 1 if effectively_reviewed_times is 0' do
+        it 'sets effectively_reviewed_times to 1 if current effectively_reviewed_times is 0' do
           @review_skill.effectively_reviewed_times = 0
-          expect { @review_skill.update_effectively_reviewed_times( @reminded_times ) }.to change(@review_skill, :effectively_reviewed_times).to(1)          
+          expect { @review_skill.update_effectively_reviewed_times( @reminded_times ) }.to change(@review_skill, :effectively_reviewed_times).to(1)
         end
         
-        it 'keeps effectively_reviewed_times unchange if effectively_reviewed_times is 1 or 2' do
+        it 'keeps effectively_reviewed_times unchange if current effectively_reviewed_times is 1 or 2' do
           (1..2).each do |effectively_reviewed_times|
             @review_skill.effectively_reviewed_times = effectively_reviewed_times
             expect { @review_skill.update_effectively_reviewed_times( @reminded_times ) }.not_to change(@review_skill, :effectively_reviewed_times)
           end
         end
         
-        it "sets effectively_reviewed_times to 2 if effectively_reviewed_times is greater than 2" do
+        it "sets effectively_reviewed_times to 2 if current effectively_reviewed_times is greater than 2" do
           (3..10).each do |effectively_reviewed_times|            
             @review_skill.effectively_reviewed_times = effectively_reviewed_times
             expect { @review_skill.update_effectively_reviewed_times( @reminded_times ) }.to change(@review_skill, :effectively_reviewed_times).to(2)            
@@ -47,9 +46,9 @@ describe ReviewSkill do
         
       end
       
-      context "reminded_times is greater than 3" do
+      context "reminded_times is greater than 1" do
         it 'sets effectively_reviewed_times to 1' do
-          (3..10).each do |reminded_times|            
+          (2..10).each do |reminded_times|            
             @review_skill.effectively_reviewed_times = 10            
             expect { @review_skill.update_effectively_reviewed_times( reminded_times ) }.to change(@review_skill, :effectively_reviewed_times).to(1)                       
           end
