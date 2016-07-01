@@ -151,21 +151,42 @@ describe User do
     it 'does not count inactive reviews' do
       @user.reviews.limit(2).update_all is_active: false
       expect(@user.number_of_due_points).to be 3
-    end          
-    
-    it 'excludes reviews that have no due skills' do
-      @user.reviews.first.review_skills.update_all(review_due_date: Date.today + 10.day)
-      expect(@user.number_of_due_points).to be 4
     end
     
-    it 'excludes reviews that have both spelling skill and current skill undue' do
+    it 'includes reviews that have due spelling skill' do
+      review = @user.reviews.first
+      review.review_skills.update_all(review_due_date: Date.today + 10.day)
+      spelling_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:spelling)}
+      spelling_skill.update_attribute :review_due_date, today
+      expect(@user.number_of_due_points).to be 5
+    end
+    
+    it 'includes reviews that have due pronouncing skill' do
+      review = @user.reviews.first
+      review.review_skills.update_all(review_due_date: Date.today + 10.day)
+      spelling_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:pronouncing)}
+      spelling_skill.update_attribute :review_due_date, today
+      expect(@user.number_of_due_points).to be 5
+    end
+    
+    it 'includes reviews that have due current skill' do
+      review = @user.reviews.first
+      review.review_skills.update_all(review_due_date: Date.today + 10.day)
+      current_skill = review.review_skills.detect{|sk| sk.skill == review.current_skill}
+      current_skill.update_attribute :review_due_date, today
+      expect(@user.number_of_due_points).to be 5
+    end
+            
+    it 'excludes reviews that have all spelling, pronouncing and current skills undue' do
       
       review = @user.reviews.first
       
-      grammar_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:grammar)}
+      spelling_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:spelling)}
+      pronouncing_skill = review.review_skills.detect{|sk| sk.skill == ReviewSkill::SKILLS.fetch(:pronouncing)}
       current_skill = review.review_skills.detect{|sk| sk.skill == review.current_skill}
       
-      grammar_skill.update_attribute :review_due_date, Date.today + 10.day
+      spelling_skill.update_attribute :review_due_date, Date.today + 10.day
+      pronouncing_skill.update_attribute :review_due_date, Date.today + 10.day
       current_skill.update_attribute :review_due_date, Date.today + 10.day
       
       expect(@user.number_of_due_points).to be 4
@@ -409,8 +430,6 @@ describe User do
         
         
         review_skill = ReviewSkill.find_by skill: skill, review_id: review_id
-        
-        #Log.debug review_skill.review_due_date
         
         expect(review_skill).not_to be nil
         expect(review_skill.effectively_reviewed_times).to be 1

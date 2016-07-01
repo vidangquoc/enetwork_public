@@ -325,7 +325,7 @@ class User < ActiveRecord::Base
     review_skills
     .due
     .where(['reviews.is_active = ?', true])
-    .where(['reviews.current_skill = review_skills.skill'])
+    .where(['review_skills.skill = ? OR review_skills.skill = ? OR reviews.current_skill = review_skills.skill', ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)])
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end
     
