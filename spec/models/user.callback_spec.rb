@@ -24,4 +24,13 @@ describe User do
     
   end
   
+  context "after create" do
+    
+    it 'creates associate config object' do
+      user = User.one
+      expect(user.config).not_to be nil
+    end
+    
+  end
+  
 end

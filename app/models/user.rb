@@ -51,27 +51,26 @@ class User < ActiveRecord::Base
     :inclusion => {:in => USER_TYPES}
   }
   
-  has_many :invitations, :foreign_key => 'sender_id'
-  #
+  has_many :invitations, :foreign_key => 'sender_id'  
   has_many :friendships, :dependent => :destroy
   has_many :friends, :through => :friendships
   has_many :inverse_friendships, :class_name => "Friendship", :foreign_key => "friend_id", :dependent => :destroy
   has_many :inverse_friends, :through => :inverse_friendships, :source => :user
-  #
-  belongs_to :level
-  
   has_many :reviews, :autosave => true, :dependent => :destroy
   has_many :points, :through => :reviews
   has_many :review_skills, through: :reviews
+  has_many :device_keys
   #
+  belongs_to :level
   belongs_to :current_lesson, :class_name => 'Lesson', :foreign_key => 'current_lesson_id'
   #
-  has_many :device_keys
+  has_one :config, class_name: 'UserConfig'
   
   scope :best_studying, -> { order('score DESC') }  
   scope :with_ids, ->(ids){ ids.any? ? where(['users.id IN (?)', ids]) : User }
  
   before_create :create_confirmation_hash, :initialize_level, :initialize_current_lesson
+  after_create :create_configs
   
   mount_uploader :avatar, AvatarUploader
   mount_uploader :image_of_beloved, ImageOfBelovedUploader
@@ -434,6 +433,11 @@ class User < ActiveRecord::Base
   
   def reviewed_skill_select_clause
     "CASE " + ReviewSkill::SKILLS.map{|key, value| " WHEN review_skills.skill = #{value} THEN '#{key}' "}.join('') + " END"
+  end
+  
+  def create_configs
+    self.config = UserConfig.new
+    self.save(validate: false)
   end
   
 end
