@@ -33,7 +33,7 @@
       
       %div.actions_section
         
-        %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id}}?show_back=true"}
+        %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true"}
           Xem Bài Học
         
         %a.btn.btn-warning.btn-primary{"ng-click" => "mark_as_mastered()", "ng-show" => '!states.first_listening'} Đã Nắm Vững  
