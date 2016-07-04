@@ -69,7 +69,7 @@ describe ReviewSkill do
         expect(@review_skill.update_effectively_reviewed_times(3)).to equal(-4)
       end
       
-      it "sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed" do
+      it "sets the number of effectively reviewed times for the skills correctly if is_mastered parameter is passed" do
         is_mastered = true
         @review_skill.update_effectively_reviewed_times(0, is_mastered)
         expect(@review_skill.effectively_reviewed_times).to eq 10

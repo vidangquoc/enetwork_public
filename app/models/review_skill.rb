@@ -68,15 +68,10 @@ class ReviewSkill < ActiveRecord::Base
       
     end
     
-    score_change = if old_effectively_reviewed_times <= 10 && self.effectively_reviewed_times <=10
-      self.effectively_reviewed_times - old_effectively_reviewed_times
-    elsif old_effectively_reviewed_times > 10 && self.effectively_reviewed_times > 10
-      0
-    elsif old_effectively_reviewed_times <= 10 && self.effectively_reviewed_times > 10
-      10 - old_effectively_reviewed_times
-    elsif old_effectively_reviewed_times > 10 && self.effectively_reviewed_times <= 10
-      self.effectively_reviewed_times - 10
-    end      
+    old_score = calculate_score(old_effectively_reviewed_times)
+    new_score = calculate_score(self.effectively_reviewed_times)
+    
+    score_change = new_score - old_score
     
     score_change
         
@@ -148,6 +143,10 @@ class ReviewSkill < ActiveRecord::Base
   end
   
   private
+  
+  def calculate_score(effectively_reviewed_times)
+    effectively_reviewed_times <= 10 ? effectively_reviewed_times : 10
+  end
   
   def today
     DateTime.now.to_date
