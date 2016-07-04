@@ -173,14 +173,24 @@
           </div>
           
           <div class='padding text-right' style='padding-right: 0'>
+            
             <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}'
               class='button button-calm'
             >
               Xem Bài Học
             </a>
-            <a class='button button-assertive' ng-click="mark_as_mastered()" ng-show='!states.first_listening'>
-              Đã Nắm Vững        
-            </a>
+            <span ng-show='!states.first_listening'>
+              
+              <a class='button button-assertive' ng-click="mark_as_unmastered()" ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'>
+                Chưa Nắm Vững
+              </a>
+              
+              <a class='button button-assertive' ng-click="mark_as_mastered()" ng-show='! states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'>
+                Đã Nắm Vững      
+              </a>
+              
+            </span>
+            
           </div>
                     
         </div>

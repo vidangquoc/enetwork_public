@@ -19,17 +19,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   previewing_lesson = $stateParams.lesson_id?
   
-  init_page = ->
+  $scope.review = {}
     
-    $scope.review = {}
-    
-    $scope.states = {}
-    
-    $scope.states.spelling = '' 
-      
-    $scope.states.mode  = null
+  $scope.states = {}
   
-    $scope.review_active = false;
+  $scope.states.spelling = '' 
+    
+  $scope.states.mode  = null
+
+  $scope.review_active = false;
+  
+  init_page = ->
   
     soundHandler.setup
     
@@ -100,8 +100,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   init_review = (data, points_restored = false) ->
     
-    $scope.states.mastered_skills = []
-    
     register_sounds(data.points)
     
     if previewing_lesson
@@ -122,6 +120,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if ! points_restored
       
+      $scope.states.mastered_skills = {}
+      
       $scope.review.phase_ended = false
       
       display_point reviewTracker.current_point()
@@ -134,16 +134,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       is_mastered = false
       
-      for mastered_skill in $scope.states.mastered_skills
+      for mastered_skill of $scope.states.mastered_skills
         
-        if item.point_id == mastered_skill[0] && item.skill_symbol == mastered_skill[1]
+        point_id_and_skill = mastered_skill.split(':')
+        
+        if item.point_id == parseInt(point_id_and_skill[0]) && item.skill_symbol == point_id_and_skill[1]
           
           is_mastered = true
           
       item.is_mastered = is_mastered
     
-    reminded_times  
-  
+    reminded_times
     
   finish_review =->
   
@@ -304,12 +305,16 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.mark_as_mastered = ->
     
-    $scope.states.mastered_skills.push([$scope.current_point.id, $scope.current_point.reviewed_skill])
+    $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill] = true
     
     reviewTracker.clear_reminding()
     
     next_point_without_checking()
+  
+  $scope.mark_as_unmastered = ->
     
+    delete $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill]
+        
   check_first_listening = ->
     
     if $scope.states.first_listening
@@ -504,7 +509,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     httpApi.post('/reviews/load_points_being_reivewed', mode: stored_data.states.mode, skills: stored_data.review_data.skills).then (response)->
       
       $scope.states = stored_data.states
-  
+            
       $scope.level_data = {around_levels: response.data.around_levels, current_score: response.data.score}
       
       $scope.total_points = response.data.total_points
