@@ -83,12 +83,23 @@ class ReviewSkill < ActiveRecord::Base
   end  
   
   def update_review_due_date()
-    due_date = DateTime.now.to_date + (spacing_factor**(effectively_reviewed_times - 1)).to_i.days
+    
+    due_date = nil
+    
+    if [:grammar, :translating, :speaking].include?(skill_symbol) and effectively_reviewed_times <= 2
+      due_date = today + 2.days
+    else
+      due_date = today + (spacing_factor**(effectively_reviewed_times - 1)).to_i.days  
+    end
+    
     one_thousand_years_from_now = DateTime.now.to_date + 1000.years
+    
     if due_date > one_thousand_years_from_now
       due_date = one_thousand_years_from_now
     end
+    
     self.review_due_date = due_date
+    
   end
   
   def randomize_review_due_date
@@ -137,6 +148,14 @@ class ReviewSkill < ActiveRecord::Base
   end
   
   private
+  
+  def today
+    DateTime.now.to_date
+  end
+  
+  def skill_symbol
+    ReviewSkill::SKILLS.find{|key, value| value == self.skill}.first
+  end
   
   def spacing_factor
     skill_symbol = ReviewSkill::SKILLS.find{|key, value| value == self.skill}.first
