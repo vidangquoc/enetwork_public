@@ -173,6 +173,10 @@ class << ReviewSkill
       ReviewSkill::SKILLS_TO_BUILD[:valid]
     elsif review.point.is_supporting
       ReviewSkill::SKILLS_TO_BUILD[:supporting]
+    else
+      Log.debug "Un-specified point type"
+      Log.debug review.point
+      ReviewSkill::SKILLS_TO_BUILD[:supporting]
     end
     
     skills_to_build.map do |skill|
