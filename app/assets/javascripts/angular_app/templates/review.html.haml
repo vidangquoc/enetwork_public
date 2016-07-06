@@ -33,8 +33,10 @@
       
       %div.actions_section
         
-        %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true"}
-          Xem Bài Học
+        %span{"ng-show" => '!current_point.is_private'}
+        
+          %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true"}
+            Xem Bài Học
         
         %span{"ng-show" => '!states.first_listening'}
         

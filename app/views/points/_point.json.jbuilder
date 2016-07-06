@@ -5,6 +5,7 @@ json.cache! point do
 
   json.id point.id
   json.sound_id point.sound_id
+  json.lesson_id point.lesson_id
   json.content point.content
   json.split_content point.split_content
   json.pronunciation point.pronunciation
@@ -12,6 +13,7 @@ json.cache! point do
   json.point_type point.point_type
   json.meaning point.meaning
   json.is_valid point.is_valid
+  json.is_private point.is_private
   
   if point.sound
     json.sound do

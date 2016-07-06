@@ -69,6 +69,24 @@ app.config([
   }
 ]);
 
+app.controller("AppVersionCtrl", [
+  '$scope', '$injector', function($scope, $injector) {
+    if (window.cordova != null) {
+      return window.cordova.getAppVersion(function(version) {
+        return $scope.app_version = version;
+      });
+    } else {
+      return $scope.app_version = "On Web";
+    }
+  }
+]);
+
+app.controller("RemindConfirmingRegistrationCtrl", [
+  '$scope', 'Constants', function($scope, Constants) {
+    return $scope.domain = Constants.domain;
+  }
+]);
+
 app.factory('pushNotificationAndroid', [
   '$injector', function($injector) {
     var $cordovaPush, $rootScope, Constants, PushNotificationAndroid, pushNotificationCommon, serverLogger;
@@ -748,26 +766,6 @@ app.factory('soundHandlerWebTest', [
   }
 ]);
 
-
-
-app.controller("AppVersionCtrl", [
-  '$scope', '$injector', function($scope, $injector) {
-    if (window.cordova != null) {
-      return window.cordova.getAppVersion(function(version) {
-        return $scope.app_version = version;
-      });
-    } else {
-      return $scope.app_version = "On Web";
-    }
-  }
-]);
-
-app.controller("RemindConfirmingRegistrationCtrl", [
-  '$scope', 'Constants', function($scope, Constants) {
-    return $scope.domain = Constants.domain;
-  }
-]);
-
 app.directive('articleLink', [
   function() {
     return {
@@ -994,6 +992,8 @@ app.directive('translator', function() {
     }
   };
 });
+
+
 
 app.config([
   'AuthProvider', 'Constants', function(AuthProvider, Constants) {
