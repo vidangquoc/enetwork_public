@@ -118,6 +118,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.current_point = null
     
+    $scope.review.number_of_points = reviewTracker.point_count()
+    
     if ! points_restored
       
       $scope.states.mastered_skills = {}
@@ -492,6 +494,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.current_point = point
     
+    $scope.review.current_index = reviewTracker.index_of_current_point()
+      
     play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
     
   focus_input = ->

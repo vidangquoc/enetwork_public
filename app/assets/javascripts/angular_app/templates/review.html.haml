@@ -32,6 +32,9 @@
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'listening'",src: '"templates/review_listening.html"'}
       
       %div.actions_section
+      
+        %div.review_progess
+          {{review.current_index + 1}}/{{review.number_of_points}}
         
         %span{"ng-show" => '!current_point.is_private'}
         

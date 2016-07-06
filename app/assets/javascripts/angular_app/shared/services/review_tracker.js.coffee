@@ -95,6 +95,8 @@ app.factory 'reviewTracker', ->
       
     point_count: -> @points.length
     
+    index_of_current_point: -> @current_index
+    
     _next: ->
       
       index = @current_index + 1
