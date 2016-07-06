@@ -495,7 +495,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.current_point = point
     
     $scope.review.current_index = reviewTracker.index_of_current_point()
-      
+    
     play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
     
   focus_input = ->
@@ -525,6 +525,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       init_review(stored_data.review_data, true)
       
       $scope.current_point = reviewTracker.current_point()
+      
+      $scope.review.current_index = reviewTracker.index_of_current_point()
       
     , (response) ->
       
