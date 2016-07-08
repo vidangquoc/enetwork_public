@@ -20,9 +20,11 @@ app.factory 'reviewedSkillBuilder', ->
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronouncing')
           
-          if point.question?
-          
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')          
+          if point.is_valid
+            
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar') if point.question?
+            
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'translating') if point.main_example?
           
           
       points_groupped_by_skill = []
