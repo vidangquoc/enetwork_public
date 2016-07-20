@@ -115,9 +115,15 @@ app.factory 'reviewTracker', ->
           
         else
           
-          (@end_turn @big_turn if @end_turn?; @big_turn += 1) if !@reminded_indexes[@turn.toString()]? || @reminded_indexes[@turn.toString()].length == 0
+          if !@reminded_indexes[@turn]? || @reminded_indexes[@turn].length == 0
+            
+            @end_turn @big_turn if @end_turn?
+            
+            @big_turn += 1 
         
           @turn += 1; index = 0;
+          
+          active_indexes = @_active_indexes()
           
       @current_index = index
           
