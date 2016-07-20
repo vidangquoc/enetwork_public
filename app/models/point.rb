@@ -215,8 +215,8 @@ class << Point
     
     raise "Invalid value for search_in" if ! [:all, :user_bag, :added_by_user].include?(search_in)
     
-    query = Point.select("points.*, IF(reviews.user_id = #{user_id} AND reviews.is_active = 1 , 1, 0) AS is_in_bag")
-    query = query.joins("LEFT JOIN reviews ON reviews.point_id = points.id")
+    query = Point.select("points.*, IF(reviews.id IS NULL , 0, 1) AS is_in_bag")
+    query = query.joins("LEFT JOIN reviews ON reviews.point_id = points.id AND reviews.user_id = #{user_id} AND reviews.is_active = 1")
     query = query.where(["points.is_private = ? OR (points.is_private = ? AND points.adding_user_id = ?)", false, true, user_id])
     query = query.where(["points.content like ?", "%#{content}%"]) if !content.blank?
     query = query.where(['reviews.user_id = ?', user_id]) if search_in == :user_bag
