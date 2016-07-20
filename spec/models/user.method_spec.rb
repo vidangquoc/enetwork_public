@@ -982,8 +982,8 @@ describe User do
       @user.process_review(review_data)
       
       expect(@spelling_1.reload.effectively_reviewed_times).to be 1
-      expect(@grammar_1.reload.effectively_reviewed_times).to be 2
-      expect(@translating_2.reload.effectively_reviewed_times).to be 2
+      expect(@grammar_1.reload.effectively_reviewed_times).to be 1
+      expect(@translating_2.reload.effectively_reviewed_times).to be 1
       expect(@speaking_2.reload.effectively_reviewed_times).to be 1
           
     end
@@ -1019,13 +1019,13 @@ describe User do
                   
       review_data = [
         [@spelling_1.id, 0], # + 1 score after being processed
-        [@grammar_1.id, 1], # + 1 score after being processed
-        [@translating_2.id, 2], # + 0 score after being processed
+        [@grammar_1.id, 1], # + 0 score after being processed
+        [@translating_2.id, 2], # -1 score after being processed
         [@speaking_2.id, 3], # - 2 score after being processed
         [@listening_2.id, 4] # - 3 score after being processed        
       ]
       
-      expect{@user.process_review(review_data)}.to change{@user.score}.by(-3)
+      expect{@user.process_review(review_data)}.to change{@user.score}.by(-5)
       
     end
     
@@ -1033,11 +1033,11 @@ describe User do
       
       review_data = [
         [@spelling_1.id, 0], # + 1 score after being processed
-        [@grammar_1.id, 1] # + 1 score after being processed
+        [@grammar_1.id, 1] # + 0 score after being processed
       ]
       
       result = @user.process_review(review_data)
-      expect(result[:score_change]).to be 2
+      expect(result[:score_change]).to be 1
       
     end
     
@@ -1047,7 +1047,7 @@ describe User do
         
         @review_data = [
           [@spelling_1.id, 0], # + 1 score after being processed
-          [@grammar_1.id, 1] # + 1 score after being processed
+          [@grammar_1.id, 0] # + 1 score after being processed
         ]
         
       end
@@ -1109,7 +1109,7 @@ describe User do
       
       review_data = [
         [@spelling_1.id, 0], # + 1 score after being processed
-        [@grammar_1.id, 1] # + 1 score after being processed
+        [@grammar_1.id, 0] # + 1 score after being processed
       ]
       
       result = @user.process_review(review_data)

@@ -179,7 +179,7 @@ describe Point do
         
       end
       
-      it "sets 'is_in_bag' attribute to true if a returned point is in user's bag" do
+      it "sets 'is_in_bag' attribute to true if a returned point is in user's bag and the review item is active" do
         
         p1, p2 = Point.create_2
         
@@ -190,6 +190,21 @@ describe Point do
         
         expect(points.select{|p| p.is_in_bag == 1}.count).to be 1
         expect(points.select{|p| p.id == p1.id && p.is_in_bag == 1}.count).to be 1
+        
+      end
+      
+      it "sets 'is_in_bag' attribute to false if a returned point is in user's bag but the review item is not active" do
+        
+        p1, p2 = Point.create_2
+        
+        @user.has_reviews [{point_id: p1.id}]
+        @user.reviews.update_all is_active: false
+        @other_user.has_reviews [{point_id: p2.id}]
+        
+        points = Point.search_by_user(@user.id)
+        
+        expect(points.select{|p| p.is_in_bag == 1}.count).to be 0
+        expect(points.select{|p| p.id == p1.id && p.is_in_bag == 1}.count).to be 0
         
       end
       
@@ -346,10 +361,12 @@ describe Point do
         expect(review.point_id).to be @point.id
       end
       
-      it 'does not add point that is already in user bag' do
+      it 'updates is_active attribute of review item to true if the point is already in user bag' do
         Point.add_point_for_user(@point.id, @user.id)
+        review = @user.reviews.find_by point_id: @point.id
+        review.update_attribute :is_active, false
         Point.add_point_for_user(@point.id, @user.id)
-        expect(Review.count).to be 1
+        expect(review.reload.is_active).to be true
       end
           
     end

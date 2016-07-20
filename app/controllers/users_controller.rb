@@ -92,9 +92,9 @@ class UsersController < ApplicationController
   end
   
   def remove_point_from_bag
-    user_point = current_user.user_points.find_by(point_id: params[:point_id])
-    if ! user_point.nil?
-      user_point.destroy 
+    review = current_user.reviews.find_by(point_id: params[:point_id])
+    if ! review.nil?
+      review.update_attribute :is_active, false 
       render json: {}
     end
   end
