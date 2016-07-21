@@ -6,11 +6,8 @@ app.directive 'translator', ->
     
     link: (scope, element, attrs) ->
       
-      element.append $('<div>').addClass('mark')
-      
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title)
-      
-      element.append $tooltip_trigger
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title).html('vi').appendTo(element)
       
       $tooltip_trigger.powerTip placement: 'nw-alt', fadeInTime: 0, offset: 8, smartPlacement: true
       
+      $('<div>').addClass('mark').html('vi').attr('title', attrs.title).appendTo(element)

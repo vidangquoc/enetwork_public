@@ -300,10 +300,9 @@ app.directive('translator', function() {
     replace: true,
     link: function(scope, element, attrs) {
       var $tooltip_trigger;
-      element.append($('<div>').addClass('mark'));
-      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title);
+      element.append($('<div>').addClass('mark').html('vi'));
+      $tooltip_trigger = $('<div>').addClass('tooltip-trigger').attr('title', attrs.title).html('vi');
       element.append($tooltip_trigger);
-      element.attr('title', '');
       return $tooltip_trigger.powerTip({
         placement: 'nw-alt',
         fadeInTime: 0,

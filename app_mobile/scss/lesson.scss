@@ -5,23 +5,49 @@
 }
 
 .translator .mark{
-  position: absolute;
+  /*position: absolute;
   top: 0px;
   left: 0px;
   width: 3px;
   height: 1px;
-  background-color: green;
+  background-color: green;*/
+  position: absolute;
+  top: -1.6em;
+  left: -0.7em;
+  opacity: 0.5;
+  z-index: 1;
+  border: solid green 1px;
+  padding: 0.1em 0.4em;
+  display: inline-block;
+  background-color: lightgray;
+  -webkit-border-radius: 1.5em;
+  -moz-border-radius: 1.5em;
+  border-radius: 1.5em;
+  color: black;
+  font-weight: normal;
 }
 
 .translator .tooltip-trigger{
-  position: absolute;
+  /*position: absolute;
   top: -0.3em;
   left: -0.3em;
   height:2em;
   width: 3em;
   background-color: gray;
   opacity: 0.00;
-  z-index: 1;
+  z-index: 1;*/
+  position: absolute;
+  top: -1.9em;
+  left: -1em;    
+  opacity: 0.0;
+  z-index: 2;
+  border: solid green 1px;
+  padding: 0.5em 0.7em;
+  display: inline-block;
+  -webkit-border-radius: 1.5em;
+  -moz-border-radius: 1.5em;
+  border-radius: 1.5em;
+    
 }
 
 .indent-1{padding-left: 1em}
@@ -50,10 +76,9 @@ table{
 }
 
 td, th{
-  height: 38px;
-  padding: 4px;
+  padding-top: 1.5em;
+  padding-bottom: 0.5em;
   border: none;
-  border-bottom: solid lightgray 1px
 }
 
 .vertical-border td, .vertical-border th{
