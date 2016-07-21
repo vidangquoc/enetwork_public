@@ -8,7 +8,7 @@ class << Network::WordMeaning
   def fetch_for(word)
     
     #web_content = File.read(Rails.root.join("spec/factories/sample_files/love.html"))
-    url = "http://vdict.com/word?word=#{CGI.escape(word)}"
+    url = "https://vdict.com/word?word=#{CGI.escape(word)}"
     web_content = open(url).read || nil
     
     return [] if web_content.nil? || !page_header_matches_word?(web_content, word)
