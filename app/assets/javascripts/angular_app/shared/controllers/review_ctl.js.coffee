@@ -333,6 +333,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if spelling_correct() 
       
+      play_sound()
       display_point reviewTracker.next_point()
       $scope.states.spelling = ''
       

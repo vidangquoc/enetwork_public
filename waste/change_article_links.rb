@@ -12,3 +12,5 @@ Lesson.all.each do |lesson|
   end
   lesson.update_attribute :content, content.to_html
 end
+
+

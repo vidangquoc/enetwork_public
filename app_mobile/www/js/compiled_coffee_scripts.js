@@ -1025,11 +1025,11 @@ app.config([
         }
       }
     }).state('logged.article', {
-      url: '/articles/:lesson_id',
+      url: '/articles/:lesson_id?show_back',
       views: {
         'logged_content': {
           templateUrl: "templates/lesson.html",
-          controller: 'LessonShowCtrl'
+          controller: 'LessonCtrl'
         }
       }
     }).state('logged.friends', {
@@ -1819,6 +1819,7 @@ app.controller('ReviewCtrl', [
     };
     check_spelling = function() {
       if (spelling_correct()) {
+        play_sound();
         display_point(reviewTracker.next_point());
         return $scope.states.spelling = '';
       } else {
@@ -2007,7 +2008,8 @@ app.controller('ReviewCtrl', [
         $scope.due_points = response.data.due_points;
         stored_data.review_data.points = response.data.points;
         init_review(stored_data.review_data, true);
-        return $scope.current_point = reviewTracker.current_point();
+        $scope.current_point = reviewTracker.current_point();
+        return $scope.review.current_index = reviewTracker.index_of_current_point();
       }, function(response) {
         return load_review_data_from_server();
       });
@@ -3453,7 +3455,7 @@ app.factory('reviewTracker', function() {
         if (index < this.points.length && indexOf.call(active_indexes, index) >= 0) {
           break;
         } else {
-          if ((this.reminded_indexes[this.turn.toString()] == null) || this.reminded_indexes[this.turn.toString()].length === 0) {
+          if ((this.reminded_indexes[this.turn] == null) || this.reminded_indexes[this.turn].length === 0) {
             if (this.end_turn != null) {
               this.end_turn(this.big_turn);
             }
@@ -3461,6 +3463,7 @@ app.factory('reviewTracker', function() {
           }
           this.turn += 1;
           index = 0;
+          active_indexes = this._active_indexes();
         }
       }
       return this.current_index = index;
@@ -3523,8 +3526,13 @@ app.factory('reviewedSkillBuilder', function() {
         } else {
           points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'spelling'));
           points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'pronouncing'));
-          if (point.question != null) {
-            points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+          if (point.is_valid) {
+            if (point.question != null) {
+              points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'grammar'));
+            }
+            if (point.main_example != null) {
+              points_with_reviewed_skill.push(this.clone_point_for_skill(point, 'translating'));
+            }
           }
         }
       }
