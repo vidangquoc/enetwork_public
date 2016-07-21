@@ -29,10 +29,10 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
       templateUrl: "templates/lesson.html"
       controller: 'LessonCtrl'
   ).state('logged.article'
-    url: '/articles/:lesson_id'
+    url: '/articles/:lesson_id?show_back'
     views: 'logged_content':
       templateUrl: "templates/lesson.html"
-      controller: 'LessonShowCtrl'
+      controller: 'LessonCtrl'
   ).state('logged.friends'
     url: '/friends'
     views: 'logged_content':
