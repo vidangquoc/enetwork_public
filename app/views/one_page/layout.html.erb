@@ -34,11 +34,13 @@
     
 		<div ui-view ></div>
 				
-    <div ng-controller="BackButtonCtrl" >
-      <a  ng-show='show_back' ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
-        <i class='fa fa-arrow-left'></i>
-      </a>
-    </div>
+		<div class="navbar navbar-default navbar-fixed-bottom" id='back_button_container' style=''>
+			<div class="container-fluid">
+				<a ng-controller="BackButtonCtrl" ng-show='show_back' ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
+					<i class='fa fa-arrow-left'></i>
+				</a>
+			</div>
+		</div>
     
     <% template_file_paths.each_pair do |relative_path, full_path| %>
       <script type="text/ng-template" id="<%= relative_path %>">

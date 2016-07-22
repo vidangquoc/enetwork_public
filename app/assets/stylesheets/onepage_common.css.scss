@@ -45,6 +45,11 @@ span.inline-alert, span.inline-alert{
   transform: translate(-50%, 0);
 }
 
+#back_button_container{
+  background: transparent;
+  border: 0;
+}
+
 .calm{
   color: $calm
 }
