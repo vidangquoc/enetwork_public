@@ -167,17 +167,7 @@ class << ReviewSkill
   
   def build_skills_for_review(review, mastered_skills = [])
     
-    skills_to_build = if review.point.is_private
-      ReviewSkill::SKILLS_TO_BUILD[:private]
-    elsif review.point.is_valid
-      ReviewSkill::SKILLS_TO_BUILD[:valid]
-    elsif review.point.is_supporting
-      ReviewSkill::SKILLS_TO_BUILD[:supporting]
-    else
-      Log.debug "Un-specified point type"
-      Log.debug review.point
-      ReviewSkill::SKILLS_TO_BUILD[:supporting]
-    end
+    skills_to_build = get_skill_to_built(review.point)
     
     skills_to_build.map do |skill|
       is_mastered = mastered_skills.any?{|sk| sk == skill}
@@ -186,7 +176,29 @@ class << ReviewSkill
     
   end
   
+  def first_built_grammar_skills_for_point(point)
+    
+    skill_symbol = (get_skill_to_built(point) - [:spelling, :pronouncing]).first
+    
+    ReviewSkill::SKILLS[skill_symbol]
+    
+  end
+  
   private
+  
+  def get_skill_to_built(point)
+    if point.is_private
+      ReviewSkill::SKILLS_TO_BUILD[:private]
+    elsif point.is_valid
+      ReviewSkill::SKILLS_TO_BUILD[:valid]
+    elsif point.is_supporting
+      ReviewSkill::SKILLS_TO_BUILD[:supporting]
+    else
+      Log.debug "Un-specified point type"
+      Log.debug point
+      ReviewSkill::SKILLS_TO_BUILD[:supporting]
+    end
+  end
   
   def build_skill(review_id, skill, is_mastered = false)
     

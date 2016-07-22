@@ -374,8 +374,9 @@ describe User do
       
     end
     
-    it "sets current_skill of the new review to 'grammar'" do
-      @user.put_points_to_bag(@point_ids)
+    it "sets current_skill of the new review to appropriate 'grammar' skill according to point type" do
+      @point1.update_attributes is_private: false, is_valid: true
+      @user.put_points_to_bag([@point1.id])
       expect(@user.reviews.first.current_skill).to be ReviewSkill::SKILLS.fetch(:grammar)
     end
     

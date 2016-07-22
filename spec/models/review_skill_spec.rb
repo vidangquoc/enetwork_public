@@ -280,6 +280,28 @@ describe ReviewSkill do
       
     end
     
+    describe "Class#first_built_grammar_skil_for_point" do
+      
+      it "returns the first grammar skill according to point type" do
+        
+        point = Point.one
+        
+        point.update_attributes is_private: true
+        
+        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:translating)
+        
+        point.update_attributes is_private: false, is_valid: true
+        
+        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:grammar)
+        
+        point.update_attributes is_private: false, is_valid: false, is_supporting: true
+        
+        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
+        
+      end
+      
+    end
+    
     describe "Class#build_skills_for_review" do
       
       before :each do

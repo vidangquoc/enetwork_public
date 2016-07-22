@@ -368,6 +368,13 @@ describe Point do
         Point.add_point_for_user(@point.id, @user.id)
         expect(review.reload.is_active).to be true
       end
+      
+      it "sets 'current skill' of newly created review to translating" do
+        @point.update_attributes is_private: true
+        Point.add_point_for_user(@point.id, @user.id)
+        review = Review.first
+        expect(review.current_skill).to be ReviewSkill::SKILLS.fetch(:translating)
+      end
           
     end
     

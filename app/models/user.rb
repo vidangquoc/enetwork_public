@@ -335,14 +335,15 @@ class User < ActiveRecord::Base
     
     built_reviews = []
     
-    valid_ids = Point.joins("LEFT OUTER JOIN reviews ON points.id = reviews.point_id AND reviews.user_id = #{self.id}")
+    valid_points = Point.joins("LEFT OUTER JOIN reviews ON points.id = reviews.point_id AND reviews.user_id = #{self.id}")
     .where(['reviews.point_id IS NULL'])
     .where(id: point_ids)
     .where(['is_valid = ? OR is_supporting = ?', true, true])
-    .map(&:id)
+    
+    valid_ids = valid_points.map(&:id)
       
-    valid_ids.each do |point_id|
-      review = Review.new user_id: self.id, point_id: point_id, is_active: true, current_skill: ReviewSkill::SKILLS.fetch(:grammar)
+    valid_points.each do |point|
+      review = Review.new user_id: self.id, point_id: point.id, is_active: true, current_skill: ReviewSkill.first_built_grammar_skills_for_point(point)
       built_reviews.push review
     end
     
