@@ -30,4 +30,7 @@ class MailPreview < MailView
     user.set_recovering_password('recovering-password')
     UserMailer.recover_password(user)
   end
+  def administrator_notify()
+    AdministratorMailer.notify("hi, dai ca", "This is the content")
+  end
 end

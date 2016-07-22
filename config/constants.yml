@@ -56,3 +56,5 @@ slow_request_threshold:
   production: 500
   development: 1000
   test: 5000
+
+admin_email: dangquocvi@gmail.com
