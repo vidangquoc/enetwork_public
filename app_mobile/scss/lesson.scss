@@ -4,16 +4,10 @@
   cursor: pointer;
 }
 
-.translator .mark{
-  /*position: absolute;
-  top: 0px;
-  left: 0px;
-  width: 3px;
-  height: 1px;
-  background-color: green;*/
+.translator .mark{  
   position: absolute;
   top: -1.6em;
-  left: -0.7em;
+  left: -0.4em;
   opacity: 0.5;
   z-index: 1;
   border: solid green 1px;
@@ -27,15 +21,7 @@
   font-weight: normal;
 }
 
-.translator .tooltip-trigger{
-  /*position: absolute;
-  top: -0.3em;
-  left: -0.3em;
-  height:2em;
-  width: 3em;
-  background-color: gray;
-  opacity: 0.00;
-  z-index: 1;*/
+.translator .tooltip-trigger{  
   position: absolute;
   top: -1.9em;
   left: -1em;    
@@ -78,6 +64,8 @@ table{
 td, th{
   padding-top: 1.5em;
   padding-bottom: 0.5em;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
   border: none;
 }
 
