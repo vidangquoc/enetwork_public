@@ -9892,7 +9892,7 @@ button.close {
 #display_screen {
   position: relative; }
 
-#review_pane {
+#display_screen #review_pane {
   display: inline-block;
   width: 100%;
   max-width: 600px;
@@ -9903,52 +9903,52 @@ button.close {
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%); }
 
-#bottom_btns {
+#display_screen #bottom_btns {
   display: inline-block;
   position: absolute;
   bottom: 3px;
   text-align: center;
   width: 100%; }
 
-#level_container {
+#display_screen #level_container {
   position: absolute;
   top: 0.3em;
   left: 0.3em; }
 
-#level_container div {
+#display_screen #level_container div {
   float: left; }
 
-#current_level img {
+#display_screen #current_level img {
   width: 100%;
   height: 100%;
   vertical-align: top; }
 
-div#current_score {
+#display_screen div#current_score {
   padding-left: 0.3em;
   font-size: 0.8em; }
 
-#number_of_points_container {
+#display_screen #number_of_points_container {
   position: absolute;
   top: 0.3em;
   right: 0.3em;
   font-size: 0.8em; }
 
-.review_progess {
+#display_screen .review_progess {
   display: inline-block;
   float: left; }
 
-em.point_type {
+#display_screen em.point_type {
   font-size: 0.8em; }
 
-.recorded ins {
+#display_screen .recorded ins {
   color: #11c1f3;
   text-decoration: none; }
 
-.recorded del {
+#display_screen .recorded del {
   color: #ef473a;
   font-size: small; }
 
-.recorded .noselect {
+#display_screen .recorded .noselect {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   -khtml-user-select: none;
@@ -9956,25 +9956,25 @@ em.point_type {
   -ms-user-select: none;
   user-select: none; }
 
-#review_pane .big-icon {
+#display_screen .big-icon {
   font-size: 2em;
   cursor: pointer; }
 
-#review_pane .spelling {
+#display_screen .spelling {
   margin-top: 0.5em; }
 
-#review_pane #speaker {
+#display_screen #speaker {
   margin-right: 0.7em; }
 
-#review_pane #first_listening {
+#display_screen #first_listening {
   text-align: center; }
 
-#review_pane #first_listening i {
+#display_screen #first_listening i {
   font-size: 4em;
   line-height: 1em;
   cursor: pointer; }
 
-#review_pane .answer_input {
+#display_screen .answer_input {
   font-size: 1em;
   border-right: none;
   border-left: none;
@@ -9982,6 +9982,15 @@ em.point_type {
   border-bottom: 1px lightgray solid;
   color: darkgray;
   width: 4em; }
+
+#display_screen .content {
+  position: relative;
+  line-height: 1.7em; }
+
+#display_screen .content .right_button {
+  position: absolute;
+  right: 0.1em;
+  top: 0.5em; }
 
 .translator {
   position: relative;

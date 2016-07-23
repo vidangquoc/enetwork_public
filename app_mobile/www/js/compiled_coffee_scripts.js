@@ -1161,6 +1161,9 @@ app.controller('LoggedLayoutCtrl', [
         return $window.location.reload(true);
       });
     };
+    $scope.go_back = function() {
+      return $window.history.back();
+    };
     if (platform.is_mobile_app()) {
       $injector.get('pushNotificationHandler').init();
       $ionicPopup = $injector.get('$ionicPopup');

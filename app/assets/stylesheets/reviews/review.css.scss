@@ -107,10 +107,6 @@
     margin: 10px 0px
   }
   
-  .google_search_link{
-    font-size: small
-  }
-  
   #teasersModal .well{
     margin-bottom: 0;
   }
@@ -202,5 +198,16 @@
     float: left;
     display: inline-block;
   }
+  
+  .content{
+    position: relative; line-height: 1.7em
+  }
+  
+  .content .right_button{
+    position: absolute;
+    right: 0.1em;
+    top: 0.5em
+  }
+  
 }
 

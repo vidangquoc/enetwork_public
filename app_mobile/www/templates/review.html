@@ -9,59 +9,73 @@
         
         <div x-shake='review.shake_pane'>
           
-          <div  ng-show="current_point.reviewed_skill == 'spelling'">
+          <div  ng-show="current_point.reviewed_skill == 'spelling'" >
             <div class='alert alert-info'>
               Dịch sang tiếng Anh:
             </div>
-            <div class='padding_1em'>
+            
+            <div class='padding_1em content' style='padding-right:4em;'>
               <span dynamic="current_point.meaning"></span>
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
-              </em>
+              </em>              
+              <button class="button button-stable button-small button-outline right_button" x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'>
+                Xem Hình
+              </button>
             </div>
-            <div ng-show='states.show_reminding' class='alert alert-warning' >
+            
+            <div ng-show='states.show_reminding' class='alert alert-warning content' style='padding-right:5em;' >
               <strong class='calm'>{{current_point.split_content || current_point.content}}</strong>
               <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
-              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' >
-                (Xem hình minh họa)
-              </a>
               <br/>
               <span ng-show='current_point.main_example'>
                 <span class='calm small'>{{current_point.main_example.content}}</span>                
                 <br/>
                 <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
               </span>
+              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+                Chỉnh Sửa
+              </a>
             </div>
+            
             <div class='spelling'>
               <label class="item item-input">
                 <input type="text" ng-model='states.spelling' >
               </label>
             </div>
+            
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'pronouncing'">
+            
             <div class='alert alert-info'>
               Đọc từ tiếng anh của:
             </div>
-            <div class='padding_1em'>
+            
+            <div class='padding_1em content' style='padding-right:4em;'>
               <span dynamic="current_point.meaning"></span>
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
               </em>
+              <button class="button button-stable button-small button-outline right_button" x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'>
+                Xem Hình
+              </button>
             </div>
-            <div ng-show='states.show_reminding' class='alert alert-warning' >
+            
+            <div ng-show='states.show_reminding' class='alert alert-warning content' style='padding-right:5em;' >
               <strong class='calm'>{{current_point.split_content || current_point.content}}</strong>
               <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
-              <a class='google_search_link' x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}' >
-                (Xem hình minh họa)
-              </a>
               <br/>
               <span ng-show='current_point.main_example'>
                 <span class='calm small'>{{current_point.main_example.content}}</span>                
                 <br/>
                 <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
               </span>
+              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+                Chỉnh Sửa
+              </a>
             </div>
+              
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'grammar'">
@@ -90,22 +104,30 @@
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'translating'">
+            
             <div class='alert alert-info'>
               Dịch sang tiếng Anh:
             </div>
+            
             <div class='padding_1em'>
               {{current_point.main_example.meaning}}
             </div>
-            <div class='alert alert-warning'  ng-show='states.show_reminding'>
+            
+            <div class='alert alert-warning content' style='padding-right:5em;'  ng-show='states.show_reminding'>
               <div class='recorded'>
                 <span class='calm' word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
               </div>
+              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+                Chỉnh Sửa
+              </a>
             </div>
+            
             <div class='spelling'>
               <label class="item item-input" >
                 <input type="text" ng-model='states.spelling' >
               </label>
             </div>
+            
           </div>
           
           <div  ng-show="current_point.reviewed_skill == 'speaking'">

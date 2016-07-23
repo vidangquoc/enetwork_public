@@ -26,7 +26,9 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
       $window.location.reload(true)
       
     )
-    
+  
+  $scope.go_back = -> $window.history.back();
+  
   if platform.is_mobile_app()
     
     #Initialize push notification

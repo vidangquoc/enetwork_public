@@ -1,14 +1,17 @@
 .section.alert.alert-info.review_title
-	Hãy dịch câu sau sang tiếng Anh:
+  Hãy dịch câu sau sang tiếng Anh:
 
 .section
-	{{current_point.main_example.meaning}}
+  {{current_point.main_example.meaning}}
 	
-.section.translating_reminded.alert.alert-warning{'ng-show' => 'states.show_reminding'}
+.section.content.translating_reminded.alert.alert-warning{'ng-show' => 'states.show_reminding', style: 'padding-right: 6em'}
 
-	%span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"}
+  %span{"x-word-diff-many" => "", :left_obj => "states.spelling", :right_objs => "states.example_alternatives"}
+  
+  %a.btn.btn-default.right_button{'ng-show' => "current_point.is_private", href: '#/edit_point?point_id={{current_point.id}}'}
+    Điều Chỉnh
 
 .spelling_section.form-group
 
-	%input.form-control{"ng-model" => 'states.spelling', autocomlete: 'off', 'x-stop-propagating-of-back-and-forward-keys-keyup-event' => true, 'x-focus-by' => 'states.focus_input'}
+  %input.form-control{"ng-model" => 'states.spelling', autocomlete: 'off', 'x-stop-propagating-of-back-and-forward-keys-keyup-event' => true, 'x-focus-by' => 'states.focus_input'}
 	
