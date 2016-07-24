@@ -263,7 +263,7 @@ class << Point
     existing_review = Review.find_by(point_id: point, user_id: user_id)
     if existing_review.nil?
       transaction do
-        review = Review.create point_id: point_id, user_id: user_id, current_skill: ReviewSkill.first_built_grammar_skills_for_point(point)
+        review = Review.create point_id: point_id, user_id: user_id
         ReviewSkill.import ReviewSkill.build_skills_for_review(review)
       end
     else

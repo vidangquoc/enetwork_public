@@ -325,20 +325,14 @@ describe Point do
         expect(point.main_example).not_to be nil
         expect(point.main_example.point_id).to be point.id
       end
-      
-      #it 'assures that the main example has a sound' do
-      #  Point.save_by_user_with_example @user.id, @built_point
-      #  point = Point.last
-      #  expect(point.reload.main_example.sound).not_to be nil
-      #end
-      
+            
       it 'adds the newly created point to user bag' do
         
         @user.belongs_to Level.one
         Point.save_by_user_with_example @user.id, @built_point
         
         expect(@user.reviews.map(&:point_id)).to include(Point.first.id)        
-        expect(@user.review_skills.count).to be 4
+        expect(@user.review_skills.count).to be 3
         expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)]).count).to be 1
         expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:pronouncing)]).count).to be 1              
         
@@ -367,14 +361,7 @@ describe Point do
         review.update_attribute :is_active, false
         Point.add_point_for_user(@point.id, @user.id)
         expect(review.reload.is_active).to be true
-      end
-      
-      it "sets 'current skill' of newly created review to translating" do
-        @point.update_attributes is_private: true
-        Point.add_point_for_user(@point.id, @user.id)
-        review = Review.first
-        expect(review.current_skill).to be ReviewSkill::SKILLS.fetch(:translating)
-      end
+      end          
           
     end
     

@@ -116,11 +116,11 @@ describe ReviewSkill do
         
       end
       
-      context "for :grammar, :translating, :speaking skills" do
+      context "for :grammar, :translating skills" do
         
         it "increases review_due_date by 2 if effectively_reviewed_times is less than or equal to 2" do
           
-          [:grammar, :translating, :speaking].each do |skill_symbol|
+          [:grammar, :translating].each do |skill_symbol|
             
             data = {
               1 => 2,
@@ -138,7 +138,7 @@ describe ReviewSkill do
         
         it 'updates review_due_date for spelling skill according to spacing factor if effectively_reviewed_times is greater than or equal to 3' do
           
-          [:grammar, :translating, :speaking].each do |skill_symbol|
+          [:grammar, :translating].each do |skill_symbol|
             
             spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
             
@@ -210,39 +210,6 @@ describe ReviewSkill do
       end
           
     end
-    
-    describe 'update_current_skill_of_parent_review' do
-      
-      before :each do
-        @review_skill.belongs_to(Review.one, :assoc).belongs_to Point.one
-      end
-      
-      it "changes current_skill attribute of parent review from 'grammar' to 'translating'" do
-        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:grammar), effectively_reviewed_times: 3
-        @review_skill.update_current_skill_of_parent_review
-        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:translating)
-      end
-      
-      it "changes current_skill attribute of parent review from 'translating' to 'speaking'" do
-        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:translating), effectively_reviewed_times: 3
-        @review_skill.update_current_skill_of_parent_review
-        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:speaking)
-      end
-      
-      it "changes current_skill attribute of parent review from 'speaking' to 'listening'" do
-        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:speaking), effectively_reviewed_times: 3
-        @review_skill.update_current_skill_of_parent_review
-        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:listening)
-      end
-      
-      it "does not set current_skill attribute exceed the highest skill of the point" do
-        @review_skill.update_attributes skill: ReviewSkill::SKILLS.fetch(:speaking), effectively_reviewed_times: 3
-        @review_skill.review.point.update_attributes is_private: true
-        @review_skill.update_current_skill_of_parent_review
-        expect(@review_skill.review.current_skill).to be ReviewSkill::SKILLS.fetch(:speaking)
-      end
-      
-    end
         
     describe 'process_review' do
       
@@ -253,7 +220,6 @@ describe ReviewSkill do
         expect(@review_skill).to receive :increase_reviewed_times
         expect(@review_skill).to receive :update_last_reviewed_date 
         expect(@review_skill).to receive(:update_reminded_times).with(0)
-        expect(@review_skill).to receive :update_current_skill_of_parent_review
         @review_skill.process_review(0, true)
       end
       
@@ -292,7 +258,7 @@ describe ReviewSkill do
         
         point.update_attributes is_private: false, is_valid: true
         
-        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:grammar)
+        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:translating)
         
         point.update_attributes is_private: false, is_valid: false, is_supporting: true
         
@@ -313,7 +279,7 @@ describe ReviewSkill do
       
       it 'builds skills correctly for supporting points' do
         
-        @point.update_attributes is_valid: false, is_supporting: true
+        @point.update_attributes is_private: false, is_valid: false, is_supporting: true
         
         skills = ReviewSkill.build_skills_for_review(@review)
         
@@ -321,7 +287,6 @@ describe ReviewSkill do
           spelling: true,
           pronouncing: true,
           grammar: false,
-          speaking: false,
           translating: false,
           listening: false
         }
@@ -341,8 +306,7 @@ describe ReviewSkill do
         expected = {
           spelling: true,
           pronouncing: true,
-          grammar: true,
-          speaking: true,
+          grammar: false,
           translating: true,
           listening: true
         }
@@ -363,7 +327,6 @@ describe ReviewSkill do
           spelling: true,
           pronouncing: true,
           grammar: false,
-          speaking: true,
           translating: true,
           listening: false
         }
@@ -378,11 +341,9 @@ describe ReviewSkill do
         
         @point.update_attributes is_valid: true
         
-        skills = ReviewSkill.build_skills_for_review(@review, [:spelling, :grammar])
+        skills = ReviewSkill.build_skills_for_review(@review, [:spelling])
         
         expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 10
-        
-        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:grammar)}.effectively_reviewed_times).to be 10
         
       end
       

@@ -79,8 +79,7 @@ class User < ActiveRecord::Base
   def points_for_review(number_of_points)
 
     review_skill_ids = review_skills
-                      .due
-                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill IN (?)", [ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)]])
+                      .due                      
                       .where(["reviews.is_active = ?", true])
                       .limit(number_of_points).map(&:id)
     
@@ -92,8 +91,7 @@ class User < ActiveRecord::Base
     
   def points_for_review_early(number_of_points)
     
-    review_skill_ids = review_skills
-                      .where(["reviews.current_skill = review_skills.skill OR review_skills.skill IN (?)", [ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)]])
+    review_skill_ids = review_skills                      
                       .where(["reviews.is_active = ?", true])
                       .where(["review_skills.last_reviewed_date < ?", Date.today])
                       .order('review_skills.review_due_date ASC')
@@ -324,8 +322,7 @@ class User < ActiveRecord::Base
   def number_of_due_points
     review_skills
     .due
-    .where(['reviews.is_active = ?', true])
-    .where(['review_skills.skill = ? OR review_skills.skill = ? OR reviews.current_skill = review_skills.skill', ReviewSkill::SKILLS.fetch(:spelling), ReviewSkill::SKILLS.fetch(:pronouncing)])
+    .where(['reviews.is_active = ?', true])    
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end
     
@@ -343,7 +340,7 @@ class User < ActiveRecord::Base
     valid_ids = valid_points.map(&:id)
       
     valid_points.each do |point|
-      review = Review.new user_id: self.id, point_id: point.id, is_active: true, current_skill: ReviewSkill.first_built_grammar_skills_for_point(point)
+      review = Review.new user_id: self.id, point_id: point.id, is_active: true
       built_reviews.push review
     end
     

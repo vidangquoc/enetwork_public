@@ -4,8 +4,7 @@ class ReviewSkill < ActiveRecord::Base
     spelling:     2.5,
     pronouncing:  2.5,
     grammar:      6,
-    translating:  6,
-    speaking:     6,
+    translating:  2.5,
     listening:    2.5
   }
     
@@ -14,14 +13,13 @@ class ReviewSkill < ActiveRecord::Base
     pronouncing:  5,
     grammar:      10,
     translating:  20,
-    speaking:     30,
     listening:    40
   }
 
   SKILLS_TO_BUILD = {
-    private:    [:spelling, :pronouncing, :translating, :speaking],
+    private:    [:spelling, :pronouncing, :translating],
     supporting: [:spelling, :pronouncing],
-    valid:      [:spelling, :pronouncing, :grammar, :translating, :speaking, :listening]
+    valid:      [:spelling, :pronouncing, :translating, :listening]
   }
   
   scope :due, ->{where ['review_due_date <= ?', Date.today]}
@@ -37,7 +35,6 @@ class ReviewSkill < ActiveRecord::Base
     increase_reviewed_times
     update_last_reviewed_date
     update_reminded_times(reminded_times)
-    update_current_skill_of_parent_review
     return effectively_reviewed_times_change
   end
   
@@ -113,33 +110,6 @@ class ReviewSkill < ActiveRecord::Base
   
   def update_reminded_times(reminded_times)
     self.reminded_times += reminded_times
-  end
-  
-  def update_current_skill_of_parent_review
-    
-    return if self.effectively_reviewed_times < 3
-    return if self.review.current_skill.nil?
-    
-    point_type = if self.review.point.is_private?
-      :private
-    elsif self.review.point.is_valid?
-      :valid
-    else
-      :supporting
-    end
-    
-    available_skills = SKILLS_TO_BUILD[point_type]
-    current_skill_symbol = ReviewSkill::SKILLS.find{|key, value| value == self.skill}.first
-    current_skill_index = available_skills.index(current_skill_symbol)
-    
-    next_skill_symbol = available_skills[current_skill_index + 1]  if ! current_skill_index.nil?
-    
-    if ! next_skill_symbol.nil?
-      self.review.current_skill = SKILLS.fetch(next_skill_symbol)
-    else
-      self.review.current_skill = self.skill
-    end
-    
   end
   
   private
