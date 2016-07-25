@@ -14,7 +14,7 @@ app.directive 'insertInput',[ '$compile', '$timeout', ($compile, $timeout) ->
         
         if(scope.content?)
           
-          element.html scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' x-stop-propagating-of-back-and-forward-keys-keyup-event />")
+          element.html scope.content.replace('{...}', "<input ng-model='linkInputTo' class='answer_input' x-stop-propagating-of-backward-and-forward-keys-keyup-event />")
           
           $compile(element.contents()) scope
       
