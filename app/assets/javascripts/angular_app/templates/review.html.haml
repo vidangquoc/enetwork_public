@@ -21,6 +21,8 @@
     
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'spelling'", src: '"templates/review_spelling.html"'}
       
+      %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'dictating'", src: '"templates/review_dictating.html"'}
+      
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'pronouncing'", src: '"templates/review_pronouncing.html"'}
       
       %div{"ng-include" => true, "ng-show" => "current_point.reviewed_skill == 'grammar'",src: '"templates/review_grammar.html"'}
@@ -36,12 +38,12 @@
         %div.review_progess
           {{review.current_index + 1}}/{{review.number_of_points}}
         
-        %span{"ng-show" => '!current_point.is_private'}
+        %span{"ng-show" => "!current_point.is_private && (current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating')"}
         
           %a.btn.btn-primary{href: "#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true"}
             Xem Bài Học
         
-        %span{"ng-show" => '!states.first_listening'}
+        %span{"ng-show" => '!states.first_listening && current_point.reviewed_skill != "dictating"'}
         
           %a.btn.btn-warning.btn-primary{"ng-click" => "mark_as_unmastered()", "ng-show" => 'states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'} Chưa Nắm Vững
           

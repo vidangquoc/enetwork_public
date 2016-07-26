@@ -10,11 +10,15 @@ app.factory 'reviewedSkillBuilder', ->
       
       for point in points
                 
-        if point.reviewed_skill? && point.reviewed_skill
+        if point.reviewed_skill? && point.reviewed_skill #reviewed
           
           points_with_reviewed_skill.push(point)
+          
+          if point.reviewed_skill == 'spelling' && (point.is_private? && point.is_private) && point.main_example?
+            
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'dictating')
         
-        else
+        else #new
           
           points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
           
@@ -29,13 +33,13 @@ app.factory 'reviewedSkillBuilder', ->
           
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening']    
+      for reviewed_skill in ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']    
         
         for point in points_with_reviewed_skill
           
           points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
-      
-      points_groupped_by_skill  
+            
+      points_groupped_by_skill
     
 
     build_for_lesson_preview: (points, skills_to_build) ->

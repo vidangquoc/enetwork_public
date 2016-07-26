@@ -145,11 +145,12 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
           is_mastered = true
           
       item.is_mastered = is_mastered
-    
-    reminded_times
+      
+    #remove dictating skill because this skill exists on client side only
+    (item for item in reminded_times when item.skill_symbol != 'dictating')
     
   finish_review =->
-  
+    
     return if no_points()
     
     $scope.review_active = false
@@ -244,7 +245,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     else if $scope.current_point.reviewed_skill == 'speaking'
       play_sound()
       display_point reviewTracker.next_point()
-    else if $scope.current_point.reviewed_skill == 'listening'
+    else if $scope.current_point.reviewed_skill == 'listening' || $scope.current_point.reviewed_skill == 'dictating'
       display_point reviewTracker.next_point()
     
     invalidPointDetector.detect $scope.current_point
@@ -511,7 +512,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     stored_data = reviewDataStorer.restore()
     
-    httpApi.post('/reviews/load_points_being_reivewed', mode: stored_data.states.mode, skills: stored_data.review_data.skills).then (response)->
+    skills = (skill for skill in stored_data.review_data.skills when skill[1] != 'dictating')
+    
+    httpApi.post('/reviews/load_points_being_reivewed', mode: stored_data.states.mode, skills: skills).then (response)->
       
       $scope.states = stored_data.states
             

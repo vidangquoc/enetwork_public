@@ -78,6 +78,33 @@
               
           </div>
           
+          <div  ng-show="current_point.reviewed_skill == 'dictating'">
+            <div class='alert alert-info'>
+              Đọc lớn câu sau:
+              <span id="microphone_speaking" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'states.recorded'
+                   x-speech-trigger-id = 'microphone_speaking'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
+            </div>
+            <div class='padding_1em'>
+              {{current_point.main_example.content}}
+              <div class="recorded" ng-show="states.recorded">
+                <em>
+                  {{states.recorded}}
+                </em>                
+              </div>
+            </div>
+            <div ng-show="states.show_reminding" class='alert alert-warning' >
+              <span class='calm' >{{current_point.main_example.meaning}}</span>
+            </div>
+          </div>
+          
           <div  ng-show="current_point.reviewed_skill == 'grammar'">
             <div class='alert alert-info' ng-show="current_point.question.question_type=='choosing'">
               Chọn câu trả lời đúng:
@@ -128,36 +155,7 @@
               </label>
             </div>
             
-          </div>
-          
-          <div  ng-show="current_point.reviewed_skill == 'speaking'">
-            <div class='alert alert-info'>
-              Đọc câu tiếng anh tương ứng với câu sau:
-              <span id="microphone_speaking" class="pull-right big-icon">
-                <i class="icon"
-                   x-speech
-                   x-speech-model = 'states.recorded'
-                   x-speech-trigger-id = 'microphone_speaking'
-                   x-speech-active-classes = 'ion-ios-mic assertive'
-                   x-speech-inactive-classes = 'ion-ios-mic calm'
-                   x-speech-unavailable-classes = 'ion-ios-mic-off'
-                ></i>
-              </span>
-            </div>
-            <div class='padding_1em'>
-              {{current_point.main_example.meaning}}
-              <div class="recorded" ng-show="states.recorded">
-                <em ng-show="!states.show_reminding">
-                  {{states.recorded}}
-                </em>
-                <em ng-show="states.show_reminding" x-word-diff-many left_obj="states.recorded" x-right_objs="states.example_alternatives">
-                </em>
-              </div>
-            </div>
-            <div ng-show="states.show_reminding" class='alert alert-warning' >
-              <span class='calm' >{{current_point.main_example.content}}</span>
-            </div>
-          </div>
+          </div>                  
         
           <div ng-show="current_point.reviewed_skill == 'listening' ">
             <div class='alert alert-info' style='vertical-align:middle'>
@@ -200,7 +198,7 @@
               {{review.current_index + 1}}/{{review.number_of_points}}
             </div>
             
-            <span ng-show='!current_point.is_private'>
+            <span ng-show="!current_point.is_private && (current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating')">
               <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}'
               class='button button-calm'
             >
@@ -208,7 +206,7 @@
               </a>  
             </span>
             
-            <span ng-show='!states.first_listening'>
+            <span ng-show='!states.first_listening && current_point.reviewed_skill != "dictating"'>
               
               <a class='button button-assertive' ng-click="mark_as_unmastered()" ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'>
                 Chưa Nắm Vững
