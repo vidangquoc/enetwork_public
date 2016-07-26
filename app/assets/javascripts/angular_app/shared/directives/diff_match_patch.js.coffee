@@ -255,6 +255,15 @@ angular.module('diff-match-patch', []).factory('dmp', ->
       else
         ''
     createWordDiffHtml: (left, right, options) ->
+      
+      wordMatch = (word1, word2)->
+        
+        word1.replace(/[.,?!:;'"]+/g, '').toLowerCase() == word2.replace(/[.,?!:;'"]+/g, '').toLowerCase()
+        
+      containsOnlyPeriods = (word) ->
+        
+        word.replace(/[.,?!:;'"]+/g, '') == ''
+      
       if assertArgumentsIsStrings(left, right)
         
         diffs = diffWords(left, right)
@@ -264,13 +273,13 @@ angular.module('diff-match-patch', []).factory('dmp', ->
         for operation, index in diffs.diffs
           previous_operation = diffs.diffs[index - 1]
           next_operation = diffs.diffs[index + 1]
-          if operation[0] == -1 && next_operation? && operation[1].toLowerCase() == next_operation[1].toLowerCase()
+          if operation[0] == -1 && next_operation? && ( wordMatch(operation[1], next_operation[1]) || containsOnlyPeriods(operation[1]) )
             operation[0] = 0
-          if operation[0] == +1 && previous_operation? && operation[1].toLowerCase() == previous_operation[1].toLowerCase()
+          if operation[0] == +1 && previous_operation? && wordMatch(operation[1], previous_operation[1])
             continue
           case_insensitive_diffs.push(operation)
           
-        new diff_match_patch().diff_cleanupSemantic(case_insensitive_diffs)
+        #new diff_match_patch().diff_cleanupSemantic(case_insensitive_diffs)
         # Eliminate freak matches (e.g. blank lines)
         createHtmlFromDiffs case_insensitive_diffs, displayType.INSDEL, options
       else
