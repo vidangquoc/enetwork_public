@@ -256,11 +256,21 @@ angular.module('diff-match-patch', []).factory('dmp', ->
         ''
     createWordDiffHtml: (left, right, options) ->
       
-      wordMatch = (word1, word2)->
+      wordsMatch = (word1, word2)->
         
-        word1.replace(/[.,?!:;'"]+/g, '').toLowerCase() == word2.replace(/[.,?!:;'"]+/g, '').toLowerCase()
+        wordsAreNumbersAndMatch(word1, word2) ||
         
-      containsOnlyPeriods = (word) ->
+        wordsCaseInsensitiveMatch(word1, word2)
+      
+      wordsAreNumbersAndMatch = (word1, word2) ->
+        
+        word1 == word2 #temporary
+      
+      wordsCaseInsensitiveMatch = (word1, word2)->
+        
+        word1.toLowerCase() == word2.toLowerCase()
+        
+      wordContainsOnlyPeriods = (word) ->
         
         word.replace(/[.,?!:;'"]+/g, '') == ''
       
@@ -273,9 +283,9 @@ angular.module('diff-match-patch', []).factory('dmp', ->
         for operation, index in diffs.diffs
           previous_operation = diffs.diffs[index - 1]
           next_operation = diffs.diffs[index + 1]
-          if operation[0] == -1 && next_operation? && ( wordMatch(operation[1], next_operation[1]) || containsOnlyPeriods(operation[1]) )
+          if operation[0] == -1 && next_operation? && ( wordsMatch(operation[1], next_operation[1]) || wordContainsOnlyPeriods(operation[1]) )
             operation[0] = 0
-          if operation[0] == +1 && previous_operation? && wordMatch(operation[1], previous_operation[1])
+          if operation[0] == +1 && previous_operation? && ( wordsMatch(operation[1], previous_operation[1]) || wordContainsOnlyPeriods(operation[1]) )
             continue
           case_insensitive_diffs.push(operation)
           
