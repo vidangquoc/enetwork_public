@@ -75,6 +75,12 @@ describe ReviewSkill do
         expect(@review_skill.effectively_reviewed_times).to eq 10
       end
       
+      it "sets the number of effectively reviewed times for the skills correctly if first_learnt_without_reminding parameter is passed" do
+        first_learnt_without_reminding = true
+        @review_skill.update_effectively_reviewed_times(0, false, first_learnt_without_reminding)
+        expect(@review_skill.effectively_reviewed_times).to eq 3
+      end
+      
     end
     
     describe 'update_reminded_times' do
@@ -167,13 +173,13 @@ describe ReviewSkill do
     describe 'process_review' do
       
       it 'calls the right methods' do
-        expect(@review_skill).to receive(:update_effectively_reviewed_times).with(0, true)
+        expect(@review_skill).to receive(:update_effectively_reviewed_times).with(0, true, true)
         expect(@review_skill).to receive :update_review_due_date
         expect(@review_skill).to receive :randomize_review_due_date
         expect(@review_skill).to receive :increase_reviewed_times
         expect(@review_skill).to receive :update_last_reviewed_date 
         expect(@review_skill).to receive(:update_reminded_times).with(0)
-        @review_skill.process_review(0, true)
+        @review_skill.process_review(0, true, true)
       end
       
       it "returns the change of score" do
@@ -297,6 +303,16 @@ describe ReviewSkill do
         skills = ReviewSkill.build_skills_for_review(@review, [:spelling])
         
         expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 10
+        
+      end
+      
+      it "sets the number of effectively reviewed times for the skills correctly if no_reminded_skills parameter is passed" do
+        
+        @point.update_attributes is_valid: true
+        
+        skills = ReviewSkill.build_skills_for_review(@review, [], [:spelling])
+        
+        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 3
         
       end
       

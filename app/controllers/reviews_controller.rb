@@ -61,19 +61,25 @@ class ReviewsController < ApplicationController
       
     elsif mode == 'learning'
       
-      point_ids = reminded_times.map{|item| item['point_id'] }.uniq
-      mastered_skills = reminded_times.select{|item| item['is_mastered']}.map{|item| [item['point_id'], item['skill_symbol']] }
+      learning_data = reminded_times.map do |item|
+        {
+          point_id:         item['point_id'],
+          skill_symbol:     item['skill_symbol'].to_sym,
+          reminded_times:   item['reminded_times'].to_i,
+          is_mastered:      item['is_mastered']
+        }
+      end
       
       @number_of_due_points = 0
-      @process_review_result = current_user.put_points_to_bag(point_ids, mastered_skills)
-      @number_of_learnt_points = point_ids.count
+      @process_review_result = current_user.put_points_to_bag(learning_data)
+      @number_of_learnt_points = learning_data.map{|item| item[:point_id]}.uniq.count
       
       @new_points_to_learn = get_new_points_to_learn
       
       if @new_points_to_learn.count == 0
         @points_to_review = get_points_to_review_early
       end
-    
+      
     else
   
       reminded_times = reminded_times.map{|item| [item['skill_id'], item['reminded_times'], item['is_mastered']]}  

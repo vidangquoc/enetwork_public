@@ -328,13 +328,16 @@ class User < ActiveRecord::Base
     
   private
     
-  def find_valid_points_and_put_to_bag(point_ids, mastered_skills)
+  def find_valid_points_and_put_to_bag(learning_data, mastered_skills)
     
     built_reviews = []
+    
+    point_ids = learning_data.map{|item| item[:point_id] }.uniq
     
     valid_points = Point.joins("LEFT OUTER JOIN reviews ON points.id = reviews.point_id AND reviews.user_id = #{self.id}")
     .where(['reviews.point_id IS NULL'])
     .where(id: point_ids)
+    .where(is_private: false)
     .where(['is_valid = ? OR is_supporting = ?', true, true])
     
     valid_ids = valid_points.map(&:id)
@@ -347,8 +350,9 @@ class User < ActiveRecord::Base
     Review.import built_reviews
     
     review_skills = self.reviews.includes(:point).where(point_id: point_ids).map { |review|
-      mastered_skill_symbols = mastered_skills.map{|point_id, skill_symbol| review.point_id == point_id ? skill_symbol.to_sym : nil}.compact
-      ReviewSkill.build_skills_for_review(review, mastered_skill_symbols)      
+      mastered_skill_symbols = learning_data.map{|item| review.point_id == item[:point_id] && item[:is_mastered] ? item[:skill_symbol].to_sym : nil}.compact
+      no_reminded_skill_symbols = learning_data.map{|item| review.point_id == item[:point_id] && item[:reminded_times] == 0 ? item[:skill_symbol].to_sym : nil}.compact
+      ReviewSkill.build_skills_for_review(review, mastered_skill_symbols, no_reminded_skill_symbols)      
     }.flatten
     
     ReviewSkill.import( review_skills )

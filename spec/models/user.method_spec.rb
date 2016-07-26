@@ -321,20 +321,31 @@ describe User do
       
       @level1, @level2, @level3 = 3.Levels
       
+      @review_data = [
+        {point_id: @point1.id, skill_symbol: :spelling, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :pronouncing, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :grammar, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :translating, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :spelling, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :pronouncing, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :grammar, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :translating, reminded_times: 1, is_mastered: false},        
+      ]
+      
     end
     
-    it "adds points to user's point bag" do
+    it "adds points to user's point bag" do          
       
-      @user.put_points_to_bag(@point_ids)
+      @user.put_points_to_bag(@review_data)
       
-      expect(@point_ids - @user.points.map(&:id)).to eq []
+      expect(@user.points.map(&:id).sort).to eq [@point1.id, @point2.id].sort
       
     end
     
     it 'does not add the same point twice' do
       
-      @user.put_points_to_bag(@point_ids)
-      @user.put_points_to_bag([@point1.id])
+      @user.put_points_to_bag(@review_data)
+      @user.put_points_to_bag(@review_data)
       
       expect(@user.points.size).to be 2
       
@@ -343,7 +354,7 @@ describe User do
     it 'does not add points that are invalid and not supporting' do
       
       @point1.update_attributes is_valid: false, is_supporting: false
-      @user.put_points_to_bag(@point_ids)
+      @user.put_points_to_bag(@review_data)
       
       expect(@user.points.map(&:id)).not_to include(@point1.id)
       
@@ -351,17 +362,38 @@ describe User do
     
     it 'add valid points and supporting points' do
       
-      @point1.update_attributes is_valid: true, is_supporting: false
-      @point2.update_attributes is_valid: false, is_supporting: true
-      @user.put_points_to_bag(@point_ids)
+      @point1.update_attributes is_private: false, is_valid: true, is_supporting: false
+      @point2.update_attributes is_private: false, is_valid: false, is_supporting: true
+      @user.put_points_to_bag(@review_data)
       
       expect(@user.points.map(&:id)).to include(@point1.id)
       expect(@user.points.map(&:id)).to include(@point2.id)
       
     end
     
-    it 'sets the number of effectively reviewed times of the skills to 10 if mastered_kills parameter is passed' do
-      @user.put_points_to_bag(@point_ids, [[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+    it 'sets the number of effectively reviewed times of the skills to 3 if reminded_times param is 0' do
+      
+      @review_data[0][:reminded_times] = 0
+
+      @user.put_points_to_bag(@review_data)
+      
+      expect(
+        @user
+        .review_skills
+        .where(['reviews.point_id = ?', @point1.id])
+        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:spelling)])
+        .first
+        .effectively_reviewed_times
+      ).to be 3
+      
+    end
+    
+    it 'sets the number of effectively reviewed times of the skills to 10 if is_mastered param is true' do
+      
+      @review_data[0][:is_mastered] = true
+
+      @user.put_points_to_bag(@review_data)
+      
       expect(
         @user
         .review_skills
@@ -370,11 +402,12 @@ describe User do
         .first
         .effectively_reviewed_times
       ).to be 10
+      
     end
     
     it 'calls ReviewSkill#build_skills to build new skills' do
       
-      @user.put_points_to_bag(@point_ids)
+      @user.put_points_to_bag(@review_data)
       
       review_id = @user.reviews.first.id
       
@@ -398,11 +431,11 @@ describe User do
     end  
     
     it "updates user's score" do
-      expect{@user.put_points_to_bag(@point_ids)}.to change{@user.score}.by(8) # 2 points x 4 = 8
+      expect{@user.put_points_to_bag(@review_data)}.to change{@user.score}.by(8) # 2 points x 4 = 8
     end
     
     it "returns added score" do
-      result = @user.put_points_to_bag(@point_ids)
+      result = @user.put_points_to_bag(@review_data)
       expect(result[:added_score]).to be 8 # 2 points x 4 = 8
     end
     
@@ -410,13 +443,14 @@ describe User do
       
       it "updates the user's current lesson" do
         
-        (lesson1, current_lesson, lesson3 = 3.Lessons)
-        .belongs_to(1.Syllabus)
-        .each_has_3_points
-        @user.update_attribute :current_lesson, current_lesson
-        point_ids = @user.current_lesson.points.map(&:id) + lesson3.points.first(2).map(&:id)
+        (*, current_lesson, lesson3 = 3.Lessons).belongs_to(1.Syllabus).each_has_3_points
         
-        @user.put_points_to_bag(point_ids)          
+        @user.update_attribute :current_lesson, current_lesson
+        
+        @point2.update_attribute :lesson, lesson3
+        
+        @user.put_points_to_bag(@review_data)
+        
         expect(@user.reload.current_lesson.id).to be lesson3.id          
         
       end
@@ -427,7 +461,7 @@ describe User do
       
       it "returns 0" do
         @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
-        result = @user.put_points_to_bag(@point_ids)
+        result = @user.put_points_to_bag(@review_data)
         expect(result[:level_changed]).to be 0
       end
       
@@ -437,7 +471,7 @@ describe User do
       
       before :each do
         @user.update_attributes level_id: @level2.id, score: @level2.highest_score - 1
-        @result = @user.put_points_to_bag(@point_ids)
+        @result = @user.put_points_to_bag(@review_data)
       end
       
       it "updates user's level" do
@@ -451,7 +485,7 @@ describe User do
     end
     
     it "creates a 'ReviewPoint' action and returns the action id" do
-      result = @user.put_points_to_bag(@point_ids)
+      result = @user.put_points_to_bag(@review_data)
       expect(UserReviewPointAction.count).to be 1
       expect(result[:action_id]).not_to be nil
     end
@@ -463,7 +497,7 @@ describe User do
       @user.has_friendships([{friend_id: @friend1.id}, {friend_id: @friend2.id}, {friend_id: @friend3.id}])
       @user.update_attributes(score: 1, level: @level1)
       
-      result = @user.put_points_to_bag(@point_ids) # + 10 score after being processed
+      result = @user.put_points_to_bag(@review_data) # + 10 score after being processed
       
       expect(result[:overcome_friends].sort).to eq [@friend1.name, @friend2.name].sort
       

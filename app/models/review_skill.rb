@@ -28,8 +28,8 @@ class ReviewSkill < ActiveRecord::Base
   
   belongs_to :review, autosave: true
   
-  def process_review(reminded_times, is_mastered = false)    
-    effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times, is_mastered)    
+  def process_review(reminded_times, is_mastered = false, first_learnt_without_reminding = false)    
+    effectively_reviewed_times_change = update_effectively_reviewed_times(reminded_times, is_mastered, first_learnt_without_reminding)    
     update_review_due_date
     randomize_review_due_date
     increase_reviewed_times
@@ -38,13 +38,17 @@ class ReviewSkill < ActiveRecord::Base
     return effectively_reviewed_times_change
   end
   
-  def update_effectively_reviewed_times(reminded_times, is_mastered = false)
+  def update_effectively_reviewed_times(reminded_times, is_mastered = false, first_learnt_without_reminding = false)
     
     old_effectively_reviewed_times = self.effectively_reviewed_times
     
     if is_mastered
       
       self.effectively_reviewed_times = 10
+      
+    elsif first_learnt_without_reminding
+      
+      self.effectively_reviewed_times = 3
       
     elsif last_reviewed_date.nil? || last_reviewed_date < Date.today
       
@@ -77,12 +81,7 @@ class ReviewSkill < ActiveRecord::Base
   def update_review_due_date()
     
     due_date = nil
-    
-    #if [:grammar, :translating, :speaking].include?(skill_symbol) and effectively_reviewed_times <= 2
-    #  due_date = today + 2.days
-    #else
-      
-    #end
+        
     due_date = today + (spacing_factor**(effectively_reviewed_times)).to_i.days 
     
     one_thousand_years_from_now = DateTime.now.to_date + 1000.years
@@ -136,13 +135,14 @@ end
 
 class << ReviewSkill
   
-  def build_skills_for_review(review, mastered_skills = [])
+  def build_skills_for_review(review, mastered_skills = [], no_reminded_skills = [])
     
     skills_to_build = get_skill_to_built(review.point)
     
     skills_to_build.map do |skill|
       is_mastered = mastered_skills.any?{|sk| sk == skill}
-      build_skill(review.id, ReviewSkill::SKILLS.fetch(skill), is_mastered)
+      no_reminded = no_reminded_skills.any?{|sk| sk == skill}
+      build_skill(review.id, ReviewSkill::SKILLS.fetch(skill), is_mastered, no_reminded)
     end
     
   end
@@ -171,11 +171,11 @@ class << ReviewSkill
     end
   end
   
-  def build_skill(review_id, skill, is_mastered = false)
+  def build_skill(review_id, skill, is_mastered = false, no_reminded = false)
     
     review_skill = ReviewSkill.new review_id: review_id, skill: skill
     
-    review_skill.process_review(0, is_mastered)
+    review_skill.process_review(0, is_mastered, no_reminded)
         
     review_skill
     
