@@ -89,76 +89,29 @@ describe ReviewSkill do
     
     describe 'update_review_due_date' do
       
-      context "for :spelling, :pronouncing, :listening skills" do
+      it 'updates review_due_date for spelling skill according to effectively_reviewed_times' do
         
-        it 'updates review_due_date for spelling skill according to effectively_reviewed_times' do
+        ReviewSkill::SKILLS.keys.each do |skill_symbol|
           
-          [:spelling, :pronouncing, :listening].each do |skill_symbol|
-            
-            spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
-            
-            data = {
-              1 => spacing_factor**(1-1),
-              2 => spacing_factor**(2-1),
-              3 => spacing_factor**(3-1),
-              4 => spacing_factor**(4-1),
-              5 => spacing_factor**(5-1),
-            }
-            
-            data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
-              review_skill = ReviewSkill.new skill: ReviewSkill::SKILLS.fetch(skill_symbol) , effectively_reviewed_times: effectively_reviewed_times
-              expect {review_skill.update_review_due_date}.to change(review_skill, :review_due_date).to(Date.today + review_due_date_from_today.days)         
-            end
-            
+          spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
+          
+          data = {
+            1 => spacing_factor**(1),
+            2 => spacing_factor**(2),
+            3 => spacing_factor**(3),
+            4 => spacing_factor**(4),
+            5 => spacing_factor**(5),
+          }
+          
+          data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
+            review_skill = ReviewSkill.new skill: ReviewSkill::SKILLS.fetch(skill_symbol) , effectively_reviewed_times: effectively_reviewed_times
+            expect {review_skill.update_review_due_date}.to change(review_skill, :review_due_date).to(Date.today + review_due_date_from_today.days)         
           end
           
         end
         
       end
-      
-      context "for :grammar, :translating skills" do
-        
-        it "increases review_due_date by 2 if effectively_reviewed_times is less than or equal to 2" do
-          
-          [:grammar, :translating].each do |skill_symbol|
-            
-            data = {
-              1 => 2,
-              2 => 2
-            }
-            
-            data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
-              review_skill = ReviewSkill.new skill: ReviewSkill::SKILLS.fetch(skill_symbol) , effectively_reviewed_times: effectively_reviewed_times
-              expect {review_skill.update_review_due_date}.to change(review_skill, :review_due_date).to(Date.today + review_due_date_from_today.days)         
-            end
-            
-          end
-          
-        end
-        
-        it 'updates review_due_date for spelling skill according to spacing factor if effectively_reviewed_times is greater than or equal to 3' do
-          
-          [:grammar, :translating].each do |skill_symbol|
-            
-            spacing_factor = ReviewSkill::SPACING_FACTORS.fetch(skill_symbol)
-            
-            data = {          
-              3 => spacing_factor**(3-1),
-              4 => spacing_factor**(4-1),
-              5 => spacing_factor**(5-1),
-            }
-            
-            data.each_pair do |effectively_reviewed_times, review_due_date_from_today|
-              review_skill = ReviewSkill.new skill: ReviewSkill::SKILLS.fetch(skill_symbol) , effectively_reviewed_times: effectively_reviewed_times
-              expect {review_skill.update_review_due_date}.to change(review_skill, :review_due_date).to(Date.today + review_due_date_from_today.days)         
-            end
-            
-          end
-          
-        end
-        
-      end
-      
+
     end
     
     describe 'randomize_review_due_date' do
@@ -254,7 +207,7 @@ describe ReviewSkill do
         
         point.update_attributes is_private: true
         
-        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:translating)
+        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
         
         point.update_attributes is_private: false, is_valid: true
         
@@ -327,7 +280,7 @@ describe ReviewSkill do
           spelling: true,
           pronouncing: true,
           grammar: false,
-          translating: true,
+          translating: false,
           listening: false
         }
         

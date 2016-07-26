@@ -3,8 +3,8 @@ class ReviewSkill < ActiveRecord::Base
   SPACING_FACTORS = {
     spelling:     2.5,
     pronouncing:  2.5,
-    grammar:      6,
-    translating:  2.5,
+    grammar:      3.5,
+    translating:  3.5,
     listening:    2.5
   }
     
@@ -17,7 +17,7 @@ class ReviewSkill < ActiveRecord::Base
   }
 
   SKILLS_TO_BUILD = {
-    private:    [:spelling, :pronouncing, :translating],
+    private:    [:spelling, :pronouncing],
     supporting: [:spelling, :pronouncing],
     valid:      [:spelling, :pronouncing, :translating, :listening]
   }
@@ -78,11 +78,12 @@ class ReviewSkill < ActiveRecord::Base
     
     due_date = nil
     
-    if [:grammar, :translating, :speaking].include?(skill_symbol) and effectively_reviewed_times <= 2
-      due_date = today + 2.days
-    else
-      due_date = today + (spacing_factor**(effectively_reviewed_times - 1)).to_i.days  
-    end
+    #if [:grammar, :translating, :speaking].include?(skill_symbol) and effectively_reviewed_times <= 2
+    #  due_date = today + 2.days
+    #else
+      
+    #end
+    due_date = today + (spacing_factor**(effectively_reviewed_times)).to_i.days 
     
     one_thousand_years_from_now = DateTime.now.to_date + 1000.years
     
