@@ -92,13 +92,16 @@
                 ></i>
               </span>
             </div>
-            <div class='padding_1em'>
+            <div class='padding_1em content' style='padding-right:5em;'>
               {{current_point.main_example.content}}
               <div class="recorded" ng-show="states.recorded">
                 <em>
                   {{states.recorded}}
                 </em>                
               </div>
+              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+                Chỉnh Sửa
+              </a>
             </div>
             <div ng-show="states.show_reminding" class='alert alert-warning' >
               <span class='calm' >{{current_point.main_example.meaning}}</span>
@@ -140,13 +143,10 @@
               {{current_point.main_example.meaning}}
             </div>
             
-            <div class='alert alert-warning content' style='padding-right:5em;'  ng-show='states.show_reminding'>
+            <div class='alert alert-warning content' ng-show='states.show_reminding'>
               <div class='recorded'>
                 <span class='calm' word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
-              </div>
-              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
-                Chỉnh Sửa
-              </a>
+              </div>              
             </div>
             
             <div class='spelling'>

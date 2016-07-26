@@ -46,7 +46,7 @@ app.factory 'reviewedSkillBuilder', ->
       
       if skills_to_build == 'all'
         
-        skills_to_build = ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening']
+        skills_to_build = ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']
       
       else
          
@@ -66,6 +66,10 @@ app.factory 'reviewedSkillBuilder', ->
             
             points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronouncing')
           
+          if skill == 'dictating'
+            
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'dictating')
+            
           if skill == 'grammar' && point.question?
         
             points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
@@ -84,7 +88,7 @@ app.factory 'reviewedSkillBuilder', ->
           
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['spelling', 'pronouncing', 'grammar', 'translating', 'speaking', 'listening']    
+      for reviewed_skill in ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']    
         
         for point in points_with_reviewed_skill
           
