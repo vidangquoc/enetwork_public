@@ -26,7 +26,7 @@ Enetwork::Application.configure do
   # eager loading libraries
   config.eager_load = false
   
-  config.serve_static_assets = true
+   config.serve_static_files = true
   
   Rails.application.routes.default_url_options[:host] = 'localhost:3000'
        
