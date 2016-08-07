@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.0.6'
+gem 'rails', '4.2.0'
 
 gem 'rubyzip', '0.9.9'
 gem 'mysql2', '~> 0.3.18'
@@ -9,7 +9,7 @@ gem 'jquery-ui-rails'
 gem 'haml-rails'
 gem 'mail'
 gem "omnicontacts"
-gem 'delayed_job', '4.0.0'
+gem 'delayed_job'
 gem 'delayed_job_active_record'
 gem "daemons"
 gem 'activerecord-import' # for bulk database insertion

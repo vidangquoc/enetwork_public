@@ -72,6 +72,8 @@ module Enetwork
     config.assets.precompile << %r(.*.(?:eot|svg|ttf|woff|woff2)$)
     config.assets.precompile += %w(application_onepage.css application_onepage.js emails.css)
     
+    config.active_record.raise_in_transactional_callbacks = true
+    
     # includes all .css .js files in app/assets
     #config.assets.precompile << Proc.new do |path|
     #  if path =~ /\.(css|js)\z/

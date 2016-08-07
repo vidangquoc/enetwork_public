@@ -65,6 +65,8 @@ describe Sound do
             end
             
             it 'creates two other sounds and destroys itself' do                           
+              
+              Log.debug(sound.inspect)
                          
               sound.fetch_data
               

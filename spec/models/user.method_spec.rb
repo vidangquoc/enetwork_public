@@ -21,24 +21,24 @@ describe User do
     
     it 'gets the right number of reviewed skills' do
       @user.review_skills.update_all review_due_date: today
-      expect(@user.points_for_review(5).count).to be 5
+      expect(@user.points_for_review(5).to_a.count).to be 5
     end
         
     it 'does not get new points' do
       @user.review_skills.update_all review_due_date: DateTime.now.tomorrow.to_date
       3.Points
-      expect(@user.points_for_review(5).count).to be 0
+      expect(@user.points_for_review(5).to_a.count).to be 0
     end
     
     it 'does not get undue reviewed skills' do
       @user.review_skills.update_all review_due_date: DateTime.now.tomorrow.to_date
-      expect(@user.points_for_review(5).count).to be 0
+      expect(@user.points_for_review(5).to_a.count).to be 0
     end
     
     it 'does not get skills that parent reviews are inactive' do
       @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
       Review.update_all is_active: false
-      expect(@user.points_for_review(5).count).to be 0
+      expect(@user.points_for_review(5).to_a.count).to be 0
     end
     
     it "returns skill name instead of skill code" do
@@ -90,7 +90,7 @@ describe User do
     end
     
     it 'gets the right number of reviewed skills' do
-      expect(@user.points_for_review_early(3).count).to be 3
+      expect(@user.points_for_review_early(3).to_a.count).to be 3
     end
     
     it 'favors skills with smaller review_due_date' do
@@ -105,7 +105,7 @@ describe User do
     it 'does not get skills that parent reviews are inactive' do
       @user.review_skills.update_all review_due_date: DateTime.now.yesterday.to_date
       Review.update_all is_active: false
-      expect(@user.points_for_review_early(5).count).to be 0
+      expect(@user.points_for_review_early(5).to_a.count).to be 0
     end
     
     it "returns skill name instead of skill code" do
