@@ -3,8 +3,8 @@ require 'spec_helper'
 describe FriendTeaser do
   
   describe 'validations' do
-    it { should validate_presence_of :selected_times }
-    it { should validate_presence_of :teasing_phase }
+    it { is_expected.to validate_presence_of :selected_times }
+    it { is_expected.to validate_presence_of :teasing_phase }
   end
   
   describe 'methods' do

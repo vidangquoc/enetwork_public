@@ -3,7 +3,7 @@ require 'spec_helper'
 RSpec.describe CommonWord, type: :model do
   
   describe "validations" do
-    it{should validate_presence_of :content}
+    it{is_expected.to validate_presence_of :content}
   end
   
   describe "methods" do

@@ -3,7 +3,7 @@ require 'spec_helper'
 describe UserEvent do
   
   describe 'validations' do
-    it { should validate_presence_of(:user_id) }
+    it { is_expected.to validate_presence_of(:user_id) }
   end
   
   describe "callbacks" do    

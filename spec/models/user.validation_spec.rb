@@ -12,7 +12,7 @@ describe User do
          
   describe 'email' do
     
-    it { should validate_presence_of(:email) }
+    it { is_expected.to validate_presence_of(:email) }
     
     it 'should accept valid emails' do
       for valid_email in %w{  user@foo.com  THE_USER@foo.bar.org  first.last@foo.jp  } do
@@ -35,7 +35,7 @@ describe User do
           
   describe 'password' do
     
-    it { should validate_presence_of :password }
+    it { is_expected.to validate_presence_of :password }
     
     it { should validate_length_of(:password).is_at_least(5).is_at_most(100) }
     
@@ -69,7 +69,7 @@ describe User do
   
   describe 'gender' do
     
-    it {  should validate_presence_of(:gender).on(:update) }
+    it {  is_expected.to validate_presence_of(:gender).on(:update) }
     
     it {  should_not validate_presence_of(:gender).on(:create) }
     
@@ -79,22 +79,22 @@ describe User do
   
   describe 'first_name' do
           
-    it { should validate_presence_of(:first_name)}
+    it { is_expected.to validate_presence_of(:first_name)}
     
   end
   
   describe 'last_name' do
           
-    it { should validate_presence_of(:last_name) }
+    it { is_expected.to validate_presence_of(:last_name) }
     
   end
   
   describe 'image_of_beloved' do
-    it { should validate_presence_of(:image_of_beloved).on(:image_of_beloved_uploader) }      
+    it { is_expected.to validate_presence_of(:image_of_beloved).on(:image_of_beloved_uploader) }      
   end
   
   describe 'relationship_to_beloved' do
-    it { should validate_presence_of(:relationship_to_beloved).on(:image_of_beloved_uploader) }      
+    it { is_expected.to validate_presence_of(:relationship_to_beloved).on(:image_of_beloved_uploader) }      
   end
   
   it { should have_db_index :email }

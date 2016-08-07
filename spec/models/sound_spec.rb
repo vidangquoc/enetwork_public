@@ -19,7 +19,7 @@ describe Sound do
   
   describe 'validations' do      
     
-    it{ should validate_presence_of :for_content }
+    it{ is_expected.to validate_presence_of :for_content }
     
     it{ should validate_uniqueness_of :for_content }
     

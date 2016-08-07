@@ -14,13 +14,13 @@ describe Point do
       FactoryGirl.create(:point)
     end      
     
-    it { should validate_presence_of(:content) }
+    it { is_expected.to validate_presence_of(:content) }
     
-    it { should validate_presence_of(:lesson_id) }
+    it { is_expected.to validate_presence_of(:lesson_id) }
     
-    it { should validate_presence_of(:meaning) }
+    it { is_expected.to validate_presence_of(:meaning) }
     
-    it { should validate_presence_of(:point_type) }
+    it { is_expected.to validate_presence_of(:point_type) }
       
   end 
   
@@ -241,7 +241,7 @@ describe Point do
         end
         
         it 'raises error if seach_in is not :all, :user_bag or :added_by_user' do
-          expect{Point.search_by_user(@user.id, search_in: 'all')}.to raise_error
+          expect{Point.search_by_user(@user.id, search_in: 'all')}.to raise_error(Exception)
         end
         
       end
@@ -444,7 +444,7 @@ describe Point do
           point.content = 'new content'
           point.save
           
-          expect{ previous_sound.reload }.to raise_exception()
+          expect{ previous_sound.reload }.to raise_exception(Exception)
           
         end
         

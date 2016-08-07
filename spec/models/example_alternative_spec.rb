@@ -8,9 +8,9 @@ describe ExampleAlternative do
       FactoryGirl.create(:example_alternative)
     end      
     
-    it { should validate_presence_of(:example_id) }
+    it { is_expected.to validate_presence_of(:example_id) }
     
-    it { should validate_presence_of(:content) }
+    it { is_expected.to validate_presence_of(:content) }
         
   end
   

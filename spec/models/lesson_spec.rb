@@ -14,11 +14,11 @@ describe Lesson do
       FactoryGirl.create :lesson
     end      
     
-    it { should validate_presence_of :name }
+    it { is_expected.to validate_presence_of :name }
     
-    it { should validate_presence_of :content }
+    it { is_expected.to validate_presence_of :content }
     
-    it { should validate_presence_of :syllabus_id }
+    it { is_expected.to validate_presence_of :syllabus_id }
     
   end
   

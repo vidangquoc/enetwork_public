@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160724033544) do
+ActiveRecord::Schema.define(version: 20160807024739) do
 
   create_table "administrators", force: true do |t|
     t.string   "email"
@@ -313,7 +313,7 @@ ActiveRecord::Schema.define(version: 20160724033544) do
     t.integer  "badge"
     t.string   "device_token",      limit: 64
     t.string   "sound",                              default: "default"
-    t.string   "alert"
+    t.text     "alert"
     t.text     "data"
     t.integer  "expiry",                             default: 86400
     t.boolean  "delivered",                          default: false,     null: false
@@ -338,6 +338,8 @@ ActiveRecord::Schema.define(version: 20160724033544) do
     t.integer  "priority"
     t.text     "url_args"
     t.string   "category"
+    t.boolean  "content_available",                  default: false
+    t.text     "notification"
   end
 
   add_index "rpush_notifications", ["app_id", "delivered", "failed", "deliver_after"], name: "index_rapns_notifications_multi", using: :btree

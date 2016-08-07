@@ -710,7 +710,7 @@ describe User do
     end
     
     it 'should raise exception if {status} is not valid' do      
-      expect { @user.is_status?(:no_valid) }.to raise_exception
+      expect { @user.is_status?(:no_valid) }.to raise_exception(Exception)
     end
     
   end

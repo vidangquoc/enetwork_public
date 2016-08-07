@@ -1,9 +1,9 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.0.3'
+gem 'rails', '4.0.6'
 
 gem 'rubyzip', '0.9.9'
-gem 'mysql2'
+gem 'mysql2', '~> 0.3.18'
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
 gem 'haml-rails'
@@ -56,7 +56,7 @@ group :test, :development do
   gem 'cucumber-rails', :require => false  
   gem 'parallel_tests' # run cucumber features accross multi cpu cores
   gem 'rspec-rails'
-  gem 'shoulda-matchers', :require => false  
+  gem 'shoulda-matchers', '~> 2.0', :require => false
   gem 'capybara'
   gem 'selenium-webdriver'
   gem "capybara-webkit" # for runing javasript test without opening a browser

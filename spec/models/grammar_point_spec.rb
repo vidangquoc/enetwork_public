@@ -10,9 +10,9 @@ describe GrammarPoint do
       FactoryGirl.create(:grammar_point)
     end
     
-    it { should validate_presence_of(:lesson_id) }
+    it { is_expected.to validate_presence_of(:lesson_id) }
     
-    it { should validate_presence_of(:content) }
+    it { is_expected.to validate_presence_of(:content) }
     
   end
   

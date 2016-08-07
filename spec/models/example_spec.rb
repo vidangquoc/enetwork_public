@@ -14,11 +14,11 @@ describe Example do
       FactoryGirl.create(:example)
     end      
     
-    it { should validate_presence_of(:content) }
+    it { is_expected.to validate_presence_of(:content) }
     
-    it { should validate_presence_of(:meaning) }
+    it { is_expected.to validate_presence_of(:meaning) }
     
-    it { should validate_presence_of(:point_id) }      
+    it { is_expected.to validate_presence_of(:point_id) }      
         
   end
   

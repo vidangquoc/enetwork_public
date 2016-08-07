@@ -8,9 +8,9 @@ describe Answer do
       FactoryGirl.create(:answer)
     end      
     
-    it { should validate_presence_of(:content) }      
+    it { is_expected.to validate_presence_of(:content) }      
     
-    it { should validate_presence_of(:question_id) }
+    it { is_expected.to validate_presence_of(:question_id) }
        
   end
   

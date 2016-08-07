@@ -12,11 +12,11 @@ describe Question do
       FactoryGirl.create(:question)
     end      
     
-    it { should validate_presence_of(:content) }
+    it { is_expected.to validate_presence_of(:content) }
     
-    it { should validate_presence_of(:point_id) }
+    it { is_expected.to validate_presence_of(:point_id) }
     
-    it { should validate_presence_of(:question_type) }
+    it { is_expected.to validate_presence_of(:question_type) }
     
     it "validates 'answer' attribute correctly" do
       

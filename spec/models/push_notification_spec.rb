@@ -9,13 +9,13 @@ describe PushNotification do
       FactoryGirl.create(:push_notification)
     end      
     
-    it { should validate_presence_of(:to_user_id) }
+    it { is_expected.to validate_presence_of(:to_user_id) }
     
-    it { should validate_presence_of(:message) }
+    it { is_expected.to validate_presence_of(:message) }
     
-    it { should validate_presence_of(:to_device_keys) }
+    it { is_expected.to validate_presence_of(:to_device_keys) }
     
-    it { should validate_presence_of(:platform) }
+    it { is_expected.to validate_presence_of(:platform) }
     
   end
   

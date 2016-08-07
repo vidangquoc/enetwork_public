@@ -8,9 +8,9 @@ describe Level do
       FactoryGirl.create(:level)
     end      
     
-    it { should validate_presence_of(:name) }
+    it { is_expected.to validate_presence_of(:name) }
     
-    it { should validate_presence_of(:highest_score) }       
+    it { is_expected.to validate_presence_of(:highest_score) }       
     
     it { should validate_numericality_of(:highest_score).only_integer }    
     
