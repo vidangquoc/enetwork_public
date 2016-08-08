@@ -137,6 +137,16 @@
             
             <div class='alert alert-info'>
               Dịch sang tiếng Anh:
+              <span id="microphone_speaking" class="pull-right big-icon">
+                <i class="icon"
+                   x-speech
+                   x-speech-model = 'states.spelling'
+                   x-speech-trigger-id = 'microphone_speaking'
+                   x-speech-active-classes = 'ion-ios-mic assertive'
+                   x-speech-inactive-classes = 'ion-ios-mic calm'
+                   x-speech-unavailable-classes = 'ion-ios-mic-off'
+                ></i>
+              </span>
             </div>
             
             <div class='padding_1em'>

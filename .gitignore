@@ -19,4 +19,5 @@
 /config/live_database.yml
 *.sql
 .env
-**/.sass-cache/
+app/assets/javascripts/angular_app/app_web
+app_web
