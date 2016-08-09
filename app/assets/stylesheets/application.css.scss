@@ -9,7 +9,7 @@
  * compiled file, but it's generally better to create a new file per style scope.
  *
  *= require bootstrap_and_overrides
- *= require onepage_common
+ *= require common
  *= require reviews/review.css
  *= require lessons/show_public
  *= require pages/friends

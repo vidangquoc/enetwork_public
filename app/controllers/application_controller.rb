@@ -5,7 +5,6 @@ class ApplicationController < ActionController::Base
   before_filter :authenticate
   
   include ApplicationHelper
-  include ApplicationOnepageHelper
   include SessionsHelper
   
   protected

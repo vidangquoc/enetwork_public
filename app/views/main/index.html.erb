@@ -23,38 +23,34 @@
     <!-- Size should be 32 x 32 pixels -->
     <%#= favicon_link_tag 'images/favicon.ico', :rel => 'shortcut icon' %>
 		<%= stylesheet_link_tag "application", :media => "all" %>
-    <%= yield :extra_stylesheets %>		
-  </head>
-  <body>
-    <%= yield_or :header do %>
-    <%= render(signed_in? ? "shared/header_signedin" : "shared/header_anonymous" ) %>
-    <% end %>
-    <div class="container-fluid" id = 'main_container'>     
-      <div class="row">	
-				<%= yield %>	
-      </div>
-      <!--/row-->
-    </div>
-    <!-- /container -->
-    <%= yield_or :footer do %>    
-			<!--<div class="navbar navbar-default navbar-fixed-bottom" id='bottom_navbar'>     
-				<div class="container">		
-					<div class="navbar-header">	  
-						<a class="navbar-brand" href="#">&copy; Lavic 2012</a>
-					</div>					
-				</div>      
-			</div>--> 
-    <% end %>
-    		
-    <!--<img id='ajax_loader' style='display: none; position: absolute' src= '<%= asset_path 'ajax-loader.gif' %>' >-->
-    <!-- Javascripts
-      ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
 		<!-- Le HTML5 shim, for IE6-8 support of HTML elements -->
     <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.6.1/html5shiv.js" type="text/javascript"></script>
     <![endif]-->
     <%= javascript_include_tag "application" %>
-    <%= yield :extra_javascripts %>
+  </head>
+  
+  <body ng-app="app" ng-cloak >
+    
+		<div ui-view ></div>
+				
+		<div ng-controller="BackButtonCtrl" ng-show='show_back' class="navbar navbar-default navbar-fixed-bottom" id='back_button_container' >
+			<div class="container-fluid">
+				<a  ng-click="go_back()" id='back_button'  class='btn btn-lg btn-primary btn-large-font'>
+					<i class='fa fa-arrow-left'></i>
+				</a>
+			</div>
+		</div>
+    
+    <% template_file_paths.each_pair do |relative_path, full_path| %>
+      <script type="text/ng-template" id="<%= relative_path %>">
+        <%= render file: full_path %>
+      </script>
+    <% end %>
+    
   </body>
+  
 </html>
+
+
+

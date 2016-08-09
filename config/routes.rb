@@ -3,7 +3,7 @@ Enetwork::Application.routes.draw do
   get "friend_teasers/index"
   #get "compliments/one"
   #root :to => 'pages#home'
-  root :to => "one_page#index"
+  root :to => "main#index"
   resources :syllabuses, only: [:index]
   resources :friend_ships, only: [:create, :destroy]
   resources :users, only: [:create, :show] do

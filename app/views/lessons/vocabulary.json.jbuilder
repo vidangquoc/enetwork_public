@@ -1,1 +1,0 @@
-json.array! @lesson.points, partial: 'points/point', as: :point

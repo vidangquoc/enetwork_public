@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base  
   
-  attr_accessor :image_of_beloved_cropping_data, :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password
+  attr_accessor :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password
       
   MONTHS = (1..12).collect {|month| [month, month]}  
   DAYS = (1..31).collect {|day| [day, day] }
@@ -74,7 +74,6 @@ class User < ActiveRecord::Base
   before_create :create_confirmation_hash, :initialize_level, :initialize_current_lesson
   
   mount_uploader :avatar, AvatarUploader
-  mount_uploader :image_of_beloved, ImageOfBelovedUploader
     
   def points_for_review(number_of_points)
 

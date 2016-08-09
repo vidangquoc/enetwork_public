@@ -1,6 +1,0 @@
-- attribute = attribute.to_sym
-- if model.errors[attribute].any?
-  - id = ( id_prefix.nil? ? "#{id_prefix}_" : '' ) + "#{attribute}_error"  
-  %div.error{:id => id }
-    = model.errors[attribute][0]
-                                
