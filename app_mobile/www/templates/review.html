@@ -77,15 +77,15 @@
             </div>
               
           </div>
-          
           <div  ng-show="current_point.reviewed_skill == 'dictating'">
             <div class='alert alert-info'>
               Đọc lớn câu sau:
-              <span id="microphone_speaking" class="pull-right big-icon">
+              <span id="microphone_dictating" class="pull-right big-icon">
                 <i class="icon"
                    x-speech
                    x-speech-model = 'states.recorded'
-                   x-speech-trigger-id = 'microphone_speaking'
+                   x-on-start = "states.recorded = ''"
+                   x-speech-trigger-id = 'microphone_dictating'
                    x-speech-active-classes = 'ion-ios-mic assertive'
                    x-speech-inactive-classes = 'ion-ios-mic calm'
                    x-speech-unavailable-classes = 'ion-ios-mic-off'
@@ -94,17 +94,14 @@
             </div>
             <div class='padding_1em content' style='padding-right:5em;'>
               {{current_point.main_example.content}}
-              <div class="recorded" ng-show="states.recorded">
-                <em>
-                  {{states.recorded}}
-                </em>                
-              </div>
               <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
                 Chỉnh Sửa
               </a>
             </div>
-            <div ng-show="states.show_reminding" class='alert alert-warning' >
-              <span class='calm' >{{current_point.main_example.meaning}}</span>
+            <div class='alert alert-warning content' ng-show='states.recorded'>
+              <div class='recorded'>
+                <span word-diff-many left_obj='states.recorded' right_objs='[current_point.main_example.content || ""]'></span>
+              </div>              
             </div>
           </div>
           
@@ -155,7 +152,7 @@
             
             <div class='alert alert-warning content' ng-show='states.show_reminding'>
               <div class='recorded'>
-                <span class='calm' word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
+                <span word-diff-many left_obj='states.spelling' right_objs='states.example_alternatives'></span>
               </div>              
             </div>
             
@@ -189,16 +186,17 @@
                 <i class="calm icon ion-volume-high" ng-click="play_sound_for_first_listening();">
                 </i>
               </div>              
-              <div class="recorded" ng-show="states.recorded">
+              <div ng-show="states.recorded">
                   <em ng-show="!states.show_reminding">
                     {{states.recorded}}
                   </em>
-                  <em ng-show="states.show_reminding" x-word-diff-many left_obj="states.recorded" x-right_objs="states.example_alternatives">
-                  </em>
+                  <span ng-show="states.show_reminding">{{current_point.main_example.content}}</span>
               </div>
             </div>
             <div ng-show="states.show_reminding" class='alert alert-warning' >
-              <span class='calm'>{{current_point.main_example.content}}</span>
+              <div class='recorded'>
+                <em x-word-diff-many left_obj="states.recorded" x-right_objs="[current_point.main_example.content || '']"></em>  
+              </div>
             </div>
           </div>
           

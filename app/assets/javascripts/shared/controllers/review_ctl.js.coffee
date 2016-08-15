@@ -367,7 +367,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     correct = false
     
-    strip_input = strip_periods($scope.states.spelling)
+    strip_input = strip_periods($scope.states.spelling || '')
     
     for sentence in correct_sentences
     

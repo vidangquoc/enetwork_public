@@ -4,13 +4,14 @@ app.directive 'speech', ['dmp', '$rootScope', '$timeout', (dmp, $rootScope, $tim
   
   scope:
     speech_model: '=speechModel'
+    on_start: '&onStart'
     
   link: (scope, element, attrs) ->
     
     if annyang?
       
       start_listening = ->
-        scope.$apply -> scope.speech_model = null
+        scope.$apply(scope.on_start) if scope.on_start?
         scope.listening = true
         annyang.start(continuous: true) if ! annyang.isListening()
         element.removeClass(attrs.speechInactiveClasses).addClass(attrs.speechActiveClasses)
