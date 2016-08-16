@@ -280,15 +280,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     $scope.states.show_reminding = true
     
-    $scope.states.example_alternatives = []
-    
-    if $scope.current_point.main_example?  
-      
-      $scope.states.example_alternatives = [$scope.current_point.main_example.content]
-        
-      for alternative in $scope.current_point.main_example.alternatives
-        
-        $scope.states.example_alternatives.push(alternative.content)
+    $scope.states.example_alternatives = parse_example_alternatives()
       
     if $scope.current_point.reviewed_skill == 'grammar'
       
@@ -357,13 +349,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   translating_correct =->
     
-    correct_sentences = [$scope.current_point.main_example.content]
-      
-    for alternative in $scope.current_point.main_example.alternatives
-      
-      for parsed_alternative in exampleAlternativeParser.parse(alternative.content)
-        
-        correct_sentences.push(parsed_alternative)
+    correct_sentences = parse_example_alternatives()
     
     correct = false
     
@@ -380,6 +366,22 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         break
     
     correct    
+  
+  parse_example_alternatives = ->
+    
+    alternatives = []
+    
+    if $scope.current_point.main_example?
+    
+      alternatives = [$scope.current_point.main_example.content]
+        
+      for alternative in $scope.current_point.main_example.alternatives
+        
+        for parsed_alternative in exampleAlternativeParser.parse(alternative.content)
+          
+          alternatives.push(parsed_alternative)
+    
+    alternatives
   
   strip_periods = (content)->
     
