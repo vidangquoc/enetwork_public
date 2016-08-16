@@ -4,7 +4,7 @@ set :stage, :production
 set :branch, 'master'
 set :ssh_options, { user: 'deployer' }
 
-role :app, 'encake'
-role :web, 'encake'
-role :db, 'encake'
-role :worker, 'encake'
+role :app, 'encake.com'
+role :web, 'encake.com'
+role :db, 'encake.com'
+role :worker, 'encake.com'
