@@ -394,6 +394,8 @@ angular.module('diff-match-patch', []).factory('dmp', ->
       listener = ->
         left = scope.left || ''
         dests = scope.right || ['']
+        dests = ( (if dest? then dest else '') for dest in dests)
+        
         nearestDest = dmp.findNearestDiff(left, dests)
         iElement.html dmp.createWordDiffHtml(left + ' ', nearestDest + ' ', scope.options)
         $compile(iElement.contents()) scope
