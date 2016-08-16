@@ -41,7 +41,8 @@ gem 'daemons-rails'
 gem 'premailer-rails'
 gem 'angular-rails-templates'
 gem 'sprockets', '2.12.3'
-gem 'devise'
+#gem 'devise'
+gem 'responders', '~> 2.0'
 gem 'angular_rails_csrf'
 gem "mail_view", "~> 2.0.4"
 gem "delayed_job_recurring"
@@ -79,9 +80,9 @@ group :test, :development do
   gem 'awesome_print'
   #gem 'rack-mini-profiler'
   gem 'brakeman' #check for security holes  
-  gem 'capistrano', '~> 3.1.0'
-  gem 'capistrano-rails', '~> 1.1.0'
-  gem 'capistrano-bundler', '~> 1.1.2'
+  gem 'capistrano', '~>3.5.0'
+  gem 'capistrano-rails', '~> 1.1.7'
+  gem 'capistrano-bundler', '~> 1.1.3'
   gem 'capistrano-rvm'
   gem 'bower-rails'
 end
