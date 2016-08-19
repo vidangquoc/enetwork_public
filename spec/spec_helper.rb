@@ -91,6 +91,10 @@ Spork.prefork do
   
   end
 
+  RSpec.configure do |config|
+    config.include Request::JsonHelpers, :type => :controller
+  end
+
 end
 
 Spork.each_run do

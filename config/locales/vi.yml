@@ -201,6 +201,14 @@ vi:
             selected_times:
               blank: Hãy nhập số lần được chọn
               
+        authentication_token:
+          attributes:
+            user_id:
+              blank: Hãy cung cấp user id
+            token:
+              blank: Hãy cung cấp token
+              taken: Already used
+              
               
   test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   
