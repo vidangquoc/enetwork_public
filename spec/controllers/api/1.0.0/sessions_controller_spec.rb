@@ -17,6 +17,8 @@ describe Api::SessionsController do
         response = json_response
         
         expect(response.user.id).to be @user.id
+        expect(response.user.first_name).to eq @user.first_name
+        expect(response.user.last_name).to eq @user.last_name
         expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
         
       end
