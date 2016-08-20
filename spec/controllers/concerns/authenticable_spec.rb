@@ -17,7 +17,8 @@ describe Authenticable do
   describe "#current_user" do
     
     before do
-      @token = AuthenticationToken.create_for_user(@user.id)
+      @token = @user.create_authentication_token
+      request.headers["AUTH_USER_ID"] = @user.id
       request.headers["AUTH_TOKEN"] = @token
     end
     
@@ -47,7 +48,7 @@ describe Authenticable do
     end
     
     it "returns the newly created authentication token" do
-      expect(AuthenticationToken.find_by user_id: @user.id, token: @auth_token).not_to be nil
+      expect(@user.has_encrypted_authentication_token?(@auth_token)).to be true
     end
     
   end
@@ -69,11 +70,11 @@ describe Authenticable do
     
     before :each do
       @auth_token = authentication.sign_in(@user)
-      authentication.sign_out(@user, @auth_token)
+      authentication.sign_out(@auth_token)
     end
     
     it "destroys the authetication token" do
-      expect(AuthenticationToken.find_by user_id: @user.id, token: @auth_token).to be nil
+      expect(@user.has_encrypted_authentication_token?(@auth_token)).to be false
     end
     
     it "sets current user to nil" do
@@ -107,10 +108,11 @@ describe Authenticable, type: :controller do
     
     before :each do
       @user = FactoryGirl.create :user
-      @token = AuthenticationToken.create_for_user(@user.id)
+      @token = @user.create_authentication_token
     end
     
     it "returns error message if the authentication header is not correct" do
+      request.headers["AUTH_USER_ID"] = @user.id
       request.headers["AUTH_TOKEN"] = "wrong_token"
       get :authentication_test
       expect(json_response.message).to eql "Not authenticated!"
@@ -118,6 +120,7 @@ describe Authenticable, type: :controller do
     end
     
     it "lets the user in if the authentication header is correct" do
+      request.headers["AUTH_USER_ID"] = @user.id
       request.headers["AUTH_TOKEN"] = @token
       get :authentication_test
       should respond_with 200

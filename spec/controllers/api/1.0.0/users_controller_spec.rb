@@ -1,23 +1,22 @@
-require 'spec_helper'
+require 'spec_helper_1.0.0'
 
 describe Api::UsersController do
   
   before(:each) {
-    #request.headers['Accept'] = "application/vnd.marketplace.v1"
-    header 'API_VERSION', '1.0.0'
+    request.headers['API_VERSION'] = '1.0.0'
   }
 
   describe "GET #show" do
     
     before(:each) do
       @user = FactoryGirl.create :user
+      sign_in(@user)
       get :show, id: @user.id, format: :json
-      #get "api/1.0.0/users/#{@user.id}"
     end
 
     it "returns the information about a user on a hash" do
-      user_response = JSON.parse(response.body, symbolize_names: true)
-      expect(user_response[:email]).to eql @user.email
+      user_response = json_response
+      expect(user_response.email).to eql @user.email
     end
 
     it { should respond_with 200 }

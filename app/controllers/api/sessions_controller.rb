@@ -2,6 +2,8 @@ module Api
   
   class SessionsController < BaseController
     
+    skip_before_filter :authenticate, :only => [:create]
+    
     def create
       
       email = params[:user][:email]
@@ -23,10 +25,11 @@ module Api
       if !user.nil?
         
         if not user.is_status?(:active)
-          user.activate          
+          user.activate
         end
         
-        auth_token = AuthenticationToken.create_for_user(user.id)
+        auth_token = sign_in(user)
+        
         render json: {user: user, auth_token: auth_token}, status: :ok
         
       else
@@ -39,8 +42,7 @@ module Api
     
     def destroy
       token = params[:id]
-      auth_token = AuthenticationToken.find_by token: token
-      auth_token.destroy if !auth_token.nil?
+      sign_out(token)
       head 204
     end
       

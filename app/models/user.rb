@@ -57,6 +57,7 @@ class User < ActiveRecord::Base
   has_many :friends, :through => :friendships
   has_many :inverse_friendships, :class_name => "Friendship", :foreign_key => "friend_id", :dependent => :destroy
   has_many :inverse_friends, :through => :inverse_friendships, :source => :user
+  has_many :authentication_tokens
   #
   belongs_to :level
   
@@ -323,6 +324,52 @@ class User < ActiveRecord::Base
     .due
     .where(['reviews.is_active = ?', true])    
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
+  end
+  
+  def create_authentication_token
+    
+    created = false
+    token = 0
+    
+    while ! created
+      
+      token = rand(1000-0000-0000-000)
+      created = AuthenticationToken.create({user: self, token: token})
+      
+    end
+    
+    encrypt_password(token.to_s, self.salt)
+    
+  end
+  
+  def has_encrypted_authentication_token?(encrypted_token)
+    
+    found = false
+    
+    AuthenticationToken.where(user_id: self.id).each do |auth_token|
+      
+      if( encrypt_password(auth_token.token.to_s, self.salt) == encrypted_token)
+        found = true
+        break
+      end
+      
+    end
+      
+    found
+    
+  end
+  
+  def destroy_authentication_token(encrypted_token)
+    
+    AuthenticationToken.where(user_id: self.id).each do |auth_token|
+      
+      if( encrypt_password(auth_token.token.to_s, self.salt) == encrypted_token)
+        auth_token.destroy
+        break
+      end
+      
+    end
+    
   end
     
   private

@@ -1198,5 +1198,65 @@ describe User do
     end
     
   end
+  
+  describe "create_authentication_token" do
+      
+    before :each do
+      @user = FactoryGirl.create :user
+    end
+    
+    it "creates an authentication token for the user" do
+      
+      @user.create_authentication_token
+      
+      auth_token = AuthenticationToken.first
+      
+      expect(auth_token).not_to be nil
+      
+      expect(auth_token.user_id).to be @user.id
+      
+    end
+    
+    it "returns the newly created token" do
+      
+      expect(@user.create_authentication_token).not_to be nil
+      
+    end
+    
+  end
+  
+  describe "has_encrypted_authentication_token?" do
+    
+    before :each do
+      @user = FactoryGirl.create :user
+      @encrypted_token = @user.create_authentication_token
+    end
+    
+    it "returns true if the user has that encrypted token" do
+      expect(@user.has_encrypted_authentication_token?(@encrypted_token)).to be true
+    end
+    
+    it "returns false if the user do not has that encrypted token" do
+      expect(@user.has_encrypted_authentication_token?("wrong_token")).to be false
+    end
+    
+  end
+  
+  describe "destroy_authentication_token" do
+    
+    it "destroys the authentication token" do
+      
+      @user = FactoryGirl.create :user
+      @encrypted_token1 = @user.create_authentication_token
+      @encrypted_token2 = @user.create_authentication_token
+      
+      @user.destroy_authentication_token(@encrypted_token1)
+      
+      expect(@user.has_encrypted_authentication_token?(@encrypted_token1)).to be false
+      expect(@user.has_encrypted_authentication_token?(@encrypted_token2)).to be true
+      
+    end
+    
+  end
       
 end
