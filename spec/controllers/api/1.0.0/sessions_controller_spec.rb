@@ -14,11 +14,10 @@ describe Api::SessionsController do
         
         post :create, { user: { email: @user.email, password: "right_password" } }
         
-        auth_token = AuthenticationToken.first
         response = json_response
         
         expect(response.user.id).to be @user.id
-        expect(response.auth_token).to be auth_token.token
+        expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
         
       end
   
@@ -40,11 +39,10 @@ describe Api::SessionsController do
         
         post :create, { user: { email: @user.email, password: recovering_password } }
         
-        auth_token = AuthenticationToken.first
         response = json_response
         
         expect(response.user.id).to be @user.id
-        expect(response.auth_token).to be auth_token.token
+        expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
         
       end
 
@@ -94,12 +92,17 @@ describe Api::SessionsController do
 
     before(:each) do
       @user = FactoryGirl.create :user
-      @token = AuthenticationToken.create_for_user(@user.id)
+      @token = @user.create_authentication_token
+      
+      request.headers['AUTH_USER_ID'] = @user.id
+      request.headers['AUTH_TOKEN'] = @token
+      
       delete :destroy, id: @token
+      
     end
     
     it "destroys the authentication token" do
-      expect(AuthenticationToken.find_by token: @token).to be nil
+      expect(@user.has_encrypted_authentication_token?(@token)).to be false
       should respond_with 204
     end
 
