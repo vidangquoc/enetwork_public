@@ -2,7 +2,7 @@ module Api
     
   class UsersController < BaseController
     
-    skip_before_filter :authenticate, :only => [:create, :confirm_registration, :recover_password]
+    skip_before_filter :authenticate, :only => [:create, :recover_password]
     
     def show
       render json: User.find(params[:id])
@@ -15,20 +15,20 @@ module Api
       @user.password = User.generate_password
       
       if @user.save
-        UserMailer.confirm_registration(@user).deliver
+        UserMailer.confirm_registration(@user).deliver_now
         render json: {}
       else     
-        render json: @user.first_error([:last_name, :first_name, :email, :password, :gender, :avatar]), status: :unprocessable_entity 
+        render json: @user.errors.messages, status: :unprocessable_entity 
       end    
-      
       
     end  
       
     def update_profile
+      
       if current_user.update_attributes(user_update_params)      
         render json: {current_user: current_user.reload, message: t('users.basic_information.update_success')}
       else     
-        render json: {message: current_user.first_error([:last_name, :first_name, :nickname, :password, :password_confirmation, :gender, :avatar]).message}, status: :unprocessable_entity
+        render json: current_user.errors.messages, status: :unprocessable_entity
       end
     end
     
@@ -45,33 +45,31 @@ module Api
       else
         recovering_password = User.generate_password
         user.set_recovering_password(recovering_password)
-        UserMailer.recover_password(user).deliver
-        render json: {}
+        UserMailer.recover_password(user).deliver_now
+        render json: {message: t('users.recover_password.recovering_password_sent')}
       end
       
     end
     
     def friends
-      render json: current_user.top_friends(10)
+      render json: current_user.top_friends(100)
     end
     
     def add_point_to_bag
       Point.add_point_for_user(params[:point_id], current_user.id)
-      render json: {}
+      render json: {message: t('users.add_point_to_bag.added')}
     end
     
-    def remove_point_from_bag
+    def deactivate_point_in_bag
       review = current_user.reviews.find_by(point_id: params[:point_id])
-      if ! review.nil?
-        review.update_attribute :is_active, false 
-        render json: {}
-      end
+      review.update_attribute :is_active, false 
+      render json: {message: t('users.deactivate_point_in_bag.deactivated')}
     end
     
     private
     
     def user_params
-      params.require(:user).permit(:first_name, :middle_name, :last_name, :email, :password, :password_confirmation, :gender, :avatar)
+      params.require(:user).permit(:first_name, :last_name, :email)
     end
     
     def user_update_params

@@ -96,6 +96,7 @@ Spork.prefork do
     config.include Request::JsonHelpers, :type => :controller
     config.include Request::HeadersHelpers, :type => :controller
     config.include Request::SessionsHelpers, :type => :controller
+    config.include Request::TranslationHelpers, :type => :controller
     
     config.before(:each, type: :controller) do
       api_response_format

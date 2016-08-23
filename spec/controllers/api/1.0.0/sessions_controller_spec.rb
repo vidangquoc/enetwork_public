@@ -94,13 +94,8 @@ describe Api::SessionsController do
 
     before(:each) do
       @user = FactoryGirl.create :user
-      @token = @user.create_authentication_token
-      
-      request.headers['AUTH_USER_ID'] = @user.id
-      request.headers['AUTH_TOKEN'] = @token
-      
+      @token = sign_in(@user)
       delete :destroy, id: @token
-      
     end
     
     it "destroys the authentication token" do

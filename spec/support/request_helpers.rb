@@ -2,7 +2,14 @@ module Request
   
   module JsonHelpers
     def json_response
-      @json_response ||= RecursiveOpenStruct.new(JSON.parse(response.body, symbolize_names: true))
+      @json_response ||= begin #RecursiveOpenStruct.new(JSON.parse(response.body, symbolize_names: true))
+        json_response = JSON.parse(response.body, symbolize_names: true)
+        if(json_response.kind_of?(Array))
+          json_response.map{|item| Hashugar.new(item) }
+        else
+          Hashugar.new(json_response)
+        end
+      end
     end
   end
   
@@ -22,9 +29,19 @@ module Request
   module SessionsHelpers
     
     def sign_in(user)
-      request.headers['AUTH_TOKEN'] = AuthenticationToken.create_for_user(user.id)
+      auth_token = user.create_authentication_token
+      request.headers['AUTH_USER_ID'] = user.id
+      request.headers['AUTH_TOKEN'] = auth_token
+      auth_token
     end
     
+  end
+  
+  module TranslationHelpers
+    def validation_error_on(on)
+      model, field, validation_type = on.split('.')
+      I18n.t("activerecord.errors.models.#{model}.attributes.#{field}.#{validation_type}")
+    end
   end
   
 end

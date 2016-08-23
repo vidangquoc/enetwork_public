@@ -220,7 +220,11 @@ vi:
     recover_password:
       non_existing_account: Tài khoản này không tồn tại.
       email_required: Hãy nhập email.
-  
+      recovering_password_sent: Mật khẩu mới đã được gửi đến email của bạn
+    add_point_to_bag:
+      added: Đã thêm vào sổ từ
+    deactivate_point_in_bag:
+      deactivated: Đã loại khỏi sổ từ
   
   invitations:
     new:

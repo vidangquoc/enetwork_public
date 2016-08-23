@@ -338,7 +338,7 @@ class User < ActiveRecord::Base
       
     end
     
-    encrypt_password(token.to_s, self.salt)
+    encrypt_authentication_token(token)
     
   end
   
@@ -348,7 +348,7 @@ class User < ActiveRecord::Base
     
     AuthenticationToken.where(user_id: self.id).each do |auth_token|
       
-      if( encrypt_password(auth_token.token.to_s, self.salt) == encrypted_token)
+      if( encrypt_authentication_token(auth_token.token) == encrypted_token)
         found = true
         break
       end
@@ -363,7 +363,7 @@ class User < ActiveRecord::Base
     
     AuthenticationToken.where(user_id: self.id).each do |auth_token|
       
-      if( encrypt_password(auth_token.token.to_s, self.salt) == encrypted_token)
+      if( encrypt_authentication_token(auth_token.token) == encrypted_token)
         auth_token.destroy
         break
       end
@@ -466,8 +466,14 @@ class User < ActiveRecord::Base
     (0..15).map{ seeds[rand(seeds.length)]  }.join          
   end
   
+  def encrypt_authentication_token(token)
+    Digest::SHA1.hexdigest(token.to_s + "_" + self.salt)
+  end
+  
   def encrypt_password(passwd, salt)
+    
     Digest::SHA1.hexdigest(passwd+"_"+salt)
+    
   end
     
   def initialize_level    
