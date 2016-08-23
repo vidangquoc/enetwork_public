@@ -67,6 +67,10 @@ Enetwork::Application.routes.draw do
       end
     end
     
+    resources :user_actions, only: [] do
+      put :update_teaser
+    end
+    
   end
   
 end
