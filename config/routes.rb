@@ -43,10 +43,8 @@ Enetwork::Application.routes.draw do
   resources :friend_teasers, only: [:index]
   resources :device_keys, only: [:create]
     
-  get 'about_us' => 'pages#about_us'
-  match '/contacts/:importer/callback' => 'invitations#importer_callback', :as => :contacts_callback, via: [:get, :post]
-  match '/contacts/failure' => 'invitations#get_contacts_fail', as: :get_contacts_failure, via: [:get, :post]
-  match 'update_basic_information' => 'users#update_basic_information', via: [:put, :patch]
+  #match '/contacts/:importer/callback' => 'invitations#importer_callback', :as => :contacts_callback, via: [:get, :post]
+  #match '/contacts/failure' => 'invitations#get_contacts_fail', as: :get_contacts_failure, via: [:get, :post]
   get 'sounds/:id/:version' => 'sounds#show' , as: :sound
   
   if Rails.env.development?
@@ -70,6 +68,8 @@ Enetwork::Application.routes.draw do
     resources :user_actions, only: [] do
       put :update_teaser
     end
+    
+    get 'sounds/:id/:version' => 'sounds#show' , as: :sound
     
   end
   
