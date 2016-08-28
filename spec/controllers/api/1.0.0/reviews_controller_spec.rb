@@ -123,6 +123,16 @@ describe Api::ReviewsController do
     
   end
   
+  describe "GET #process_review" do
+    
+    context "current mode is reviewing" do
+      
+      
+      
+    end
+    
+  end
+  
   def assert_returned_point_data(point)
     
     expect(point.reviewed_skill).not_to be nil
