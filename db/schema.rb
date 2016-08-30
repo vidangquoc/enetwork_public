@@ -42,8 +42,6 @@ ActiveRecord::Schema.define(version: 20160828151154) do
     t.text   "content", limit: 65535
   end
 
-<<<<<<< 564975dd915bb6ef1f504fb27f5251310e059722
-=======
   create_table "authentication_tokens", force: :cascade do |t|
     t.integer  "user_id",    limit: 4
     t.integer  "token",      limit: 8
@@ -52,7 +50,6 @@ ActiveRecord::Schema.define(version: 20160828151154) do
 
   add_index "authentication_tokens", ["token"], name: "index_authentication_tokens_on_token", using: :btree
 
->>>>>>> Finish with authentication tokens
   create_table "common_word_meaning_groups", force: :cascade do |t|
     t.string "name", limit: 255
   end
