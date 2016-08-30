@@ -83,15 +83,9 @@ ActiveRecord::Schema.define(version: 20160828151154) do
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
-<<<<<<< 564975dd915bb6ef1f504fb27f5251310e059722
     t.integer  "priority",   limit: 4,        default: 0
     t.integer  "attempts",   limit: 4,        default: 0
     t.text     "handler",    limit: 16777215
-=======
-    t.integer  "priority",   limit: 4,     default: 0
-    t.integer  "attempts",   limit: 4,     default: 0
-    t.text     "handler",    limit: 65535
->>>>>>> Finish with authentication tokens
     t.text     "last_error", limit: 65535
     t.datetime "run_at"
     t.datetime "locked_at"
