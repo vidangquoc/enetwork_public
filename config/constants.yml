@@ -23,12 +23,12 @@ yahoo_mail_contacts:
 number_of_new_points_to_learn:
   production: 7
   development: 3
-  test: 3
+  test: 2
   
 number_of_skills_for_reviewing:
   production: 15
   development: 6
-  test: 6
+  test: 4
     
 system_email: Encake<no-reply@encake.com>
 

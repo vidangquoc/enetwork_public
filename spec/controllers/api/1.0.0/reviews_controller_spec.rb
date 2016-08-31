@@ -3,29 +3,36 @@ require 'spec_helper_1.0.0'
 describe Api::ReviewsController do
   
   render_views
-  
+
+  before :each do
+      
+    4.Levels
+    2.Lessons.belongs_to(2.Syllabus).each_has_3_points
+    populate_associated_objects_for_points
+    
+    @user = User.one
+    @user.belongs_to Level.first
+    @user.belongs_to_current_lesson Lesson.second
+    
+    sign_in @user
+    
+  end
+
   describe "GET #init_review" do
     
     before :each do
-      
-      3.Levels
-      @user = User.one
       @user.belongs_to Level.second
-      sign_in @user
-      
     end
     
     context "there are due skills" do
     
       before :each do
         
-        @user.has_10_reviews(:assoc).belongs_to(10.Points)
+        @user.has_3_reviews(:assoc).belongs_to(Point.limit(3).to_a)
         Review.all.each do |review|
           review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill}})
         end
-        
-        populate_associated_objects_for_points
-      
+             
         get :init_review
         
       end
@@ -51,14 +58,7 @@ describe Api::ReviewsController do
     context "there are no due skills and there are new points to learn" do
       
       before :each do
-        
-        3.Lessons.belongs_to(2.Syllabus).each_has_5_points
-        @user.belongs_to_current_lesson Lesson.second
-        
-        populate_associated_objects_for_points
-        
         get :init_review
-        
       end
       
       it "returns correct data" do
@@ -83,9 +83,6 @@ describe Api::ReviewsController do
       
       before :each do
         
-        3.Lessons.belongs_to(2.Syllabus).each_has_5_points
-        @user.belongs_to_current_lesson Lesson.second
-        
         @user.has_reviews(Point.all.map{ |point| {point_id: point.id} }, :assoc)
         Review.all.each do |review|
           review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill}})
@@ -96,8 +93,6 @@ describe Api::ReviewsController do
                                        review_due_date: Date.today + 20.days,
                                        last_reviewed_date: Date.today - 2.days
                                     });
-        
-        populate_associated_objects_for_points
         
         get :init_review
         
@@ -127,8 +122,323 @@ describe Api::ReviewsController do
     
     context "current mode is reviewing" do
       
+      before :each do
+          
+        @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to Point.limit(2).to_a
+        
+        @spelling_1, @pronouncing_1, @translating_1 = @review1.has_review_skills([
+          {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+          {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+          {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        ], :assoc)
+        
+        @spelling_2, @pronouncing_2, @translating_2 = @review2.has_review_skills([
+          {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+          {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+          {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        ], :assoc)
+        
+      end
+
+      context "there will still be due skills after review data is processed" do
+                
+        it "return correct data" do
+                
+          @review_data = [
+            {'skill_id' => @spelling_1.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @translating_2.id, 'reminded_times' => 0, 'is_mastered' => false},
+          ]
+          
+          post :process_review, mode: 'reviewing', reminded_times: @review_data
+        
+          should respond_with 200
+          
+          response_data = json_response
+          
+          process_review_result = response_data.process_review_result
+          
+          expect(process_review_result.score_change).not_to be nil
+          expect(process_review_result.level_changed).not_to be nil
+          expect(process_review_result.overcome_friends).not_to be nil
+          expect(process_review_result.action_id).not_to be nil
+          
+          @user.reload
+          expect(response_data.around_levels).to eq nil
+          expect(response_data.score).to eq @user.score
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.learn_points).to eq nil
+          expect(response_data.points.count).to eq Constants.number_of_skills_for_reviewing
+          expect(response_data.new_points).to eq []
+          
+          assert_returned_point_data(response_data.points.first)
+        
+        end
       
+        it "returns around levels if current level changes" do
+          
+          @review_data = [
+            {'skill_id' => @spelling_1.id, 'reminded_times' => 0, 'is_mastered' => false}, # + 1 score after being processed
+            {'skill_id' => @pronouncing_2.id, 'reminded_times' => 0, 'is_mastered' => false}, # + 1 score after being processed
+          ]
+          
+          @user.update_attributes score: @user.level.highest_score - 1
+          
+          post :process_review, mode: 'reviewing', reminded_times: @review_data
+          
+          expect(json_response.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          
+        end
       
+      end
+    
+      context "there will be no due skills after review data is processed" do
+      
+        before :each do
+          
+          @review_data = [
+            {'skill_id' => @spelling_1.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @pronouncing_1.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @translating_1.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @spelling_2.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @pronouncing_2.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => @translating_2.id, 'reminded_times' => 0, 'is_mastered' => false},
+          ]
+          
+        end
+        
+        it "return correct data" do
+          
+          post :process_review, mode: 'reviewing', reminded_times: @review_data
+        
+          should respond_with 200
+          
+          response_data = json_response
+          
+          process_review_result = response_data.process_review_result
+          
+          expect(process_review_result.score_change).not_to be nil
+          expect(process_review_result.level_changed).not_to be nil
+          expect(process_review_result.overcome_friends).not_to be nil
+          expect(process_review_result.action_id).not_to be nil
+          
+          @user.reload
+          expect(response_data.around_levels).to eq nil
+          expect(response_data.score).to eq @user.score
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.learn_points).to eq nil
+          expect(response_data.points).to eq []
+          expect(response_data.new_points.count).to eq Constants.number_of_new_points_to_learn
+          
+          assert_returned_point_data(response_data.new_points.first)
+        
+        end
+      
+        it "returns around levels if current level changes" do
+          
+          @user.update_attributes score: @user.level.highest_score - 1
+          
+          post :process_review, mode: 'reviewing', reminded_times: @review_data
+          
+          expect(json_response.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          
+        end
+      
+      end
+    
+    end
+    
+    context "current mode is learning" do
+      
+      context "there will still be new points to learn after learning data is processed" do
+      
+        before :each do
+          
+          @point1, @point2 = Point.limit(2)
+          
+          @learning_data = [
+            {'point_id' => @point1.id, 'skill_symbol' => 'spelling', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point1.id, 'skill_symbol' => 'pronouncing', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point1.id, 'skill_symbol' => 'grammar', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point1.id, 'skill_symbol' => 'translating', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point2.id, 'skill_symbol' => 'spelling', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point2.id, 'skill_symbol' => 'pronouncing', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point2.id, 'skill_symbol' => 'grammar', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point2.id, 'skill_symbol' => 'translating', 'reminded_times' => '1', 'is_mastered' => false}
+          ]
+          
+        end
+        
+        it "returns correct data" do
+          
+          post :process_review, mode: 'learning', reminded_times: @learning_data
+        
+          should respond_with 200
+          
+          response_data = json_response
+          
+          process_review_result = response_data.process_review_result
+          
+          expect(process_review_result.added_score).not_to be nil
+          expect(process_review_result.level_changed).not_to be nil
+          expect(process_review_result.overcome_friends).not_to be nil
+          expect(process_review_result.action_id).not_to be nil
+          
+          @user.reload
+          expect(response_data.around_levels).to eq nil
+          expect(response_data.score).to eq @user.score
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.learn_points).to eq nil
+          expect(response_data.points).to eq []
+          expect(response_data.new_points.count).to eq Constants.number_of_new_points_to_learn
+          
+          assert_returned_point_data(response_data.new_points.first)
+          
+        end
+        
+        it "returns around levels if current level changes" do
+          
+          @user.update_attributes score: @user.level.highest_score - 1
+          
+          post :process_review, mode: 'learning', reminded_times: @learning_data
+          
+          expect(json_response.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          
+        end
+      
+      end
+    
+      context "there will be no new points to learn after learning data is processed" do
+      
+        before :each do
+          
+          @user.has_3_reviews(:assoc).belongs_to(Point.order('id').limit(3).to_a)
+          Review.all.each do |review|
+            review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill, review_due_date: today + 3.days}})
+          end
+        
+          @point4, @point5 = Point.offset(3).limit(2)
+          
+          Point.all.offset(5).destroy_all
+          
+          @learning_data = [
+            {'point_id' => @point4.id, 'skill_symbol' => 'spelling', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point4.id, 'skill_symbol' => 'pronouncing', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point4.id, 'skill_symbol' => 'grammar', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point4.id, 'skill_symbol' => 'translating', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point5.id, 'skill_symbol' => 'spelling', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point5.id, 'skill_symbol' => 'pronouncing', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point5.id, 'skill_symbol' => 'grammar', 'reminded_times' => '1', 'is_mastered' => false},
+            {'point_id' => @point5.id, 'skill_symbol' => 'translating', 'reminded_times' => '1', 'is_mastered' => false}
+          ]
+          
+        end
+        
+        it "returns correct data" do
+          
+          post :process_review, mode: 'learning', reminded_times: @learning_data
+        
+          should respond_with 200
+          
+          response_data = json_response
+          
+          process_review_result = response_data.process_review_result
+          
+          expect(process_review_result.added_score).not_to be nil
+          expect(process_review_result.level_changed).not_to be nil
+          expect(process_review_result.overcome_friends).not_to be nil
+          expect(process_review_result.action_id).not_to be nil
+          
+          @user.reload
+          expect(response_data.around_levels).to eq nil
+          expect(response_data.score).to eq @user.score
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.learn_points).to eq nil
+          expect(response_data.points.count).to eq Constants.number_of_skills_for_reviewing
+          expect(response_data.new_points).to eq []
+          
+          assert_returned_point_data(response_data.points.first)
+          
+        end
+        
+        it "returns around levels if current level changes" do
+          
+          @user.update_attributes score: @user.level.highest_score - 1
+          
+          post :process_review, mode: 'learning', reminded_times: @learning_data
+          
+          expect(json_response.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          
+        end
+      
+      end
+      
+    end
+    
+    context "current mode is reviewing_early" do
+      
+      context "there will still be new points to learn after learning data is processed" do
+      
+        before :each do
+          
+          number_of_points = 5
+          
+          @user.has_3_reviews(:assoc).belongs_to(Point.limit(number_of_points).to_a)
+          Review.all.each do |review|
+            review.has_review_skills(ReviewSkill::SKILLS.values.map{|skill| {skill: skill, review_due_date: today + 5.days}})
+          end
+          
+          Point.offset(number_of_points).destroy_all
+          
+          skill1, skill2, skill3, skill4 = @user.review_skills.limit(4).to_a
+          
+          @review_data = [
+            {'skill_id' => skill1.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => skill2.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => skill3.id, 'reminded_times' => 0, 'is_mastered' => false},
+            {'skill_id' => skill4.id, 'reminded_times' => 0, 'is_mastered' => false},
+          ]
+          
+        end
+        
+        it "returns correct data" do
+          
+          post :process_review, mode: 'reviewing_early', reminded_times: @review_data
+        
+          should respond_with 200
+          
+          response_data = json_response
+          
+          process_review_result = response_data.process_review_result
+          
+          expect(process_review_result.score_change).not_to be nil
+          expect(process_review_result.level_changed).not_to be nil
+          expect(process_review_result.overcome_friends).not_to be nil
+          expect(process_review_result.action_id).not_to be nil
+          
+          @user.reload
+          expect(response_data.around_levels).to eq nil
+          expect(response_data.score).to eq @user.score
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.learn_points).to eq nil
+          expect(response_data.points.count).to eq Constants.number_of_skills_for_reviewing
+          expect(response_data.new_points).to eq []
+          
+          assert_returned_point_data(response_data.points.first)
+          
+        end
+        
+        it "returns around levels if current level changes" do
+          
+          @user.update_attributes score: @user.level.highest_score - 1
+          
+          post :process_review, mode: 'reviewing_early', reminded_times: @review_data
+          
+          expect(json_response.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          
+        end
+      
+      end
+    
     end
     
   end

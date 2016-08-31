@@ -95,7 +95,7 @@ module Api
       
       @around_levels = current_user.reload.level.around_levels if @process_review_result[:level_changed] != 0
       
-      render template: "reviews/process_review.json"
+      render template: "api/reviews/process_review.json"
     
     end
   
