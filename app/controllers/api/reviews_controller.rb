@@ -125,7 +125,7 @@ module Api
         
         end
         
-        render template: "reviews/init_review.json"
+        render template: "api/reviews/init_review.json"
         
       else
         

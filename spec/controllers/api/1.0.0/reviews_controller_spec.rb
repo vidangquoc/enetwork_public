@@ -5,7 +5,7 @@ describe Api::ReviewsController do
   render_views
 
   before :each do
-      
+    
     4.Levels
     2.Lessons.belongs_to(2.Syllabus).each_has_3_points
     populate_associated_objects_for_points
@@ -439,6 +439,159 @@ describe Api::ReviewsController do
       
       end
     
+    end
+    
+  end
+  
+  describe "GET #load_points_being_reivewed" do
+    
+    before :each do
+      @user.belongs_to_level Level.second
+    end
+    
+    context "there is no skills in the requested skill that is reviewed today" do
+      
+      context "current review mode is learning" do
+        
+        it "returns correct data" do
+        
+          point1, point2 = Point.limit(2).to_a
+          
+          skills = [
+            [point1.id, 'spelling'], [point1.id, 'pronouncing'], [point1.id, 'grammar'], [point1.id, 'translating'],
+            [point2.id, 'spelling'], [point2.id, 'pronouncing'], [point2.id, 'grammar'], [point2.id, 'translating']
+          ]
+          
+          get :load_points_being_reivewed, mode: 'learning', skills: skills
+          
+          should respond_with 200
+          
+          response_data = json_response
+          
+          expect(response_data.mode).to eq "learning"
+          expect(response_data.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          expect(response_data.due_points).to eq 0
+          expect(response_data.total_points).to eq @user.reviews.size
+          expect(response_data.points.map(&:id)).to eq [point1.id, point2.id]
+          
+          assert_returned_point_data(response_data.points.first)
+          
+        end
+        
+      end
+      
+      context "current review mode is reviewing or reviewing_early" do
+        
+        before :each do
+          
+          point1, point2 = Point.limit(2).to_a
+          
+          @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to [point1, point2]
+          
+          @spelling_1, @pronouncing_1, @translating_1 = @review1.has_review_skills([
+            {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+            {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+            {skill: ReviewSkill::SKILLS.fetch(:translating)},
+          ], :assoc)
+          
+          @spelling_2, @pronouncing_2, @translating_2 = @review2.has_review_skills([
+            {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+            {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+            {skill: ReviewSkill::SKILLS.fetch(:translating)},
+          ], :assoc)
+          
+          @skills = [
+            [point1.id, 'spelling'],
+            [point1.id, 'pronouncing'],
+            [point2.id, 'spelling'],
+            [point2.id, 'translating'],
+          ]
+          
+        end
+        
+        context "current review mode is reviewing" do
+          
+          it "returns correct data" do
+          
+            get :load_points_being_reivewed, mode: 'reviewing', skills: @skills
+            
+            should respond_with 200
+            
+            response_data = json_response
+            
+            expect(response_data.mode).to eq "reviewing"
+            expect(response_data.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+            expect(response_data.due_points).to eq @user.number_of_due_points
+            expect(response_data.total_points).to eq @user.reviews.size
+            expect(response_data.points.map{|point| [point.id, point.reviewed_skill] }).to eq @skills
+            
+            assert_returned_point_data(response_data.points.first)
+            
+          end
+          
+        end
+        
+        context "current review mode is reviewing_early" do
+          
+          it "returns correct data" do
+          
+            get :load_points_being_reivewed, mode: 'reviewing_early', skills: @skills
+            
+            should respond_with 200
+            
+            response_data = json_response
+            
+            expect(response_data.mode).to eq "reviewing_early"
+            expect(response_data.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+            expect(response_data.due_points).to eq @user.number_of_due_points
+            expect(response_data.total_points).to eq @user.reviews.size
+            expect(response_data.points.map{|point| [point.id, point.reviewed_skill] }).to eq @skills
+            
+            assert_returned_point_data(response_data.points.first)
+            
+          end
+          
+        end
+            
+      end
+      
+    end
+    
+    context "there is no skills in the requested skill that is reviewed today" do
+      
+      it "returns correct status code" do
+        
+        point1, point2 = Point.limit(2).to_a
+          
+        @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to [point1, point2]
+        
+        @spelling_1, @pronouncing_1, @translating_1 = @review1.has_review_skills([
+          {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+          {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+          {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        ], :assoc)
+        
+        @spelling_2, @pronouncing_2, @translating_2 = @review2.has_review_skills([
+          {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+          {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+          {skill: ReviewSkill::SKILLS.fetch(:translating)},
+        ], :assoc)
+        
+        @skills = [
+          [point1.id, 'spelling'],
+          [point1.id, 'pronouncing'],
+          [point2.id, 'spelling'],
+          [point2.id, 'translating'],
+        ]
+        
+        @spelling_1.update_attributes last_reviewed_date: today, review_due_date: today + 10.days
+        
+        get :load_points_being_reivewed, mode: 'any', skills: @skills
+        
+        should respond_with 409
+        
+      end
+      
     end
     
   end
