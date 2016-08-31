@@ -145,7 +145,12 @@ module Api
       
       @mode = 'learning'
       
-      @points = Point.where(lesson_id: params[:lesson_id], is_private: false).where(["is_valid = ? OR is_supporting = ?", true, true]).limit(1)
+      @points = Point.where(lesson_id: params[:lesson_id], is_private: false)
+                      .where(["is_valid = ? OR is_supporting = ?", true, true])
+                      
+      if !params[:limit].nil?
+        @points = @points.limit(params[:limit].to_i)  
+      end
       
       render template: "reviews/init_review.json"
       

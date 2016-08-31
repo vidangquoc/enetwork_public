@@ -594,6 +594,64 @@ describe Api::ReviewsController do
       
     end
     
+    describe "GET load_points_of_lesson_for_previewing" do
+      
+      context "limit param is not set" do
+      
+        it "returns correct data" do
+          
+          @user.belongs_to_level Level.second
+          
+          lesson = Lesson.first
+          
+          get :load_points_of_lesson_for_previewing, lesson_id: lesson.id
+          
+          should respond_with 200
+          
+          response_data = json_response
+          
+          expect(response_data.mode).to eq "learning"
+          expect(response_data.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.total_points).to eq @user.reviews.size
+          expect(response_data.points.map(&:id).sort).to eq lesson.points.map(&:id)
+          
+          assert_returned_point_data(response_data.points.first)
+          
+        end
+        
+      end
+      
+      context "limit param is set" do
+      
+        it "returns correct data" do
+          
+          @user.belongs_to_level Level.second
+          
+          lesson = Lesson.first
+          
+          limit = 2
+          
+          get :load_points_of_lesson_for_previewing, lesson_id: lesson.id, limit: limit
+          
+          should respond_with 200
+          
+          response_data = json_response
+          
+          expect(response_data.mode).to eq "learning"
+          expect(response_data.around_levels.map(&:id)).to eq Level.first(3).map(&:id)
+          expect(response_data.due_points).to eq @user.number_of_due_points
+          expect(response_data.total_points).to eq @user.reviews.size
+          expect(response_data.points.count).to eq limit
+          
+          assert_returned_point_data(response_data.points.first)
+          
+        end
+        
+      end
+      
+    end
+    
   end
   
   def assert_returned_point_data(point)
