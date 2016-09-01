@@ -152,7 +152,7 @@ module Api
         @points = @points.limit(params[:limit].to_i)  
       end
       
-      render template: "reviews/init_review.json"
+      render template: "api/reviews/init_review.json"
       
     end
       
