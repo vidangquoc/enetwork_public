@@ -3,9 +3,7 @@ require 'spec_helper'
 describe Point do
   
   before :each do
-    allow(Network::TextToSpeech).to receive(:word_to_speech).and_return(nil)
-    allow(Network::TextToSpeech).to receive(:phase_to_speech).and_return(nil)
-    allow(Network::WordPronunciation).to receive(:fetch_for).and_return({possible_pronunciations: ['lʌv', 'lap'], valid_pronunciation: 'lʌv'});
+    stub_network_calls_that_get_data_for_points
   end
   
   describe 'validations' do

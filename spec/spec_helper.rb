@@ -97,6 +97,8 @@ Spork.prefork do
     config.include Request::HeadersHelpers, :type => :controller
     config.include Request::SessionsHelpers, :type => :controller
     config.include Request::TranslationHelpers, :type => :controller
+    config.include CommonHelper::Helpers, :type => :controller
+    config.include CommonHelper::Helpers, :type => :model
     
     config.before(:each, type: :controller) do
       api_response_format
@@ -110,12 +112,4 @@ Spork.each_run do
   # This code will be run each time you run your specs.
   require 'factory_girl'
   require 'factory_girl_rails'
-end
-
-def stub_rpush_apps
-  allow(Rpush::Gcm::App).to receive(:find_by_name).with('android').and_return(PushNotification.create_rpush_apps)
-end
-
-def today
-  DateTime.now.to_date
 end

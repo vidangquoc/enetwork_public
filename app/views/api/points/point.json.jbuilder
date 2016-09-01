@@ -1,1 +1,1 @@
-json.partial! 'points/point_for_list', point: @point
+json.partial! 'api/points/point_for_list', point: @point

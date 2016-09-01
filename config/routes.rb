@@ -79,6 +79,10 @@ Enetwork::Application.routes.draw do
       end
     end
     
+    resources :points, only: [:index, :create, :edit, :update, :destroy] do
+      get :types, on: :collection
+    end
+    
   end
   
 end
