@@ -83,6 +83,8 @@ Enetwork::Application.routes.draw do
       get :types, on: :collection
     end
     
+    resources :app_logs, only: :create
+    
   end
   
 end
