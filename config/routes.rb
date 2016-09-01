@@ -85,6 +85,8 @@ Enetwork::Application.routes.draw do
     
     resources :app_logs, only: :create
     
+    resources :friend_teasers, only: :index
+    
   end
   
 end

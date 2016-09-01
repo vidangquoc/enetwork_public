@@ -6,9 +6,7 @@ describe Api::AppLogsController do
     
     it "creates a log in database with correct data" do
       
-      @user = User.one
-      
-      sign_in @user
+      sign_in User.one
       
       log_data = {log_type: "Any Type", content: "Some Content", device: "Some Device"}
       

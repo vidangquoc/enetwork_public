@@ -4,10 +4,6 @@ describe Api::PointsController do
   
   render_views
   
-  before :each do
-    stub_network_calls_that_get_data_for_points
-  end
-  
   def populate_associated_objects_for_points
     
     Point.all.to_a.each_has_3_examples.each_has_4_questions

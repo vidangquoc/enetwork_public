@@ -102,6 +102,7 @@ Spork.prefork do
     
     config.before(:each, type: :controller) do
       api_response_format
+      stub_network_calls_that_get_data_for_points
     end
     
   end

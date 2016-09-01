@@ -2,7 +2,7 @@ module Request
   
   module JsonHelpers
     def json_response
-      @json_response ||= begin #RecursiveOpenStruct.new(JSON.parse(response.body, symbolize_names: true))
+      @json_response ||= begin
         json_response = JSON.parse(response.body, symbolize_names: true)
         if(json_response.kind_of?(Array))
           json_response.map{|item| Hashugar.new(item) }
