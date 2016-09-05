@@ -5,7 +5,7 @@ json.pronunciation point.pronunciation
 json.point_type point.point_type
 json.meaning point.meaning
 json.is_in_bag point.is_in_bag == 0 ? false : true rescue false
-json.adding_user_id (point.adding_user_id || -1)
+json.adding_user_id point.adding_user_id
 
 if point.sound
   json.sound do

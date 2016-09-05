@@ -654,52 +654,54 @@ describe Api::ReviewsController do
     
   end
   
-  def assert_returned_point_data(point)
+  def assert_returned_point_data(json_point)
     
-    expect(point.reviewed_skill).not_to be nil
-    expect(point.skill_id).not_to be nil
-    expect(point.id).not_to be nil
-    expect(point.sound_id).not_to be nil
-    expect(point.lesson_id).not_to be nil
-    expect(point.content).not_to be nil
-    expect(point.split_content).not_to be nil
-    expect(point.pronunciation).not_to be nil
-    expect(point.google_search_key).not_to be nil
-    expect(point.point_type).not_to be nil
-    expect(point.meaning).not_to be nil
-    expect(point.is_valid).not_to be nil
-    expect(point.is_private).not_to be nil
+    point = Point.find(json_point.id)
     
-    expect(point.sound).not_to be nil
-    expect(point.sound.id).not_to be nil
-    expect(point.sound.updated_at).not_to be nil
-    expect(point.sound.has_data).not_to be nil
+    expect(json_point.reviewed_skill).not_to be nil
+    expect(json_point.skill_id).not_to be nil
     
-    expect(point.main_example).not_to be nil
-    expect(point.main_example.id).not_to be nil
-    expect(point.main_example.sound_id).not_to be nil
-    expect(point.main_example.content).not_to be nil
-    expect(point.main_example.meaning).not_to be nil
+    expect(json_point.sound_id).to be point.sound_id
+    expect(json_point.lesson_id).to be point.lesson_id
+    expect(json_point.content).to eq point.content
+    expect(json_point.split_content).to eq point.split_content
+    expect(json_point.pronunciation).to eq point.pronunciation
+    expect(json_point.google_search_key).to eq point.google_search_key
+    expect(json_point.point_type).to eq point.point_type
+    expect(json_point.meaning).to eq point.meaning
+    expect(json_point.is_valid).to be point.is_valid
+    expect(json_point.is_private).to be point.is_private
     
-    expect(point.main_example.sound).not_to be nil
-    expect(point.main_example.sound.id).not_to be nil
-    expect(point.main_example.sound.updated_at).not_to be nil
-    expect(point.main_example.sound.has_data).not_to be nil
+    expect(json_point.sound).not_to be nil
+    expect(json_point.sound.id).to eq point.sound.id
+    expect(DateTime.parse(json_point.sound.updated_at)).to eq point.sound.updated_at
+    expect(json_point.sound.has_data).to be true
     
-    expect(point.main_example.alternatives).not_to be nil
-    expect(point.main_example.alternatives.count).to be > 0
-    expect(point.main_example.alternatives.first.content).not_to be nil
+    expect(json_point.main_example).not_to be nil
+    expect(json_point.main_example.id).to be point.main_example.id
+    expect(json_point.main_example.sound_id).to be point.main_example.sound_id
+    expect(json_point.main_example.content).to eq point.main_example.content
+    expect(json_point.main_example.meaning).to eq point.main_example.meaning
     
-    expect(point.question).not_to be nil
-    expect(point.question.id).not_to be nil
-    expect(point.question.question_type).not_to be nil
-    expect(point.question.content).not_to be nil
-    expect(point.question.answer).not_to be nil
-    expect(point.question.right_answer_id).not_to be nil
-    expect(point.question.answers).not_to be nil
-    expect(point.question.answers.count).to be > 0
-    expect(point.question.answers.first.id).not_to be nil
-    expect(point.question.answers.first.content).not_to be nil
+    expect(json_point.main_example.sound).not_to be nil
+    expect(json_point.main_example.sound.id).to be point.main_example.sound.id
+    expect(DateTime.parse(json_point.main_example.sound.updated_at)).to eq point.main_example.sound.updated_at
+    expect(json_point.main_example.sound.has_data).to be true
+    
+    expect(json_point.main_example.alternatives).not_to be nil
+    expect(json_point.main_example.alternatives.count).to be > 0
+    expect(json_point.main_example.alternatives.first.content).to eq point.main_example.alternatives.first.content
+    
+    expect(json_point.question).not_to be nil
+    expect(json_point.question.id).to be point.first_valid_question.id
+    expect(json_point.question.question_type).to eq point.first_valid_question.question_type
+    expect(json_point.question.content).to eq point.first_valid_question.content
+    expect(json_point.question.answer).to eq point.first_valid_question.answer
+    expect(json_point.question.right_answer_id).to be point.first_valid_question.right_answer_id
+    expect(json_point.question.answers).not_to be nil
+    expect(json_point.question.answers.count).to be > 0
+    expect(json_point.question.answers.first.id).to be point.first_valid_question.answers.first.id
+    expect(json_point.question.answers.first.content).to eq point.first_valid_question.answers.first.content
 
   end
   

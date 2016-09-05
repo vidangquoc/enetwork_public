@@ -17,31 +17,32 @@ describe Api::PointsController do
     end
   end
   
-  def assert_correct_point_data(point)
+  def assert_correct_point_data(json_point)
     
-    expect(point.id).not_to be nil
-    expect(point.sound_id).not_to be nil
-    expect(point.content).not_to be nil
-    expect(point.pronunciation).not_to be nil
-    expect(point.point_type).not_to be nil
-    expect(point.meaning).not_to be nil
-    expect(point.adding_user_id).not_to be nil
+    point = Point.find(json_point.id)
     
-    expect(point.sound).not_to be nil
-    expect(point.sound.id).not_to be nil
-    expect(point.sound.updated_at).not_to be nil
-    expect(point.sound.has_data).to be true
+    expect(json_point.sound_id).to eq point.sound_id
+    expect(json_point.content).to eq point.content
+    expect(json_point.pronunciation).to eq point.pronunciation
+    expect(json_point.point_type).to eq point.point_type
+    expect(json_point.meaning).to eq point.meaning
+    expect(json_point.adding_user_id).to eq point.adding_user_id
     
-    expect(point.main_example).not_to be nil
-    expect(point.main_example.id).not_to be nil
-    expect(point.main_example.sound_id).not_to be nil
-    expect(point.main_example.content).not_to be nil
-    expect(point.main_example.meaning).not_to be nil
+    expect(json_point.sound).not_to be nil
+    expect(json_point.sound.id).to eq point.sound.id
+    expect(DateTime.parse(json_point.sound.updated_at)).to eq point.sound.updated_at
+    expect(json_point.sound.has_data).to be true
     
-    expect(point.main_example.sound).not_to be nil
-    expect(point.main_example.sound.id).not_to be nil
-    expect(point.main_example.sound.updated_at).not_to be nil
-    expect(point.main_example.sound.has_data).to be true
+    expect(json_point.main_example).not_to be nil
+    expect(json_point.main_example.id).to eq point.main_example.id
+    expect(json_point.main_example.sound_id).to eq point.main_example.sound_id
+    expect(json_point.main_example.content).to eq point.main_example.content
+    expect(json_point.main_example.meaning).to eq point.main_example.meaning
+    
+    expect(json_point.main_example.sound).not_to be nil
+    expect(json_point.main_example.sound.id).to eq point.main_example.sound.id
+    expect(DateTime.parse(json_point.main_example.sound.updated_at)).to eq point.main_example.updated_at
+    expect(json_point.main_example.sound.has_data).to be true
       
   end
   
