@@ -1,5 +1,41 @@
 Enetwork::Application.routes.draw do
   
+  namespace :api, defaults: {format: 'json'} do
+    
+    scope module: :v1000 do
+      resources :sessions, only: [:create, :destroy]
+      resources :users, only: [:create, :show] do
+        collection do
+          put :update_profile
+          put :recover_password
+          get :friends
+          post :add_point_to_bag
+          put :deactivate_point_in_bag
+        end
+      end
+      resources :user_actions, only: [] do
+        put :update_teaser
+      end
+      get 'sounds/:id/:version' => 'sounds#show' , as: :sound
+      resources :reviews, only: [] do
+        collection do
+          get :init_review
+          post :process_review
+          match :load_points_being_reivewed, via: [:post, :get]
+          get :load_points_of_lesson_for_previewing
+        end
+      end
+      resources :points, only: [:index, :create, :edit, :update, :destroy] do
+        get :types, on: :collection
+      end
+      resources :app_logs, only: :create
+      resources :friend_teasers, only: :index
+      resources :device_keys, only: [:create]
+      resources :lessons, only: :show
+    end
+    
+  end
+  
   root :to => "main#index"
   resources :users, only: [:create, :show] do
     collection do
@@ -27,7 +63,6 @@ Enetwork::Application.routes.draw do
   resources :logs, only: :create do
     post :log_javascript_error, on: :collection
   end
-  #resources :articles, only: :show
   resources :user_actions, only: [] do
     post :update_teaser
   end
@@ -48,49 +83,6 @@ Enetwork::Application.routes.draw do
   
   if Rails.env.development?
     mount MailPreview => 'mail_view'
-  end
-  
-  namespace :api do
-    
-    resources :sessions, only: [:create, :destroy]
-    
-    resources :users, only: [:create, :show] do
-      collection do
-        put :update_profile
-        put :recover_password
-        get :friends
-        post :add_point_to_bag
-        put :deactivate_point_in_bag
-      end
-    end
-    
-    resources :user_actions, only: [] do
-      put :update_teaser
-    end
-    
-    get 'sounds/:id/:version' => 'sounds#show' , as: :sound
-    
-    resources :reviews, only: [] do
-      collection do
-        get :init_review
-        post :process_review
-        match :load_points_being_reivewed, via: [:post, :get]
-        get :load_points_of_lesson_for_previewing
-      end
-    end
-    
-    resources :points, only: [:index, :create, :edit, :update, :destroy] do
-      get :types, on: :collection
-    end
-    
-    resources :app_logs, only: :create
-    
-    resources :friend_teasers, only: :index
-    
-    resources :device_keys, only: [:create]
-    
-    resources :lessons, only: :show
-    
   end
   
 end

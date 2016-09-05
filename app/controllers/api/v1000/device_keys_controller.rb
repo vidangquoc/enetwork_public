@@ -1,4 +1,4 @@
-module Api
+module Api;module V1000
 
   class DeviceKeysController < BaseController
     
@@ -22,4 +22,4 @@ module Api
     
   end
 
-end
+end;end

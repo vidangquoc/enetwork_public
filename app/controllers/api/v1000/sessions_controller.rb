@@ -1,5 +1,5 @@
-module Api
-  
+module Api;module V1000
+
   class SessionsController < BaseController
     
     skip_before_filter :authenticate, :only => [:create]
@@ -47,5 +47,5 @@ module Api
     end
       
   end
-  
-end
+
+end;end

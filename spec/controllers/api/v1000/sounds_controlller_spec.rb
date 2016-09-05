@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::SoundsController do
+describe Api::V1000::SoundsController do
   
   describe "GET #show" do
     

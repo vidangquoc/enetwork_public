@@ -1,5 +1,5 @@
-module Api
-  
+module Api;module V1000
+
   class BaseController < ActionController::Base
     
     respond_to :json
@@ -11,5 +11,5 @@ module Api
     include Authenticable
     
   end
-   
-end
+  
+end;end

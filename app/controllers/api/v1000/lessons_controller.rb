@@ -1,4 +1,4 @@
-module Api
+module Api;module V1000
 
   class LessonsController < BaseController
   
@@ -14,4 +14,4 @@ module Api
   
   end
 
-end
+end;end

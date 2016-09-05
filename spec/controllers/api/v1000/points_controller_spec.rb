@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::PointsController do
+describe Api::V1000::PointsController do
   
   render_views
   

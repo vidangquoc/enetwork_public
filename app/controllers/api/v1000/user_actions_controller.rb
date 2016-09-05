@@ -1,4 +1,4 @@
-module Api
+module Api;module V1000
   
   class UserActionsController < BaseController
     
@@ -20,4 +20,4 @@ module Api
     
   end
   
-end
+end;end

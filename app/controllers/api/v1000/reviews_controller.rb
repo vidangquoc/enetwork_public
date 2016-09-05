@@ -1,5 +1,5 @@
-module Api
-
+module Api;module V1000
+  
   class ReviewsController < BaseController
         
     def init_review
@@ -172,4 +172,4 @@ module Api
     
   end
   
-end
+end;end

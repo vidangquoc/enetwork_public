@@ -1,5 +1,5 @@
-module Api
-  
+module Api;module V1000
+
   class FriendTeasersController < BaseController
   
     def index
@@ -7,5 +7,5 @@ module Api
     end
     
   end
-  
-end
+
+end;end

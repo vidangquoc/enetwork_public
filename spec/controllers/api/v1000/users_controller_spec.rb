@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::UsersController do
+describe Api::V1000::UsersController do
   
   describe "GET #show" do
     

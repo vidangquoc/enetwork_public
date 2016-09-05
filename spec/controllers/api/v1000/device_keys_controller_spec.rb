@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::DeviceKeysController do
+describe Api::V1000::DeviceKeysController do
   
   before :each do
     @user = sign_in_a_user

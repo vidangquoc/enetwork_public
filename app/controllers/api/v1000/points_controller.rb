@@ -1,5 +1,5 @@
-module Api
-  
+module Api;module V1000
+
   class PointsController < BaseController
     
     caches_page :types
@@ -75,4 +75,4 @@ module Api
     
   end
 
-end
+end;end

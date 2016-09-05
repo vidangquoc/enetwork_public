@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::ReviewsController do
+describe Api::V1000::ReviewsController do
   
   render_views
 

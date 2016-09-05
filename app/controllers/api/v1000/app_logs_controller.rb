@@ -1,5 +1,5 @@
-module Api
-  
+module Api;module V1000
+
   class AppLogsController < BaseController
     
     def create
@@ -25,5 +25,5 @@ module Api
     end
       
   end
-
-end
+  
+end;end

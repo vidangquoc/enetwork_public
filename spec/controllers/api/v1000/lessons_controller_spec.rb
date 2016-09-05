@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::LessonsController do
+describe Api::V1000::LessonsController do
 
   describe "GET show" do
     

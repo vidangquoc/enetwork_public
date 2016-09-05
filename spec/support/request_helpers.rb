@@ -15,10 +15,6 @@ module Request
   
   module HeadersHelpers
     
-    def api_header(version)
-      request.headers['API_VERSION'] = "#{version}"
-    end
-
     def api_response_format(format = Mime::JSON)
       request.headers['Accept'] = "#{request.headers['Accept']},#{format}"
       request.headers['Content-Type'] = format.to_s

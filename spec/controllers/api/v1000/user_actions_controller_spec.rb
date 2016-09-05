@@ -1,6 +1,6 @@
-require 'spec_helper_1.0.0'
+require 'spec_helper'
 
-describe Api::UserActionsController do
+describe Api::V1000::UserActionsController do
   
   describe "PUT #update_teaser" do
     

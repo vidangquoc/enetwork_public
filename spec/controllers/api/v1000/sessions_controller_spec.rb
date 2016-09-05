@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-describe Api::SessionsController do
+describe Api::V1000::SessionsController do
   
   describe "POST #create" do
 
