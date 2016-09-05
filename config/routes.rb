@@ -89,6 +89,8 @@ Enetwork::Application.routes.draw do
     
     resources :device_keys, only: [:create]
     
+    resources :lessons, only: :show
+    
   end
   
 end
