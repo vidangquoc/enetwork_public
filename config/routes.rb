@@ -87,6 +87,8 @@ Enetwork::Application.routes.draw do
     
     resources :friend_teasers, only: :index
     
+    resources :device_keys, only: [:create]
+    
   end
   
 end
