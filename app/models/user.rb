@@ -1,6 +1,6 @@
 class User < ActiveRecord::Base  
   
-  attr_accessor :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password
+  attr_accessor :birthday_day, :birthday_month, :birthday_year, :password, :recovering_password, :auth_token
       
   MONTHS = (1..12).collect {|month| [month, month]}  
   DAYS = (1..31).collect {|day| [day, day] }

@@ -22,12 +22,12 @@ describe Api::V1000::SessionsController do
         
         post :create, { user: { email: @user.email, password: "right_password" } }
         
-        response = json_response
+        user = json_response
         
-        expect(response.user.id).to be @user.id
-        expect(response.user.first_name).to eq @user.first_name
-        expect(response.user.last_name).to eq @user.last_name
-        expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
+        expect(user.id).to be @user.id
+        expect(user.first_name).to eq @user.first_name
+        expect(user.last_name).to eq @user.last_name
+        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
         
       end
   

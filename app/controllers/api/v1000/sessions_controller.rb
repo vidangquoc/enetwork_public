@@ -28,9 +28,9 @@ module Api;module V1000
           user.activate
         end
         
-        auth_token = sign_in(user)
+        user.auth_token = sign_in(user)
         
-        render json: {user: user, auth_token: auth_token}, status: :ok
+        render json: user, methods: :auth_token
         
       else
         user=User.new

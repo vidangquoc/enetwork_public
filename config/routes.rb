@@ -2,7 +2,7 @@ Enetwork::Application.routes.draw do
   
   namespace :api, defaults: {format: 'json'} do
     
-    scope module: :v1000, constraints: ApiConstraints.new(version: 1000, default: false) do
+    scope module: :v1000, constraints: ApiConstraints.new(version: 1000, default: true) do
       resources :sessions, only: [:create, :destroy]
       resources :users, only: [:create, :show] do
         collection do
