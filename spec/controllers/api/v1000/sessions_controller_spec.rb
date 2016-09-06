@@ -9,7 +9,15 @@ describe Api::V1000::SessionsController do
     end
 
     context "when the credentials are correct" do
-
+      
+      it "returns success status code" do
+        
+        post :create, { user: { email: @user.email, password: "right_password" } }
+        
+        should respond_with 200
+        
+      end
+      
       it "returns the user record and the authentication token" do
         
         post :create, { user: { email: @user.email, password: "right_password" } }
@@ -45,14 +53,6 @@ describe Api::V1000::SessionsController do
         
         expect(response.user.id).to be @user.id
         expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
-        
-      end
-
-      it "returns success status code" do
-        
-        post :create, { user: { email: @user.email, password: "right_password" } }
-        
-        should respond_with 200
         
       end
       
