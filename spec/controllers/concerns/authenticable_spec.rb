@@ -87,7 +87,7 @@ end
 
 describe Authenticable, type: :controller do
 
-  controller(ApplicationController) do
+  controller(BaseController) do
     
     include Authenticable
     
@@ -96,11 +96,16 @@ describe Authenticable, type: :controller do
       render json: {}, status: :ok
     end
     
+    def raise_an_error
+      raise "This is an error"
+    end
+    
   end
   
   before do
     routes.draw do
-      get 'authentication_test' => 'anonymous#authentication_test'
+      get 'authentication_test' => 'base#authentication_test'
+      get 'raise_an_error' => 'base#raise_an_error'
     end
   end
   
@@ -124,6 +129,22 @@ describe Authenticable, type: :controller do
       request.headers["AUTH_TOKEN"] = @token
       get :authentication_test
       should respond_with 200
+    end
+    
+  end
+  
+  describe "handle_error" do
+    
+    it "returns right status code" do
+    
+      sign_in User.one
+    
+      get :raise_an_error
+    
+      should respond_with 500
+      
+      expect(json_response.message).to eq "This is an error"
+    
     end
     
   end
