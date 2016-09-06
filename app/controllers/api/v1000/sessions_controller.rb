@@ -2,7 +2,7 @@ module Api;module V1000
 
   class SessionsController < BaseController
     
-    skip_before_filter :authenticate, :only => [:create]
+    skip_before_filter :authenticate, :only => [:create, :authenticate_by_token]
     
     def create
       
@@ -36,6 +36,22 @@ module Api;module V1000
         user=User.new
         user.errors.add :base, :signin_invalid
         render json: {message: user.errors[:base].first}, status: :unprocessable_entity
+      end
+      
+    end
+    
+    def authenticate_by_token
+      
+      user_id = params[:user][:user_id]
+      auth_token = params[:user][:auth_token]
+      
+      user = User.find_by(id: user_id)
+      
+      if !user.nil? && user.has_encrypted_authentication_token?(auth_token)
+        user.auth_token = auth_token
+        render json: user, methods: :auth_token
+      else
+        render json: {message: "Unauthorized!"}, status: :unauthorized
       end
       
     end

@@ -10,17 +10,11 @@ describe Api::V1000::SessionsController do
 
     context "when the credentials are correct" do
       
-      it "returns success status code" do
+      it "returns the user record and the authentication token" do
         
         post :create, { user: { email: @user.email, password: "right_password" } }
         
         should respond_with 200
-        
-      end
-      
-      it "returns the user record and the authentication token" do
-        
-        post :create, { user: { email: @user.email, password: "right_password" } }
         
         user = json_response
         
@@ -49,26 +43,28 @@ describe Api::V1000::SessionsController do
         
         post :create, { user: { email: @user.email, password: recovering_password } }
         
-        response = json_response
+        user = json_response
         
-        expect(response.user.id).to be @user.id
-        expect(@user.has_encrypted_authentication_token?(response.auth_token)).to be true
+        expect(user.id).to be @user.id
+        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
         
       end
       
     end
 
-    context "when the credentials are incorrect" do
+    context "the credentials are incorrect" do
 
       before(:each) do
         post :create, { user: { email: @user.email, password: "wrong_password" } }
       end
 
       it "returns a json with an error message" do
+        
+        should respond_with 422
+        
         expect(json_response.message).not_to be nil
+        
       end
-
-      it { should respond_with 422 }
       
     end
     
@@ -84,6 +80,61 @@ describe Api::V1000::SessionsController do
         post :create, { user: { email: "", password: "right_password" } }
         expect(json_response.message).not_to be nil
         should respond_with 422
+      end
+      
+    end
+    
+  end
+  
+  describe "POST #authenticate_by_token" do
+    
+    before :each do
+      @user = User.one
+      @auth_token = sign_in(@user)
+    end
+    
+    context "the token is valid" do
+      
+      it "returns the user with the token" do
+        
+        post :authenticate_by_token, user: {user_id: @user.id, auth_token: @auth_token}
+        
+        should respond_with 200
+          
+        user = json_response
+        expect(user.id).to be @user.id
+        expect(user.first_name).to eq @user.first_name
+        expect(user.last_name).to eq @user.last_name
+        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
+        
+      end
+    
+    end
+    
+    context "the token is invalid" do
+      
+      it "returns unauthorized status code" do
+        
+        post :authenticate_by_token, user: {user_id: @user.id, auth_token: "wrong_token"}
+        
+        should respond_with 401
+          
+        expect(json_response.message).not_to be nil
+        
+      end
+      
+    end
+    
+    context "the user_id is wrong" do
+      
+      it "returns unauthorized status code" do
+        
+        post :authenticate_by_token, user: {user_id: -1, auth_token: @auth_token}
+        
+        should respond_with 401
+          
+        expect(json_response.message).not_to be nil
+        
       end
       
     end
