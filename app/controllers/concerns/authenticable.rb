@@ -18,8 +18,10 @@ module Authenticable
   def current_user
     
     @current_user ||= begin
-    
-      user_id = request.headers['AUTH_USER_ID'].to_i
+      
+      user_id = (request.headers['HTTP_AUTH_USER_ID'] || request.headers['AUTH_USER_ID']).to_i
+      
+      auth_token  = request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']
       
       if user_id.present?
         
@@ -27,7 +29,7 @@ module Authenticable
         
         if user.present?
           
-          if user.has_encrypted_authentication_token?(request.headers['AUTH_TOKEN'])
+          if user.has_encrypted_authentication_token?(auth_token)
             user
           end
           

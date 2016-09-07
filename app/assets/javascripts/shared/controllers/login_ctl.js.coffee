@@ -19,7 +19,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     Auth.login($scope.user).then (user)->        
       
-      $state.go('logged.review')        
+      $state.go('logged.review')
       
     .then( (->),(error) ->
       

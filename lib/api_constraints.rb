@@ -6,7 +6,7 @@ class ApiConstraints
   end
 
   def matches?(req)
-    @default || req.headers['API_VERSION'].to_i == @version
+    @default || (req.headers['HTTP_API_VERSION'] || req.headers['API_VERSION']).to_i == @version
   end
   
 end

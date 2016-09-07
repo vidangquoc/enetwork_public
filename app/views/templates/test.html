@@ -1,5 +1,14 @@
 <ul class='list-group'>
   <li class='list-group-item'>
+    <button ng-click="login()">Log In</button>
+  </li>
+  <li class='list-group-item'>
+    <button ng-click="logout()">Log Out</button>
+  </li>
+  <li class='list-group-item'>
+    <button ng-click="log_current_user()">Log Current User</button>
+  </li>
+  <li class='list-group-item'>
     <button class='btn btn-primary' show-spinner="loader_shown" x-spinner-text="Loading ..." ng-click="show_loader()">Show Spinner</button>
     <button class="btn" ng-click="hide_loader()">Hide Spinner</button>
   </li>

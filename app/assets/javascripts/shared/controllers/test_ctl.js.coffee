@@ -1,12 +1,39 @@
 app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $http = $injector.get('$http')
+  $rootScope = $injector.get('$rootScope')
   $timeout = $injector.get('$timeout')
   invalidPointDetector = $injector.get('invalidPointDetector')
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
+  authentication = $injector.get('authentication')
   
+  $scope.login = ->
+    
+    authentication.login({email: 'dangquocvi@hotmail.com', password: 'vidaica'}).then( (user) ->
+      console.log user
+      $rootScope.current_user = user
+    , (error) ->
+      console.log error.data
+    )
+    
+  $scope.logout = ->
+    
+    authentication.logout().then( ->
+      console.log "Already out!"
+    , (error) ->
+      console.log error
+    )
+    
+  $scope.log_current_user = ->
+    
+    authentication.current_user().then( (user)->
+      console.log user
+    , (error)->
+      console.log error
+    )
+      
   #console.log exampleAlternativeParser.parse("Ta la {dai | ca | ta} dai ca la {ta | dai | ca}")
-  console.log exampleAlternativeParser.parse("Ta la dai ca")
+  #console.log exampleAlternativeParser.parse("Ta la dai ca")
   
   $scope.show_loader = ->
     $scope.loader_shown = true
