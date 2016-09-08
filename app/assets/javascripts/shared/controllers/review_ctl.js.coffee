@@ -8,7 +8,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   soundHandler    = $injector.get('soundHandler')
   serverLogger    = $injector.get('serverLogger')
   httpApi         = $injector.get('httpApi')
-  Auth            = $injector.get('Auth')
   Constants       = $injector.get('Constants')
   platform        = $injector.get('platform')
   invalidPointDetector  = $injector.get('invalidPointDetector')

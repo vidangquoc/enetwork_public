@@ -7,8 +7,6 @@ app.factory 'authentication', ['$injector', ($injector) ->
   
   class Authentication
   
-    _current_user: null
-    
     login: (credentials)->
       
       deferred = $q.defer()
@@ -49,9 +47,9 @@ app.factory 'authentication', ['$injector', ($injector) ->
       
       deferred = $q.defer()
       
-      if @_current_user?
+      if $rootScope.current_user?
         
-        deferred.resolve(@_current_user)
+        deferred.resolve($rootScope.current_user)
       
       else if localStorageService.get('current_user')?
         
@@ -79,13 +77,13 @@ app.factory 'authentication', ['$injector', ($injector) ->
         
     _set_current_user: (user)->
       
-      @_current_user = user
+      $rootScope.current_user = user
       
       localStorageService.set('current_user', user)
       
-    _unset_current_user: (user) ->
+    _unset_current_user: ->
       
-      @_current_user = user
+      $rootScope.current_user = null
       
       localStorageService.remove('current_user')
       

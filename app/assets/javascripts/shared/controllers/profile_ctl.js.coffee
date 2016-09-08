@@ -2,11 +2,10 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $rootScope  = $injector.get('$rootScope')
   Uploader    = $injector.get('Uploader')
-  Auth        = $injector.get('Auth')
   flash       = $injector.get('flash')
   httpApi     = $injector.get('httpApi')
   
-  httpApi.get('users/' + $rootScope.currentUser.id).then (response) ->
+  httpApi.get('users/' + $rootScope.current_user.id).then (response) ->
     
     $scope.user = response.data
   
@@ -23,7 +22,7 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       $scope.updating = false
       $scope.user = response.data.current_user
-      $rootScope.currentUser = $scope.user
+      $rootScope.current_user = $scope.user
       
       flash.info = response.data.message
       

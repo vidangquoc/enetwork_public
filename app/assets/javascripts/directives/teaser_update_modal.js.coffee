@@ -1,4 +1,4 @@
-app.directive 'teaserUpdateModal', ["$http", ($http) ->
+app.directive 'teaserUpdateModal', ["httpApi", (httpApi) ->
   
   templateUrl: 'templates/directives/teaser_update_modal.html'
   restrict: 'E'
@@ -37,6 +37,6 @@ app.directive 'teaserUpdateModal', ["$http", ($http) ->
       
       element.modal('hide')
       
-      $http.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.selected_teaser_id )
+      httpApi.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.selected_teaser_id )
       
 ]      

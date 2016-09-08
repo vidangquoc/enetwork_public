@@ -3,7 +3,8 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
   $rootScope = $injector.get('$rootScope')
   $state  = $injector.get('$state')
   $stateParams = $injector.get('$stateParams')
-  Auth    = $injector.get('Auth')
+  #Auth    = $injector.get('Auth')
+  authentication = $injector.get('authentication')
   flash   = $injector.get('flash')
   serverLogger = $injector.get('serverLogger')
   
@@ -17,7 +18,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     $scope.logging = true
     
-    Auth.login($scope.user).then (user)->        
+    authentication.login($scope.user).then (user)->
       
       $state.go('logged.review')
       

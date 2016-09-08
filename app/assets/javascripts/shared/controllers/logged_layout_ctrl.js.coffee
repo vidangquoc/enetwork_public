@@ -3,9 +3,9 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
   platform    = $injector.get('platform')
   $state      = $injector.get('$state')
   $rootScope  = $injector.get('$rootScope')
-  Auth        = $injector.get('Auth')
   $window     = $injector.get('$window')
   serverLogger     = $injector.get('serverLogger')
+  authentication   = $injector.get('authentication')
     
   $scope.logout = ->
     
@@ -15,13 +15,11 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
         template: '<ion-spinner></ion-spinner>'
       })
     
-    Auth.logout().then( ->
+    authentication.logout().then( ->
       
       if platform.is_mobile_app()
         
         $injector.get('$ionicLoading').hide()              
-      
-      $rootScope.currentUser = {}
       
       $window.location.reload(true)
       

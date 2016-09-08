@@ -8,7 +8,6 @@
 //= require soundmanager2/script/soundmanager2
 //= require angular/angular
 //= require angular-ui-router/release/angular-ui-router
-//= require angular-devise
 //= require ng-file-upload-shim
 //= require ng-file-upload
 //= require angular-local-storage/dist/angular-local-storage

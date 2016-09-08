@@ -37,7 +37,7 @@ app.factory 'reviewDataStorer', ['$injector', ($injector) ->
         
     local_storage_supported: -> localStorageService.isSupported
     
-    storage_key: -> 'review_data_of_user_' + $rootScope.currentUser.id
+    storage_key: -> 'review_data_of_user_' + $rootScope.current_user.id
     
     format_date: (date)-> $filter('date')(date, 'MM/dd/yyyy')
     

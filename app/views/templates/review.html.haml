@@ -62,11 +62,10 @@
                         "visible" => "review.teaser_updater_shown",
                         "x-after-show" => "disable_window_keyup()",
                         "x-before-hide" => 'enable_window_keyup()',
-                        "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}
+                        "x-update-teaser-path" => "/user_actions/(action_id)/update_teaser"}
   
   %new_level_modal{ "new_level" => 'new_level',
                     "visible" => "review.new_level_shown",
                     "x-after-show" => "disable_window_keyup()",
-                    "x-before-hide" => 'enable_window_keyup()',
-                    "x-update-teaser-path" => user_action_update_teaser_path("(action_id)")}
+                    "x-before-hide" => 'enable_window_keyup()'}
                         

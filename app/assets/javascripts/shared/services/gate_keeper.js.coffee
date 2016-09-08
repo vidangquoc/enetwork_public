@@ -3,8 +3,7 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
   $q        = $injector.get('$q')
   $timeout  = $injector.get('$timeout')
   $state    = $injector.get('$state')
-  Auth      = $injector.get('Auth')
-  $rootScope = $injector.get('$rootScope')
+  authentication  = $injector.get('authentication')
   
   class GateKeeper
     
@@ -12,10 +11,8 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
       
       deferred = $q.defer()
                   
-      Auth.currentUser().then (user)-> #if user has logged in
+      authentication.current_user().then (user)-> #if user has logged in
           
-          $rootScope.currentUser = user
-             
           deferred.resolve() 
           
         , -> # if user has not logged in
