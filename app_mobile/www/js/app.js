@@ -9,13 +9,12 @@ var app = angular.module('starter',
                          ['ionic','ionic.service.core',
                           'angular-flash.service',
                           'angular-flash.flash-alert-directive',
-                          'Devise',
                           'ng.deviceDetector',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
                           'diff-match-patch'                          
-                        ])
+                        ]);
 
 app.run(function($ionicPlatform) {
   $ionicPlatform.ready(function() {
@@ -36,4 +35,4 @@ app.run(function($ionicPlatform) {
     }
     
   });
-})
+});

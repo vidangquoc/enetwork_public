@@ -21,7 +21,7 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
         
         $injector.get('$ionicLoading').hide()              
       
-      $window.location.reload(true)
+      $window.location.reload(true) 
       
     )
   
@@ -36,10 +36,10 @@ app.controller('LoggedLayoutCtrl', ['$scope', '$injector', ($scope, $injector) -
     $ionicPopup = $injector.get('$ionicPopup')  
     deploy = new Ionic.Deploy()
     
-    if $rootScope.currentUser.user_type == 'tester'
+    if $rootScope.current_user.user_type == 'tester'
       deploy.setChannel("staging")
-    else if $rootScope.currentUser.user_type == 'new_change_eager'
-      deploy.setChannel("eager")
+    else if $rootScope.current_user.user_type == 'new_change_eager'
+      deploy.setChannel("eager") 
   
     $scope.doUpdate = ->
       $scope.showUpdatingProgress()

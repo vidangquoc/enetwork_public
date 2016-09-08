@@ -1,7 +1,8 @@
 app.constant("Constants", {
+  api_version: '1000',
   domain: 'encake.com',
   android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/',
+  api_endpoint: 'http://localhost:3000/api/',
   asset_host: 'http://localhost:3000/'
 });
 
@@ -955,14 +956,6 @@ app.factory('soundHandlerWebTest', [
 
 
 app.config([
-  'AuthProvider', 'Constants', function(AuthProvider, Constants) {
-    AuthProvider.loginPath(Constants.api_endpoint + 'sessions');
-    AuthProvider.logoutPath(Constants.api_endpoint + 'sessions/detroy');
-    return AuthProvider.registerPath(Constants.api_endpoint + 'users');
-  }
-]);
-
-app.config([
   'flashProvider', function(flashProvider) {
     flashProvider.errorClassnames.push("alert-danger");
     flashProvider.warnClassnames.push("alert-warning");
@@ -972,11 +965,12 @@ app.config([
 ]);
 
 app.config([
-  "$httpProvider", function($httpProvider) {
+  "$httpProvider", "Constants", function($httpProvider, Constants) {
     $httpProvider.defaults.useXDomain = true;
     delete $httpProvider.defaults.headers.common["X-Requested-With"];
     $httpProvider.defaults.headers.common["Accept"] = "application/json";
-    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
+    $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
+    return $httpProvider.defaults.headers.common["API_VERSION"] = Constants.api_version;
   }
 ]);
 
@@ -1122,6 +1116,25 @@ app.config([
   }
 ]);
 
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
+  }
+]);
+
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -1140,24 +1153,23 @@ app.controller('LessonCtrl', [
 
 app.controller('LoggedLayoutCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $ionicPopup, $rootScope, $state, $window, Auth, deploy, platform, serverLogger;
+    var $ionicPopup, $rootScope, $state, $window, authentication, deploy, platform, serverLogger;
     platform = $injector.get('platform');
     $state = $injector.get('$state');
     $rootScope = $injector.get('$rootScope');
-    Auth = $injector.get('Auth');
     $window = $injector.get('$window');
     serverLogger = $injector.get('serverLogger');
+    authentication = $injector.get('authentication');
     $scope.logout = function() {
       if (platform.is_mobile_app()) {
         $injector.get('$ionicLoading').show({
           template: '<ion-spinner></ion-spinner>'
         });
       }
-      return Auth.logout().then(function() {
+      return authentication.logout().then(function() {
         if (platform.is_mobile_app()) {
           $injector.get('$ionicLoading').hide();
         }
-        $rootScope.currentUser = {};
         return $window.location.reload(true);
       });
     };
@@ -1168,9 +1180,9 @@ app.controller('LoggedLayoutCtrl', [
       $injector.get('pushNotificationHandler').init();
       $ionicPopup = $injector.get('$ionicPopup');
       deploy = new Ionic.Deploy();
-      if ($rootScope.currentUser.user_type === 'tester') {
+      if ($rootScope.current_user.user_type === 'tester') {
         deploy.setChannel("staging");
-      } else if ($rootScope.currentUser.user_type === 'new_change_eager') {
+      } else if ($rootScope.current_user.user_type === 'new_change_eager') {
         deploy.setChannel("eager");
       }
       $scope.doUpdate = function() {
@@ -1229,11 +1241,11 @@ app.controller('LoggedLayoutCtrl', [
 
 app.controller('LoginCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $rootScope, $state, $stateParams, Auth, flash, reset, serverLogger;
+    var $rootScope, $state, $stateParams, authentication, flash, reset, serverLogger;
     $rootScope = $injector.get('$rootScope');
     $state = $injector.get('$state');
     $stateParams = $injector.get('$stateParams');
-    Auth = $injector.get('Auth');
+    authentication = $injector.get('authentication');
     flash = $injector.get('flash');
     serverLogger = $injector.get('serverLogger');
     $scope.user = {
@@ -1244,7 +1256,7 @@ app.controller('LoginCtrl', [
     $scope.login = function() {
       flash.dismiss();
       $scope.logging = true;
-      return Auth.login($scope.user).then(function(user) {
+      return authentication.login($scope.user).then(function(user) {
         return $state.go('logged.review');
       }).then((function() {}), function(error) {
         reset();
@@ -1445,13 +1457,12 @@ app.controller('PointsCtrl', [
 
 app.controller('ProfileCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $rootScope, Auth, Uploader, flash, httpApi;
+    var $rootScope, Uploader, flash, httpApi;
     $rootScope = $injector.get('$rootScope');
     Uploader = $injector.get('Uploader');
-    Auth = $injector.get('Auth');
     flash = $injector.get('flash');
     httpApi = $injector.get('httpApi');
-    httpApi.get('users/' + $rootScope.currentUser.id).then(function(response) {
+    httpApi.get('users/' + $rootScope.current_user.id).then(function(response) {
       return $scope.user = response.data;
     });
     return $scope.update = function() {
@@ -1465,7 +1476,7 @@ app.controller('ProfileCtrl', [
       }).then(function(response) {
         $scope.updating = false;
         $scope.user = response.data.current_user;
-        $rootScope.currentUser = $scope.user;
+        $rootScope.current_user = $scope.user;
         return flash.info = response.data.message;
       }, function(error) {
         $scope.updating = false;
@@ -1544,7 +1555,7 @@ app.controller('RegisterCtrl', [
 
 app.controller('ReviewCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $filter, $state, $stateParams, $timeout, Auth, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, exampleAlternativeParser, finish_review, focus_input, httpApi, init_page, init_review, invalidPointDetector, load_points_of_lesson_for_previewing, load_review_data_from_server, next_point_without_checking, no_points, platform, play_sound, prepare_reminded_times, previewing_lesson, register_sounds, reset_states, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
+    var $filter, $state, $stateParams, $timeout, Constants, change_phase, check_first_listening, check_grammar_answer_of_choosing_type, check_grammar_answer_of_filling_in_type, check_spelling, check_translating, clear_grammar_answer_statuses_of_choosing_type, display_point, exampleAlternativeParser, finish_review, focus_input, httpApi, init_page, init_review, invalidPointDetector, load_points_of_lesson_for_previewing, load_review_data_from_server, next_point_without_checking, no_points, parse_example_alternatives, platform, play_sound, prepare_reminded_times, previewing_lesson, register_sounds, reset_states, restore_review_data, reviewDataStorer, reviewTracker, review_data_available_in_local_storage, reviewedSkillBuilder, right_answer_of_choosing_type_exist, serverLogger, set_correct_grammar_answer_of_choosing_type, set_correct_grammar_answer_of_filling_in_type, set_up_watches_and_subscribers, shake_review_pane, soundHandler, spelling_correct, store_review_data, strip_periods, switch_to_learning_mode, switch_to_reviewing_early_mode, translating_correct;
     $timeout = $injector.get('$timeout');
     $filter = $injector.get('$filter');
     $state = $injector.get('$state');
@@ -1553,7 +1564,6 @@ app.controller('ReviewCtrl', [
     soundHandler = $injector.get('soundHandler');
     serverLogger = $injector.get('serverLogger');
     httpApi = $injector.get('httpApi');
-    Auth = $injector.get('Auth');
     Constants = $injector.get('Constants');
     platform = $injector.get('platform');
     invalidPointDetector = $injector.get('invalidPointDetector');
@@ -1784,20 +1794,11 @@ app.controller('ReviewCtrl', [
       return display_point(reviewTracker.previous_point());
     };
     $scope.remind_point = function() {
-      var alternative, i, len, ref;
       if (check_first_listening()) {
         return;
       }
       $scope.states.show_reminding = true;
-      $scope.states.example_alternatives = [];
-      if ($scope.current_point.main_example != null) {
-        $scope.states.example_alternatives = [$scope.current_point.main_example.content];
-        ref = $scope.current_point.main_example.alternatives;
-        for (i = 0, len = ref.length; i < len; i++) {
-          alternative = ref[i];
-          $scope.states.example_alternatives.push(alternative.content);
-        }
-      }
+      $scope.states.example_alternatives = parse_example_alternatives();
       if ($scope.current_point.reviewed_skill === 'grammar') {
         if ($scope.current_point.question.question_type === 'choosing') {
           set_correct_grammar_answer_of_choosing_type();
@@ -1847,21 +1848,12 @@ app.controller('ReviewCtrl', [
       return $scope.current_point.content.toLowerCase() === $scope.states.spelling.toLowerCase().replace(/\s+/g, ' ');
     };
     translating_correct = function() {
-      var alternative, correct, correct_sentences, i, j, k, len, len1, len2, parsed_alternative, ref, ref1, sentence, strip_input, strip_sentence;
-      correct_sentences = [$scope.current_point.main_example.content];
-      ref = $scope.current_point.main_example.alternatives;
-      for (i = 0, len = ref.length; i < len; i++) {
-        alternative = ref[i];
-        ref1 = exampleAlternativeParser.parse(alternative.content);
-        for (j = 0, len1 = ref1.length; j < len1; j++) {
-          parsed_alternative = ref1[j];
-          correct_sentences.push(parsed_alternative);
-        }
-      }
+      var correct, correct_sentences, i, len, sentence, strip_input, strip_sentence;
+      correct_sentences = parse_example_alternatives();
       correct = false;
       strip_input = strip_periods($scope.states.spelling || '');
-      for (k = 0, len2 = correct_sentences.length; k < len2; k++) {
-        sentence = correct_sentences[k];
+      for (i = 0, len = correct_sentences.length; i < len; i++) {
+        sentence = correct_sentences[i];
         strip_sentence = strip_periods(sentence);
         if (strip_input === strip_sentence) {
           correct = true;
@@ -1869,6 +1861,23 @@ app.controller('ReviewCtrl', [
         }
       }
       return correct;
+    };
+    parse_example_alternatives = function() {
+      var alternative, alternatives, i, j, len, len1, parsed_alternative, ref, ref1;
+      alternatives = [];
+      if ($scope.current_point.main_example != null) {
+        alternatives = [$scope.current_point.main_example.content];
+        ref = $scope.current_point.main_example.alternatives;
+        for (i = 0, len = ref.length; i < len; i++) {
+          alternative = ref[i];
+          ref1 = exampleAlternativeParser.parse(alternative.content);
+          for (j = 0, len1 = ref1.length; j < len1; j++) {
+            parsed_alternative = ref1[j];
+            alternatives.push(parsed_alternative);
+          }
+        }
+      }
+      return alternatives;
     };
     strip_periods = function(content) {
       return content.replace(/[.,?!:;'"]+/g, '').toLowerCase().replace(/\s+/g, ' ').replace(/\s+$/, '').replace(/^\s+/, '');
@@ -2046,12 +2055,38 @@ app.controller('ReviewCtrl', [
 
 app.controller('TestCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $http, $timeout, exampleAlternativeParser, invalidPointDetector;
+    var $http, $rootScope, $timeout, authentication, exampleAlternativeParser, invalidPointDetector;
     $http = $injector.get('$http');
+    $rootScope = $injector.get('$rootScope');
     $timeout = $injector.get('$timeout');
     invalidPointDetector = $injector.get('invalidPointDetector');
     exampleAlternativeParser = $injector.get('exampleAlternativeParser');
-    console.log(exampleAlternativeParser.parse("Ta la dai ca"));
+    authentication = $injector.get('authentication');
+    $scope.login = function() {
+      return authentication.login({
+        email: 'dangquocvi@hotmail.com',
+        password: 'vidaica'
+      }).then(function(user) {
+        console.log(user);
+        return $rootScope.current_user = user;
+      }, function(error) {
+        return console.log(error.data);
+      });
+    };
+    $scope.logout = function() {
+      return authentication.logout().then(function() {
+        return console.log("Already out!");
+      }, function(error) {
+        return console.log(error);
+      });
+    };
+    $scope.log_current_user = function() {
+      return authentication.current_user().then(function(user) {
+        return console.log(user);
+      }, function(error) {
+        return console.log(error);
+      });
+    };
     $scope.show_loader = function() {
       return $scope.loader_shown = true;
     };
@@ -2088,25 +2123,6 @@ app.controller('TestCtrl', [
     $scope.test.s_model = 'AAA';
     $scope.content = "I love her more than {...} can say";
     return $scope.answer = 'AA';
-  }
-]);
-
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
-      }
-    ]);
   }
 ]);
 
@@ -2521,9 +2537,18 @@ angular.module('diff-match-patch', []).factory('dmp', function() {
       link: function(scope, iElement) {
         var listener;
         listener = function() {
-          var dests, left, nearestDest;
+          var dest, dests, left, nearestDest;
           left = scope.left || '';
           dests = scope.right || [''];
+          dests = (function() {
+            var i, len, results;
+            results = [];
+            for (i = 0, len = dests.length; i < len; i++) {
+              dest = dests[i];
+              results.push(dest != null ? dest : '');
+            }
+            return results;
+          })();
           nearestDest = dmp.findNearestDiff(left, dests);
           iElement.html(dmp.createWordDiffHtml(left + ' ', nearestDest + ' ', scope.options));
           return $compile(iElement.contents())(scope);
@@ -2598,7 +2623,9 @@ app.directive('speech', [
         var broadcast_speech_recognition_stopped, speech_recognition_stopped, start_listening, timeout_broadcast_speech_recognition_stopped, trigger;
         if (typeof annyang !== "undefined" && annyang !== null) {
           start_listening = function() {
-            scope.$apply(scope.on_start);
+            if (scope.on_start != null) {
+              scope.$apply(scope.on_start);
+            }
             scope.listening = true;
             if (!annyang.isListening()) {
               annyang.start({
@@ -3024,6 +3051,97 @@ app.service('HttpResponseErrorInterceptor', [
   return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
 })();
 
+app.factory('authentication', [
+  '$injector', function($injector) {
+    var $q, $rootScope, Authentication, httpApi, localStorageService;
+    $q = $injector.get('$q');
+    $rootScope = $injector.get('$rootScope');
+    httpApi = $injector.get('httpApi');
+    localStorageService = $injector.get('localStorageService');
+    Authentication = (function() {
+      function Authentication() {}
+
+      Authentication.prototype.login = function(credentials) {
+        var deferred;
+        deferred = $q.defer();
+        httpApi.post('sessions', {
+          user: credentials
+        }).then((function(_this) {
+          return function(response) {
+            var user;
+            user = response.data;
+            _this._set_current_user(user);
+            return deferred.resolve(user);
+          };
+        })(this), function(error) {
+          return deferred.reject(error);
+        });
+        return deferred.promise;
+      };
+
+      Authentication.prototype.logout = function() {
+        var deferred;
+        deferred = $q.defer();
+        this.current_user().then((function(_this) {
+          return function(current_user) {
+            return httpApi["delete"]('sessions/' + current_user.id).then(function() {
+              _this._unset_current_user();
+              return deferred.resolve();
+            }, function(error) {
+              return deferred.reject(error);
+            });
+          };
+        })(this), function() {
+          return deferred.reject(null);
+        });
+        return deferred.promise;
+      };
+
+      Authentication.prototype.current_user = function() {
+        var credentials, deferred, user;
+        deferred = $q.defer();
+        if ($rootScope.current_user != null) {
+          deferred.resolve($rootScope.current_user);
+        } else if (localStorageService.get('current_user') != null) {
+          user = localStorageService.get('current_user');
+          credentials = {
+            user_id: user.id,
+            auth_token: user.auth_token
+          };
+          httpApi.post('sessions/authenticate_by_token', {
+            user: credentials
+          }).then((function(_this) {
+            return function(response) {
+              user = response.data;
+              _this._set_current_user(user);
+              return deferred.resolve(user);
+            };
+          })(this), function(error) {
+            return deferred.reject(error);
+          });
+        } else {
+          deferred.reject(null);
+        }
+        return deferred.promise;
+      };
+
+      Authentication.prototype._set_current_user = function(user) {
+        $rootScope.current_user = user;
+        return localStorageService.set('current_user', user);
+      };
+
+      Authentication.prototype._unset_current_user = function() {
+        $rootScope.current_user = null;
+        return localStorageService.remove('current_user');
+      };
+
+      return Authentication;
+
+    })();
+    return new Authentication();
+  }
+]);
+
 app.factory('date', [
   function() {
     return {
@@ -3081,20 +3199,18 @@ app.factory('exampleAlternativeParser', [
 
 app.factory('gateKeeper', [
   '$injector', function($injector) {
-    var $q, $rootScope, $state, $timeout, Auth, GateKeeper;
+    var $q, $state, $timeout, GateKeeper, authentication;
     $q = $injector.get('$q');
     $timeout = $injector.get('$timeout');
     $state = $injector.get('$state');
-    Auth = $injector.get('Auth');
-    $rootScope = $injector.get('$rootScope');
+    authentication = $injector.get('authentication');
     GateKeeper = (function() {
       function GateKeeper() {}
 
       GateKeeper.prototype.check = function() {
         var deferred;
         deferred = $q.defer();
-        Auth.currentUser().then(function(user) {
-          $rootScope.currentUser = user;
+        authentication.current_user().then(function(user) {
           return deferred.resolve();
         }, function() {
           $timeout(function() {
@@ -3113,22 +3229,32 @@ app.factory('gateKeeper', [
 ]);
 
 app.factory("httpApi", [
-  '$http', 'Constants', function($http, Constants) {
-    var api_url, httpApi, remove_slashes_at_the_beginning;
+  '$http', '$rootScope', 'Constants', function($http, $rootScope, Constants) {
+    var add_authentication_headers, api_url, httpApi, remove_slashes_at_the_beginning;
     httpApi = function(config) {
+      add_authentication_headers(config);
       config.url = api_url(config.url);
       return $http(config);
     };
     httpApi.get = function(url, config) {
+      config = config || {};
+      add_authentication_headers(config);
       return $http.get(api_url(url), config);
     };
     httpApi.post = function(url, data, config) {
+      config = config || {};
+      add_authentication_headers(config);
       return $http.post(api_url(url), data, config);
     };
     httpApi.put = function(url, data, config) {
+      config = config || {};
+      add_authentication_headers(config);
       return $http.put(api_url(url), data, config);
     };
     httpApi["delete"] = function(url, config) {
+      config = config || {};
+      add_authentication_headers(config);
+      console.log(config);
       return $http["delete"](api_url(url), config);
     };
     remove_slashes_at_the_beginning = function(url) {
@@ -3136,6 +3262,14 @@ app.factory("httpApi", [
     };
     api_url = function(url) {
       return Constants.api_endpoint + remove_slashes_at_the_beginning(url);
+    };
+    add_authentication_headers = function(config) {
+      if (($rootScope.current_user != null)) {
+        return config.headers = {
+          'AUTH_USER_ID': $rootScope.current_user.id,
+          'AUTH_TOKEN': $rootScope.current_user.auth_token
+        };
+      }
     };
     return httpApi;
   }
@@ -3256,7 +3390,7 @@ app.factory('reviewDataStorer', [
       };
 
       ReviewDataStorer.prototype.storage_key = function() {
-        return 'review_data_of_user_' + $rootScope.currentUser.id;
+        return 'review_data_of_user_' + $rootScope.current_user.id;
       };
 
       ReviewDataStorer.prototype.format_date = function(date) {

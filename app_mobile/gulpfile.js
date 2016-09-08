@@ -133,8 +133,8 @@ var config_app = function(env){
     throw("Invalid environment: " + env);
   }
   
-  gulp.src('./ionic.project.' + env)
-      .pipe(concat('ionic.project'))
+  gulp.src('./ionic.config.' + env + '.json')
+      .pipe(concat('ionic.config.json'))
       .pipe(gulp.dest('./'));
   
   file_name = 'constants.' + env + '.coffee';
