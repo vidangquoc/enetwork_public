@@ -21,6 +21,8 @@ var paths = {
   coffee: ['./coffee_scripts/**/*.js.coffee', './coffee_scripts/shared/**/*.js.coffee']
 };
 
+gulp.task('serve:before', ['compile_js_css','watch']);
+
 gulp.task('default', ['sass']);
 
 gulp.task('sass', function(done) {

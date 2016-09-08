@@ -1,10 +1,6 @@
 {
 	"name": "Enetwork Development",
 	"app_id": "",
-	"gulpStartupTasks": [
-		"compile_js_css",
-		"watch"
-	],
 	"watchPatterns": [
 		"www/**/*",
 		"!www/lib/**/*"
