@@ -1488,15 +1488,19 @@ app.controller('ProfileCtrl', [
     return $scope.update = function() {
       flash.dismiss(':all');
       $scope.updating = true;
-      return Uploader.upload({
+      return httpApi.upload({
+        method: 'PUT',
         url: "users/update_profile",
         data: {
           user: $scope.user
         }
       }).then(function(response) {
+        var auth_token;
+        auth_token = $rootScope.current_user.auth_token;
         $scope.updating = false;
         $scope.user = response.data.current_user;
         $rootScope.current_user = $scope.user;
+        $rootScope.current_user.auth_token = auth_token;
         return flash.info = response.data.message;
       }, function(error) {
         $scope.updating = false;
@@ -3268,8 +3272,8 @@ app.factory('gateKeeper', [
 ]);
 
 app.factory("httpApi", [
-  '$http', '$rootScope', 'Constants', function($http, $rootScope, Constants) {
-    var add_authentication_headers, api_url, httpApi, remove_slashes_at_the_beginning;
+  '$http', '$rootScope', 'Upload', 'Constants', function($http, $rootScope, Upload, Constants) {
+    var add_authentication_headers, api_url, httpApi, remove_slashes_at_the_beginning, strip_null_values;
     httpApi = function(config) {
       add_authentication_headers(config);
       config.url = api_url(config.url);
@@ -3293,8 +3297,33 @@ app.factory("httpApi", [
     httpApi["delete"] = function(url, config) {
       config = config || {};
       add_authentication_headers(config);
-      console.log(config);
       return $http["delete"](api_url(url), config);
+    };
+    httpApi.upload = function(config) {
+      config.url = api_url(config.url);
+      if ($rootScope.current_user != null) {
+        config.headers = {
+          'AUTH_USER_ID': $rootScope.current_user.id,
+          'AUTH_TOKEN': $rootScope.current_user.auth_token
+        };
+      }
+      strip_null_values(config.data);
+      return Upload.upload(config);
+    };
+    strip_null_values = function(object) {
+      var key, results, value;
+      results = [];
+      for (key in object) {
+        value = object[key];
+        if (value === null) {
+          results.push(delete object[key]);
+        } else if (typeof value === "object") {
+          results.push(strip_null_values(value));
+        } else {
+          results.push(void 0);
+        }
+      }
+      return results;
     };
     remove_slashes_at_the_beginning = function(url) {
       return url.replace(/^(\s)*(\/)*/, '');
@@ -3865,13 +3894,19 @@ app.factory('serverLogger', [
 ]);
 
 app.factory('Uploader', [
-  'Upload', 'Constants', function(Upload, Constants) {
+  '$rootScope', 'Upload', 'Constants', function($rootScope, Upload, Constants) {
     var Uploader;
     Uploader = (function() {
       function Uploader() {}
 
       Uploader.prototype.upload = function(config) {
         config.url = Constants.api_endpoint + config.url;
+        if ($rootScope.current_user != null) {
+          config.headers = {
+            'AUTH_USER_ID': $rootScope.current_user.id,
+            'AUTH_TOKEN': $rootScope.current_user.auth_token
+          };
+        }
         this._strip_null_values(config.data);
         return Upload.upload(config);
       };
