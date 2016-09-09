@@ -1,4 +1,4 @@
-app.factory "httpApi", ['$http', '$rootScope', 'Constants', ($http, $rootScope, Constants)->
+app.factory "httpApi", ['$http', '$rootScope', 'Upload', 'Constants', ($http, $rootScope, Upload, Constants)->
   
   httpApi = (config)->
     
@@ -38,9 +38,29 @@ app.factory "httpApi", ['$http', '$rootScope', 'Constants', ($http, $rootScope, 
     
     add_authentication_headers(config)
     
-    console.log config
-    
     $http.delete(api_url(url), config)
+    
+  httpApi.upload = (config) ->
+    
+    config.url = api_url(config.url)
+      
+    if $rootScope.current_user?
+    
+      config.headers = {
+        'AUTH_USER_ID': $rootScope.current_user.id,
+        'AUTH_TOKEN': $rootScope.current_user.auth_token
+      }
+    
+    strip_null_values(config.data) 
+    
+    Upload.upload(config)
+      
+  strip_null_values = (object)->
+    for key, value of object
+      if value == null
+        delete object[key]
+      else if typeof(value) == "object"
+        strip_null_values(value)
     
   remove_slashes_at_the_beginning = (url)-> url.replace(/^(\s)*(\/)*/, '')
     
