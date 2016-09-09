@@ -13,7 +13,8 @@ var app = angular.module('starter',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
-                          'diff-match-patch'                          
+                          'diff-match-patch',
+                          'ngMessages'
                         ]);
 
 app.run(function($ionicPlatform) {

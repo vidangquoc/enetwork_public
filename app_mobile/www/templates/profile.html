@@ -1,47 +1,80 @@
 <ion-view view-title="Hồ Sơ">
   <ion-content>
-    <form enctype='multipart/form-data' ng-submit='update()' novalidate>
+    <form  server-validation-message-collector="abc.validation_messages" name='profileForm' enctype='multipart/form-data' ng-submit='update()' novalidate >
       <div class="list">
-        <label class="item item-input">
+        
+        <label class="item item-input" ng-class="{'has-errors': profileForm.last_name.$invalid}">
           <span class="input-label">Họ:</span>
-          <input ng-model="user.last_name" type="text">
+          <input ng-model="user.last_name" name="last_name" type="text" reset-validation-message-on-change >
         </label>
+        <div class="error-container" ng-show="profileForm.last_name.$invalid" ng-messages="profileForm.last_name.$error">
+          <div class="error" ng-message="last_name">
+            <i class="ion-arrow-up-a"></i> {{profileForm.last_name.$error.last_name}}
+          </div>
+        </div>
+        
         <label class="item item-input">
           <span class="input-label">Tên Lót:</span>
           <input ng-model="user.middle_name" type="text">
         </label>
-        <label class="item item-input">
+        
+        <label class="item item-input" ng-class="{'has-errors': profileForm.first_name.$invalid}">
           <span class="input-label">Tên:</span>
-          <input ng-model="user.first_name" type="text">
+          <input ng-model="user.first_name" name='first_name' type="text" reset-validation-message-on-change >
         </label>
+        <div class="error-container" ng-show="profileForm.first_name.$invalid" ng-messages="profileForm.first_name.$error">
+          <div class="error" ng-message="first_name">
+            <i class="ion-arrow-up-a"></i> {{profileForm.first_name.$error.first_name}}
+          </div>
+        </div>
+        
         <label class="item item-input">
           <span class="input-label">Email:</span>
           <input ng-model="user.email" type="email" readonly >
         </label>
-        <label class="item item-input">
+        
+        <label class="item item-input" ng-class="{'has-errors': profileForm.password.$invalid}">
           <span class="input-label">Mật Khẩu:</span>
-          <input ng-model="user.password" type="password">
+          <input ng-model="user.password" name="password" type="password" reset-validation-message-on-change >
         </label>
-        <label class="item item-input">
+        <div class="error-container" ng-show="profileForm.password.$invalid" ng-messages="profileForm.password.$error">
+          <div class="error" ng-message="password">
+            <i class="ion-arrow-up-a"></i> {{profileForm.password.$error.password}}
+          </div>
+        </div>
+        
+        <label class="item item-input" ng-class="{'has-errors': profileForm.password_confirmation.$invalid}">
           <span class="input-label">Nhập Lại Mật Khẩu:</span>
-          <input ng-model="user.password_confirmation" type="password">
+          <input ng-model="user.password_confirmation" name="password_confirmation" type="password" reset-validation-message-on-change >
         </label>
+        <div class="error-container" ng-show="profileForm.password_confirmation.$invalid" ng-messages="profileForm.password_confirmation.$error">
+          <div class="error" ng-message="password_confirmation">
+            <i class="ion-arrow-up-a"></i> {{profileForm.password_confirmation.$error.password_confirmation}}
+          </div>
+        </div>
+        
         <label class="item item-input">
           <span class="input-label">Hình Đại Diện:</span>
           <img ng-show='user.avatar.thumb.url' sv-src='{{user.avatar.thumb.url}}'>
           <input accept='image/*' ng-model='user.avatar' ngf-select type='file' ng-show='!user.avatar.thumb.url'>
         </label>
-        <div class='item-input-div'>
+        
+        <div class='item-input-div' ng-class="{'has-errors': profileForm.gender.$invalid}">
           <span class='input-label'>Giới Tính:</span>
-          <label>
-            <input id='user_gender_female' ng-model='user.gender' type='radio' value='female'>
+          <label >
+            <input id='user_gender_female' ng-model='user.gender' name='gender' type='radio' value='female' reset-validation-message-on-change>
             Nữ
           </label>
           &nbsp;&nbsp;
           <label>
-            <input id='user_gender_male' ng-model='user.gender' type='radio' value='male'>
+            <input id='user_gender_male' ng-model='user.gender' name='gender' type='radio' value='male' reset-validation-message-on-change>
             Nam
           </label>
+        </div>
+        <div class="error-container" ng-show="profileForm.gender.$invalid" ng-messages="profileForm.gender.$error">
+          <div class="error" ng-message="gender">
+            <i class="ion-arrow-up-a"></i> {{profileForm.gender.$error.gender}}
+          </div>
         </div>
         
         <div class='padding text-center'>

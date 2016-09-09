@@ -1,7 +1,6 @@
 app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
   
   $rootScope  = $injector.get('$rootScope')
-  Uploader    = $injector.get('Uploader')
   flash       = $injector.get('flash')
   httpApi     = $injector.get('httpApi')
   
@@ -9,7 +8,7 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     $scope.user = response.data
   
-  $scope.update = ()->
+  $scope.update = (formData)->
     
     flash.dismiss(':all')
     
@@ -32,7 +31,8 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
     , (error)->
       $scope.updating = false
-      flash.error = error.data.message if error.status == 422 #Unprocessable Entity
+      #flash.error = error.data.message if error.status == 422 #Unprocessable Entity
+      $scope.abc = {}; $scope.abc.validation_messages = error.data if error.status == 422 #Unprocessable Entity
     )  
   
 ]

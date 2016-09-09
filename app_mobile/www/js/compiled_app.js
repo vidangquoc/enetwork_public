@@ -13,7 +13,8 @@ var app = angular.module('starter',
                           'ngFileUpload',
                           'ngCordova',
                           'LocalStorageModule',
-                          'diff-match-patch'                          
+                          'diff-match-patch',
+                          'ngMessages'
                         ]);
 
 app.run(function($ionicPlatform) {
@@ -1477,15 +1478,14 @@ app.controller('PointsCtrl', [
 
 app.controller('ProfileCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $rootScope, Uploader, flash, httpApi;
+    var $rootScope, flash, httpApi;
     $rootScope = $injector.get('$rootScope');
-    Uploader = $injector.get('Uploader');
     flash = $injector.get('flash');
     httpApi = $injector.get('httpApi');
     httpApi.get('users/' + $rootScope.current_user.id).then(function(response) {
       return $scope.user = response.data;
     });
-    return $scope.update = function() {
+    return $scope.update = function(formData) {
       flash.dismiss(':all');
       $scope.updating = true;
       return httpApi.upload({
@@ -1504,8 +1504,9 @@ app.controller('ProfileCtrl', [
         return flash.info = response.data.message;
       }, function(error) {
         $scope.updating = false;
+        $scope.abc = {};
         if (error.status === 422) {
-          return flash.error = error.data.message;
+          return $scope.abc.validation_messages = error.data;
         }
       });
     };
@@ -2653,6 +2654,49 @@ app.directive('insertInput', [
     };
   }
 ]);
+
+app.directive('resetValidationMessageOnChange', function() {
+  return {
+    restrict: 'A',
+    require: 'ngModel',
+    link: function(scope, elm, attrs) {
+      var form;
+      form = elm.inheritedData('$formController');
+      if (!form) {
+        return;
+      }
+      return scope.$watch(attrs.ngModel, function() {
+        form[attrs.name].$error[attrs.name] = null;
+        return form[attrs.name].$invalid = false;
+      });
+    }
+  };
+});
+
+app.directive('serverValidationMessageCollector', function() {
+  return {
+    link: function(scope, element, attr) {
+      var form;
+      form = element.inheritedData('$formController');
+      if (!form) {
+        return;
+      }
+      return scope.$watch(attr.serverValidationMessageCollector, function(errors) {
+        var key, messages, results;
+        if (!errors) {
+          return;
+        }
+        results = [];
+        for (key in errors) {
+          messages = errors[key];
+          form[key].$error[key] = messages[0];
+          results.push(form[key].$invalid = true);
+        }
+        return results;
+      });
+    }
+  };
+});
 
 app.directive('speech', [
   'dmp', '$rootScope', '$timeout', function(dmp, $rootScope, $timeout) {
