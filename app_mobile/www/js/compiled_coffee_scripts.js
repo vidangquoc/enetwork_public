@@ -1335,7 +1335,8 @@ app.controller('PointsCtrl', [
     });
     localStorageService.bind($scope, "search", {
       search_in: 'all',
-      content: ''
+      content: '',
+      number_of_items: 20
     });
     $scope.result = {};
     if (platform.is_mobile_app) {
@@ -1365,8 +1366,8 @@ app.controller('PointsCtrl', [
       return httpApi.get('points', {
         params: $scope.search
       }).then(function(response) {
-        $scope.there_are_more = response.data.there_are_more;
-        return $scope.result.points = response.data.points;
+        $scope.there_are_more = response.data.length === $scope.search.number_of_items;
+        return $scope.result.points = response.data;
       })["finally"](function() {
         return $scope.searching = false;
       });
@@ -1378,8 +1379,8 @@ app.controller('PointsCtrl', [
         return httpApi.get('points', {
           params: $scope.search
         }).then(function(response) {
-          $scope.there_are_more = response.data.there_are_more;
-          $scope.result.points = $scope.result.points.concat(response.data.points);
+          $scope.there_are_more = response.data.length === $scope.search.number_of_items;
+          $scope.result.points = $scope.result.points.concat(response.data);
           return $scope.$broadcast('scroll.infiniteScrollComplete');
         })["finally"](function() {
           return $scope.loading_more = false;

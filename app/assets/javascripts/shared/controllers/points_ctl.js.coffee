@@ -13,7 +13,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
       sound_path: Constants.api_endpoint + 'sounds/(sound_id)/(version)'  
   
-  localStorageService.bind($scope, "search", {search_in: 'all', content: ''} )
+  localStorageService.bind($scope, "search", {search_in: 'all', content: '', number_of_items: 20} )
   
   $scope.result = {}  
   
@@ -49,9 +49,9 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     httpApi.get('points', { params: $scope.search}).then((response) ->
       
-      $scope.there_are_more = response.data.there_are_more
+      $scope.there_are_more = (response.data.length == $scope.search.number_of_items)
       
-      $scope.result.points = response.data.points
+      $scope.result.points = response.data
       
     ).finally -> $scope.searching = false
     
@@ -65,9 +65,9 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       httpApi.get('points', { params: $scope.search}).then((response) ->
         
-        $scope.there_are_more = response.data.there_are_more
+        $scope.there_are_more = (response.data.length == $scope.search.number_of_items)
         
-        $scope.result.points = $scope.result.points.concat(response.data.points)
+        $scope.result.points = $scope.result.points.concat(response.data)
         
         $scope.$broadcast('scroll.infiniteScrollComplete')
         
