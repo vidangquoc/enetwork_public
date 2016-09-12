@@ -1241,8 +1241,8 @@ app.controller('LoginCtrl', [
         return $state.go('logged.review');
       }).then((function() {}), function(error) {
         reset();
-        if (error.status === 401) {
-          return flash.error = error.data[0];
+        if (error.status === 422) {
+          return flash.error = error.data.message;
         }
       });
     };

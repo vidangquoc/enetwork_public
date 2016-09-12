@@ -26,7 +26,7 @@ app.controller 'LoginCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
       reset()
       
-      flash.error = error.data[0] if error.status == 401 #Unauthorized
+      flash.error = error.data.message if error.status == 422 #Unprocessable entity
     )
   
   reset = (all) ->
