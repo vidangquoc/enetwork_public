@@ -6,5 +6,6 @@ window.app = angular.module('app',[
   'LocalStorageModule',
   'ng.deviceDetector',
   'diff-match-patch',
-  'infinite-scroll'
+  'infinite-scroll',
+  'ngMessages'
 ])

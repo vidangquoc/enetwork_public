@@ -1,5 +1,11 @@
 <ul class='list-group'>
   <li class='list-group-item'>
+    <form name="testForm" server-validation-message-collector="validation_messages" novalidate >
+      <input type="text" name="first_name", ngModel="user.first_name" />
+      <button class="btn" ng-click="set_validation_messages()">Set Validation Messages</button>
+    </form>
+  </li>
+  <li class='list-group-item'>
     <button ng-click="login()">Log In</button>
   </li>
   <li class='list-group-item'>

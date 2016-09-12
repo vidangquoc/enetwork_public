@@ -39,6 +39,8 @@ Enetwork::Application.routes.draw do
   end
   
   root :to => "main#index"
+  get "html_convert" => "main#html_convert"
+  
   resources :users, only: [:create, :show] do
     collection do
       get :friends

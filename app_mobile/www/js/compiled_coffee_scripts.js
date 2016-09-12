@@ -1464,9 +1464,8 @@ app.controller('ProfileCtrl', [
         return flash.info = response.data.message;
       }, function(error) {
         $scope.updating = false;
-        $scope.abc = {};
         if (error.status === 422) {
-          return $scope.abc.validation_messages = error.data;
+          return $scope.user.validation_messages = error.data;
         }
       });
     };
@@ -2047,6 +2046,11 @@ app.controller('TestCtrl', [
     invalidPointDetector = $injector.get('invalidPointDetector');
     exampleAlternativeParser = $injector.get('exampleAlternativeParser');
     authentication = $injector.get('authentication');
+    $scope.set_validation_messages = function() {
+      return $scope.validation_messages = {
+        first_name: ["It is required"]
+      };
+    };
     $scope.login = function() {
       return authentication.login({
         email: 'dangquocvi@hotmail.com',

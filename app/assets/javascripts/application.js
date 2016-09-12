@@ -15,4 +15,5 @@
 //= require ng-device-detector/ng-device-detector
 //= require google-diff-match-patch/diff_match_patch
 //= require annyang
+//= require angular-messages/angular-messages.min.js
 //= require main

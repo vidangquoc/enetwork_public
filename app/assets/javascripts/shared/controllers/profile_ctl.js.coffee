@@ -31,8 +31,7 @@ app.controller 'ProfileCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
     , (error)->
       $scope.updating = false
-      #flash.error = error.data.message if error.status == 422 #Unprocessable Entity
-      $scope.abc = {}; $scope.abc.validation_messages = error.data if error.status == 422 #Unprocessable Entity
+      $scope.user.validation_messages = error.data if error.status == 422 #Unprocessable Entity
     )  
   
 ]

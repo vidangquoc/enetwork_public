@@ -6,7 +6,6 @@
     "bootstrap-sass-official": "latest",
     "angular-flash": "latest",
     "angular-resource": "latest",
-    "angular-devise": "latest",
     "ng-file-upload-shim": "latest",
     "ng-file-upload": "latest",
     "bootstrap-autohidingnavbar": "latest",
@@ -14,6 +13,7 @@
     "ng-device-detector": "latest",
     "soundmanager2": "latest",
     "howler": "latest",
-    "angular-diff-match-patch": "latest"
+    "angular-diff-match-patch": "latest",
+    "angular-messages": "latest"
   }
 }

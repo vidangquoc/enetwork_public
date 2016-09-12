@@ -7,6 +7,9 @@ class MainController < ApplicationController
   def index
   end
   
+  def html_convert
+  end
+  
   private
   
   def ssl_configured?
