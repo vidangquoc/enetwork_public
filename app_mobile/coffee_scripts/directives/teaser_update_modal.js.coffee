@@ -44,7 +44,7 @@ app.directive 'teaserUpdateModal', [ '$ionicModal', 'httpApi', '$timeout', ($ion
             
         scope.hide_modal = -> modal.hide()
         
-        update_teaser = -> httpApi.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.data.selected_teaser_id )
+        update_teaser = -> httpApi.put( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.data.selected_teaser_id )
           
     )
 ]

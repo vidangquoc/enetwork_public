@@ -37,6 +37,6 @@ app.directive 'teaserUpdateModal', ["httpApi", (httpApi) ->
       
       element.modal('hide')
       
-      httpApi.post( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.selected_teaser_id )
+      httpApi.put( attrs.updateTeaserPath.replace( '(action_id)', scope.data.action_id), teaser_id: scope.selected_teaser_id )
       
 ]      

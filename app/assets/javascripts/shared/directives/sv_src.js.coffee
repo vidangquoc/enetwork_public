@@ -12,8 +12,6 @@ app.directive 'svSrc', [ 'Constants', '$timeout', (Constants, $timeout) ->
           
           img_src = Constants.asset_host + remove_slashes_at_the_beginning(scope.svSrc)
           
-          console.log img_src
-          
           element.hide()
           
           img = new Image()

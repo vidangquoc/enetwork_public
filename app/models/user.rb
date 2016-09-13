@@ -181,11 +181,11 @@ class User < ActiveRecord::Base
     update_attribute :status, STATUSES.fetch(:active)
   end    
   
-  def put_points_to_bag(point_ids = [], mastered_skills = [])
+  def put_points_to_bag(learning_data)
     
     old_level = self.level
     
-    added_score, valid_ids = find_valid_points_and_put_to_bag(point_ids, mastered_skills)
+    added_score, valid_ids = find_valid_points_and_put_to_bag(learning_data)
     
     action = UserReviewPointAction.create(
                                             user_id: self.id,
@@ -374,7 +374,7 @@ class User < ActiveRecord::Base
     
   private
     
-  def find_valid_points_and_put_to_bag(learning_data, mastered_skills)
+  def find_valid_points_and_put_to_bag(learning_data)
     
     built_reviews = []
     
