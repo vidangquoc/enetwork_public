@@ -67,16 +67,16 @@
             <i class='fa fa-minus'></i>
           </button>
           <button ng-click= 'edit(point)' 
-                  ng-disabled='point.adding_user_id != currentUser.id'
-                  ng-class='point.adding_user_id != currentUser.id ? "btn-disabled" : "btn-info"'
+                  ng-disabled='point.adding_user_id != current_user.id'
+                  ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
           >
             <span class="fa fa-edit"></span>
           </button>
           <button ng-click= 'destroy(point)'
                   x-show-spinner='destroying_point.id == point.id'
-                  ng-disabled='point.adding_user_id != currentUser.id'
-                  ng-class='point.adding_user_id != currentUser.id ? "btn-disabled" : " btn-warning"'
+                  ng-disabled='point.adding_user_id != current_user.id'
+                  ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : " btn-warning"'
                   class="btn btn-xs"
           >
             <span class="fa fa-trash"></span>

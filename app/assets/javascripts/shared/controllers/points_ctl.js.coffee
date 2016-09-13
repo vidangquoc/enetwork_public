@@ -93,7 +93,7 @@ app.controller 'PointsCtrl', ['$scope', '$injector', ($scope, $injector) ->
     
     $scope.removing_point = point
     
-    httpApi.put('users/remove_point_from_bag', point_id: point.id).then ->
+    httpApi.put('users/deactivate_point_in_bag', point_id: point.id).then ->
       
       point.is_in_bag = false
       

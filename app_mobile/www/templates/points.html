@@ -77,13 +77,13 @@
               <ion-spinner ng-if='removing_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             <ion-option-button  ng-click= 'edit(point)'
-                                ng-disabled='point.adding_user_id != currentUser.id'
-                                ng-class='point.adding_user_id != currentUser.id ? "button-dark" : "button-calm"'
+                                ng-disabled='point.adding_user_id != current_user.id'
+                                ng-class='point.adding_user_id != current_user.id ? "button-dark" : "button-calm"'
                                 class="button-outline icon ion-edit">
             </ion-option-button>
             <ion-option-button  ng-click= 'destroy(point)'
-                                ng-disabled='point.adding_user_id != currentUser.id'
-                                ng-class='point.adding_user_id != currentUser.id ? "button-dark" : "button-assertive"'
+                                ng-disabled='point.adding_user_id != current_user.id'
+                                ng-class='point.adding_user_id != current_user.id ? "button-dark" : "button-assertive"'
                                class="button-outline">
               <i class='icon icon ion-trash-a' ng-show='destroying_point.id != point.id'></i>
               <ion-spinner ng-if='destroying_point.id == point.id' icon="lines"></ion-spinner>
