@@ -26,16 +26,16 @@ module Request
     
     def sign_in(user)
       auth_token = user.create_authentication_token
-      request.headers['AUTH_USER_ID'] = user.id
-      request.headers['AUTH_TOKEN'] = auth_token
+      request.headers['AUTH-USER-ID'] = user.id
+      request.headers['AUTH-TOKEN'] = auth_token
       auth_token
     end
     
     def sign_in_a_user()
       user = User.one
       auth_token = user.create_authentication_token
-      request.headers['AUTH_USER_ID'] = user.id
-      request.headers['AUTH_TOKEN'] = auth_token
+      request.headers['AUTH-USER-ID'] = user.id
+      request.headers['AUTH-TOKEN'] = auth_token
       user
     end
     

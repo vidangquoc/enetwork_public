@@ -18,8 +18,8 @@ describe Authenticable do
     
     before do
       @token = @user.create_authentication_token
-      request.headers["AUTH_USER_ID"] = @user.id
-      request.headers["AUTH_TOKEN"] = @token
+      request.headers["AUTH-USER-ID"] = @user.id
+      request.headers["AUTH-TOKEN"] = @token
     end
     
     it "returns the user from the authorization header" do
@@ -27,7 +27,7 @@ describe Authenticable do
     end
     
     it "returns nil if the authentication header is wrong" do
-      request.headers["AUTH_TOKEN"] = "wrong_token"
+      request.headers["AUTH-TOKEN"] = "wrong_token"
       expect(authentication.current_user).to be nil
     end
     
@@ -117,16 +117,16 @@ describe Authenticable, type: :controller do
     end
     
     it "returns error message if the authentication header is not correct" do
-      request.headers["AUTH_USER_ID"] = @user.id
-      request.headers["AUTH_TOKEN"] = "wrong_token"
+      request.headers["AUTH-USER-ID"] = @user.id
+      request.headers["AUTH-TOKEN"] = "wrong_token"
       get :authentication_test
       expect(json_response.message).to eql "Not authenticated!"
       should respond_with 401 
     end
     
     it "lets the user in if the authentication header is correct" do
-      request.headers["AUTH_USER_ID"] = @user.id
-      request.headers["AUTH_TOKEN"] = @token
+      request.headers["AUTH-USER-ID"] = @user.id
+      request.headers["AUTH-TOKEN"] = @token
       get :authentication_test
       should respond_with 200
     end

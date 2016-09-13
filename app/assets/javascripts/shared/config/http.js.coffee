@@ -3,5 +3,4 @@ app.config ["$httpProvider", "Constants", ($httpProvider, Constants) ->
   delete $httpProvider.defaults.headers.common["X-Requested-With"];
   $httpProvider.defaults.headers.common["Accept"] = "application/json";
   $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
-  $httpProvider.defaults.headers.common["API_VERSION"] = Constants.api_version;
 ]
