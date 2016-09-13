@@ -10,7 +10,9 @@ app.directive 'svSrc', [ 'Constants', '$timeout', (Constants, $timeout) ->
         
         if scope.svSrc? && scope.svSrc != ""
           
-          img_src = Constants.asset_host + scope.svSrc
+          img_src = Constants.asset_host + remove_slashes_at_the_beginning(scope.svSrc)
+          
+          console.log img_src
           
           element.hide()
           
@@ -27,5 +29,7 @@ app.directive 'svSrc', [ 'Constants', '$timeout', (Constants, $timeout) ->
       scope.$watch 'svSrc', ->
         
         loadImage()
+        
+      remove_slashes_at_the_beginning = (url)-> url.replace(/^(\s)*(\/)*/, '')
         
 ]

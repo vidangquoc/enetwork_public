@@ -1156,6 +1156,25 @@ app.config([
   }
 ]);
 
+app.config([
+  '$provide', function($provide) {
+    return $provide.decorator('$exceptionHandler', [
+      '$delegate', '$injector', function($delegate, $injector) {
+        return function(exception, cause) {
+          var message, serverLogger;
+          serverLogger = serverLogger || $injector.get('serverLogger');
+          message = exception.message;
+          if (cause != null) {
+            message += ' (CAUSED BY: "' + cause + '")';
+          }
+          serverLogger.log_error(message);
+          return $delegate(exception, cause);
+        };
+      }
+    ]);
+  }
+]);
+
 app.controller('FriendsCtrl', [
   '$scope', 'httpApi', function($scope, httpApi) {
     return httpApi.get('users/friends').then(function(response) {
@@ -2156,22 +2175,27 @@ app.controller('TestCtrl', [
   }
 ]);
 
-app.config([
-  '$provide', function($provide) {
-    return $provide.decorator('$exceptionHandler', [
-      '$delegate', '$injector', function($delegate, $injector) {
-        return function(exception, cause) {
-          var message, serverLogger;
-          serverLogger = serverLogger || $injector.get('serverLogger');
-          message = exception.message;
-          if (cause != null) {
-            message += ' (CAUSED BY: "' + cause + '")';
-          }
-          serverLogger.log_error(message);
-          return $delegate(exception, cause);
-        };
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
       }
-    ]);
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2782,11 +2806,12 @@ app.directive('svSrc', [
         svSrc: '@'
       },
       link: function(scope, element, attrs) {
-        var loadImage;
+        var loadImage, remove_slashes_at_the_beginning;
         loadImage = function() {
           var img, img_src;
           if ((scope.svSrc != null) && scope.svSrc !== "") {
-            img_src = Constants.asset_host + scope.svSrc;
+            img_src = Constants.asset_host + remove_slashes_at_the_beginning(scope.svSrc);
+            console.log(img_src);
             element.hide();
             img = new Image();
             img.src = img_src;
@@ -2796,35 +2821,14 @@ app.directive('svSrc', [
             };
           }
         };
-        return scope.$watch('svSrc', function() {
+        scope.$watch('svSrc', function() {
           return loadImage();
         });
+        return remove_slashes_at_the_beginning = function(url) {
+          return url.replace(/^(\s)*(\/)*/, '');
+        };
       }
     };
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
