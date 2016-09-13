@@ -1301,8 +1301,8 @@ app.controller('PointCtrl', [
           return reset();
         }
       }, function(error) {
-        if (error.status === 422 || error.status === 401) {
-          return flash.error = error.data.message;
+        if (error.status === 422) {
+          return $scope.point.validation_messages = error.data;
         }
       })["finally"](function() {
         return $scope.saving = false;
@@ -1402,7 +1402,7 @@ app.controller('PointsCtrl', [
     $scope.remove_point_from_bag = function(point) {
       flash.dismiss(':all');
       $scope.removing_point = point;
-      return httpApi.put('users/remove_point_from_bag', {
+      return httpApi.put('users/deactivate_point_in_bag', {
         point_id: point.id
       }).then(function() {
         point.is_in_bag = false;

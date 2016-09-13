@@ -1,51 +1,79 @@
 <ion-view view-title="{{edit_mode ? 'Chỉnh Từ' : 'Thêm Từ' }}">
-  <ion-content>    
-    <div class="list">
-      
-      <label class="item item-input item-floating-label">
-        <span class="input-label">Từ:</span>
-        <input ng-model="point.content" type="text" placeholder="Từ">
-      </label>
-      
-      <label class = "item item-input item-select">
-        <div class = "input-label">
-           Từ loại:
+  <ion-content>
+    
+    <form ng-submit='submit()' name='pointForm' server-validation-message-collector="point.validation_messages" novalidate autocomplete="off" >
+      <div class="list">
+        
+        <label class="item item-input item-floating-label" ng-class="{'has-errors': pointForm.content.$invalid}">
+          <span class="input-label">Từ:</span>
+          <input ng-model="point.content" name='content' reset-validation-message-on-change type="text" placeholder="Từ">
+        </label>
+        <div class="error-container" ng-show="pointForm.content.$invalid" ng-messages="pointForm.content.$error">
+          <div class="error" ng-message="content">
+            <i class="ion-arrow-up-a"></i> {{pointForm.content.$error.content}}
+          </div>
         </div>
-        <select ng-model='point.point_type'>
-          <option value=''> -- Chọn Từ Loại -- </option>
-          <option ng-repeat="(key, text) in point_types" value='{{key}}' ng-selected='key == point.point_type' >{{text}}</option>
-        </select>
-       </label>
-      
-      <label class="item item-input item-floating-label">
-        <span class="input-label">Phiên Âm:</span>
-        <input ng-model="point.pronunciation" type="text" placeholder="Phiên Âm">
-      </label>
-      
-      <label class="item item-input item-floating-label">
-        <span class="input-label">Nghĩa Tiếng Việt:</span>
-        <input ng-model="point.meaning" type='text' placeholder="Nghĩa Tiếng Việt">
-      </label>
-      
-      <label class="item item-input item-floating-label">
-        <span class="input-label">Ví Dụ:</span>
-        <input ng-model="point.main_example_attributes.content" type='text' placeholder="Ví Dụ">
-      </label>
-      
-      <label class="item item-input item-floating-label">
-        <span class="input-label">Dịch Ví Dụ:</span>
-        <input ng-model="point.main_example_attributes.meaning" type='text' placeholder="Dịch Nghĩa Ví Dụ">
-      </label>
-      
-      <div class="padding register_btn_container">
-        <ion-spinner ng-show='saving'></ion-spinner>
-        <button ng-click="submit()" ng-show='!saving' class="button button-positive">
-          <span ng-show='!edit_mode'>Thêm</span>
-          <span ng-show='edit_mode'>Cập Nhật</span>
-        </button>        
+        
+        <label class = "item item-input item-select" ng-class="{'has-errors': pointForm.point_type.$invalid}">
+          <div class = "input-label">
+             Từ loại:
+          </div>
+          <select ng-model='point.point_type' name='point_type' reset-validation-message-on-change >
+            <option value=''> -- Chọn Từ Loại -- </option>
+            <option ng-repeat="(key, text) in point_types" value='{{key}}' ng-selected='key == point.point_type' >{{text}}</option>
+          </select>
+        </label>
+        <div class="error-container" ng-show="pointForm.point_type.$invalid" ng-messages="pointForm.point_type.$error">
+          <div class="error" ng-message="point_type">
+            <i class="ion-arrow-up-a"></i> {{pointForm.point_type.$error.point_type}}
+          </div>
+        </div>
+        
+        <label class="item item-input item-floating-label">
+          <span class="input-label">Phiên Âm:</span>
+          <input ng-model="point.pronunciation" type="text" placeholder="Phiên Âm">
+        </label>
+        
+        <label class="item item-input item-floating-label" ng-class="{'has-errors': pointForm.meaning.$invalid}">
+          <span class="input-label">Nghĩa Tiếng Việt:</span>
+          <input ng-model="point.meaning" name='meaning' reset-validation-message-on-change type='text' placeholder="Nghĩa Tiếng Việt">
+        </label>
+        <div class="error-container" ng-show="pointForm.meaning.$invalid" ng-messages="pointForm.meaning.$error">
+          <div class="error" ng-message="meaning">
+            <i class="ion-arrow-up-a"></i> {{pointForm.meaning.$error.meaning}}
+          </div>
+        </div>
+        
+        <label class="item item-input item-floating-label" ng-class="{'has-errors': pointForm['main_example.content'].$invalid}" >
+          <span class="input-label">Ví Dụ:</span>
+          <input ng-model="point.main_example_attributes.content" name='main_example.content' reset-validation-message-on-change type='text' placeholder="Ví Dụ">
+        </label>
+        <div class="error-container" ng-show="pointForm['main_example.content'].$invalid" ng-messages="pointForm['main_example.content'].$error">
+          <div class="error" ng-message="main_example.content">
+            <i class="ion-arrow-up-a"></i> {{pointForm['main_example.content'].$error['main_example.content']}}
+          </div>
+        </div>
+        
+        <label class="item item-input item-floating-label" ng-class="{'has-errors': pointForm['main_example.meaning'].$invalid}">
+          <span class="input-label">Dịch Ví Dụ:</span>
+          <input ng-model="point.main_example_attributes.meaning" name='main_example.meaning' reset-validation-message-on-change type='text' placeholder="Dịch Nghĩa Ví Dụ">
+        </label>
+        <div class="error-container" ng-show="pointForm['main_example.meaning'].$invalid" ng-messages="pointForm['main_example.meaning'].$error">
+          <div class="error" ng-message="main_example.meaning">
+            <i class="ion-arrow-up-a"></i> {{pointForm['main_example.meaning'].$error['main_example.meaning']}}
+          </div>
+        </div>
+        
+        <div class="padding register_btn_container">
+          <ion-spinner ng-show='saving'></ion-spinner>
+          <button type='submit' ng-show='!saving' class="button button-positive">
+            <span ng-show='!edit_mode'>Thêm</span>
+            <span ng-show='edit_mode'>Cập Nhật</span>
+          </button>        
+        </div>
+        
       </div>
-      
-    </div>
+    </form>
     
   </ion-content>
 </ion-view>

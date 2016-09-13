@@ -47,7 +47,7 @@ app.controller 'PointCtrl', ['$scope', '$injector', ($scope, $injector) ->
       
     , (error)->
       
-      flash.error = error.data.message if error.status == 422 || error.status == 401 #Unprocessable Entity, Unauthorized
+      $scope.point.validation_messages = error.data if error.status == 422 #Unprocessable Entity
       
     ).finally ->
       
