@@ -30,7 +30,9 @@ Enetwork::Application.configure do
   config.active_support.deprecation = :stderr
   
   # eager loading libraries
-  config.eager_load = false  
+  config.eager_load = false
+  
+  #config.log_level = :warn
     
   Rails.application.routes.default_url_options[:host] = '127.0.0.1'
   #Rails.application.routes.default_url_options[:port] = '3001'

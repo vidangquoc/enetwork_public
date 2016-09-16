@@ -208,11 +208,19 @@ vi:
             token:
               blank: Hãy cung cấp token
               taken: Already used
+        
+        user_ui_action:
+          attributes:
+            user_id:
+              blank: Hãy cung cấp user id
+            action:
+              blank: Hãy cung cấp action
+            action_time:
+              blank: Hãy cung cấp action time
               
-              
-  test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
+  #test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   
-  test_failed_notice: Bạn chưa vượt qua bài kiểm rồi! Hãy xem lại bài học và thử lại lúc khác nhé!
+  #test_failed_notice: Bạn chưa vượt qua bài kiểm rồi! Hãy xem lại bài học và thử lại lúc khác nhé!
   
   users:
     basic_information:

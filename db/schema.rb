@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160828151154) do
+ActiveRecord::Schema.define(version: 20160916075703) do
 
   create_table "administrators", force: :cascade do |t|
     t.string   "email",           limit: 255
@@ -437,6 +437,13 @@ ActiveRecord::Schema.define(version: 20160828151154) do
     t.date    "review_due_date"
     t.date    "last_reviewed_date"
     t.integer "reminded_times",             limit: 4, default: 0
+  end
+
+  create_table "user_ui_actions", force: :cascade do |t|
+    t.integer "user_id",     limit: 4
+    t.string  "action",      limit: 255
+    t.text    "action_data", limit: 65535
+    t.integer "action_time", limit: 8
   end
 
   create_table "users", force: :cascade do |t|

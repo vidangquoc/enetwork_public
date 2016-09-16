@@ -1,0 +1,17 @@
+require_relative '../spec_helper'
+
+RSpec.describe UserUiAction, type: :model do
+  
+  subject {FactoryGirl.build :user_ui_action}
+                             
+  it 'should create a new instance given valid attributes' do
+    FactoryGirl.create(:user_ui_action)
+  end
+  
+  it { is_expected.to validate_presence_of :user_id }
+  
+  it { is_expected.to validate_presence_of :action }
+  
+  it { is_expected.to validate_presence_of :action_time }
+  
+end
