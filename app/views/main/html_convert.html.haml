@@ -1,0 +1,30 @@
+.section.alert.alert-info.review_title
+
+  Đọc từ tiếng anh của:
+
+.section.content{style: 'padding-right: 5em'}
+
+  %span{dynamic: "current_point.meaning" }
+
+  %em.point_type{"ng-show" => "point_types[current_point.point_type]"}
+    ( {{point_types[current_point.point_type]}} )    
+    
+  %a.btn.btn-default.right_button{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
+    Xem Hình
+
+.section.content.alert.alert-warning{'ng-show' => 'states.show_reminding', style: 'padding-right: 6em'}
+
+  %strong.calm
+    {{current_point.split_content || current_point.content}}
+  
+  %span{"ng-show" => "current_point.pronunciation"} /{{current_point.pronunciation}}/
+  
+  %a.btn.btn-default.right_button{'ng-show' => "current_point.is_private", href: '#/edit_point?point_id={{current_point.id}}'}
+    Điều Chỉnh
+
+  %div{"ng-show" => "current_point.main_example"}
+    %small.calm
+      {{current_point.main_example.content}}
+    %br
+    %i.small{style: 'color: black'}
+      {{current_point.main_example.meaning}}

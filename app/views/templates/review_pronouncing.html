@@ -1,0 +1,37 @@
+<div class='section alert alert-info review_title'>
+  Đọc từ tiếng anh của:
+</div>
+<div class='section content' style='padding-right: 5em'>
+  <span dynamic='current_point.meaning'></span>
+  <em class='point_type' ng-show='point_types[current_point.point_type]'>
+    ( {{point_types[current_point.point_type]}} )
+  </em>
+  <a class='btn btn-default right_button'
+     x-track-action="Xem hình minh họa" x-action-data="{{track_action_data()}}"
+     href='https://www.google.com/search?safe=active&amp;tbm=isch&amp;q={{current_point.google_search_key || current_point.content}}'
+     target='_blank'
+  >
+    Xem Hình
+  </a>
+</div>
+<div class='section content alert alert-warning' ng-show='states.show_reminding' style='padding-right: 6em'>
+  <strong class='calm'>
+    {{current_point.split_content || current_point.content}}
+  </strong>
+  <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
+  <a class='btn btn-default right_button'
+     x-track-action="Chỉnh sửa từ" x-action-data="{{track_action_data()}}"
+     href='#/edit_point?point_id={{current_point.id}}' ng-show='current_point.is_private'
+  >
+    Điều Chỉnh
+  </a>
+  <div ng-show='current_point.main_example'>
+    <small class='calm'>
+      {{current_point.main_example.content}}
+    </small>
+    <br>
+    <i class='small' style='color: black'>
+      {{current_point.main_example.meaning}}
+    </i>
+  </div>
+</div>

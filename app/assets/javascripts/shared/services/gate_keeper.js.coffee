@@ -7,7 +7,7 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
   
   class GateKeeper
     
-    check: ->
+    check: (force_login = true)->
       
       deferred = $q.defer()
                   
@@ -17,9 +17,15 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
           
         , -> # if user has not logged in
           
-          $timeout -> $state.go('anonymous.login')
+          if force_login
+            
+            $timeout -> $state.go('anonymous.login')
           
-          deferred.reject
+            deferred.reject()
+            
+          else
+            
+            deferred.resolve()
 
       deferred.promise
 

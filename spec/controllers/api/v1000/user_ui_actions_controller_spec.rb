@@ -8,7 +8,7 @@ describe Api::V1000::UserUiActionsController do
       
       user = sign_in_a_user
       
-      data = {action: 'click_on_something', action_data: 'some data', action_time: DateTime.now.strftime('%Q')}
+      data = {action: 'click_on_something', action_data: "some string", action_time: DateTime.now.strftime('%Q')}
       
       post :create, user_ui_action: data
       

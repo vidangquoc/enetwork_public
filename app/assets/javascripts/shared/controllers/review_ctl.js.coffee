@@ -210,6 +210,15 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   $scope.show_new_level = -> $scope.review.new_level_shown = true
   
+  $scope.track_action_data = ->
+    
+    return {} if !$scope.current_point
+    
+    {
+      skill: $scope.current_point.reviewed_skill,
+      point_id: $scope.current_point.id
+    }
+  
   $scope.refresh = -> #this is only available on mobile
     
     $scope.$broadcast('scroll.refreshComplete')

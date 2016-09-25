@@ -1,4 +1,4 @@
-app.directive 'windowKeyup', [ '$timeout', ($timeout)->
+app.directive 'windowKeyup', [ '$timeout', 'actionTracker', ($timeout, actionTracker)->
     restrict: 'E'
     replace: true
     scope:
@@ -9,6 +9,16 @@ app.directive 'windowKeyup', [ '$timeout', ($timeout)->
       enabled: '='
     link: (scope, element, attrs) ->
       
+      trackActions = {}
+      
+      if attrs.trackActions?
+        
+        trackActions = JSON.parse(attrs.trackActions)
+      
+      
+      console.log trackActions.enter
+      #console.log attrs.trackActionData.enter
+            
       last_fired = null
       
       last_key_code = null
@@ -22,10 +32,13 @@ app.directive 'windowKeyup', [ '$timeout', ($timeout)->
           if ( !last_fired? || (event.which != last_key_code) || (now - last_fired > 500) ) && scope.enabled
             
             fired = false
+            tracked_action = null
           
             if event.which == 38 && attrs.upArrow
               
               scope.$apply(scope.up_arrow)
+              
+              tracked_action = trackActions.up_arrow if(trackActions.up_arrow?)
               
               fired = true
             
@@ -33,11 +46,15 @@ app.directive 'windowKeyup', [ '$timeout', ($timeout)->
               
               scope.$apply(scope.right_arrow)
               
+              tracked_action = trackActions.right_arrow if(trackActions.right_arrow?)
+              
               fired = true
             
             if event.which == 37 && attrs.leftArrow?
               
               scope.$apply(scope.left_arrow)
+              
+              tracked_action = trackActions.left_arrow if(trackActions.left_arrow?)
               
               fired = true
               
@@ -45,9 +62,15 @@ app.directive 'windowKeyup', [ '$timeout', ($timeout)->
               
               scope.$apply(scope.enter)
               
+              tracked_action = trackActions.enter if(trackActions.enter?)
+              
               fired = true
               
             if fired
+              
+              if tracked_action?
+                
+                actionTracker.track({action: tracked_action, action_data: attrs.actionData})
               
               last_fired = time_in_milliseconds()
               

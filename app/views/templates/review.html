@@ -1,0 +1,108 @@
+<input ng-init="swf_files_path = '/assets/soundmanager2/swf/soundmanager2.swf'" type='hidden'>
+<div class='col-xs-12' id='review_page'>
+  
+  <div id='display_screen' ng-cloak x-full-page>
+    <div id='review_pane' ng-show='review_active' x-shake='review.shake_pane'>
+      <div ng-include ng-show="current_point.reviewed_skill == 'spelling'" src='"templates/review_spelling.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'dictating'" src='"templates/review_dictating.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'pronouncing'" src='"templates/review_pronouncing.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'grammar'" src='"templates/review_grammar.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'translating'" src='"templates/review_translating.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'speaking'" src='"templates/review_speaking.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'listening'" src='"templates/review_listening.html"'></div>
+      <div class='actions_section'>
+        <div class='review_progess'>
+          {{review.current_index + 1}}/{{review.number_of_points}}
+        </div>
+        <span ng-show="!current_point.is_private &amp;&amp; (current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating')">
+          <a class='btn btn-primary'
+             x-track-action="Xem bài học" action-data="{{track_action_data()}}"
+             href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true'
+          >
+            Xem Bài Học
+          </a>
+        </span>
+        <span ng-show='!states.first_listening &amp;&amp; current_point.reviewed_skill != "dictating"'>
+          <a class='btn btn-warning btn-primary'
+             x-track-action="Đánh dấu chưa nắm vững" x-action-data="{{track_action_data()}}"
+             ng-click='mark_as_unmastered()'
+             ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
+          >
+            Chưa Nắm Vững
+          </a>
+          <a class='btn btn-warning btn-primary'
+             x-track-action="Đánh dấu đã nắm vững" x-action-data="{{track_action_data()}}"
+             ng-click='mark_as_mastered()'
+             ng-show='! states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
+          >
+            Đã Nắm Vững
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+  
+  <div id='bottom_btns'>
+    <a class='btn btn-lg btn-large-font btn-primary'
+       x-track-action="Về mục trước" x-action-data="{{track_action_data()}}"
+       ng-click='previous_point()'
+       ng-show='review_active'
+       title='Về mục trước'
+    >
+      <i class='fa fa-arrow-left'></i>
+    </a>
+    <a class='btn btn-lg btn-large-font btn-warning'
+       x-track-action="Nhận trợ giúp" x-action-data="{{track_action_data()}}"
+       ng-click='remind_point()'
+       ng-show='review_active'
+       title='Nhận trợ giúp'
+    >
+      <i class='fa fa-question'></i>
+    </a>
+    <a class='btn btn-lg btn-large-font btn-primary'
+       x-track-action="Đến mục tiếp theo" x-action-data="{{track_action_data()}}"
+       ng-click='next_point()' title='Đến mục tiếp theo' x-show-spinner='!review_active'
+    >
+      <i class='fa fa-arrow-right'></i>
+    </a>
+  </div>
+  
+  <div id='number_of_points_container'>
+    <h5>
+      Đã học
+      <span class='calm'>{{total_points}}</span>
+      mục,
+      cần ôn
+      <span class='assertive'>{{due_points}}</span>
+      mục
+    </h5>
+  </div>
+  
+  <show_level data='level_data'></show_level>
+  <teaser_update_modal
+                       data='teaser_data'
+                       visible='review.teaser_updater_shown'
+                       x-after-show='disable_window_keyup()'
+                       x-before-hide='enable_window_keyup()'
+                       x-update-teaser-path='/user_actions/(action_id)/update_teaser'
+  >
+  </teaser_update_modal>
+  <new_level_modal
+                   new_level='new_level'
+                   visible='review.new_level_shown'
+                   x-after-show='disable_window_keyup()'
+                   x-before-hide='enable_window_keyup()'
+  >
+  </new_level_modal>
+  <window_keyup
+                enabled='window_keyup_enabled'
+                x-enter='next_point()'
+                x-left-arrow='previous_point()'
+                x-right-arrow='next_point()'
+                x-up-arrow='remind_point()'
+                x-track-actions = '{{ {enter: "Đến mục tiếp theo", up_arrow: "Nhận trợ giúp", left_arrow: "Về mục trước", right_arrow: "Đến mục tiếp theo"} }}'
+                x-action-data="{{track_action_data()}}"
+  >
+  </window_keyup>
+
+</div>

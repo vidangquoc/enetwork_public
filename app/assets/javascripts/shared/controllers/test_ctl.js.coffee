@@ -7,6 +7,8 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
   authentication = $injector.get('authentication')
   
+  $scope.action_data = {a: 'a value', b: 'another value'}
+  
   $scope.set_validation_messages = ->
     
     $scope.validation_messages = {first_name: ["It is required"]}

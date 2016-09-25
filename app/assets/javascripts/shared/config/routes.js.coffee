@@ -85,7 +85,10 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
     abstract: true
     templateUrl:'templates/layouts/anonymous.html'
     resolve:{      
-      cordova: wait_cordova
+      cordova: wait_cordova,
+      authenticate: ['gateKeeper', (gateKeeper) ->
+        gateKeeper.check(false)
+      ]
     }
   ).state('anonymous.login'
     url: '/login?email'
