@@ -20,4 +20,6 @@ class UserUiAction < ActiveRecord::Base
     :presence => true
   }
   
+  belongs_to :user
+  
 end

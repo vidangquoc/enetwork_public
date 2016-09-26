@@ -7,13 +7,13 @@
        x-speech-model='states.recorded'
        x-speech-trigger-id='microphone_listening'
        x-speech-unavailable-classes='fa-microphone-slash'
-       x-track-action="Bật nhận diện giọng nói"
+       x-track-action="Speech"
        x-action-data="{{track_action_data()}}"
     ></i>
   </span>
   <span class='pull-right big_icon' id='speaker' ng-click='play_sound()' ng-show='!states.first_listening'>
     <i class='fa fa-volume-up calm'
-       x-track-action="Bật ghe âm thanh"
+       x-track-action="Listen"
        x-action-data="{{track_action_data()}}"
     ></i>
   </span>
@@ -23,7 +23,7 @@
   <div id='first_listening' ng-show='states.first_listening'>
     <i class='fa fa-volume-up calm'
        ng-click='play_sound_for_first_listening();'
-       x-track-action="Bật âm thanh lần đầu kĩ năng nghe"
+       x-track-action="Listen First"
        x-action-data="{{track_action_data()}}"
     ></i>
   </div>

@@ -12,13 +12,13 @@
         <div class="input-group">          
           <input ng-model='search.content' placeholder="Từ Khóa" class="form-control" />
           <span class="input-group-btn">
-            <button id="filter" class="btn btn-primary" x-show-spinner='searching' x-track-action = "Tìm từ" x-action-data='{{search.search_in + ":" + search.content}}'>
+            <button id="filter" class="btn btn-primary" x-show-spinner='searching' x-track-action = "Find Words" x-action-data='{{search.search_in + ":" + search.content}}'>
                 <i class="fa fa-search" x-no-track-action ></i>
             </button>
           </span>          
       </div>
     </div>
-    <a class="btn btn-info" href = '#add_point?content={{search.content}}' x-track-action = "Nhấp tạo từ" >
+    <a class="btn btn-info" href = '#add_point?content={{search.content}}' x-track-action = "Add Word" >
       <i class="fa fa-plus" x-no-track-action ></i>
     </a>
   </form>
@@ -36,7 +36,7 @@
               <i ng-show='point.sound.has_data'
                  class='fa fa-volume-up pointer'
                  ng-click='play_sound(point.sound)'
-                 x-track-action="Nghe phát âm từ" style='font-size: 1.7em'
+                 x-track-action="Listen Word" style='font-size: 1.7em'
                  x-action-data="{{point.id}}"
               ></i>
             </span>
@@ -52,7 +52,7 @@
             <i ng-show='point.main_example.sound.has_data'
                class='fa fa-volume-up pointer'
                ng-click='play_sound(point.main_example.sound)'
-               x-track-action="Nghe phát âm ví dụ" style='font-size: 1.7em'
+               x-track-action="Listen Example" style='font-size: 1.7em'
                x-action-data="{{point.id}}"
             ></i>
             <br/>
@@ -65,7 +65,7 @@
                   ng-disabled='point.is_in_bag'
                   ng-class='point.is_in_bag ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
-                  x-track-action = "Thêm từ"
+                  x-track-action = "Add To Bag"
                   x-action-data="{{point.id}}"
           >
             <i class='fa fa-plus' x-no-track-action ></i>
@@ -75,7 +75,7 @@
                   ng-disabled='!point.is_in_bag'
                   ng-class='!point.is_in_bag ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
-                  x-track-action = "Loại từ"
+                  x-track-action = "Remove From Bag"
                   x-action-data="{{point.id}}"
           >
             <i class='fa fa-minus' x-no-track-action  ></i>
@@ -84,7 +84,7 @@
                   ng-disabled='point.adding_user_id != current_user.id'
                   ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
-                  x-track-action = "Chỉnh từ"
+                  x-track-action = "Edit Word"
                   x-action-data="{{point.id}}"
           >
             <span class="fa fa-edit"></span>
@@ -94,7 +94,7 @@
                   ng-disabled='point.adding_user_id != current_user.id'
                   ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : " btn-warning"'
                   class="btn btn-xs"
-                  x-track-action="Hủy từ"
+                  x-track-action="Destroy Word"
                   x-action-data="{{point.id}}"
           >
             <span class="fa fa-trash"></span>

@@ -75,12 +75,12 @@
       <label class="col-md-4 control-label" for=""></label>
       <div class="col-md-8">
         <span ng-show='!edit_mode'>
-          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Thêm từ" x-action-data="{{point.content}}" >Thêm</button>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Add Word" x-action-data="{{point.content}}" >Thêm</button>
         </span>
         <span ng-show='edit_mode'>
-          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Cập nhật từ" x-action-data="{{point.content}}" >Cập Nhật</button>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Update Word" x-action-data="{{point.content}}" >Cập Nhật</button>
         </span>
-        &nbsp;<a href='' ng-click='go_back()' x-track-action="Trở về" >Trở Về</a>
+        &nbsp;<a href='' ng-click='go_back()' x-track-action="Go Back" >Trở Về</a>
       </div>
     </div>
     

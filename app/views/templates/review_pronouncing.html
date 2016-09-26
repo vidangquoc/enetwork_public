@@ -7,7 +7,7 @@
     ( {{point_types[current_point.point_type]}} )
   </em>
   <a class='btn btn-default right_button'
-     x-track-action="Xem hình minh họa" x-action-data="{{track_action_data()}}"
+     x-track-action="View Pictures" x-action-data="{{track_action_data()}}"
      href='https://www.google.com/search?safe=active&amp;tbm=isch&amp;q={{current_point.google_search_key || current_point.content}}'
      target='_blank'
   >
@@ -20,7 +20,7 @@
   </strong>
   <span ng-show='current_point.pronunciation'>/{{current_point.pronunciation}}/</span>
   <a class='btn btn-default right_button'
-     x-track-action="Chỉnh sửa từ" x-action-data="{{track_action_data()}}"
+     x-track-action="Edit Word" x-action-data="{{track_action_data()}}"
      href='#/edit_point?point_id={{current_point.id}}' ng-show='current_point.is_private'
   >
     Điều Chỉnh

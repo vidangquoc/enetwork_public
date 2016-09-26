@@ -69,7 +69,7 @@
         <label class='col-sm-3 control-label' for='avatar'>Hình đại diện</label>
         <div class='col-sm-6'>
           <img ng-show='user.avatar.thumb.url' ng-src='{{user.avatar.thumb.url}}' style='margin-bottom:2px'>
-          <span class='btn btn-default btn-file' x-track-action="Chọn hình" >
+          <span class='btn btn-default btn-file' x-track-action="Select Photo" >
             <input accept='image/*' ng-model='user.avatar' ngf-select type='file'>
           </span>
         </div>
@@ -93,7 +93,7 @@
       </div>
       <div class='form-group'>
         <div class='col-sm-6 col-sm-offset-3'>
-          <button class='btn btn-primary' type='submit' x-show-spinner='updating' x-track-action="Cập nhật" >Cập nhật</button>
+          <button class='btn btn-primary' type='submit' x-show-spinner='updating' x-track-action="Update" >Cập nhật</button>
           <span active-class='alert' class='inline-alert' duration='0' flash-alert id='update_profile_message'>
             <span class='alert-message'>{{flash.message}}</span>
           </span>

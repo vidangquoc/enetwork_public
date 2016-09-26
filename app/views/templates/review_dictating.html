@@ -9,7 +9,7 @@
        x-speech-model='states.recorded'
        x-speech-trigger-id='microphone_dictating'
        x-speech-unavailable-classes='fa-microphone-slash'
-       x-track-action="Bật nhận diện giọng nói"
+       x-track-action="Speech"
        x-action-data="{{track_action_data()}}"
     ></i>
   </span>
@@ -19,7 +19,7 @@
   <a class='btn btn-default right_button'
      href='#/edit_point?point_id={{current_point.id}}'
      ng-show='current_point.is_private'
-     x-track-action="Chỉnh sửa từ"
+     x-track-action="Edit Word"
      x-action-data="{{track_action_data()}}"
   >
     Chỉnh Sửa
