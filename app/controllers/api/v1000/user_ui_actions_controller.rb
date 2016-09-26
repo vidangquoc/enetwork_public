@@ -13,7 +13,7 @@ module Api;module V1000
     private
   
     def user_ui_action_params
-      params.require(:user_ui_action).permit(:action, :action_data, :action_time)
+      params.require(:user_ui_action).permit(:action, :action_data, :action_time, :view, :device)
     end
       
   end

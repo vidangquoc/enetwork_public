@@ -8,7 +8,7 @@ describe Api::V1000::UserUiActionsController do
       
       user = sign_in_a_user
       
-      data = {action: 'click_on_something', action_data: "some string", action_time: DateTime.now.strftime('%Q')}
+      data = {action: 'click_on_something', action_data: "some string", action_time: DateTime.now.strftime('%Q'), view: 'someview', device: 'some device'}
       
       post :create, user_ui_action: data
       
@@ -21,6 +21,8 @@ describe Api::V1000::UserUiActionsController do
       expect(action.action).to eq data[:action]
       expect(action.action_data).to eq data[:action_data]
       expect(action.action_time).to eq data[:action_time].to_i
+      expect(action.view).to eq data[:view]
+      expect(action.device).to eq data[:device]
       
     end
     
