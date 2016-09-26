@@ -7,7 +7,7 @@
         <input id="point_content" ng-model='point.content' name='content' reset-validation-message-on-change placeholder="Từ" class="form-control" />
         <div class="error-container" ng-show="pointForm.content.$invalid" ng-messages="pointForm.content.$error">
           <div class="error" ng-message="content">
-            <i class="fa fa-arrow-circle-up"></i> {{pointForm.content.$error.content}}
+            <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{pointForm.content.$error.content}}
           </div>
         </div>
       </div>
@@ -22,7 +22,7 @@
         </select>
         <div class="error-container" ng-show="pointForm.point_type.$invalid" ng-messages="pointForm.point_type.$error">
           <div class="error" ng-message="point_type">
-            <i class="fa fa-arrow-circle-up"></i> {{pointForm.point_type.$error.point_type}}
+            <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{pointForm.point_type.$error.point_type}}
           </div>
         </div>
       </div>
@@ -41,7 +41,7 @@
         <input id="point_meaning" ng-model='point.meaning' name='meaning' reset-validation-message-on-change placeholder="Nghĩa Tiếng Việt" class="form-control" >
         <div class="error-container" ng-show="pointForm.meaning.$invalid" ng-messages="pointForm.meaning.$error">
           <div class="error" ng-message="meaning">
-            <i class="fa fa-arrow-circle-up"></i> {{pointForm.meaning.$error.meaning}}
+            <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{pointForm.meaning.$error.meaning}}
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@
         <input id="example_content" ng-model='point.main_example_attributes.content' name='main_example.content' reset-validation-message-on-change placeholder="Ví Dụ" class="form-control">
         <div class="error-container" ng-show="pointForm['main_example.content'].$invalid" ng-messages="pointForm['main_example.content'].$error">
           <div class="error" ng-message="main_example.content">
-            <i class="fa fa-arrow-circle-up"></i> {{pointForm['main_example.content'].$error['main_example.content']}}
+            <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{pointForm['main_example.content'].$error['main_example.content']}}
           </div>
         </div>
       </div>
@@ -65,7 +65,7 @@
         <input id="example_meaning" ng-model='point.main_example_attributes.meaning' name='main_example.meaning' reset-validation-message-on-change placeholder="Dịch Nghĩa Ví Dụ" class="form-control">
         <div class="error-container" ng-show="pointForm['main_example.meaning'].$invalid" ng-messages="pointForm['main_example.meaning'].$error">
           <div class="error" ng-message="main_example.meaning">
-            <i class="fa fa-arrow-circle-up"></i> {{pointForm['main_example.meaning'].$error['main_example.meaning']}}
+            <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{pointForm['main_example.meaning'].$error['main_example.meaning']}}
           </div>
         </div>
       </div>
@@ -75,12 +75,12 @@
       <label class="col-md-4 control-label" for=""></label>
       <div class="col-md-8">
         <span ng-show='!edit_mode'>
-          <button type='submit' class="btn btn-primary" x-show-spinner='saving' >Thêm</button>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Thêm từ" x-action-data="{{point.content}}" >Thêm</button>
         </span>
         <span ng-show='edit_mode'>
-          <button type='submit' class="btn btn-primary" x-show-spinner='saving'>Cập Nhật</button>
+          <button type='submit' class="btn btn-primary" x-show-spinner='saving' x-track-action="Cập nhật từ" x-action-data="{{point.content}}" >Cập Nhật</button>
         </span>
-        &nbsp;<a href='' ng-click='go_back()'>Trở Về</a>
+        &nbsp;<a href='' ng-click='go_back()' x-track-action="Trở về" >Trở Về</a>
       </div>
     </div>
     

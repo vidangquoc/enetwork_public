@@ -49,7 +49,7 @@
        ng-show='review_active'
        title='Về mục trước'
     >
-      <i class='fa fa-arrow-left'></i>
+      <i class='fa fa-arrow-left' x-no-track-action ></i>
     </a>
     <a class='btn btn-lg btn-large-font btn-warning'
        x-track-action="Nhận trợ giúp" x-action-data="{{track_action_data()}}"
@@ -57,13 +57,13 @@
        ng-show='review_active'
        title='Nhận trợ giúp'
     >
-      <i class='fa fa-question'></i>
+      <i class='fa fa-question' x-no-track-action ></i>
     </a>
     <a class='btn btn-lg btn-large-font btn-primary'
        x-track-action="Đến mục tiếp theo" x-action-data="{{track_action_data()}}"
        ng-click='next_point()' title='Đến mục tiếp theo' x-show-spinner='!review_active'
     >
-      <i class='fa fa-arrow-right'></i>
+      <i class='fa fa-arrow-right' x-no-track-action ></i>
     </a>
   </div>
   
@@ -100,7 +100,7 @@
                 x-left-arrow='previous_point()'
                 x-right-arrow='next_point()'
                 x-up-arrow='remind_point()'
-                x-track-actions = '{{ {enter: "Đến mục tiếp theo", up_arrow: "Nhận trợ giúp", left_arrow: "Về mục trước", right_arrow: "Đến mục tiếp theo"} }}'
+                x-track-actions = '{{ {enter: "Đến mục tiếp theo (enter)", up_arrow: "Nhận trợ giúp (up arrow)", left_arrow: "Về mục trước (left_arrow)", right_arrow: "Đến mục tiếp theo (right_arrow)"} }}'
                 x-action-data="{{track_action_data()}}"
   >
   </window_keyup>

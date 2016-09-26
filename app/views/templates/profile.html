@@ -12,7 +12,7 @@
               <input ng-model='user.last_name' name="last_name" reset-validation-message-on-change autocomplete='off' class='form-control full-width' placeholder='Họ'>
               <div class="error-container" ng-show="profileForm.last_name.$invalid" ng-messages="profileForm.last_name.$error">
                 <div class="error" ng-message="last_name">
-                  <i class="fa fa-arrow-circle-up"></i> {{profileForm.last_name.$error.last_name}}
+                  <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{profileForm.last_name.$error.last_name}}
                 </div>
               </div>
             </div>
@@ -23,7 +23,7 @@
               <input ng-model='user.first_name' name='first_name' reset-validation-message-on-change placeholder='Tên'  autocomplete='off' class='form-control'>
               <div class="error-container" ng-show="profileForm.first_name.$invalid" ng-messages="profileForm.first_name.$error">
                 <div class="error" ng-message="first_name">
-                  <i class="fa fa-arrow-circle-up"></i> {{profileForm.first_name.$error.first_name}}
+                  <i class="fa fa-arrow-circle-up" x-no-track-action></i> {{profileForm.first_name.$error.first_name}}
                 </div>
               </div>
             </div>
@@ -47,7 +47,7 @@
           <input ng-model='user.password' name='password' reset-validation-message-on-change placeholder='Mật khẩu' autocomplete='off' class='form-control' >
           <div class="error-container" ng-show="profileForm.password.$invalid" ng-messages="profileForm.password.$error">
             <div class="error" ng-message="password">
-              <i class="fa fa-arrow-circle-up"></i> {{profileForm.password.$error.password}}
+              <i class="fa fa-arrow-circle-up" x-no-track-action></i> {{profileForm.password.$error.password}}
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@
           <input ng-model='user.password_confirmation' name="password_confirmation" reset-validation-message-on-change placeholder='Nhập lại mật khẩu' autocomplete='off' class='form-control' >
           <div class="error-container" ng-show="profileForm.password_confirmation.$invalid" ng-messages="profileForm.password_confirmation.$error">
             <div class="error" ng-message="password_confirmation">
-              <i class="fa fa-arrow-circle-up"></i> {{profileForm.password_confirmation.$error.password_confirmation}}
+              <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{profileForm.password_confirmation.$error.password_confirmation}}
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
         <label class='col-sm-3 control-label' for='avatar'>Hình đại diện</label>
         <div class='col-sm-6'>
           <img ng-show='user.avatar.thumb.url' ng-src='{{user.avatar.thumb.url}}' style='margin-bottom:2px'>
-          <span class='btn btn-default btn-file'>
+          <span class='btn btn-default btn-file' x-track-action="Chọn hình" >
             <input accept='image/*' ng-model='user.avatar' ngf-select type='file'>
           </span>
         </div>
@@ -86,14 +86,14 @@
           </label>
           <div class="error-container" ng-show="profileForm.gender.$invalid" ng-messages="profileForm.gender.$error">
             <div class="error" ng-message="gender">
-              <i class="fa fa-arrow-circle-up"></i> {{profileForm.gender.$error.gender}}
+              <i class="fa fa-arrow-circle-up" x-no-track-action ></i> {{profileForm.gender.$error.gender}}
             </div>
           </div>
         </div>
       </div>
       <div class='form-group'>
         <div class='col-sm-6 col-sm-offset-3'>
-          <button class='btn btn-primary' type='submit' x-show-spinner='updating'>Cập nhật</button>
+          <button class='btn btn-primary' type='submit' x-show-spinner='updating' x-track-action="Cập nhật" >Cập nhật</button>
           <span active-class='alert' class='inline-alert' duration='0' flash-alert id='update_profile_message'>
             <span class='alert-message'>{{flash.message}}</span>
           </span>

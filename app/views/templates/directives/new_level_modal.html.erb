@@ -1,0 +1,17 @@
+<div aria-labelledby='teasersModalLabel' class='modal fade' id='newLevelModal' role='dialog' style='display:none' tabindex='-1'>
+  <div class='modal-dialog' role='document'>
+    <div class='modal-content'>
+      <div class='modal-body'>
+        <div class='well'>
+          Tuyệt! Bạn đã lên cấp <strong>{{new_level.name}}</strong>
+        </div>
+        <div style='text-align: center'>
+          <img ng-src='{{new_level.image.large.url}}'>
+        </div>
+      </div>
+      <div class='modal-footer' style='text-align: center'>
+        <button class='btn btn-primary' ng-click='close_modal()' x-track-action="Close new level modal" type='button'>Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>

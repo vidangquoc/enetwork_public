@@ -1,0 +1,24 @@
+<div class='section alert alert-info review_title'>
+  Hãy dịch câu sau sang tiếng Anh:
+  <span class='pull-right big_icon' id='microphone_speaking'>
+    <i
+       class='fa'
+       x-speech x-speech-active-classes='fa-microphone assertive'
+       x-speech-inactive-classes='fa-microphone'
+       x-speech-model='states.spelling'
+       x-speech-trigger-id='microphone_speaking'
+       x-speech-unavailable-classes='fa-microphone-slash'
+       x-track-action="Bật nhận diện giọng nói"
+       x-action-data="{{track_action_data()}}"
+    ></i>
+  </span>
+</div>
+<div class='section'>
+  {{current_point.main_example.meaning}}
+</div>
+<div class='section content translating_reminded alert alert-warning' ng-show='states.show_reminding'>
+  <span left_obj='states.spelling' right_objs='states.example_alternatives' x-word-diff-many=''></span>
+</div>
+<div class='spelling_section form-group'>
+  <input autocomlete='off' class='form-control' ng-model='states.spelling' x-focus-by='states.focus_input' x-stop-propagating-of-backward-and-forward-keys-keyup-event>
+</div>

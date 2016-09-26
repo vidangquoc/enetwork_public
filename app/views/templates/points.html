@@ -12,14 +12,14 @@
         <div class="input-group">          
           <input ng-model='search.content' placeholder="Từ Khóa" class="form-control" />
           <span class="input-group-btn">
-            <button id="filter" class="btn btn-primary" x-show-spinner='searching' >
-                <i class="fa fa-search" ></i>
+            <button id="filter" class="btn btn-primary" x-show-spinner='searching' x-track-action = "Tìm từ" x-action-data='{{search.search_in + ":" + search.content}}'>
+                <i class="fa fa-search" x-no-track-action ></i>
             </button>
           </span>          
       </div>
     </div>
-    <a class="btn btn-info" href = '#add_point?content={{search.content}}'>
-      <i class="fa fa-plus" ></i>
+    <a class="btn btn-info" href = '#add_point?content={{search.content}}' x-track-action = "Nhấp tạo từ" >
+      <i class="fa fa-plus" x-no-track-action ></i>
     </a>
   </form>
     
@@ -33,20 +33,30 @@
             <span class='item-detail'>
               <strong class='calm'>{{point.content}}</strong>
               <span ng-show='point.pronunciation' class='item-detail'>/{{point.pronunciation}}/</span>
-              <i ng-show='point.sound.has_data' class='fa fa-volume-up pointer' ng-click='play_sound(point.sound)' style='font-size: 1.7em'></i>
+              <i ng-show='point.sound.has_data'
+                 class='fa fa-volume-up pointer'
+                 ng-click='play_sound(point.sound)'
+                 x-track-action="Nghe phát âm từ" style='font-size: 1.7em'
+                 x-action-data="{{point.id}}"
+              ></i>
             </span>
             <br/>
             <span>
-              &nbsp;<i><small>({{point_types[point.point_type]}})</small></i>
+              &nbsp;<i x-no-track-action ><small>({{point_types[point.point_type]}})</small></i>
               {{point.meaning}} 
             </span>
           </span>
           <br/>
           <span ng-show='point.main_example'>
             <span class='calm small'>{{point.main_example.content}}</span>
-            <i ng-show='point.main_example.sound.has_data' class='fa fa-volume-up pointer' ng-click='play_sound(point.main_example.sound)' style='font-size: 1.7em'></i>
+            <i ng-show='point.main_example.sound.has_data'
+               class='fa fa-volume-up pointer'
+               ng-click='play_sound(point.main_example.sound)'
+               x-track-action="Nghe phát âm ví dụ" style='font-size: 1.7em'
+               x-action-data="{{point.id}}"
+            ></i>
             <br/>
-            &nbsp;<span class='small'><i>{{point.main_example.meaning}}</i></span>
+            &nbsp;<span class='small'><i x-no-track-action >{{point.main_example.meaning}}</i></span>
           </span>
         </td>
         <td class="text-right text-nowrap">
@@ -55,21 +65,27 @@
                   ng-disabled='point.is_in_bag'
                   ng-class='point.is_in_bag ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
+                  x-track-action = "Thêm từ"
+                  x-action-data="{{point.id}}"
           >
-            <i class='fa fa-plus'></i>
+            <i class='fa fa-plus' x-no-track-action ></i>
           </button>
           <button ng-click = "remove_point_from_bag(point)"
                   x-show-spinner='removing_point.id == point.id'
                   ng-disabled='!point.is_in_bag'
                   ng-class='!point.is_in_bag ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
+                  x-track-action = "Loại từ"
+                  x-action-data="{{point.id}}"
           >
-            <i class='fa fa-minus'></i>
+            <i class='fa fa-minus' x-no-track-action  ></i>
           </button>
           <button ng-click= 'edit(point)' 
                   ng-disabled='point.adding_user_id != current_user.id'
                   ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : "btn-info"'
                   class="btn btn-xs"
+                  x-track-action = "Chỉnh từ"
+                  x-action-data="{{point.id}}"
           >
             <span class="fa fa-edit"></span>
           </button>
@@ -78,6 +94,8 @@
                   ng-disabled='point.adding_user_id != current_user.id'
                   ng-class='point.adding_user_id != current_user.id ? "btn-disabled" : " btn-warning"'
                   class="btn btn-xs"
+                  x-track-action="Hủy từ"
+                  x-action-data="{{point.id}}"
           >
             <span class="fa fa-trash"></span>
           </button>
@@ -87,7 +105,7 @@
   </table>
   
   <div class='text-center' ng-show='loading_more'>
-    <i class='fa fa-spinner fa-spin icon-big'></i>
+    <i class='fa fa-spinner fa-spin icon-big' no-track-action ></i>
   </div>
   
 </div>

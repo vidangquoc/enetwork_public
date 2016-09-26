@@ -25,13 +25,15 @@
       {{current_point.main_example.content}}
     </small>
     <br>
-    <i class='small' style='color: black'>
+    <i class='small' style='color: black' x-no-track-action >
       {{current_point.main_example.meaning}}
     </i>
   </div>
   <a class='btn btn-default right_button'
-     x-track-action="Chỉnh sửa từ" x-action-data="{{track_action_data()}}"
-     href='#/edit_point?point_id={{current_point.id}}' ng-show='current_point.is_private'
+     href='#/edit_point?point_id={{current_point.id}}'
+     ng-show='current_point.is_private'
+     x-track-action="Chỉnh sửa từ"
+     x-action-data="{{track_action_data()}}"
   >
     Chỉnh Sửa
   </a>

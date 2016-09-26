@@ -8,11 +8,17 @@
           Remember me
         </label>
       -->
-    <button  type='submit' x-show-spinner='logging' class="btn btn-lg btn-primary" >Đăng Nhập</button>
-    &nbsp;&nbsp; <a ng-href='#recover_password?email={{user.email}}&show_back=1'>Quên mật khẩu?</a>
+    <button type='submit'
+            x-show-spinner='logging'
+            class="btn btn-lg btn-primary"
+            x-no-track-action
+    >
+      Đăng Nhập
+    </button>
+    &nbsp;&nbsp; <a ng-href='#recover_password?email={{user.email}}&show_back=1' x-no-track-action >Quên mật khẩu?</a>
     <div>
       <br/>
-      <a href='#register?show_back=1'>Đăng kí tài khoản</a>
+      <a href='#register?show_back=1' x-no-track-action >Đăng kí tài khoản</a>
     </div>    
   </form>
 </div>

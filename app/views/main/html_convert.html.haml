@@ -1,30 +1,27 @@
 .section.alert.alert-info.review_title
 
-  Đọc từ tiếng anh của:
+  Đọc câu tiếng anh tương ứng với câu sau:
+        
+  %span.pull-right.big_icon#microphone_speaking
+    %i.fa{'x-speech' => true,
+          'x-speech-model' => 'states.recorded',
+          'x-speech-trigger-id' => 'microphone_speaking',
+          'x-speech-active-classes' => 'fa-microphone assertive',
+          'x-speech-inactive-classes' => 'fa-microphone',
+          'x-speech-unavailable-classes' => 'fa-microphone-slash'}
 
-.section.content{style: 'padding-right: 5em'}
+.section
 
-  %span{dynamic: "current_point.meaning" }
-
-  %em.point_type{"ng-show" => "point_types[current_point.point_type]"}
-    ( {{point_types[current_point.point_type]}} )    
-    
-  %a.btn.btn-default.right_button{target: '_blank', href: 'https://www.google.com/search?safe=active&tbm=isch&q={{current_point.google_search_key || current_point.content}}'}
-    Xem Hình
-
-.section.content.alert.alert-warning{'ng-show' => 'states.show_reminding', style: 'padding-right: 6em'}
-
-  %strong.calm
-    {{current_point.split_content || current_point.content}}
+  {{current_point.main_example.meaning}}
   
-  %span{"ng-show" => "current_point.pronunciation"} /{{current_point.pronunciation}}/
+  .recorded{"ng-show" => "states.recorded"}
   
-  %a.btn.btn-default.right_button{'ng-show' => "current_point.is_private", href: '#/edit_point?point_id={{current_point.id}}'}
-    Điều Chỉnh
+    %em{"ng-show" => "!states.show_reminding"}
+      %small {{states.recorded}}
 
-  %div{"ng-show" => "current_point.main_example"}
-    %small.calm
-      {{current_point.main_example.content}}
-    %br
-    %i.small{style: 'color: black'}
-      {{current_point.main_example.meaning}}
+    %em{"ng-show" => "states.show_reminding"}
+      %small{"x-word-diff-many" => "", :left_obj => "states.recorded", :right_objs => "states.example_alternatives"}    
+
+.section.alert.alert-warning{'ng-show' => 'states.show_reminding'}
+
+  %span.calm {{current_point.main_example.content}}

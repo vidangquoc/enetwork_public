@@ -15,10 +15,6 @@ app.directive 'windowKeyup', [ '$timeout', 'actionTracker', ($timeout, actionTra
         
         trackActions = JSON.parse(attrs.trackActions)
       
-      
-      console.log trackActions.enter
-      #console.log attrs.trackActionData.enter
-            
       last_fired = null
       
       last_key_code = null

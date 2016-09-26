@@ -1,0 +1,34 @@
+
+<div class='section alert alert-info review_title'>
+  Đọc lớn câu sau:
+  <span class='pull-right big_icon' id='microphone_dictating'>
+    <i class='fa'
+       x-on-start="states.recorded = ''"
+       x-speech x-speech-active-classes='fa-microphone assertive'
+       x-speech-inactive-classes='fa-microphone'
+       x-speech-model='states.recorded'
+       x-speech-trigger-id='microphone_dictating'
+       x-speech-unavailable-classes='fa-microphone-slash'
+       x-track-action="Bật nhận diện giọng nói"
+       x-action-data="{{track_action_data()}}"
+    ></i>
+  </span>
+</div>
+<div class='section content' style='padding-right: 6em'>
+  {{current_point.main_example.content}}
+  <a class='btn btn-default right_button'
+     href='#/edit_point?point_id={{current_point.id}}'
+     ng-show='current_point.is_private'
+     x-track-action="Chỉnh sửa từ"
+     x-action-data="{{track_action_data()}}"
+  >
+    Chỉnh Sửa
+  </a>
+</div>
+<div class='section alert alert-warning' ng-show='states.recorded'>
+  <div class='recorded' ng-show='states.recorded'>
+    <em>
+      <span left_obj='states.recorded' right_objs='[current_point.main_example.content]' x-word-diff-many=''></span>
+    </em>
+  </div>
+</div>
