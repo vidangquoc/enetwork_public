@@ -4,5 +4,7 @@ FactoryGirl.define do
     action "click"
     action_data "x-y"
     action_time 1474018536225
+    view "abc"
+    device "ios"
   end
 end

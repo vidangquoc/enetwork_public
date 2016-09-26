@@ -14,4 +14,8 @@ RSpec.describe UserUiAction, type: :model do
   
   it { is_expected.to validate_presence_of :action_time }
   
+  it { is_expected.to validate_presence_of :view }
+  
+  it { is_expected.to validate_presence_of :device }
+  
 end

@@ -12,4 +12,12 @@ class UserUiAction < ActiveRecord::Base
     :presence => true
   }
   
+  validates :view, {
+    :presence => true
+  }
+  
+  validates :device, {
+    :presence => true
+  }
+  
 end

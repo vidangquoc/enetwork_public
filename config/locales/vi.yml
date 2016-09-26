@@ -217,6 +217,10 @@ vi:
               blank: Hãy cung cấp action
             action_time:
               blank: Hãy cung cấp action time
+            view:
+              blank: Hãy cung cấp view
+            device:
+              blank: Hãy cung cấp device
               
   #test_passed_notice: Giỏi lắm bạn đã vượt qua bài kiểm. Nào, hãy chinh phục bài học kế tiếp.
   
