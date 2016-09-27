@@ -156,7 +156,7 @@ namespace :db do
     
   end
     
-  desc "destroy failed delayed jobs that reach max attemps and older than one month ago"
+  desc "Clear failed delayed jobs that reach max attemps and older than one month"
   task clear_failed_jobs: :environment do
     BackgroundJob.delete_failed_jobs
   end
@@ -164,6 +164,21 @@ namespace :db do
   desc "Clear application log table"
   task clear_app_logs: :environment do
     AppLog.delete_all
+  end
+  
+  desc "Clear user ui actions that are older than one week"
+  task clear_user_ui_actions: :environment do
+    UserUiAction.where(['action_time < ?', (DateTime.now -1.week).strftime('%Q')])
+  end
+  
+  desc "Clear slow queries table"
+  task clear_slow_queries: :environment do
+    SlowQuery.delete_all
+  end
+  
+  desc "Clear slow requests table"
+  task clear_slow_requests: :environment do
+    SlowRequest.delete_all
   end
   
   namespace :rpush do
