@@ -969,8 +969,7 @@ app.config([
     $httpProvider.defaults.useXDomain = true;
     delete $httpProvider.defaults.headers.common["X-Requested-With"];
     $httpProvider.defaults.headers.common["Accept"] = "application/json";
-    $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
-    return $httpProvider.defaults.headers.common["API_VERSION"] = Constants.api_version;
+    return $httpProvider.defaults.headers.common["Content-Type"] = "application/json";
   }
 ]);
 
@@ -1077,7 +1076,12 @@ app.config([
       abstract: true,
       templateUrl: 'templates/layouts/anonymous.html',
       resolve: {
-        cordova: wait_cordova
+        cordova: wait_cordova,
+        authenticate: [
+          'gateKeeper', function(gateKeeper) {
+            return gateKeeper.check(false);
+          }
+        ]
       }
     }).state('anonymous.login', {
       url: '/login?email',
@@ -1725,6 +1729,15 @@ app.controller('ReviewCtrl', [
     $scope.show_new_level = function() {
       return $scope.review.new_level_shown = true;
     };
+    $scope.track_action_data = function() {
+      if (!$scope.current_point) {
+        return {};
+      }
+      return {
+        skill: $scope.current_point.reviewed_skill,
+        point_id: $scope.current_point.id
+      };
+    };
     $scope.refresh = function() {
       $scope.$broadcast('scroll.refreshComplete');
       $scope.review_active = false;
@@ -2047,6 +2060,10 @@ app.controller('TestCtrl', [
     invalidPointDetector = $injector.get('invalidPointDetector');
     exampleAlternativeParser = $injector.get('exampleAlternativeParser');
     authentication = $injector.get('authentication');
+    $scope.action_data = {
+      a: 'a value',
+      b: 'another value'
+    };
     $scope.set_validation_messages = function() {
       return $scope.validation_messages = {
         first_name: ["It is required"]
@@ -2134,6 +2151,33 @@ app.config([
     ]);
   }
 ]);
+
+var directive, i, len, ref;
+
+ref = ['button', 'btn', 'i', 'a'];
+for (i = 0, len = ref.length; i < len; i++) {
+  directive = ref[i];
+  app.directive(directive, [
+    '$state', function($state) {
+      return {
+        restrict: 'EC',
+        link: function(scope, element, attrs) {
+          var tracked_parent;
+          if ((attrs.trackAction == null) && (attrs.noTrackAction == null)) {
+            tracked_parent = element.closest('[x-track-action], [x-no-track-action]');
+            if (tracked_parent.length === 0) {
+              console.log("Potential untracked action: " + (typeof jQuery === "function" ? jQuery('<div>').append(element.clone()).html() : void 0));
+              return element.css({
+                border: 'solid red 5px',
+                lineHeight: '2em'
+              });
+            }
+          }
+        }
+      };
+    }
+  ]);
+}
 
 
 /*
@@ -2767,6 +2811,22 @@ app.directive('svSrc', [
   }
 ]);
 
+app.directive('trackAction', [
+  'actionTracker', function(actionTracker) {
+    return {
+      restrict: 'A',
+      link: function(scope, element, attrs) {
+        return element.on("click", function() {
+          return actionTracker.track({
+            action: attrs.trackAction,
+            action_data: attrs.actionData
+          });
+        });
+      }
+    };
+  }
+]);
+
 app.service('HttpResponseErrorInterceptor', [
   '$injector', function($injector) {
     var $q;
@@ -3106,6 +3166,38 @@ app.service('HttpResponseErrorInterceptor', [
   return angular.module('angular-flash.flash-alert-directive', ['angular-flash.service']).directive('flashAlert', ['flash', '$timeout', flashAlertDirective]);
 })();
 
+app.factory('actionTracker', [
+  '$injector', function($injector) {
+    var $state, ActionTracker, date, deviceDetector, httpApi;
+    httpApi = $injector.get('httpApi');
+    date = $injector.get('date');
+    $state = $injector.get('$state');
+    deviceDetector = $injector.get('deviceDetector');
+    ActionTracker = (function() {
+      function ActionTracker() {}
+
+      ActionTracker.prototype.track = function(action) {
+        var device_info;
+        device_info = "Device: " + deviceDetector.device;
+        device_info += " | OS: " + deviceDetector.os;
+        device_info += " | OS Version: " + deviceDetector.os_version;
+        device_info += " | Browser: " + deviceDetector.browser;
+        device_info += " | Browser Version: " + deviceDetector.browser_version;
+        action.action_time = date.current_timestamp();
+        action.view = $state.current.name;
+        action.device = device_info;
+        return httpApi.post("user_ui_actions", {
+          user_ui_action: action
+        });
+      };
+
+      return ActionTracker;
+
+    })();
+    return new ActionTracker();
+  }
+]);
+
 app.factory('authentication', [
   '$injector', function($injector) {
     var $q, $rootScope, Authentication, httpApi, localStorageService;
@@ -3262,16 +3354,23 @@ app.factory('gateKeeper', [
     GateKeeper = (function() {
       function GateKeeper() {}
 
-      GateKeeper.prototype.check = function() {
+      GateKeeper.prototype.check = function(force_login) {
         var deferred;
+        if (force_login == null) {
+          force_login = true;
+        }
         deferred = $q.defer();
         authentication.current_user().then(function(user) {
           return deferred.resolve();
         }, function() {
-          $timeout(function() {
-            return $state.go('anonymous.login');
-          });
-          return deferred.reject;
+          if (force_login) {
+            $timeout(function() {
+              return $state.go('anonymous.login');
+            });
+            return deferred.reject();
+          } else {
+            return deferred.resolve();
+          }
         });
         return deferred.promise;
       };
@@ -3313,12 +3412,7 @@ app.factory("httpApi", [
     };
     httpApi.upload = function(config) {
       config.url = api_url(config.url);
-      if ($rootScope.current_user != null) {
-        config.headers = {
-          'AUTH_USER_ID': $rootScope.current_user.id,
-          'AUTH_TOKEN': $rootScope.current_user.auth_token
-        };
-      }
+      add_authentication_headers(config);
       strip_null_values(config.data);
       return Upload.upload(config);
     };
@@ -3346,8 +3440,9 @@ app.factory("httpApi", [
     add_authentication_headers = function(config) {
       if (($rootScope.current_user != null)) {
         return config.headers = {
-          'AUTH_USER_ID': $rootScope.current_user.id,
-          'AUTH_TOKEN': $rootScope.current_user.auth_token
+          'AUTH-USER-ID': $rootScope.current_user.id,
+          'AUTH-TOKEN': $rootScope.current_user.auth_token,
+          'API-VERSION': Constants.api_version
         };
       }
     };

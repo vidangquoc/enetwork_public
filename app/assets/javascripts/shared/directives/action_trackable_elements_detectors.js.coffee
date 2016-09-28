@@ -6,11 +6,14 @@ for directive in ['button', 'btn', 'i', 'a']
   
     link: (scope, element, attrs) ->
       
-      if !attrs.trackAction? && !attrs.noTrackAction? && $state.current.name != 'logged.lesson' && $state.current.name != 'logged.article'
+      if !attrs.trackAction? && !attrs.noTrackAction?
         
-        console.log "Potential untracked action: " + jQuery?('<div>').append(element.clone()).html()
+        tracked_parent = element.closest('[x-track-action], [x-no-track-action]')
         
-        element.css({border: 'solid red 5px', lineHeight: '2em'})
-      
-  
+        if tracked_parent.length == 0
+          
+          console.log "Potential untracked action: " + jQuery?('<div>').append(element.clone()).html()
+          
+          element.css({border: 'solid red 5px', lineHeight: '2em'})
+          
   ]

@@ -19,7 +19,11 @@
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
               </em>              
-              <button class="button button-stable button-small button-outline right_button" x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'>
+              <button class="button button-stable button-small button-outline right_button"
+                      x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'
+                      x-track-action="View Pictures"
+                      x-action-data = "{{track_action_data()}}"
+              >
                 Xem Hình
               </button>
             </div>
@@ -33,7 +37,12 @@
                 <br/>
                 <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
               </span>
-              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+              <a ng-show='current_point.is_private'
+                 ui-sref='logged.edit_point({point_id: current_point.id})'
+                 class="button button-stable button-small button-outline right_button"
+                 x-track-action="Edit Word"
+                 x-action-data = "{{track_action_data()}}"
+              >
                 Chỉnh Sửa
               </a>
             </div>
@@ -57,7 +66,11 @@
               <em class='point_type' ng-show="point_types[current_point.point_type]">
                 ( {{point_types[current_point.point_type]}} )
               </em>
-              <button class="button button-stable button-small button-outline right_button" x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'>
+              <button class="button button-stable button-small button-outline right_button"
+                      x-illustrating-image-link x-search-key='{{current_point.google_search_key || current_point.content}}'
+                      x-track-action="View Pictures"
+                      x-action-data = "{{track_action_data()}}"
+              >
                 Xem Hình
               </button>
             </div>
@@ -71,7 +84,12 @@
                 <br/>
                 <span class='small' style='color: black' ><i>{{current_point.main_example.meaning}}</i></span>
               </span>
-              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+              <a ng-show='current_point.is_private'
+                 ui-sref='logged.edit_point({point_id: current_point.id})'
+                 class="button button-stable button-small button-outline right_button"
+                 x-track-action="Edit Word"
+                 x-action-data = "{{track_action_data()}}"
+              >
                 Chỉnh Sửa
               </a>
             </div>
@@ -89,12 +107,19 @@
                    x-speech-active-classes = 'ion-ios-mic assertive'
                    x-speech-inactive-classes = 'ion-ios-mic calm'
                    x-speech-unavailable-classes = 'ion-ios-mic-off'
+                   x-track-action="Speech"
+                  x-action-data = "{{track_action_data()}}"
                 ></i>
               </span>
             </div>
             <div class='padding_1em content' style='padding-right:5em;'>
               {{current_point.main_example.content}}
-              <a ng-show='current_point.is_private' ui-sref='logged.edit_point({point_id: current_point.id})' class="button button-stable button-small button-outline right_button">
+              <a ng-show='current_point.is_private'
+                 ui-sref='logged.edit_point({point_id: current_point.id})'
+                 class="button button-stable button-small button-outline right_button"
+                 x-track-action="Edit Word"
+                 x-action-data = "{{track_action_data()}}"
+              >
                 Chỉnh Sửa
               </a>
             </div>
@@ -142,6 +167,8 @@
                    x-speech-active-classes = 'ion-ios-mic assertive'
                    x-speech-inactive-classes = 'ion-ios-mic calm'
                    x-speech-unavailable-classes = 'ion-ios-mic-off'
+                   x-track-action="Speech"
+                  x-action-data = "{{track_action_data()}}"
                 ></i>
               </span>
             </div>
@@ -175,6 +202,8 @@
                    x-speech-active-classes = 'ion-ios-mic assertive'
                    x-speech-inactive-classes = 'ion-ios-mic calm'
                    x-speech-unavailable-classes = 'ion-ios-mic-off'
+                   x-track-action="Speech"
+                  x-action-data = "{{track_action_data()}}"
                 ></i>
               </span>
               <span id='speaker' class='pull-right big-icon' ng-show='!states.first_listening' ng-click='play_sound()'>
@@ -207,20 +236,32 @@
             </div>
             
             <span ng-show="!current_point.is_private && (current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating')">
-              <a ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}'
-              class='button button-calm'
-            >
+              <a  ng-href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}'
+                  class='button button-calm'
+                  x-track-action="View Lesson"
+                  x-action-data = "{{track_action_data()}}"
+              >
                 Xem Bài Học
               </a>  
             </span>
             
             <span ng-show='!states.first_listening && current_point.reviewed_skill != "dictating"'>
               
-              <a class='button button-assertive' ng-click="mark_as_unmastered()" ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'>
+              <a class='button button-assertive'
+                 ng-click="mark_as_unmastered()"
+                 ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
+                 x-track-action="Un-master"
+                 x-action-data = "{{track_action_data()}}"
+              >
                 Chưa Nắm Vững
               </a>
               
-              <a class='button button-assertive' ng-click="mark_as_mastered()" ng-show='! states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'>
+              <a class='button button-assertive'
+                 ng-click="mark_as_mastered()"
+                 ng-show='! states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
+                 x-track-action="Master"
+                 x-action-data = "{{track_action_data()}}"
+              >
                 Đã Nắm Vững      
               </a>
               
@@ -234,21 +275,36 @@
       
       <div id='bottom_btns'>
         
-        <button class='button button-calm button-large' ng-click='previous_point()' ng-show='review_active'>
-          <i class='icon ion-arrow-left-a' ></i>
+        <button class='button button-calm button-large'
+                ng-click='previous_point()'
+                ng-show='review_active'
+                x-track-action="Previous"
+                 x-action-data = "{{track_action_data()}}"
+        >
+          <i class='icon ion-arrow-left-a' x-no-track-action ></i>
         </button>
         
-        <button class='button button-assertive button-large' ng-click='remind_point()' ng-show='review_active'>
-          <i class='icon ion-help' ></i>
+        <button class='button button-assertive button-large'
+                ng-click='remind_point()'
+                ng-show='review_active'
+                x-track-action="Help"
+                 x-action-data = "{{track_action_data()}}"
+        >
+          <i class='icon ion-help' x-no-track-action ></i>
         </button>
         
-        <button class='button spinner' ng-show='!review_active'>
+        <button class='button spinner' ng-show='!review_active' x-no-track-action >
           <div>
             <ion-spinner></ion-spinner> 
           </div>
         </button>
-        <button class='button button-calm button-large' ng-click='next_point()' ng-show='review_active'>
-          <i class='icon ion-arrow-right-a' ></i>
+        <button class='button button-calm button-large'
+                ng-click='next_point()'
+                ng-show='review_active'
+                x-track-action="Next"
+                x-action-data = "{{track_action_data()}}"
+        >
+          <i class='icon ion-arrow-right-a' x-no-track-action ></i>
         </button>
         
       </div>

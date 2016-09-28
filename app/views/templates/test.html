@@ -1,6 +1,12 @@
 <ul class='list-group'>
   <li class='list-group-item'>
-    <button x-track-action="Test" x-action-data="{{ {a: action_data, b: 1} }}"  >Track Action</button>
+    <ion-item x-track-action="Test" >
+      <a>Click me!</a>
+      <button>Click me!</button>
+      <input type='button' value='Click' class='btn' />
+      <i class='fa fa-microphone' />
+    </ion-item>
+    <!--<button x-track-action="Test" x-action-data="{{ {a: action_data, b: 1} }}"  >Track Action</button>-->
   </li>
   <li class='list-group-item'>
     <form name="testForm" server-validation-message-collector="validation_messages" novalidate >
@@ -40,6 +46,7 @@
          x-speech-inactive-classes='fa-microphone'
          x-speech-unavailable-classes='fa-microphone-slash'
          class='fa'
+         x-no-track-action
       >
       </i>
     </button>
@@ -52,6 +59,7 @@
          x-speech-inactive-classes='fa-microphone'
          x-speech-unavailable-classes='fa-microphone-slash'
          class='fa'
+         x-no-track-action
       >
       </i>
     </button>

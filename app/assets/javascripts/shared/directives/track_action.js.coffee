@@ -2,10 +2,7 @@ app.directive 'trackAction',[ 'actionTracker', (actionTracker) ->
   
     restrict: 'A'
     
-    #scope:
-    #  actionData: '@'
-    
-    link: (scope, element, attrs) ->          
+    link: (scope, element, attrs) ->
       
       element.on "click", ->
         

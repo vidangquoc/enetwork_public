@@ -4,7 +4,7 @@
     <ion-nav-bar class="bar-stable">
       <ion-nav-back-button></ion-nav-back-button>
       <ion-nav-buttons side="left">
-        <button class="button button-icon button-clear ion-navicon" menu-toggle="left">
+        <button class="button button-icon button-clear ion-navicon" menu-toggle="left" x-track-action="Toggle Menu" >
         </button>
       </ion-nav-buttons>
     </ion-nav-bar>
@@ -17,23 +17,23 @@
     </ion-header-bar>
     <ion-content>
       <ion-list>
-        <ion-item class="item-icon-left" menu-close href='#/review'>
+        <ion-item class="item-icon-left" menu-close href='#/review' x-track-action="Click Home" >
           <i class="icon ion-home"></i>
           &nbsp;
         </ion-item>
-        <ion-item class="item-icon-left" menu-close href='#/points'>
+        <ion-item class="item-icon-left" menu-close href='#/points' x-track-action="Click Word List" >
           <i class="icon ion-ios-paper-outline"></i>
           Sổ Từ
         </ion-item>
-        <ion-item class="item-icon-left" menu-close href='#/friends'>
+        <ion-item class="item-icon-left" menu-close href='#/friends' x-track-action="Click Friends">
           <i class="icon ion-person-stalker"></i>
           Bạn Bè
         </ion-item>
-        <ion-item class="item-icon-left" menu-close href='#/profile'>
+        <ion-item class="item-icon-left" menu-close href='#/profile' x-track-action="Click Profile" >
           <i class="icon ion-person"></i>
           Hồ Sơ
         </ion-item>
-        <ion-item class="item-icon-left" menu-close ng-click="logout()">
+        <ion-item class="item-icon-left" menu-close ng-click="logout()" x-track-action="Click Logout" >
           <i class="icon ion-log-out"></i>
           Đăng Xuất
         </ion-item>
