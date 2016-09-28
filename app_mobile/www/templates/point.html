@@ -10,7 +10,7 @@
         </label>
         <div class="error-container" ng-show="pointForm.content.$invalid" ng-messages="pointForm.content.$error">
           <div class="error" ng-message="content">
-            <i class="ion-arrow-up-a"></i> {{pointForm.content.$error.content}}
+            <i class="ion-arrow-up-a" x-no-track-action ></i> {{pointForm.content.$error.content}}
           </div>
         </div>
         
@@ -25,7 +25,7 @@
         </label>
         <div class="error-container" ng-show="pointForm.point_type.$invalid" ng-messages="pointForm.point_type.$error">
           <div class="error" ng-message="point_type">
-            <i class="ion-arrow-up-a"></i> {{pointForm.point_type.$error.point_type}}
+            <i class="ion-arrow-up-a" x-no-track-action ></i> {{pointForm.point_type.$error.point_type}}
           </div>
         </div>
         
@@ -40,7 +40,7 @@
         </label>
         <div class="error-container" ng-show="pointForm.meaning.$invalid" ng-messages="pointForm.meaning.$error">
           <div class="error" ng-message="meaning">
-            <i class="ion-arrow-up-a"></i> {{pointForm.meaning.$error.meaning}}
+            <i class="ion-arrow-up-a" x-no-track-action ></i> {{pointForm.meaning.$error.meaning}}
           </div>
         </div>
         
@@ -50,7 +50,7 @@
         </label>
         <div class="error-container" ng-show="pointForm['main_example.content'].$invalid" ng-messages="pointForm['main_example.content'].$error">
           <div class="error" ng-message="main_example.content">
-            <i class="ion-arrow-up-a"></i> {{pointForm['main_example.content'].$error['main_example.content']}}
+            <i class="ion-arrow-up-a" x-no-track-action ></i> {{pointForm['main_example.content'].$error['main_example.content']}}
           </div>
         </div>
         
@@ -60,13 +60,13 @@
         </label>
         <div class="error-container" ng-show="pointForm['main_example.meaning'].$invalid" ng-messages="pointForm['main_example.meaning'].$error">
           <div class="error" ng-message="main_example.meaning">
-            <i class="ion-arrow-up-a"></i> {{pointForm['main_example.meaning'].$error['main_example.meaning']}}
+            <i class="ion-arrow-up-a" x-no-track-action ></i> {{pointForm['main_example.meaning'].$error['main_example.meaning']}}
           </div>
         </div>
         
         <div class="padding register_btn_container">
           <ion-spinner ng-show='saving'></ion-spinner>
-          <button type='submit' ng-show='!saving' class="button button-positive" >
+          <button type='submit' ng-show='!saving' class="button button-positive" x-track-action="{{ edit_mode ? 'Update Word' : 'Add Word' }}" x-action-data="{{point.content}}" >
             <span ng-show='!edit_mode'>Thêm</span>
             <span ng-show='edit_mode'>Cập Nhật</span>
           </button>        

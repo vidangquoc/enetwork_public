@@ -1,4 +1,4 @@
-app.directive 'trackAction',[ 'actionTracker', (actionTracker) ->
+app.directive 'trackAction',[ 'actionTracker', '$timeout', (actionTracker, $timeout) ->
   
     restrict: 'A'
     
@@ -6,6 +6,10 @@ app.directive 'trackAction',[ 'actionTracker', (actionTracker) ->
       
       element.on "click", ->
         
-        actionTracker.track({action: attrs.trackAction, action_data: attrs.actionData})
+        $timeout ->
+        
+          actionTracker.track({action: attrs.trackAction, action_data: attrs.actionData})
+          
+        , 100
         
 ]

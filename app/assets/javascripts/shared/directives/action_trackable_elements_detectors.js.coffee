@@ -1,19 +1,22 @@
 for directive in ['button', 'btn', 'i', 'a']
   
-  app.directive directive,[ '$state', ($state) ->
+  app.directive directive,[ '$state', '$timeout', ($state, $timeout) ->
     
     restrict: 'EC'
   
     link: (scope, element, attrs) ->
       
-      if !attrs.trackAction? && !attrs.noTrackAction?
-        
-        tracked_parent = element.closest('[x-track-action], [x-no-track-action]')
-        
-        if tracked_parent.length == 0
+      $timeout -> 
+      
+        if !attrs.trackAction? && !attrs.noTrackAction? && !element.hasClass('disable-pointer-events')
           
-          console.log "Potential untracked action: " + jQuery?('<div>').append(element.clone()).html()
+          tracked_parent = element.closest('[x-track-action], [x-no-track-action]')
           
-          element.css({border: 'solid red 5px', lineHeight: '2em'})
-          
+          if tracked_parent.length == 0
+            
+            console.log "Potential untracked action: (" + $state.current.name + ") " + jQuery?('<div>').append(element.clone()).html()
+            
+            element.css({border: 'solid red 5px', lineHeight: '2em'}).show()
+            
+       ,2000
   ]

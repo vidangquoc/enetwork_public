@@ -1,21 +1,24 @@
 <ion-view>
   
   <ion-nav-buttons side="left" >
-    <button class="button button-icon button-clear ion-navicon" menu-toggle="left"></button>
+    <button class="button button-icon button-clear ion-navicon" menu-toggle="left" x-track-action="Toggle Menu" ></button>
     <div class="bar-header item-input-inset">
       <label class="item-input-wrapper textbox-search">
-        <i class="icon ion-search placeholder-icon"></i>
+        <i class="icon ion-search placeholder-icon" x-no-track-action ></i>
         <input ng-model='search.content' type="search" placeholder="Từ Khóa">
       </label>
     </div>
     <button ng-click='do_search()'
             ng-class='searching ? "button-light" : "button-positive"'
-            class="button" >
+            class="button"
+            x-track-action = "Find Words"
+            x-action-data='{{search.search_in + ":" + search.content}}'
+    >
       <i class='icon ion-search' ng-show='!searching'></i>
       <ion-spinner ng-if='searching'></ion-spinner>
     </button>
     &nbsp;
-    <button ng-click='add_new_point()' class="button button-calm" >      
+    <button ng-click='add_new_point()' class="button button-calm" x-track-action = "Add Word" >      
       <i class='icon ion-plus'></i>
     </button>
   </ion-nav-buttons>
@@ -23,16 +26,22 @@
   <ion-content overflow-scroll="true">
     
     <div class="button-bar padding">
-      <a ng-class = "search.search_in == 'all' ? 'button-dark' : 'button-light' "
-         class="button"
-         ng-click='set_search_in("all")'
+      <a  ng-class = "search.search_in == 'all' ? 'button-dark' : 'button-light' "
+          class="button"
+          ng-click='set_search_in("all")'
+          x-track-action = "Find Words"
+          x-action-data='{{"tab -> all" + ":" + search.content}}'
       >Tất Cả</a>
       <a  ng-class = "search.search_in == 'user_bag' ? 'button-dark' : 'button-light' "
           class="button"
           ng-click='set_search_in("user_bag")'
+          x-track-action = "Find Words"
+            x-action-data='{{"tab -> user_bag" + ":" + search.content}}'
       >Sổ Từ</a>
-      <a ng-class = "search.search_in == 'added_by_user' ? 'button-dark' : 'button-light' "
-         class="button" ng-click='set_search_in("added_by_user")'
+      <a  ng-class = "search.search_in == 'added_by_user' ? 'button-dark' : 'button-light' "
+          class="button" ng-click='set_search_in("added_by_user")'
+          x-track-action = "Find Words"
+          x-action-data='{{"tab -> added_by_user" + ":" + search.content}}'
       >Tôi Thêm</a>
     </div>
         
@@ -46,45 +55,69 @@
               <span class='item-detail'>
                 <strong class='calm'>{{point.content}}</strong>
                 <span ng-show='point.pronunciation' class='item-detail'>/{{point.pronunciation}}/</span>
-                <i ng-show='point.sound.has_data' class='icon ion-android-volume-up calm dark' ng-click='play_sound(point.sound)' style='font-size:2em'></i>
+                <i  ng-show='point.sound.has_data'
+                    class='icon ion-android-volume-up calm dark'
+                    ng-click='play_sound(point.sound)'
+                    style='font-size:2em'
+                    x-track-action="Listen Word" 
+                    x-action-data="{{point.id}}"
+                ></i>
               </span>
               <br/>
               <span>
-                &nbsp;<i><small>({{point_types[point.point_type]}})</small></i>
+                &nbsp;<i x-no-track-action><small>({{point_types[point.point_type]}})</small></i>
                 {{point.meaning}} 
               </span>
             </span>
             <br/>
             <span ng-show='point.main_example'>
               <span class='calm small'>{{point.main_example.content}}</span>
-              <i ng-show='point.main_example.sound.has_data' class='icon ion-android-volume-up calm dark' ng-click='play_sound(point.main_example.sound)' style='font-size:2em'></i>
+              <i  ng-show='point.main_example.sound.has_data'
+                  class='icon ion-android-volume-up calm dark'
+                  ng-click='play_sound(point.main_example.sound)'
+                  style='font-size:2em'
+                  x-track-action="Listen Example" 
+                  x-action-data="{{point.id}}"
+              ></i>
               <br/>
-              &nbsp;<span class='small'><i>{{point.main_example.meaning}}</i></span>
+              &nbsp;<span class='small'><i x-no-track-action >{{point.main_example.meaning}}</i></span>
             </span>
             
             <ion-option-button  ng-click = "add_point_to_bag(point)"
                                 ng-disabled='point.is_in_bag  || adding_point.id == point.id'
                                 ng-class='point.is_in_bag ? "button-dark" : "button-calm"'
-                                class="button-outline">
+                                class="button-outline"
+                                x-track-action = "Add To Bag"
+                                x-action-data="{{point.id}}"
+            >
               <i class='icon ion-plus' ng-show='adding_point.id != point.id'></i>
               <ion-spinner ng-if='adding_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             <ion-option-button  ng-click = "remove_point_from_bag(point)"
                                 ng-disabled='!point.is_in_bag || removing_point.id == point.id'
                                 ng-class='!point.is_in_bag ? "button-dark" : "button-calm"'
-                                class="button-outline">
+                                class="button-outline"
+                                x-track-action = "Remove From Bag"
+                                x-action-data="{{point.id}}"
+            >
               <i class='icon ion-minus' ng-show='removing_point.id != point.id'></i>
               <ion-spinner ng-if='removing_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>
             <ion-option-button  ng-click= 'edit(point)'
                                 ng-disabled='point.adding_user_id != current_user.id'
                                 ng-class='point.adding_user_id != current_user.id ? "button-dark" : "button-calm"'
-                                class="button-outline icon ion-edit">
+                                class="button-outline icon ion-edit"
+                                x-track-action = "Edit Word"
+                                x-action-data="{{point.id}}"
+            >
             </ion-option-button>
             <ion-option-button  ng-click= 'destroy(point)'
                                 ng-disabled='point.adding_user_id != current_user.id'
                                 ng-class='point.adding_user_id != current_user.id ? "button-dark" : "button-assertive"'
-                               class="button-outline">
+                                class="button-outline"
+                                x-track-action="Destroy Word"
+                                x-action-data="{{point.id}}"
+            >
               <i class='icon icon ion-trash-a' ng-show='destroying_point.id != point.id'></i>
               <ion-spinner ng-if='destroying_point.id == point.id' icon="lines"></ion-spinner>
             </ion-option-button>

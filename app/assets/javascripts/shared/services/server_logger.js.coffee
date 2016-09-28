@@ -15,7 +15,7 @@ app.factory 'serverLogger', ['$injector', ($injector) ->
       device_info += " | Browser: " + deviceDetector.browser
       device_info += " | Browser Version: " + deviceDetector.browser_version
       
-      httpApi.post("logs", {content: content, type: 'Javascript', device: device_info}, {ignore_response_error_interceptor: true})
+      httpApi.post("app_logs", {content: content, type: 'Javascript', device: device_info}, {ignore_response_error_interceptor: true})
       
       console?.log(content)
      

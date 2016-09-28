@@ -1,11 +1,11 @@
 <ion-view view-title="Ôn Tập">
   <ion-content>
     
-    <ion-refresher pulling-text="Kéo để làm mới" on-refresh="refresh()"></ion-refresher>  
+    <ion-refresher pulling-text="Kéo để làm mới" on-refresh="refresh()" x-no-track-action ></ion-refresher>  
         
     <div id='display_screen' x-full-page>
                   
-      <div id='review_pane' ng-show='review_active' >
+      <div id='review_pane' ng-show='review_active' x-no-track-action >
         
         <div x-shake='review.shake_pane'>
           
@@ -130,7 +130,7 @@
             </div>
           </div>
           
-          <div  ng-show="current_point.reviewed_skill == 'grammar'">
+          <div  ng-show="current_point.reviewed_skill == 'ammar'">
             <div class='alert alert-info' ng-show="current_point.question.question_type=='choosing'">
               Chọn câu trả lời đúng:
             </div>
@@ -144,7 +144,7 @@
               <div class='padding'>
                 <h4 x-insert-input x-content="current_point.question.content" x-link-input-to="states.answer" x-width-specifier="current_point.question.answer"></h4>
               </div>
-              <ion-list ng-if = "current_point.question.question_type=='choosing'">
+              <ion-list ng-if = "current_point.question.question_type=='choosing'" x-no-track-action >
                 <ion-radio
                   ng-repeat='answer in current_point.question.answers track by answer.id'
                   ng-model="$parent.states.chosen_answer_id" ng-value='{{answer.id}}'
@@ -281,7 +281,7 @@
                 x-track-action="Previous"
                  x-action-data = "{{track_action_data()}}"
         >
-          <i class='icon ion-arrow-left-a' x-no-track-action ></i>
+          <i class='icon ion-arrow-left-a' ></i>
         </button>
         
         <button class='button button-assertive button-large'
@@ -290,7 +290,7 @@
                 x-track-action="Help"
                  x-action-data = "{{track_action_data()}}"
         >
-          <i class='icon ion-help' x-no-track-action ></i>
+          <i class='icon ion-help' ></i>
         </button>
         
         <button class='button spinner' ng-show='!review_active' x-no-track-action >
@@ -304,7 +304,7 @@
                 x-track-action="Next"
                 x-action-data = "{{track_action_data()}}"
         >
-          <i class='icon ion-arrow-right-a' x-no-track-action ></i>
+          <i class='icon ion-arrow-right-a' ></i>
         </button>
         
       </div>

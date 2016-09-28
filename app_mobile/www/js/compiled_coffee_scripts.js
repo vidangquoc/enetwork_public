@@ -2152,27 +2152,53 @@ app.config([
   }
 ]);
 
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, serverLogger;
+        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
+  }
+]);
+
 var directive, i, len, ref;
 
 ref = ['button', 'btn', 'i', 'a'];
 for (i = 0, len = ref.length; i < len; i++) {
   directive = ref[i];
   app.directive(directive, [
-    '$state', function($state) {
+    '$state', '$timeout', function($state, $timeout) {
       return {
         restrict: 'EC',
         link: function(scope, element, attrs) {
-          var tracked_parent;
-          if ((attrs.trackAction == null) && (attrs.noTrackAction == null)) {
-            tracked_parent = element.closest('[x-track-action], [x-no-track-action]');
-            if (tracked_parent.length === 0) {
-              console.log("Potential untracked action: " + (typeof jQuery === "function" ? jQuery('<div>').append(element.clone()).html() : void 0));
-              return element.css({
-                border: 'solid red 5px',
-                lineHeight: '2em'
-              });
+          return $timeout(function() {
+            var tracked_parent;
+            if ((attrs.trackAction == null) && (attrs.noTrackAction == null) && !element.hasClass('disable-pointer-events')) {
+              tracked_parent = element.closest('[x-track-action], [x-no-track-action]');
+              if (tracked_parent.length === 0) {
+                console.log("Potential untracked action: (" + $state.current.name + ") " + (typeof jQuery === "function" ? jQuery('<div>').append(element.clone()).html() : void 0));
+                return element.css({
+                  border: 'solid red 5px',
+                  lineHeight: '2em'
+                }).show();
+              }
             }
-          }
+          }, 2000);
         }
       };
     }
@@ -2812,42 +2838,20 @@ app.directive('svSrc', [
 ]);
 
 app.directive('trackAction', [
-  'actionTracker', function(actionTracker) {
+  'actionTracker', '$timeout', function(actionTracker, $timeout) {
     return {
       restrict: 'A',
       link: function(scope, element, attrs) {
         return element.on("click", function() {
-          return actionTracker.track({
-            action: attrs.trackAction,
-            action_data: attrs.actionData
-          });
+          return $timeout(function() {
+            return actionTracker.track({
+              action: attrs.trackAction,
+              action_data: attrs.actionData
+            });
+          }, 100);
         });
       }
     };
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -3979,7 +3983,7 @@ app.factory('serverLogger', [
         device_info += " | OS Version: " + deviceDetector.os_version;
         device_info += " | Browser: " + deviceDetector.browser;
         device_info += " | Browser Version: " + deviceDetector.browser_version;
-        httpApi.post("logs", {
+        httpApi.post("app_logs", {
           content: content,
           type: 'Javascript',
           device: device_info

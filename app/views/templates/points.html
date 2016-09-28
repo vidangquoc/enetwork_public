@@ -12,8 +12,13 @@
         <div class="input-group">          
           <input ng-model='search.content' placeholder="Từ Khóa" class="form-control" />
           <span class="input-group-btn">
-            <button id="filter" class="btn btn-primary" x-show-spinner='searching' x-track-action = "Find Words" x-action-data='{{search.search_in + ":" + search.content}}'>
-                <i class="fa fa-search" x-no-track-action ></i>
+            <button id="filter"
+                    class="btn btn-primary"
+                    x-show-spinner='searching'
+                    x-track-action = "Find Words"
+                    x-action-data='{{search.search_in + ":" + search.content}}'
+            >
+                <i class="fa fa-search"></i>
             </button>
           </span>          
       </div>
@@ -36,7 +41,8 @@
               <i ng-show='point.sound.has_data'
                  class='fa fa-volume-up pointer'
                  ng-click='play_sound(point.sound)'
-                 x-track-action="Listen Word" style='font-size: 1.7em'
+                 style='font-size: 1.7em'
+                 x-track-action="Listen Word" 
                  x-action-data="{{point.id}}"
               ></i>
             </span>
