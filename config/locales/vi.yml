@@ -205,6 +205,9 @@ vi:
           attributes:
             user_id:
               blank: Hãy cung cấp user id
+            user_type:
+              blank: Hãy cung cấp loại người dùng
+              inclusion: Loại người dùng không hợp lệ
             token:
               blank: Hãy cung cấp token
               taken: Already used

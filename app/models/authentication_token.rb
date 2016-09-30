@@ -11,4 +11,9 @@ class AuthenticationToken < ActiveRecord::Base
     :uniqueness => true
   }
   
+  validates :user_type, {
+    :presence => true,
+    :inclusion => {:in => ["anonymous", "active", "just_registered"]}
+  }
+  
 end

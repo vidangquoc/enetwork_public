@@ -13,6 +13,10 @@ RSpec.describe AuthenticationToken, type: :model do
     it { is_expected.to validate_presence_of(:token) }
     
     it { is_expected.to validate_uniqueness_of :token }
+    
+    it { is_expected.to validate_presence_of :user_type }
+    
+    it { is_expected.to validate_inclusion_of(:user_type).in_array(['anonymous', 'active', 'just_registered']) }
        
   end
   

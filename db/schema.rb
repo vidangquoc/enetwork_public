@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160926100907) do
+ActiveRecord::Schema.define(version: 20160930032818) do
 
   create_table "administrators", force: :cascade do |t|
     t.string   "email",           limit: 255
@@ -46,6 +46,9 @@ ActiveRecord::Schema.define(version: 20160926100907) do
     t.integer  "user_id",    limit: 4
     t.integer  "token",      limit: 8
     t.datetime "updated_at"
+    t.datetime "created_at"
+    t.string   "user_type",  limit: 255
+    t.string   "ip_address", limit: 255
   end
 
   add_index "authentication_tokens", ["token"], name: "index_authentication_tokens_on_token", using: :btree
