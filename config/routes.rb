@@ -4,6 +4,7 @@ Enetwork::Application.routes.draw do
     
     scope module: :v1000, constraints: ApiConstraints.new(version: 1000, default: true) do
       resources :sessions, only: [:create, :destroy] do
+        post :create_anonymous, on: :collection
         post :authenticate_by_token, on: :collection
       end
       resources :users, only: [:create, :show] do
@@ -52,7 +53,9 @@ Enetwork::Application.routes.draw do
       put :remove_point_from_bag
     end
   end
-  resources :sessions, only: [:create, :destroy]
+  resources :sessions, only: [:create, :destroy] do
+    post :create_anonymous
+  end
   resources :invitations, only: [] do
     collection do
       get :importer

@@ -2,6 +2,25 @@ require 'spec_helper'
 
 describe Api::V1000::SessionsController do
   
+  describe "POST create_anonymous" do
+    
+    before :each do
+      post :create_anonymous
+    end
+    
+    it {should respond_with 200}
+    
+    it "creates an anonymous authentication token" do
+      
+      auth_token = AuthenticationToken.first
+      expect(auth_token).not_to be nil
+      expect(auth_token.user_type).to eq 'anonymous'
+      expect(auth_token.user_id).to be nil
+      
+    end
+     
+  end
+  
   describe "POST #create" do
 
     before(:each) do
@@ -21,7 +40,7 @@ describe Api::V1000::SessionsController do
         expect(user.id).to be @user.id
         expect(user.first_name).to eq @user.first_name
         expect(user.last_name).to eq @user.last_name
-        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
+        expect(@user.find_auth_token(user.auth_token).user_id).to be @user.id
         
       end
   
@@ -46,7 +65,7 @@ describe Api::V1000::SessionsController do
         user = json_response
         
         expect(user.id).to be @user.id
-        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
+        expect(@user.find_auth_token(user.auth_token).user_id).to be @user.id
         
       end
       
@@ -105,7 +124,7 @@ describe Api::V1000::SessionsController do
         expect(user.id).to be @user.id
         expect(user.first_name).to eq @user.first_name
         expect(user.last_name).to eq @user.last_name
-        expect(@user.has_encrypted_authentication_token?(user.auth_token)).to be true
+        expect(@user.find_auth_token(user.auth_token).user_id).to be @user.id
         
       end
     
@@ -150,7 +169,7 @@ describe Api::V1000::SessionsController do
     end
     
     it "destroys the authentication token" do
-      expect(@user.has_encrypted_authentication_token?(@token)).to be false
+      expect(@user.find_auth_token(@token)).to be nil
       should respond_with 204
     end
 

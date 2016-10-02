@@ -1,7 +1,9 @@
 module Authenticable
 
-  def sign_in(user)
-    auth_token = user.create_authentication_token 
+  def sign_in(user, params = {})
+    params[:user_type] = user.id.nil? ? 'anonymous' : 'active'
+    params[:ip_address] = request.remote_ip
+    auth_token = user.create_authentication_token(params)
     @current_user = user
     auth_token
   end
@@ -19,9 +21,9 @@ module Authenticable
     
     @current_user ||= begin
       
-      user_id = (request.headers['HTTP_AUTH_USER_ID'] || request.headers['AUTH_USER_ID']).to_i
+      user_id = request.headers['HTTP_AUTH_USER_ID'] || request.headers['AUTH_USER_ID']
       
-      auth_token  = request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']
+      auth_token  = (request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']).to_s
       
       if user_id.present?
         
@@ -29,12 +31,25 @@ module Authenticable
         
         if user.present?
           
-          if user.has_encrypted_authentication_token?(auth_token)
+          token = user.find_auth_token(auth_token)
+          
+          if token
+            token.update_attribute :updated_at, DateTime.now
             user
           end
           
         end
         
+      else
+        
+        token = User.new.find_auth_token(auth_token)
+          
+        if !token.nil?
+          token.update_attribute :updated_at, DateTime.now
+        end
+        
+        nil
+
       end
       
     end

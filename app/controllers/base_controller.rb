@@ -1,6 +1,6 @@
 class BaseController < ActionController::Base
   
-  #rescue_from ::Exception, with: :handle_exception
+  rescue_from ::Exception, with: :handle_exception
   
   respond_to :json
   

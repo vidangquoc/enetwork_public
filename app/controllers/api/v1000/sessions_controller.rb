@@ -2,7 +2,13 @@ module Api;module V1000
 
   class SessionsController < BaseController
     
-    skip_before_filter :authenticate, :only => [:create, :authenticate_by_token]
+    skip_before_filter :authenticate, :only => [:create_anonymous, :create, :authenticate_by_token]
+    
+    def create_anonymous
+      user = User.new
+      user.auth_token = sign_in(user)
+      render json: user, methods: :auth_token
+    end
     
     def create
       
@@ -47,7 +53,7 @@ module Api;module V1000
       
       user = User.find_by(id: user_id)
       
-      if !user.nil? && user.has_encrypted_authentication_token?(auth_token)
+      if !user.nil? && user.find_auth_token(auth_token)
         user.auth_token = auth_token
         render json: user, methods: :auth_token
       else

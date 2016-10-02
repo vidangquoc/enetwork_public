@@ -35,20 +35,49 @@ describe Authenticable do
   
   describe "#sign_in" do
     
-    before :each do
-      @auth_token = authentication.sign_in(@user)
+    context "signing in a registered user" do
+      
+      before :each do
+        @auth_token = authentication.sign_in(@user)
+      end
+      
+      it "creates an authentication token for the user" do
+        auth_token = AuthenticationToken.find_by(user_id: @user.id) 
+        expect(auth_token).not_to be nil
+        expect(auth_token.user_type).to eq 'active'
+      end
+      
+      it "sets current user" do
+        expect(authentication.current_user.id).to be @user.id
+      end
+      
+      it "returns the newly created authentication token" do
+        expect(@user.find_auth_token(@auth_token).user_id).to eq @user.id
+      end
+      
     end
     
-    it "creates an authentication token for the user" do
-      expect(AuthenticationToken.find_by(user_id: @user.id)).not_to be nil
-    end
-    
-    it "sets current user" do
-      expect(authentication.current_user.id).to be @user.id
-    end
-    
-    it "returns the newly created authentication token" do
-      expect(@user.has_encrypted_authentication_token?(@auth_token)).to be true
+    context "signing in an anonymous user" do
+      
+      before :each do
+        @user = User.new #user does not exist in database
+        @auth_token = authentication.sign_in(@user)
+      end
+      
+      it "creates an anonymous authentication token" do
+        auth_token = AuthenticationToken.first 
+        expect(auth_token).not_to be nil
+        expect(auth_token.user_type).to eq 'anonymous'
+      end
+      
+      it "sets current user to nil" do
+        expect(authentication.current_user.id).to be nil
+      end
+      
+      it "returns the newly created authentication token" do
+        expect(@user.find_auth_token(@auth_token)).not_to be nil
+      end
+      
     end
     
   end
@@ -74,7 +103,7 @@ describe Authenticable do
     end
     
     it "destroys the authetication token" do
-      expect(@user.has_encrypted_authentication_token?(@auth_token)).to be false
+      expect(@user.find_auth_token(@auth_token)).to be nil
     end
     
     it "sets current user to nil" do
@@ -111,24 +140,91 @@ describe Authenticable, type: :controller do
   
   describe "#authenticate" do
     
-    before :each do
-      @user = FactoryGirl.create :user
-      @token = @user.create_authentication_token
-    end
+    context "with a normal authentication token" do
     
-    it "returns error message if the authentication header is not correct" do
-      request.headers["AUTH-USER-ID"] = @user.id
-      request.headers["AUTH-TOKEN"] = "wrong_token"
-      get :authentication_test
-      expect(json_response.message).to eql "Not authenticated!"
-      should respond_with 401 
+      before :each do
+        @user = FactoryGirl.create :user
+        @token = @user.create_authentication_token
+      end
+      
+      context "the authentication headers are not valid" do
+      
+        it "returns error message" do
+          request.headers["AUTH-USER-ID"] = @user.id
+          request.headers["AUTH-TOKEN"] = "wrong_token"
+          get :authentication_test
+          expect(json_response.message).to eql "Not authenticated!"
+          should respond_with 401 
+        end
+        
+      end
+      
+      context "the authentication headers are valid" do
+        
+        before :each do
+          request.headers["AUTH-USER-ID"] = @user.id
+          request.headers["AUTH-TOKEN"] = @token
+        end
+      
+        it "lets the user in if the authentication header is correct" do
+          get :authentication_test
+          should respond_with 200
+        end
+        
+        it "updates 'updated_at' attribute of the authentication token record" do
+          auth_token = AuthenticationToken.first
+          auth_token.update_attribute :updated_at, DateTime.now - 1.second
+          old_updated_at = auth_token.updated_at
+          get :authentication_test
+          expect(auth_token.reload.updated_at).to be > old_updated_at
+        end
+        
+      end
+        
     end
+  
+    context "with an anonymous authentication token" do
     
-    it "lets the user in if the authentication header is correct" do
-      request.headers["AUTH-USER-ID"] = @user.id
-      request.headers["AUTH-TOKEN"] = @token
-      get :authentication_test
-      should respond_with 200
+      before :each do
+        @user = User.new #anonymous user
+        @token = @user.create_authentication_token
+      end
+      
+      context "the authentication headers are not valid" do
+      
+        it "returns error message" do
+          request.headers["AUTH-USER-ID"] = nil
+          request.headers["AUTH-TOKEN"] = "wrong_token"
+          get :authentication_test
+          expect(json_response.message).to eql "Not authenticated!"
+          should respond_with 401 
+        end
+        
+      end
+      
+      context "the authentication headers are valid" do
+        
+        before :each do
+          request.headers["AUTH-USER-ID"] = nil
+          request.headers["AUTH-TOKEN"] = @token
+        end
+      
+        it "returns error message" do
+          get :authentication_test
+          expect(json_response.message).to eql "Not authenticated!"
+          should respond_with 401
+        end
+        
+        it "updates 'updated_at' attribute of the authentication token record" do
+          auth_token = AuthenticationToken.first
+          auth_token.update_attribute :updated_at, DateTime.now - 1.second
+          old_updated_at = auth_token.updated_at
+          get :authentication_test
+          expect(auth_token.reload.updated_at).to be > old_updated_at
+        end
+        
+      end
+      
     end
     
   end

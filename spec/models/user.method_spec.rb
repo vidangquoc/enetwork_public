@@ -1207,13 +1207,17 @@ describe User do
     
     it "creates an authentication token for the user" do
       
-      @user.create_authentication_token
+      @user.create_authentication_token({ip_address: '12.23.56.78'})
       
       auth_token = AuthenticationToken.first
       
       expect(auth_token).not_to be nil
       
       expect(auth_token.user_id).to be @user.id
+      
+      expect(auth_token.user_type).to eq 'active'
+      
+      expect(auth_token.ip_address).to eq '12.23.56.78'
       
     end
     
@@ -1223,21 +1227,37 @@ describe User do
       
     end
     
+    it "creates an anonymous authentication token for anonymous user" do
+      
+      anonymous_user = User.new
+      
+      anonymous_user.create_authentication_token
+      
+      auth_token = AuthenticationToken.first
+      
+      expect(auth_token.user_id).to be nil
+      
+      expect(auth_token.user_type).to eq 'anonymous'
+      
+    end
+    
   end
   
-  describe "has_encrypted_authentication_token?" do
+  describe "find_auth_token" do
     
     before :each do
       @user = FactoryGirl.create :user
+      2.AuthenticationToken
       @encrypted_token = @user.create_authentication_token
     end
     
-    it "returns true if the user has that encrypted token" do
-      expect(@user.has_encrypted_authentication_token?(@encrypted_token)).to be true
+    it "returns the authentication token record if the user has that encrypted token" do
+      auth_token = @user.find_auth_token(@encrypted_token)
+      expect(auth_token.user_id).to eq @user.id
     end
     
-    it "returns false if the user do not has that encrypted token" do
-      expect(@user.has_encrypted_authentication_token?("wrong_token")).to be false
+    it "returns nil if the user do not has that encrypted token" do
+      expect(@user.find_auth_token("wrong_token")).to be nil
     end
     
   end
@@ -1252,8 +1272,8 @@ describe User do
       
       @user.destroy_authentication_token(@encrypted_token1)
       
-      expect(@user.has_encrypted_authentication_token?(@encrypted_token1)).to be false
-      expect(@user.has_encrypted_authentication_token?(@encrypted_token2)).to be true
+      expect(@user.find_auth_token(@encrypted_token1)).to be false
+      expect(@user.find_auth_token(@encrypted_token2)).to be true
       
     end
     
