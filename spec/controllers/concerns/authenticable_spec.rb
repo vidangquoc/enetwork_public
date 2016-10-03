@@ -17,7 +17,7 @@ describe Authenticable do
   describe "#current_user" do
     
     before do
-      @token = @user.create_authentication_token
+      @token = AuthenticationToken.create_for_user @user
       request.headers["AUTH-USER-ID"] = @user.id
       request.headers["AUTH-TOKEN"] = @token
     end
@@ -52,7 +52,7 @@ describe Authenticable do
       end
       
       it "returns the newly created authentication token" do
-        expect(@user.find_auth_token(@auth_token).user_id).to eq @user.id
+        expect(AuthenticationToken.find_active(@user.id, @auth_token)).not_to be nil
       end
       
     end
@@ -75,7 +75,7 @@ describe Authenticable do
       end
       
       it "returns the newly created authentication token" do
-        expect(@user.find_auth_token(@auth_token)).not_to be nil
+        expect(AuthenticationToken.find_active(@user.id, @auth_token)).not_to be nil
       end
       
     end
@@ -102,8 +102,8 @@ describe Authenticable do
       authentication.sign_out(@auth_token)
     end
     
-    it "destroys the authetication token" do
-      expect(@user.find_auth_token(@auth_token)).to be nil
+    it "deactives the authetication token" do
+      expect(AuthenticationToken.first.is_active).to be false
     end
     
     it "sets current user to nil" do
@@ -144,17 +144,26 @@ describe Authenticable, type: :controller do
     
       before :each do
         @user = FactoryGirl.create :user
-        @token = @user.create_authentication_token
+        @token = AuthenticationToken.create_for_user @user
       end
       
       context "the authentication headers are not valid" do
       
-        it "returns error message" do
+        it "returns error status code if the token is wrong" do
           request.headers["AUTH-USER-ID"] = @user.id
           request.headers["AUTH-TOKEN"] = "wrong_token"
           get :authentication_test
-          expect(json_response.message).to eql "Not authenticated!"
           should respond_with 401 
+          expect(json_response.message).to eql "Not authenticated!"
+        end
+        
+        it "returns error status code if the token is not active" do
+          request.headers["AUTH-USER-ID"] = @user.id
+          request.headers["AUTH-TOKEN"] = @token
+          AuthenticationToken.find_active(@user.id, @token).update_attribute :is_active, false
+          get :authentication_test
+          should respond_with 401 
+          expect(json_response.message).to eql "Not authenticated!"
         end
         
       end
@@ -179,6 +188,17 @@ describe Authenticable, type: :controller do
           expect(auth_token.reload.updated_at).to be > old_updated_at
         end
         
+        context "the authentication token has been idle for more than 30 minute" do
+          
+          it "copies the authentication record with a new key" do
+            auth_token = AuthenticationToken.first
+            auth_token.update_attribute :updated_at, DateTime.now - 30.minutes
+            get :authentication_test
+            expect(AuthenticationToken.count).to be 2
+          end
+          
+        end
+        
       end
         
     end
@@ -187,7 +207,7 @@ describe Authenticable, type: :controller do
     
       before :each do
         @user = User.new #anonymous user
-        @token = @user.create_authentication_token
+        @token = AuthenticationToken.create_for_user(@user)
       end
       
       context "the authentication headers are not valid" do

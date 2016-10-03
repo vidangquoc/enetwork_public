@@ -25,7 +25,7 @@ module Request
   module SessionsHelpers
     
     def sign_in(user)
-      auth_token = user.create_authentication_token
+      auth_token = AuthenticationToken.create_for_user(user)
       request.headers['AUTH-USER-ID'] = user.id
       request.headers['AUTH-TOKEN'] = auth_token
       auth_token
@@ -33,7 +33,7 @@ module Request
     
     def sign_in_a_user()
       user = User.one
-      auth_token = user.create_authentication_token
+      auth_token = AuthenticationToken.create_for_user(user)
       request.headers['AUTH-USER-ID'] = user.id
       request.headers['AUTH-TOKEN'] = auth_token
       user

@@ -325,35 +325,6 @@ class User < ActiveRecord::Base
     .where(['reviews.is_active = ?', true])    
     .select(" COUNT(DISTINCT reviews.point_id) AS count ").first.count
   end
-  
-  def create_authentication_token(params = {})
-    
-    created = false
-    token = 0
-    user_type = self.new_record? ? 'anonymous' : 'active'
-    
-    while ! created
-      
-      token = rand(1000-0000-0000-000)
-      auth = AuthenticationToken.new({user: self, user_type: user_type, token: token}.merge(params))
-      
-      if auth.valid?
-        created = auth.save!
-      end
-      
-    end
-    
-    encrypt_authentication_token(token)
-    
-  end
-  
-  def find_auth_token(encrypted_token)
-    AuthenticationToken.find_by(user_id: self.id, token: decrypt_authentication_token(encrypted_token))
-  end
-  
-  def destroy_authentication_token(encrypted_token)
-    AuthenticationToken.where(user_id: self.id, token: decrypt_authentication_token(encrypted_token)).destroy_all
-  end
     
   private
     
@@ -447,14 +418,6 @@ class User < ActiveRecord::Base
   def generate_salt    
     seeds =  [(0..9),('a'..'z'),('A'..'Z')].map{|i| i.to_a}.flatten
     (0..15).map{ seeds[rand(seeds.length)]  }.join          
-  end
-  
-  def encrypt_authentication_token(token)
-    Base64.encode64(token.to_s)
-  end
-  
-  def decrypt_authentication_token(encrypted_token)
-    (Base64.decode64(encrypted_token)).to_i
   end
   
   def encrypt_password(passwd, salt)

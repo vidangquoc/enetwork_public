@@ -168,8 +168,8 @@ describe Api::V1000::SessionsController do
       delete :destroy, id: @token
     end
     
-    it "destroys the authentication token" do
-      expect(@user.find_auth_token(@token)).to be nil
+    it "deactive the authentication token" do
+      expect(AuthenticationToken.first.is_active).to be false
       should respond_with 204
     end
 
