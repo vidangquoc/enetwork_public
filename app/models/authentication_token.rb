@@ -13,6 +13,18 @@ class AuthenticationToken < ActiveRecord::Base
     :presence => true,
     :inclusion => {:in => ["anonymous", "active", "just_registered"]}
   }
+  
+  def renew
+    if updated_at <= 10.minutes.ago
+      dup_auth = self.dup
+      dup_auth.attributes = {token: self.class.generate_unique_token, is_active: false, created_at: self.created_at, updated_at: self.updated_at}
+      dup_auth.save
+      update_attributes created_at: DateTime.now, updated_at: DateTime.now
+    else
+      update_attribute :updated_at, DateTime.now
+    end
+    
+  end
 
 end
 
@@ -26,16 +38,15 @@ class << AuthenticationToken
     
     while ! created
       
-      token = rand(1000-0000-0000-000)
-      auth = AuthenticationToken.new({user: user, user_type: user_type, token: token}.merge(params))
+      auth = AuthenticationToken.new({user: user, user_type: user_type, token: generate_unique_token}.merge(params))
       
-      if auth.valid?
-        created = auth.save!
+      if auth.save
+        created = true
       end
       
     end
     
-    encrypt(token)
+    encrypt(auth.token)
     
   end
   
@@ -48,7 +59,19 @@ class << AuthenticationToken
     token.update_attribute :is_active, false if token
   end
   
+  def generate_unique_token
+    token = generate_random_token
+    while where(token: token).any?
+      token = generate_random_token
+    end
+    token
+  end
+  
   private
+  
+  def generate_random_token
+    rand(100000000000000)
+  end
   
   def encrypt(token)
     Base64.encode64(token.to_s)

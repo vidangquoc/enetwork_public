@@ -53,7 +53,7 @@ module Api;module V1000
       
       user = User.find_by(id: user_id)
       
-      if !user.nil? && user.find_auth_token(auth_token)
+      if !user.nil? && AuthenticationToken.find_active(user.id, auth_token)
         user.auth_token = auth_token
         render json: user, methods: :auth_token
       else

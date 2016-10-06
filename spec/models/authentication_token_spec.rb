@@ -6,9 +6,9 @@ RSpec.describe AuthenticationToken, type: :model do
     
     subject do
       FactoryGirl.create(:authentication_token)
-    end      
+    end
     
-    it { is_expected.to validate_presence_of(:token) }
+    it { is_expected.to validate_presence_of :token }
     
     it { is_expected.to validate_uniqueness_of :token }
     
@@ -22,22 +22,41 @@ RSpec.describe AuthenticationToken, type: :model do
     
     describe 'renew' do
       
-      it "updates 'updated_at' attribute" do
-        auth_token = AuthenticationToken.one
-        auth_token.update_attribute :updated_at, 1.minute.ago
-        old_created_at = auth_token.updated_at
-        auth_token.renew
-        expect(auth_token.updated_at).to be > old_created_at
+      context "the authentication token has been idle for less than 10 minutes" do
+      
+        it "updates 'updated_at' attribute" do
+          auth_token = AuthenticationToken.one
+          auth_token.update_attribute :updated_at, 9.99.minute.ago
+          old_created_at = auth_token.updated_at
+          auth_token.renew
+          expect(auth_token.updated_at).to be > old_created_at
+        end
+        
       end
       
-      context "the authentication token has been idle for more than 30 minute" do
+      context "the authentication token has been idle for more than 10 minutes" do
+        
+        before :each do
+          @created_at = 60.minutes.ago
+          @updated_at = 10.minutes.ago
+          @auth_token = AuthenticationToken.one
+          @auth_token.update_attributes created_at: @created_at, updated_at: @updated_at
+        end
           
-        it "copies the authentication record with a new key" do
-          auth_token = AuthenticationToken.one
-          auth_token = AuthenticationToken.first
-          auth_token.update_attribute :updated_at, DateTime.now - 30.minutes
-          auth_token.renew
-          expect(AuthenticationToken.count).to be 2
+        it "duplicates the authentication record" do
+          @auth_token.renew
+          dup_auth_token = AuthenticationToken.second
+          expect(dup_auth_token).not_to be nil
+          expect(dup_auth_token.created_at.to_i).to eq @created_at.to_i
+          expect(dup_auth_token.updated_at.to_i).to eq @updated_at.to_i
+          expect(dup_auth_token.is_active).to eq false
+        end
+        
+        it "resets created_at and updated attributes" do
+          @auth_token.renew
+          @auth_token.reload
+          expect(@auth_token.created_at).to be > 2.second.ago
+          expect(@auth_token.updated_at).to be > 2.second.ago
         end
         
       end
@@ -135,3 +154,4 @@ RSpec.describe AuthenticationToken, type: :model do
   end
   
 end
+                                                         

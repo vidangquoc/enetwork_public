@@ -37,22 +37,46 @@ describe Authenticable do
     
     context "signing in a registered user" do
       
-      before :each do
-        @auth_token = authentication.sign_in(@user)
-      end
+      context "no anonymous token is passed with the request" do
       
-      it "creates an authentication token for the user" do
-        auth_token = AuthenticationToken.find_by(user_id: @user.id) 
-        expect(auth_token).not_to be nil
-        expect(auth_token.user_type).to eq 'active'
+        before :each do
+          @auth_token = authentication.sign_in(@user)
+        end
+        
+        it "creates an authentication token for the user" do
+          auth_token = AuthenticationToken.find_by(user_id: @user.id) 
+          expect(auth_token).not_to be nil
+          expect(auth_token.user_type).to eq 'active'
+        end
+        
+        it "sets current user" do
+          expect(authentication.current_user.id).to be @user.id
+        end
+        
+        it "returns the newly created authentication token" do
+          expect(AuthenticationToken.find_active(@user.id, @auth_token)).not_to be nil
+        end
+        
       end
+        
+      context "an anonymous token is passed with the request" do
       
-      it "sets current user" do
-        expect(authentication.current_user.id).to be @user.id
-      end
-      
-      it "returns the newly created authentication token" do
-        expect(AuthenticationToken.find_active(@user.id, @auth_token)).not_to be nil
+        it "converts the anonymous token to a normal token and uses it" do
+          
+          encrypted_anonymous_token = AuthenticationToken.create_for_user(User.new)
+          auth_token = AuthenticationToken.first
+          
+          request.headers["AUTH-USER-ID"] = nil
+          request.headers["AUTH-TOKEN"] = encrypted_anonymous_token
+          encrypted_token = authentication.sign_in @user
+          
+          auth_token.reload
+          expect(auth_token.user_id).to be @user.id
+          expect(auth_token.user_type).to eq 'active'
+          expect(encrypted_token).to eq encrypted_anonymous_token
+          
+        end
+        
       end
       
     end
@@ -145,6 +169,7 @@ describe Authenticable, type: :controller do
       before :each do
         @user = FactoryGirl.create :user
         @token = AuthenticationToken.create_for_user @user
+        @auth_token = AuthenticationToken.first
       end
       
       context "the authentication headers are not valid" do
@@ -174,27 +199,44 @@ describe Authenticable, type: :controller do
           request.headers["AUTH-USER-ID"] = @user.id
           request.headers["AUTH-TOKEN"] = @token
         end
-      
+        
         it "lets the user in if the authentication header is correct" do
           get :authentication_test
           should respond_with 200
         end
         
-        it "updates 'updated_at' attribute of the authentication token record" do
-          auth_token = AuthenticationToken.first
-          auth_token.update_attribute :updated_at, DateTime.now - 1.second
-          old_updated_at = auth_token.updated_at
-          get :authentication_test
-          expect(auth_token.reload.updated_at).to be > old_updated_at
+        context "the authentication token has been idle for less than 10 minutes" do
+                  
+          it "updates 'updated_at' attribute of the authentication token record" do
+            @auth_token.update_attribute :updated_at, 9.9.minutes.ago
+            get :authentication_test
+            expect(@auth_token.reload.updated_at).to be > 1.second.ago
+          end
+          
         end
         
-        context "the authentication token has been idle for more than 30 minute" do
+        context "the authentication token has been idle for more than 10 minutes" do
+          
+          before :each do
+            @created_at = 60.minutes.ago
+            @updated_at = 10.minutes.ago
+            @auth_token.update_attributes created_at: @created_at, updated_at: @updated_at
+            get :authentication_test
+          end
           
           it "copies the authentication record with a new key" do
-            auth_token = AuthenticationToken.first
-            auth_token.update_attribute :updated_at, DateTime.now - 30.minutes
-            get :authentication_test
             expect(AuthenticationToken.count).to be 2
+            dup_auth_token = AuthenticationToken.where(['token <> ?', AuthenticationToken.send(:decrypt, @token)]).first
+            expect(dup_auth_token).not_to be nil
+            expect(dup_auth_token.created_at.to_i).to eq @created_at.to_i
+            expect(dup_auth_token.updated_at.to_i).to eq @updated_at.to_i
+            expect(dup_auth_token.is_active).to eq false
+          end
+          
+          it "resets created_at and updated attributes" do
+            @auth_token.reload
+            expect(@auth_token.created_at).to be > 2.second.ago
+            expect(@auth_token.updated_at).to be > 2.second.ago
           end
           
         end
@@ -208,6 +250,7 @@ describe Authenticable, type: :controller do
       before :each do
         @user = User.new #anonymous user
         @token = AuthenticationToken.create_for_user(@user)
+        @auth_token = AuthenticationToken.first
       end
       
       context "the authentication headers are not valid" do
@@ -228,19 +271,47 @@ describe Authenticable, type: :controller do
           request.headers["AUTH-USER-ID"] = nil
           request.headers["AUTH-TOKEN"] = @token
         end
-      
+        
         it "returns error message" do
           get :authentication_test
           expect(json_response.message).to eql "Not authenticated!"
           should respond_with 401
         end
         
-        it "updates 'updated_at' attribute of the authentication token record" do
-          auth_token = AuthenticationToken.first
-          auth_token.update_attribute :updated_at, DateTime.now - 1.second
-          old_updated_at = auth_token.updated_at
-          get :authentication_test
-          expect(auth_token.reload.updated_at).to be > old_updated_at
+        context "the authentication token has been idle for less than 10 minutes" do
+          
+          it "updates 'updated_at' attribute of the authentication token record" do
+            @auth_token.update_attribute :updated_at, 9.9.minutes.ago
+            get :authentication_test
+            expect(@auth_token.reload.updated_at).to be > 1.second.ago
+          end
+          
+        end
+        
+        context "the authentication token has been idle for more than 10 minutes" do
+          
+          before :each do
+            @created_at = 60.minutes.ago
+            @updated_at = 10.minutes.ago
+            @auth_token.update_attributes created_at: @created_at, updated_at: @updated_at
+            get :authentication_test
+          end
+          
+          it "copies the authentication record with a new key" do
+            expect(AuthenticationToken.count).to be 2
+            dup_auth_token = AuthenticationToken.where(['token <> ?', AuthenticationToken.send(:decrypt, @token)]).first
+            expect(dup_auth_token).not_to be nil
+            expect(dup_auth_token.created_at.to_i).to eq @created_at.to_i
+            expect(dup_auth_token.updated_at.to_i).to eq @updated_at.to_i
+            expect(dup_auth_token.is_active).to eq false
+          end
+          
+          it "resets created_at and updated attributes" do
+            @auth_token.reload
+            expect(@auth_token.created_at).to be > 2.second.ago
+            expect(@auth_token.updated_at).to be > 2.second.ago
+          end
+          
         end
         
       end

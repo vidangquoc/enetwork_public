@@ -1,11 +1,28 @@
 module Authenticable
 
   def sign_in(user, params = {})
-    params[:user_type] = user.id.nil? ? 'anonymous' : 'active'
-    params[:ip_address] = request.remote_ip
-    auth_token = AuthenticationToken.create_for_user(user, params)
+    
+    anonymous_token  = (request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']).to_s
+    
+    token = nil
+    
+    if !anonymous_token.blank?
+      auth_token = AuthenticationToken.find_active(nil, anonymous_token)
+      if auth_token && user.id
+        auth_token.update_attributes user_id: user.id, user_type: 'active'
+        token = anonymous_token
+      end
+    end
+    
+    if token.nil?
+      params[:user_type] = user.id.nil? ? 'anonymous' : 'active'
+      params[:ip_address] = request.remote_ip
+      token = AuthenticationToken.create_for_user(user, params)
+    end
+    
     @current_user = user
-    auth_token
+    token
+    
   end
   
   def signed_in?
@@ -33,31 +50,25 @@ module Authenticable
       
     auth_token  = (request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']).to_s
     
+    token = user = nil
+    
     if user_id.present?
       
       user = User.find_by id: user_id
       
-      if user.present?
-        
-        token = AuthenticationToken.find_active(user.id, auth_token)
-        
-        if token
-          token.update_attribute :updated_at, DateTime.now
-          user
-        end
-        
-      end
+      token = AuthenticationToken.find_active(user.id, auth_token) if user.present?
       
     else
-      
+    
       token = AuthenticationToken.find_active(nil, auth_token)
-        
-      if !token.nil?
-        token.update_attribute :updated_at, DateTime.now
-      end
       
+    end
+    
+    if token
+      token.renew
+      user
+    else
       nil
-
     end
   
   end
