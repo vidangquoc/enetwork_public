@@ -52,24 +52,24 @@ gem "exception_notification", "4.0.1"
 # gem 'debugger'
 
 group :test, :development do
-  gem 'cucumber'
-  gem 'cucumber-rails', :require => false  
-  gem 'parallel_tests' # run cucumber features accross multi cpu cores
+  #gem 'cucumber'
+  #gem 'cucumber-rails', :require => false  
+  #gem 'parallel_tests' # run cucumber features accross multi cpu cores
   gem 'rspec-rails'
   gem 'shoulda-matchers', '~> 2.0', :require => false
-  gem 'capybara'
-  gem 'selenium-webdriver'
-  gem "capybara-webkit" # for runing javasript test without opening a browser
-  gem "poltergeist" # for runing javasript test without opening a browser
-  gem 'launchy'
-  gem 'spork-rails'
+  #gem 'capybara'
+  #gem 'selenium-webdriver'
+  #gem "capybara-webkit" # for runing javasript test without opening a browser
+  #gem "poltergeist" # for runing javasript test without opening a browser
+  #gem 'launchy'
+  #gem 'spork-rails'
   gem 'factory_girl_rails'
   gem 'database_cleaner'
   gem 'email_spec' # for testing email  
-  gem "action_mailer_cache_delivery" # for testing emails with Selenium
+  #gem "action_mailer_cache_delivery" # for testing emails with Selenium
   gem 'faker'
   gem "thin"# fast ruby on rails server  
-  gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
+  #gem "method_source" # to view method source code, example: ActiveRecord::Base.instance_method(:destroy).source.display  
   gem "db_context", :git => 'git@github.com:vidaica/db_context.git'
   #gem "db_context", :path => '../db_context'
   gem 'better_errors'
@@ -77,7 +77,7 @@ group :test, :development do
   gem 'bullet'
   gem 'spring'
   gem 'spring-commands-rspec'
-  gem 'awesome_print'
+  #gem 'awesome_print'
   #gem 'rack-mini-profiler'
   gem 'brakeman' #check for security holes  
   gem 'capistrano', '~>3.5.0'
