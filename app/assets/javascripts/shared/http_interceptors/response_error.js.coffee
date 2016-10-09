@@ -4,8 +4,8 @@ app.service('HttpResponseErrorInterceptor',['$injector', ($injector) ->
   
   responseError: (error) ->
     
-    if error.status != 401 && ! error.config.ignore_response_error_interceptor #Ignore Unauthorized error code
-    
+    if error.status != 401 && error.config? && ! error.config?.ignore_response_error_interceptor #Ignore Unauthorized error code
+      
       serverLogger = $injector.get('serverLogger')
       
       message = "Http Error: "
@@ -13,7 +13,7 @@ app.service('HttpResponseErrorInterceptor',['$injector', ($injector) ->
       message += " | status Text : " + error.statusText
       
       serverLogger.log message
-        
+      
     $q.reject error
       
 ]).config ['$httpProvider', ($httpProvider) ->

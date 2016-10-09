@@ -6,6 +6,13 @@ app.controller 'TestCtrl', ['$scope', '$injector', ($scope, $injector) ->
   invalidPointDetector = $injector.get('invalidPointDetector')
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
   authentication = $injector.get('authentication')
+  httpApi = $injector.get('httpApi')
+  serverLoger = $injector.get('serverLogger')
+  
+  $scope.create_failed_request = ->
+    
+    httpApi.post('wrong_url', {a: 1, b:2}, {abc: 123})
+    #serverLoger.log("A message")
   
   $scope.action_data = {a: 'a value', b: 'another value'}
   

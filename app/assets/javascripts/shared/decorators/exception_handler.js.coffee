@@ -7,12 +7,13 @@ app.config [ '$provide', ($provide) ->
       serverLogger = serverLogger || $injector.get('serverLogger')
       
       message = exception.message
-  
+      
       message += ' (CAUSED BY: "' + cause + '")' if cause?
       
       serverLogger.log_error(message)
       
       $delegate exception, cause
+      
   ]
   
 ] 

@@ -74,11 +74,11 @@ class << AuthenticationToken
   end
   
   def encrypt(token)
-    Base64.encode64(token.to_s)
+    token.to_s
   end
   
   def decrypt(encrypted_token)
-    (Base64.decode64(encrypted_token)).to_i
+    encrypted_token.to_i
   end
   
 end
