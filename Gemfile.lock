@@ -280,6 +280,10 @@ GEM
     sexp_processor (4.7.0)
     shoulda-matchers (2.8.0)
       activesupport (>= 3.0.0)
+    spork (1.0.0rc4)
+    spork-rails (4.0.0)
+      rails (>= 3.0.0, < 5)
+      spork (>= 1.0rc0)
     spring (1.7.2)
     spring-commands-rspec (1.0.4)
       spring (>= 0.9.1)
@@ -367,6 +371,7 @@ DEPENDENCIES
   rspec-rails
   sass-rails
   shoulda-matchers (~> 2.0)
+  spork-rails
   spring
   spring-commands-rspec
   sprockets (= 2.12.3)

@@ -62,7 +62,7 @@ group :test, :development do
   #gem "capybara-webkit" # for runing javasript test without opening a browser
   #gem "poltergeist" # for runing javasript test without opening a browser
   #gem 'launchy'
-  #gem 'spork-rails'
+  gem 'spork-rails'
   gem 'factory_girl_rails'
   gem 'database_cleaner'
   gem 'email_spec' # for testing email  

@@ -28,7 +28,7 @@ class Sound < ActiveRecord::Base
         
       end
       
-      #self.destroy
+      self.class.where(id: self.id).delete_all
       
     elsif ! mp3_data.blank?
            

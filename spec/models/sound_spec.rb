@@ -66,8 +66,6 @@ describe Sound do
             
             it 'creates two other sounds and destroys itself' do                           
               
-              Log.debug(sound.inspect)
-                         
               sound.fetch_data
               
               created_sounds = Sound.where( ['for_content IN (?)', ["#{sound.for_content}@1", "#{sound.for_content}@2"]] ).to_a
