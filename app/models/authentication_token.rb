@@ -16,13 +16,25 @@ class AuthenticationToken < ActiveRecord::Base
   
   def renew
     if updated_at <= 10.minutes.ago
-      dup_auth = self.dup
-      dup_auth.attributes = {token: self.class.generate_unique_token, is_active: false, created_at: self.created_at, updated_at: self.updated_at}
-      dup_auth.save
+      copy
       update_attributes created_at: DateTime.now, updated_at: DateTime.now
     else
       update_attribute :updated_at, DateTime.now
     end
+  end
+  
+  def copy(attributes = {})
+    
+    copy_auth = self.dup
+    
+    copy_auth.attributes = {
+      token: self.class.generate_unique_token,
+      is_active: false,
+      created_at: self.created_at,
+      updated_at: self.updated_at
+    }.merge(attributes)
+    
+    copy_auth.save
     
   end
 
@@ -52,6 +64,10 @@ class << AuthenticationToken
   
   def find_active(user_id, encrypted_token)
     find_by(user_id: user_id, token: decrypt(encrypted_token), is_active: true)
+  end
+  
+  def find_by_encrypted_token(encrypted_token)
+    find_by(token: decrypt(encrypted_token))
   end
   
   def deactivate(use_id, encrypted_token)

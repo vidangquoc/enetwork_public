@@ -16,6 +16,7 @@ module Api; module V1000
       
       if @user.save
         UserMailer.confirm_registration(@user).deliver_now
+        copy_current_auth_token(user_type: 'just_registered')
         render json: {}
       else     
         render json: @user.errors.messages, status: :unprocessable_entity 

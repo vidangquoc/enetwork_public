@@ -42,6 +42,12 @@ module Authenticable
     render json: {message: "Not authenticated!"}, status: :unauthorized if current_user.nil?
   end
   
+  def copy_current_auth_token(attributes = {})
+    encrypted_auth_token  = (request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']).to_s
+    token = AuthenticationToken.find_by_encrypted_token(encrypted_auth_token)
+    token.copy(attributes) if !token.nil?
+  end
+  
   private
   
   def find_user_by_auth_headers

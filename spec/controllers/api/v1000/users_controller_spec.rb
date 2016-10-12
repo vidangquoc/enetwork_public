@@ -57,6 +57,31 @@ describe Api::V1000::UsersController do
         
       end
       
+      context "an anonymous token is passed with the request" do
+      
+        it "copies the anonymous token with 'registered' as user_type" do
+          
+          encrypted_anonymous_token = AuthenticationToken.create_for_user(User.new)
+          auth_token = AuthenticationToken.first
+          
+          request.headers["AUTH-USER-ID"] = nil
+          request.headers["AUTH-TOKEN"] = encrypted_anonymous_token
+          
+          post :create, user: @user_data
+          
+          expect(AuthenticationToken.count).to eq 2
+          copy_token = AuthenticationToken.where(['token <> ?', auth_token.id]).first
+          
+          expect(copy_token).not_to be nil
+          expect(copy_token.user_type).to eq 'just_registered'
+          expect(copy_token.created_at.to_i).to eq auth_token.created_at.to_i
+          expect(copy_token.updated_at.to_i).to eq auth_token.updated_at.to_i
+          expect(copy_token.is_active).to eq false
+          
+        end
+        
+      end
+      
     end
     
     context "not all neccessary information is valid" do

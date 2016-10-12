@@ -136,6 +136,38 @@ describe Authenticable do
     
   end
   
+  describe "#copy_current_auth_token" do
+    
+    before :each do
+      @encrypted_token = AuthenticationToken.create_for_user(User.one)
+      @auth_token = AuthenticationToken.first
+    end
+    
+    it "copies the current auth token" do
+      
+      request.headers["AUTH-TOKEN"] = @encrypted_token
+      authentication.copy_current_auth_token(user_type: 'just_registered')
+      
+      expect(AuthenticationToken.count).to eq 2
+      copy_token = AuthenticationToken.where(['token <> ?', @auth_token.id]).first
+      
+      expect(copy_token).not_to be nil
+      expect(copy_token.user_type).to eq 'just_registered'
+      expect(copy_token.created_at.to_i).to eq @auth_token.created_at.to_i
+      expect(copy_token.updated_at.to_i).to eq @auth_token.updated_at.to_i
+      expect(copy_token.is_active).to eq false
+      
+    end
+    
+    it "does not raise error if the encryped auth token is wrong" do
+      
+      request.headers["AUTH-TOKEN"] = "wrong_token"
+      expect{authentication.copy_current_auth_token()}.not_to raise_error
+      
+    end
+    
+  end
+  
 end
 
 describe Authenticable, type: :controller do

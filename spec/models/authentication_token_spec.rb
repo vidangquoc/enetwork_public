@@ -136,7 +136,7 @@ RSpec.describe AuthenticationToken, type: :model do
     
     describe "Class#deactivate" do
       
-      it "deactivats the authentication token" do
+      it "deactivates the authentication token" do
         
         @user = FactoryGirl.create :user
         encrypted_token1 = AuthenticationToken.create_for_user(@user)
@@ -146,6 +146,45 @@ RSpec.describe AuthenticationToken, type: :model do
         
         expect(AuthenticationToken.find_by(user_id: @user.id, token: AuthenticationToken.send(:decrypt, encrypted_token1)).is_active).to be false
         expect(AuthenticationToken.find_by(user_id: @user.id, token: AuthenticationToken.send(:decrypt, encrypted_token2)).is_active).to be true
+        
+      end
+      
+    end
+    
+    describe "copy" do
+      
+      it "copies the authentication record" do
+        auth_token = AuthenticationToken.one
+        auth_token.copy(user_type: 'just_registered')
+        copy_token = AuthenticationToken.second
+        sleep(1)
+        expect(copy_token).not_to be nil
+        expect(copy_token.user_type).to eq 'just_registered'
+        expect(copy_token.created_at.to_i).to eq auth_token.created_at.to_i
+        expect(copy_token.updated_at.to_i).to eq auth_token.updated_at.to_i
+        expect(copy_token.is_active).to eq false
+      end
+      
+    end
+    
+    describe "Class#find_by_encrypted_token" do
+      
+      before :each do
+        @encrypted_token = AuthenticationToken.create_for_user(User.one)
+      end
+      
+      it "returns the auth token record" do
+        
+        auth_token = AuthenticationToken.find_by_encrypted_token(@encrypted_token)
+        expect(auth_token).not_to be nil
+        expect(auth_token.id).to be AuthenticationToken.first.id
+        
+      end
+      
+      it "returns nil if no record found" do
+        
+        auth_token = AuthenticationToken.find_by_encrypted_token("wrong_token")
+        expect(auth_token).to be nil
         
       end
       
