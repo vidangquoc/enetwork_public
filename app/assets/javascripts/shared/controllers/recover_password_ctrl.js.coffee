@@ -14,7 +14,7 @@ app.controller 'RecoverPasswordCtrl', ['$scope', '$injector', ($scope, $injector
     
     flash.dismiss(':all')
     
-    httpApi.post("users/recover_password", email: $scope.user.email).then( ->
+    httpApi.put("users/recover_password", email: $scope.user.email).then( ->
       
       $scope.recovering = false
       

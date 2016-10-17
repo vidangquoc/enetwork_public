@@ -63,13 +63,19 @@ app.factory "httpApi", ['$http', '$rootScope', 'Upload', 'Constants', ($http, $r
   
   add_authentication_headers = (config)->
     
+    config.headers = {}
+    
+    config.headers['API-VERSION'] = Constants.api_version
+    
     if($rootScope.current_user?)
       
-      config.headers = {
-        'AUTH-USER-ID': $rootScope.current_user.id,
-        'AUTH-TOKEN': $rootScope.current_user.auth_token,
-        'API-VERSION': Constants.api_version
-      }
+      config.headers['AUTH-USER-ID'] = $rootScope.current_user.id
+      config.headers['AUTH-TOKEN'] = $rootScope.current_user.auth_token 
+    
+    else if ($rootScope.current_anonymous_token?)
+      
+      config.headers['AUTH-TOKEN'] = $rootScope.current_anonymous_token
+      
     
   return httpApi
     

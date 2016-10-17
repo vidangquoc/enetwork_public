@@ -17,18 +17,26 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
           
         , -> # if user has not logged in
           
-          if force_login
-            
-            $timeout -> $state.go('anonymous.login')
+          $timeout -> $state.go('anonymous.login')
           
-            deferred.reject()
-            
-          else
-            
-            deferred.resolve()
+          deferred.reject()
+          
+      deferred.promise
+      
+    check_anonymous: ->
+      
+      deferred = $q.defer()
+                  
+      authentication.request_anonymous_token().then ->
+          
+          deferred.resolve() 
+          
+        , -> # if user has not logged in
+          
+          deferred.resolve()
 
       deferred.promise
-
+      
   new GateKeeper()
   
 ]
