@@ -52,14 +52,17 @@ describe Api::V1000::UsersController do
       end
       
       it "sends out confirmation email" do
-        
         expect{post :create, user: @user_data}.to change{ ActionMailer::Base.deliveries.count }.by(1)
-        
+      end
+      
+      it "creates an authentication token with 'registered' as user_type" do
+        post :create, user: @user_data
+        expect(AuthenticationToken.count).to be 1
       end
       
       context "an anonymous token is passed with the request" do
       
-        it "copies the anonymous token with 'registered' as user_type" do
+        it "destroys the anonymous token" do
           
           encrypted_anonymous_token = AuthenticationToken.create_for_user(User.new)
           auth_token = AuthenticationToken.first
@@ -69,15 +72,8 @@ describe Api::V1000::UsersController do
           
           post :create, user: @user_data
           
-          expect(AuthenticationToken.count).to eq 2
-          copy_token = AuthenticationToken.where(['token <> ?', auth_token.id]).first
-          
-          expect(copy_token).not_to be nil
-          expect(copy_token.user_type).to eq 'just_registered'
-          expect(copy_token.created_at.to_i).to eq auth_token.created_at.to_i
-          expect(copy_token.updated_at.to_i).to eq auth_token.updated_at.to_i
-          expect(copy_token.is_active).to eq false
-          
+          expect(AuthenticationToken.find_by token: auth_token.token).to be nil
+  
         end
         
       end

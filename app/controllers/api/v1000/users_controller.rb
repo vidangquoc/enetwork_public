@@ -16,7 +16,8 @@ module Api; module V1000
       
       if @user.save
         UserMailer.confirm_registration(@user).deliver_now
-        copy_current_auth_token(user_type: 'just_registered')
+        create_registered_auth_token
+        destroy_current_auth_token
         render json: {}
       else     
         render json: @user.errors.messages, status: :unprocessable_entity 
@@ -76,7 +77,7 @@ module Api; module V1000
     def user_update_params
       params.require(:user).permit(:first_name, :middle_name, :last_name, :password, :password_confirmation, :gender, :avatar)
     end
-    
+        
   end
   
 end;end

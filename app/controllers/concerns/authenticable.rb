@@ -25,10 +25,6 @@ module Authenticable
     
   end
   
-  def signed_in?
-    !current_user.nil?
-  end
-  
   def sign_out(auth_token)
     AuthenticationToken.deactivate(@current_user.id, auth_token) if @current_user.present?
     @current_user = nil
@@ -42,10 +38,18 @@ module Authenticable
     render json: {message: "Not authenticated!"}, status: :unauthorized if current_user.nil?
   end
   
-  def copy_current_auth_token(attributes = {})
+  def create_registered_auth_token
+    begin
+      AuthenticationToken.create_for_user(@user, user_type: 'just_registered')
+    rescue Exception => exeption #ignore any exception
+      ExceptionNotifier.notify_exception(exception, :env => request.env, :data => {:message => "unable to create registed auth token"})
+    end
+  end
+
+  def destroy_current_auth_token
     encrypted_auth_token  = (request.headers['HTTP_AUTH_TOKEN'] || request.headers['AUTH_TOKEN']).to_s
     token = AuthenticationToken.find_by_encrypted_token(encrypted_auth_token)
-    token.copy(attributes) if !token.nil?
+    token.destroy if !token.nil?
   end
   
   private
