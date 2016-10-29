@@ -14,8 +14,10 @@ app.directive 'serverValidationMessageCollector', ->
         
       for key, messages of errors
         
-        form[key].$error[key] = messages[0]
-        
-        form[key].$invalid = true
+        if(form[key]?)
+          
+          form[key].$error[key] = messages[0]
+          
+          form[key].$invalid = true
       
         
