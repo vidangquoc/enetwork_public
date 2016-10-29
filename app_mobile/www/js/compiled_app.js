@@ -872,7 +872,7 @@ app.factory('soundHandler', [
       };
 
       SoundHandler.prototype._check_file = function(path, file) {
-        var directory, err, error1, q;
+        var directory, err, q;
         q = $q.defer();
         if (/^\//.test(file)) {
           q.reject('directory cannot start with /');
@@ -1119,7 +1119,7 @@ app.config([
         cordova: wait_cordova,
         authenticate: [
           'gateKeeper', function(gateKeeper) {
-            return gateKeeper.check(false);
+            return gateKeeper.check_anonymous();
           }
         ]
       }
@@ -1531,7 +1531,7 @@ app.controller('RecoverPasswordCtrl', [
     return $scope.submit = function() {
       $scope.recovering = true;
       flash.dismiss(':all');
-      return httpApi.post("users/recover_password", {
+      return httpApi.put("users/recover_password", {
         email: $scope.user.email
       }).then(function() {
         $scope.recovering = false;
@@ -1567,10 +1567,10 @@ app.controller('RegisterCtrl', [
         });
         return reset();
       }, function(error) {
+        $scope.registering = false;
         if (error.status === 422) {
-          flash.error = error.data.message;
+          return $scope.user.validation_messages = error.data;
         }
-        return $scope.registering = false;
       });
     };
     return reset = function() {
@@ -2093,13 +2093,23 @@ app.controller('ReviewCtrl', [
 
 app.controller('TestCtrl', [
   '$scope', '$injector', function($scope, $injector) {
-    var $http, $rootScope, $timeout, authentication, exampleAlternativeParser, invalidPointDetector;
+    var $http, $rootScope, $timeout, authentication, exampleAlternativeParser, httpApi, invalidPointDetector, serverLoger;
     $http = $injector.get('$http');
     $rootScope = $injector.get('$rootScope');
     $timeout = $injector.get('$timeout');
     invalidPointDetector = $injector.get('invalidPointDetector');
     exampleAlternativeParser = $injector.get('exampleAlternativeParser');
     authentication = $injector.get('authentication');
+    httpApi = $injector.get('httpApi');
+    serverLoger = $injector.get('serverLogger');
+    $scope.create_failed_request = function() {
+      return httpApi.post('wrong_url', {
+        a: 1,
+        b: 2
+      }, {
+        abc: 123
+      });
+    };
     $scope.action_data = {
       a: 'a value',
       b: 'another value'
@@ -2189,30 +2199,6 @@ app.config([
         };
       }
     ]);
-  }
-]);
-
-app.service('HttpResponseErrorInterceptor', [
-  '$injector', function($injector) {
-    var $q;
-    $q = $injector.get('$q');
-    return {
-      responseError: function(error) {
-        var message, serverLogger;
-        if (error.status !== 401 && !error.config.ignore_response_error_interceptor) {
-          serverLogger = $injector.get('serverLogger');
-          message = "Http Error: ";
-          message += " | Status Code: " + error.status;
-          message += " | status Text : " + error.statusText;
-          serverLogger.log(message);
-        }
-        return $q.reject(error);
-      }
-    };
-  }
-]).config([
-  '$httpProvider', function($httpProvider) {
-    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -2758,14 +2744,20 @@ app.directive('serverValidationMessageCollector', function() {
       }
       return scope.$watch(attr.serverValidationMessageCollector, function(errors) {
         var key, messages, results;
+        console.log('here');
         if (!errors) {
           return;
         }
         results = [];
         for (key in errors) {
           messages = errors[key];
-          form[key].$error[key] = messages[0];
-          results.push(form[key].$invalid = true);
+          if ((form[key] != null)) {
+            console.log(key);
+            form[key].$error[key] = messages[0];
+            results.push(form[key].$invalid = true);
+          } else {
+            results.push(void 0);
+          }
         }
         return results;
       });
@@ -2892,6 +2884,32 @@ app.directive('trackAction', [
         });
       }
     };
+  }
+]);
+
+
+
+app.service('HttpResponseErrorInterceptor', [
+  '$injector', function($injector) {
+    var $q;
+    $q = $injector.get('$q');
+    return {
+      responseError: function(error) {
+        var message, ref, serverLogger;
+        if (error.status !== 401 && (error.config != null) && !((ref = error.config) != null ? ref.ignore_response_error_interceptor : void 0)) {
+          serverLogger = $injector.get('serverLogger');
+          message = "Http Error: ";
+          message += " | Status Code: " + error.status;
+          message += " | status Text : " + error.statusText;
+          serverLogger.log(message);
+        }
+        return $q.reject(error);
+      }
+    };
+  }
+]).config([
+  '$httpProvider', function($httpProvider) {
+    return $httpProvider.interceptors.push('HttpResponseErrorInterceptor');
   }
 ]);
 
@@ -3275,7 +3293,7 @@ app.factory('authentication', [
         deferred = $q.defer();
         this.current_user().then((function(_this) {
           return function(current_user) {
-            return httpApi["delete"]('sessions/' + current_user.id).then(function() {
+            return httpApi["delete"]('sessions/' + current_user.auth_token).then(function() {
               _this._unset_current_user();
               return deferred.resolve();
             }, function(error) {
@@ -3316,14 +3334,50 @@ app.factory('authentication', [
         return deferred.promise;
       };
 
+      Authentication.prototype.request_anonymous_token = function() {
+        var anonymous_token, deferred;
+        deferred = $q.defer();
+        if (localStorageService.get('is_active_user') != null) {
+          deferred.resolve();
+        } else {
+          anonymous_token = $rootScope.current_anonymous_token || localStorageService.get('current_anonymous_token');
+          if (anonymous_token != null) {
+            this._set_current_anonymous_token(anonymous_token);
+            deferred.resolve(anonymous_token);
+          } else {
+            httpApi.post('sessions/create_anonymous').then((function(_this) {
+              return function(response) {
+                _this._set_current_anonymous_token(response.data.auth_token);
+                return deferred.resolve(response.data.auth_token);
+              };
+            })(this), function(error) {
+              return deferred.reject(error);
+            });
+          }
+        }
+        return deferred.promise;
+      };
+
       Authentication.prototype._set_current_user = function(user) {
         $rootScope.current_user = user;
-        return localStorageService.set('current_user', user);
+        localStorageService.set('current_user', user);
+        localStorageService.set('is_active_user', true);
+        return this._unset_current_anonymous_token();
       };
 
       Authentication.prototype._unset_current_user = function() {
         $rootScope.current_user = null;
         return localStorageService.remove('current_user');
+      };
+
+      Authentication.prototype._set_current_anonymous_token = function(token) {
+        $rootScope.current_anonymous_token = token;
+        return localStorageService.set('current_anonymous_token', token);
+      };
+
+      Authentication.prototype._unset_current_anonymous_token = function() {
+        $rootScope.current_anonymous_token = null;
+        return localStorageService.remove('current_anonymous_token');
       };
 
       return Authentication;
@@ -3407,14 +3461,21 @@ app.factory('gateKeeper', [
         authentication.current_user().then(function(user) {
           return deferred.resolve();
         }, function() {
-          if (force_login) {
-            $timeout(function() {
-              return $state.go('anonymous.login');
-            });
-            return deferred.reject();
-          } else {
-            return deferred.resolve();
-          }
+          $timeout(function() {
+            return $state.go('anonymous.login');
+          });
+          return deferred.reject();
+        });
+        return deferred.promise;
+      };
+
+      GateKeeper.prototype.check_anonymous = function() {
+        var deferred;
+        deferred = $q.defer();
+        authentication.request_anonymous_token().then(function() {
+          return deferred.resolve();
+        }, function() {
+          return deferred.resolve();
         });
         return deferred.promise;
       };
@@ -3482,12 +3543,13 @@ app.factory("httpApi", [
       return Constants.api_endpoint + remove_slashes_at_the_beginning(url);
     };
     add_authentication_headers = function(config) {
+      config.headers = {};
+      config.headers['API-VERSION'] = Constants.api_version;
       if (($rootScope.current_user != null)) {
-        return config.headers = {
-          'AUTH-USER-ID': $rootScope.current_user.id,
-          'AUTH-TOKEN': $rootScope.current_user.auth_token,
-          'API-VERSION': Constants.api_version
-        };
+        config.headers['AUTH-USER-ID'] = $rootScope.current_user.id;
+        return config.headers['AUTH-TOKEN'] = $rootScope.current_user.auth_token;
+      } else if (($rootScope.current_anonymous_token != null)) {
+        return config.headers['AUTH-TOKEN'] = $rootScope.current_anonymous_token;
       }
     };
     return httpApi;
@@ -4015,6 +4077,8 @@ app.factory('serverLogger', [
     ServerLogger = (function() {
       function ServerLogger() {}
 
+      ServerLogger.prototype.last_content = '';
+
       ServerLogger.prototype.log = function(content) {
         var device_info;
         device_info = "URL: " + $location.url();
@@ -4023,13 +4087,16 @@ app.factory('serverLogger', [
         device_info += " | OS Version: " + deviceDetector.os_version;
         device_info += " | Browser: " + deviceDetector.browser;
         device_info += " | Browser Version: " + deviceDetector.browser_version;
-        httpApi.post("app_logs", {
-          content: content,
-          type: 'Javascript',
-          device: device_info
-        }, {
-          ignore_response_error_interceptor: true
-        });
+        if (content !== this.last_content) {
+          this.last_content = content;
+          httpApi.post("app_logs", {
+            content: content,
+            type: 'Javascript',
+            device: device_info
+          }, {
+            ignore_response_error_interceptor: true
+          });
+        }
         return typeof console !== "undefined" && console !== null ? console.log(content) : void 0;
       };
 
