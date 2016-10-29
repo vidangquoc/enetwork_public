@@ -31,7 +31,7 @@ app.factory 'authentication', ['$injector', ($injector) ->
       
       @current_user().then (current_user) =>
         
-        httpApi.delete('sessions/' + current_user.id).then =>
+        httpApi.delete('sessions/' + current_user.auth_token).then =>
       
           @_unset_current_user()
           
@@ -83,25 +83,27 @@ app.factory 'authentication', ['$injector', ($injector) ->
         
         deferred.resolve()
       
-      else if $rootScope.current_anonymous_token?
-        
-        deferred.resolve($rootScope.current_anonymous_token)
-      
-      else if localStorageService.get('current_anonymous_token')?
-        
-        deferred.resolve(localStorageService.get('current_anonymous_token'))
-          
       else
         
-        httpApi.post('sessions/create_anonymous').then (response) =>
+        anonymous_token = $rootScope.current_anonymous_token || localStorageService.get('current_anonymous_token')
+        
+        if anonymous_token?
           
-          @_set_current_anonymous_token(response.data.auth_token)
+          @_set_current_anonymous_token(anonymous_token)
           
-          deferred.resolve(response.data.auth_token)
+          deferred.resolve(anonymous_token)
+            
+        else
           
-        , (error)-> # invalid auth_token
-          
-          deferred.reject(error)
+          httpApi.post('sessions/create_anonymous').then (response) =>
+            
+            @_set_current_anonymous_token(response.data.auth_token)
+            
+            deferred.resolve(response.data.auth_token)
+            
+          , (error)-> # fail to request an anonymous auth_token
+            
+            deferred.reject(error)
           
       deferred.promise
         

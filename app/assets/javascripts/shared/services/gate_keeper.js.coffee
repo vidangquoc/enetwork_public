@@ -31,9 +31,9 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
           
           deferred.resolve() 
           
-        , -> # if user has not logged in
+        , -> # failed to request an anonymous token
           
-          deferred.resolve()
+          deferred.resolve() # still resolve
 
       deferred.promise
       
