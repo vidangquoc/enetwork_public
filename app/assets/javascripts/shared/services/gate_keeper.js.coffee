@@ -7,7 +7,7 @@ app.factory 'gateKeeper', ['$injector', ($injector) ->
   
   class GateKeeper
     
-    check: (force_login = true)->
+    check: ()->
       
       deferred = $q.defer()
                   

@@ -117,6 +117,7 @@ app.config ['$stateProvider', '$urlRouterProvider', ($stateProvider, $urlRouterP
   #    templateUrl: 'templates/about_us.html'
   #)
   
-  $urlRouterProvider.otherwise '/review'
+  $urlRouterProvider.otherwise (injector, location) -> injector.get('$state').go('logged.review')
   
 ]
+  
