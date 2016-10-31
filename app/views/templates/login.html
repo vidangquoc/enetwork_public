@@ -11,14 +11,14 @@
     <button type='submit'
             x-show-spinner='logging'
             class="btn btn-lg btn-primary"
-            x-no-track-action
+            x-track-action='Log In'
     >
       Đăng Nhập
     </button>
-    &nbsp;&nbsp; <a ng-href='#recover_password?email={{user.email}}&show_back=1' x-no-track-action >Quên mật khẩu?</a>
+    &nbsp;&nbsp; <a ng-href='#recover_password?email={{user.email}}&show_back=1' x-track-action='Forget Password' >Quên mật khẩu?</a>
     <div>
       <br/>
-      <a href='#register?show_back=1' x-no-track-action >Đăng kí tài khoản</a>
+      <a href='#register?show_back=1' x-track-action='Register' >Đăng kí tài khoản</a>
     </div>    
   </form>
 </div>

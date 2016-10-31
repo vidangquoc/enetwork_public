@@ -2,9 +2,11 @@ module Api;module V1000
 
   class UserUiActionsController < BaseController
     
+    skip_filter :authenticate
+    
     def create
       
-      UserUiAction.create!(user_ui_action_params.merge(user_id: current_user.id))
+      UserUiAction.create!(user_ui_action_params.merge(user_id: (current_user.nil? ? nil : current_user.id), ip_address: request.remote_ip))
       
       render json: {}
           

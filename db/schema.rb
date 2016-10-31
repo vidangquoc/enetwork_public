@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20161002132525) do
+ActiveRecord::Schema.define(version: 20161031082857) do
 
   create_table "administrators", force: :cascade do |t|
     t.string   "email",           limit: 255
@@ -450,6 +450,7 @@ ActiveRecord::Schema.define(version: 20161002132525) do
     t.integer "action_time", limit: 8
     t.string  "view",        limit: 255
     t.string  "device",      limit: 255
+    t.string  "ip_address",  limit: 255
   end
 
   create_table "users", force: :cascade do |t|
