@@ -149,6 +149,7 @@ describe Question do
           question = Question.one
           question.question_type = 'choosing'
           question.right_answer = Answer.one
+          question.is_valid = false
           expect{ question.update_validity }.to change(question, :is_valid).from(false).to(true)
         end
         
