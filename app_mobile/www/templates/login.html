@@ -9,17 +9,17 @@
         <span class="input-label">Mật khẩu:</span>
         <input ng-model="user.password" type="password" placeholder="Mật khẩu">
       </label>      
-      <div class="padding text-center">
+      <div class="padding text-center" x-track-action = 'Log In'>
         <ion-spinner ng-show='logging'></ion-spinner>
         <button ng-click="login()" ng-show='!logging' class="button button-positive" style='vertical-align:middle'>
           Đăng nhập
         </button>
       </div>
       <div class="padding text-center">
-        <a ng-href="#recover_password?email={{user.email}}">Quên mật khẩu?</a>
+        <a ng-href="#recover_password?email={{user.email}}" x-track-action='Forget Password'>Quên mật khẩu?</a>
       </div>
       <div class="padding text-center">
-        <a href='#register'>Đăng kí tài khoản</a>
+        <a href='#register' x-track-action='Register'>Đăng kí tài khoản</a>
       </div>
     </div>
   </ion-content>

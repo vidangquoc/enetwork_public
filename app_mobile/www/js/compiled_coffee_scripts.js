@@ -1,11 +1,3 @@
-app.constant("Constants", {
-  api_version: '1000',
-  domain: 'encake.com',
-  android_sender_id: '613595444997',
-  api_endpoint: 'http://localhost:3000/api/',
-  asset_host: 'http://localhost:3000/'
-});
-
 
 
 app.config([
@@ -47,6 +39,14 @@ app.controller("RemindConfirmingRegistrationCtrl", [
     return $scope.domain = Constants.domain;
   }
 ]);
+
+app.constant("Constants", {
+  api_version: '1000',
+  domain: 'encake.com',
+  android_sender_id: '613595444997',
+  api_endpoint: 'http://localhost:3000/api/',
+  asset_host: 'http://localhost:3000/'
+});
 
 app.directive('articleLink', [
   function() {
@@ -1116,7 +1116,9 @@ app.config([
         }
       }
     });
-    return $urlRouterProvider.otherwise('/review');
+    return $urlRouterProvider.otherwise(function(injector, location) {
+      return injector.get('$state').go('logged.review');
+    });
   }
 ]);
 
@@ -2704,7 +2706,6 @@ app.directive('serverValidationMessageCollector', function() {
       }
       return scope.$watch(attr.serverValidationMessageCollector, function(errors) {
         var key, messages, results;
-        console.log('here');
         if (!errors) {
           return;
         }
@@ -2712,7 +2713,6 @@ app.directive('serverValidationMessageCollector', function() {
         for (key in errors) {
           messages = errors[key];
           if ((form[key] != null)) {
-            console.log(key);
             form[key].$error[key] = messages[0];
             results.push(form[key].$invalid = true);
           } else {
@@ -3412,11 +3412,8 @@ app.factory('gateKeeper', [
     GateKeeper = (function() {
       function GateKeeper() {}
 
-      GateKeeper.prototype.check = function(force_login) {
+      GateKeeper.prototype.check = function() {
         var deferred;
-        if (force_login == null) {
-          force_login = true;
-        }
         deferred = $q.defer();
         authentication.current_user().then(function(user) {
           return deferred.resolve();
