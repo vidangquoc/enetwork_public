@@ -2,6 +2,8 @@ module Api;module V1000
 
   class AppLogsController < BaseController
     
+    skip_filter :authenticate, only: [:create]
+    
     def create
       
       app_log = AppLog.new(

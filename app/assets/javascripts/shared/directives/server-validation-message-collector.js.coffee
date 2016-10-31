@@ -8,8 +8,6 @@ app.directive 'serverValidationMessageCollector', ->
   
     scope.$watch attr.serverValidationMessageCollector, (errors) ->
       
-      console.log 'here'
-      
       if (!errors) 
         
         return;
@@ -17,8 +15,6 @@ app.directive 'serverValidationMessageCollector', ->
       for key, messages of errors
         
         if(form[key]?)
-          
-          console.log key
           
           form[key].$error[key] = messages[0]
           

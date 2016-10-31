@@ -6,8 +6,6 @@ describe Api::V1000::AppLogsController do
     
     it "creates a log in database with correct data" do
       
-      sign_in User.one
-      
       log_data = {log_type: "Any Type", content: "Some Content", device: "Some Device"}
       
       post :create, app_log: log_data
