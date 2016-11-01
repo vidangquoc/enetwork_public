@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20161031082857) do
+ActiveRecord::Schema.define(version: 20161031153838) do
 
   create_table "administrators", force: :cascade do |t|
     t.string   "email",           limit: 255
@@ -203,6 +203,13 @@ ActiveRecord::Schema.define(version: 20161031082857) do
 
   add_index "levels", ["deleted_at"], name: "index_levels_on_deleted_at", using: :btree
   add_index "levels", ["highest_score"], name: "index_levels_on_highest_score", using: :btree
+
+  create_table "metrics", id: false, force: :cascade do |t|
+    t.integer  "group_id",   limit: 8
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.string   "created_at", limit: 255
+  end
 
   create_table "notifications", force: :cascade do |t|
     t.string   "type",          limit: 255
