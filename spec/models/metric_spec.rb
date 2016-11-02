@@ -4,6 +4,55 @@ describe Metric do
   
   describe 'methods' do
     
+    describe 'Class#retention_rates' do
+      
+      it 'calculates retention rates for targe set of users correctly according to the time range' do
+        
+        #two months ago registrations
+        start_of_2nd_month_ago = DateTime.now.beginning_of_month - 2.month
+        users = 10.Users(factory: [:user, created_at: start_of_2nd_month_ago + rand(28).day])
+        
+        #last month registrations
+        start_of_last_month = DateTime.now.beginning_of_month - 1.month
+        5.Users(factory: [:user, created_at: start_of_last_month + 1.day])
+
+        
+        #last week sessions
+        start_of_last_week = DateTime.now.beginning_of_week - 1.week
+        AuthenticationToken.one(factory: [:authentication_token, user_type: 'anonymous',created_at: start_of_last_week])
+        AuthenticationToken.create_3(factory: [:authentication_token, user_id: users[0].id, user_type: 'active', created_at: start_of_last_week + 10.hours])
+        
+        #this week sessions
+        start_of_this_week = DateTime.now.beginning_of_week
+        AuthenticationToken.one(factory: [:authentication_token, user_type: 'anonymous', created_at: start_of_this_week])
+        (0..8).each do |index|
+          AuthenticationToken.one(factory: [:authentication_token, user_id: users[index].id , user_type: 'active', created_at: start_of_this_week])
+        end
+        
+        start_of_registering_time = start_of_2nd_month_ago
+        end_of_registering_time = start_of_2nd_month_ago.end_of_month
+        start_time = start_of_last_week
+        end_time = DateTime.now.end_of_hour
+        
+        retention_rate_metrics = Metric.retention_rates(start_of_registering_time, end_of_registering_time, start_time, end_time, :week)
+        
+        expect(retention_rate_metrics.count).to be 2
+        
+        metric_of_last_week = retention_rate_metrics[0]
+        metric_of_this_week = retention_rate_metrics[1]
+        
+        expect(metric_of_last_week.start_time).to eq start_of_last_week
+        expect(metric_of_last_week.end_time).to eq start_of_last_week.end_of_week
+        expect(metric_of_last_week.retention_rate).to eq 10 # 3 active tokens, but only one user_id, 10 registrations
+        
+        expect(metric_of_this_week.start_time).to eq start_of_this_week
+        expect(metric_of_this_week.end_time).to eq end_time
+        expect(metric_of_this_week.retention_rate).to eq 90 # 9 active tokens, 9 different user_id, 10 registrations
+        
+      end
+        
+    end
+    
     describe 'Class#session_length' do
       
       it 'calculates avarage session lengths correctly according to the time range' do

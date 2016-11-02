@@ -1,22 +1,30 @@
 class Metric < ActiveRecord::Base
   
-  attr_accessor :conversion_rate, :active_users, :avarage_session_length
+  attr_accessor :conversion_rate, :active_users, :avarage_session_length, :retention_rate
   
 end
 
 class << Metric
   
+  def retention_rates(start_of_registering_time, end_of_registering_time, start_time, end_time, interval)
+    
+    registration_num = User.where(['created_at >= ? AND created_at <= ?', start_of_registering_time, end_of_registering_time]).count
+    
+    retention_rate_metrics = active_users(start_time, end_time, interval)
+    
+    retention_rate_metrics.each do |metric|
+      metric.retention_rate = (registration_num == 0 ? 0 : (metric.active_users*100/registration_num).round )
+    end
+        
+  end
+  
   def avarage_session_lengths(start_time, end_time, interval)
     
-    group_id = create_and_insert_time_ranges(start_time, end_time, interval)
-    
     select = "AVG( TIME_TO_SEC( TIMEDIFF(authentication_tokens.updated_at, authentication_tokens.created_at) ) ) AS session_length";
-              
-    sql = build_sql(select, group_id, "authentication_tokens.user_type='active'")
     
-    avarage_session_length_metrics = Metric.find_by_sql(sql)
+    conditions = "authentication_tokens.user_type='active'"
     
-    Metric.where(group_id: group_id).delete_all
+    avarage_session_length_metrics = execute_metric_query(start_time, end_time, interval, select, conditions)
     
     avarage_session_length_metrics.each do |metric|
       metric.avarage_session_length = metric.attributes['session_length']
@@ -28,13 +36,11 @@ class << Metric
   
   def active_users(start_time, end_time, interval)
     
-    group_id = create_and_insert_time_ranges(start_time, end_time, interval)
+    select = "COUNT(DISTINCT authentication_tokens.user_id) AS active_users"
     
-    sql = build_sql("COUNT(DISTINCT authentication_tokens.user_id) AS active_users", group_id, "authentication_tokens.user_type='active'")
+    conditions = "authentication_tokens.user_type='active'"
     
-    active_users_metrics = Metric.find_by_sql(sql)
-    
-    Metric.where(group_id: group_id).delete_all
+    active_users_metrics = execute_metric_query(start_time, end_time, interval, select, conditions)
     
     active_users_metrics.each do |metric|
       metric.active_users = metric.attributes['active_users']
@@ -46,18 +52,12 @@ class << Metric
   
   def conversion_rates(start_time, end_time, interval = :week)
     
-    group_id = create_and_insert_time_ranges(start_time, end_time, interval)
-  
     select = "
       SUM(IF(authentication_tokens.user_type='anonymous', 1, 0)) AS anonymous,
       SUM(IF(authentication_tokens.user_type='just_registered', 1, 0)) AS registered
     "
-    
-    sql = build_sql(select, group_id)
-    
-    rate_metrics = Metric.find_by_sql(sql)
-    
-    Metric.where(group_id: group_id).delete_all
+
+    rate_metrics = execute_metric_query(start_time, end_time, interval, select)
     
     rate_metrics.each do |metric|
       registered = metric.attributes['registered'].to_i
@@ -84,11 +84,14 @@ class << Metric
   
   private
   
-  def build_sql(select, group_id, conditions = nil)
-  
-    " SELECT metrics.start_time, metrics.end_time, #{select}
+  def execute_metric_query(start_time, end_time, interval, select, conditions = nil, joins = nil)
+    
+    group_id = create_and_insert_time_ranges(start_time, end_time, interval)
+    
+    sql = " SELECT metrics.start_time, metrics.end_time, #{select}
       FROM metrics
       JOIN authentication_tokens
+      #{joins ? "JOIN #{joins}" : ''}
       WHERE authentication_tokens.created_at >= metrics.start_time
       AND authentication_tokens.created_at <= metrics.end_time
       AND group_id = #{group_id}
@@ -96,6 +99,13 @@ class << Metric
       GROUP BY metrics.start_time, metrics.end_time
       ORDER BY metrics.start_time 
     "
+    
+    metrics = Metric.find_by_sql(sql)
+    
+    Metric.where(group_id: group_id).delete_all
+    
+    metrics
+    
   end
   
   def create_and_insert_time_ranges(start_time, end_time, interval)
