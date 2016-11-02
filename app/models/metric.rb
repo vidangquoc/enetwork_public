@@ -1,10 +1,45 @@
 class Metric < ActiveRecord::Base
   
-  attr_accessor :conversion_rate, :active_users, :avarage_session_length, :retention_rate
+  attr_accessor :conversion_rate, :active_users, :avarage_session_length, :avarage_session_interval, :retention_rate
   
 end
 
 class << Metric
+  
+  def avarage_session_intervals(from_time, to_time, time_interval)
+    
+    group_id = create_and_insert_time_ranges(from_time, to_time, time_interval)
+    
+    sql = "
+      SELECT start_time, end_time, AVG(session_interval) AS avarage_session_interval
+      FROM
+      (
+        SELECT metrics.start_time, metrics.end_time,
+        TIME_TO_SEC( TIMEDIFF( MIN(authentication_tokens.created_at), users.created_at ) ) AS session_interval
+        FROM metrics
+        JOIN users 
+        INNER JOIN authentication_tokens ON users.id = authentication_tokens.user_id
+        WHERE users.created_at >= metrics.start_time
+        AND users.created_at <= metrics.end_time
+        AND group_id = #{group_id}
+        GROUP BY users.id, users.created_at, metrics.start_time, metrics.end_time
+        ORDER BY metrics.start_time
+      ) AS session_intervals
+      GROUP BY start_time, end_time
+      ORDER BY start_time
+    "
+          
+    metrics = Metric.find_by_sql(sql)
+    
+    Metric.where(group_id: group_id).delete_all
+    
+    metrics.each do |metric|
+      metric.avarage_session_interval = metric.attributes['avarage_session_interval'].to_i
+    end
+    
+    metrics
+    
+  end
   
   def retention_rates(start_of_registering_time, end_of_registering_time, start_time, end_time, interval)
     

@@ -4,6 +4,54 @@ describe Metric do
   
   describe 'methods' do
     
+    describe 'Class#' do
+      
+      it 'calculates the avarage session interval correctly according to the time range' do
+        
+        #two months ago registrations
+        start_of_2nd_month_ago = DateTime.now.beginning_of_month - 2.month
+        user1, user2, user3, user4 = 4.Users(factory: [:user, created_at: start_of_2nd_month_ago])
+        
+        #last month registrations
+        start_of_last_month = DateTime.now.beginning_of_month - 1.month
+        user5, user6 = 2.Users(factory: [:user, created_at: start_of_last_month])
+        
+        #first sessions of users registered two months ago
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 5.hours, user_id: user1.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 15.hours, user_id: user2.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 10.hours, user_id: user3.id, user_type: 'active'])
+        
+        #first sessions of users registered two months ago
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 5.days, user_id: user1.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 12.days, user_id: user2.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 10.days, user_id: user3.id, user_type: 'active'])
+        
+        #first sessions of users registered last month
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_last_month + 1.days, user_id: user5.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_last_month + 3.days, user_id: user6.id, user_type: 'active'])
+        
+        start_of_registering_time = start_of_2nd_month_ago
+        end_of_registering_time = start_of_last_month.end_of_month
+        
+        session_interval_metrics = Metric.avarage_session_intervals(start_of_registering_time, end_of_registering_time, :month)
+        
+        expect(session_interval_metrics.count).to be 2
+  
+        metric_of_2nd_month_ago = session_interval_metrics[0]
+        metric_of_last_month = session_interval_metrics[1]
+        
+        expect(metric_of_2nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_2nd_month_ago.end_time).to eq start_of_2nd_month_ago.end_of_month
+        expect(metric_of_2nd_month_ago.avarage_session_interval).to eq 10*60*60 # 10 hours
+        
+        expect(metric_of_last_month.start_time).to eq start_of_last_month
+        expect(metric_of_last_month.end_time).to eq end_of_registering_time
+        expect(metric_of_last_month.avarage_session_interval).to eq 2*24*60*60 # 2 days
+        
+      end
+        
+    end
+    
     describe 'Class#retention_rates' do
       
       it 'calculates retention rates for targe set of users correctly according to the time range' do
