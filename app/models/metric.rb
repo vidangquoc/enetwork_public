@@ -1,10 +1,48 @@
 class Metric < ActiveRecord::Base
   
-  attr_accessor :conversion_rate, :active_users, :avarage_session_length, :avarage_session_interval, :retention_rate
+  attr_accessor :conversion_rate, :active_users, :retention_rate
+  attr_accessor :avarage_session_length, :avarage_first_session_length, :avarage_session_interval
   
 end
 
 class << Metric
+  
+  def avarage_first_session_lengths(from_time, to_time, time_interval)
+    
+    group_id = create_and_insert_time_ranges(from_time, to_time, time_interval)
+    
+    sql = "
+      SELECT start_time, end_time,
+      AVG(  TIME_TO_SEC( TIMEDIFF(authentication_tokens.updated_at, authentication_tokens.created_at) ) ) AS avarage_first_session_length
+      FROM
+      (
+        SELECT users.id AS user_id, metrics.start_time, metrics.end_time, MIN(authentication_tokens.created_at) AS created_at
+        FROM metrics
+        JOIN users 
+        INNER JOIN authentication_tokens ON users.id = authentication_tokens.user_id
+        WHERE users.created_at >= metrics.start_time
+        AND users.created_at <= metrics.end_time
+        AND group_id = #{group_id}
+        GROUP BY users.id, metrics.start_time, metrics.end_time
+      ) AS first_sessions
+      JOIN authentication_tokens
+      ON first_sessions.user_id = authentication_tokens.user_id
+      WHERE first_sessions.created_at = authentication_tokens.created_at
+      GROUP BY start_time, end_time
+      ORDER BY start_time
+    "
+          
+    metrics = Metric.find_by_sql(sql)
+    
+    Metric.where(group_id: group_id).delete_all
+    
+    metrics.each do |metric|
+      metric.avarage_first_session_length = metric.attributes['avarage_first_session_length'].to_i
+    end
+    
+    metrics
+    
+  end
   
   def avarage_session_intervals(from_time, to_time, time_interval)
     
@@ -23,7 +61,6 @@ class << Metric
         AND users.created_at <= metrics.end_time
         AND group_id = #{group_id}
         GROUP BY users.id, users.created_at, metrics.start_time, metrics.end_time
-        ORDER BY metrics.start_time
       ) AS session_intervals
       GROUP BY start_time, end_time
       ORDER BY start_time

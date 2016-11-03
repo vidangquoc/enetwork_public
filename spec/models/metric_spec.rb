@@ -4,7 +4,69 @@ describe Metric do
   
   describe 'methods' do
     
-    describe 'Class#' do
+    describe 'Class#avarage_first_session_lengths' do
+      
+      it 'calculates the avarage first session lengths correctly according to the time range' do
+        
+        #two months ago registrations
+        start_of_2nd_month_ago = DateTime.now.beginning_of_month - 2.month
+        user1, user2, user3, user4 = 4.Users(factory: [:user, created_at: start_of_2nd_month_ago])
+        
+        #last month registrations
+        start_of_last_month = DateTime.now.beginning_of_month - 1.month
+        user5, user6 = 2.Users(factory: [:user, created_at: start_of_last_month])
+        
+        #first sessions of users registered two months ago
+        start_of_sessions = start_of_2nd_month_ago + 1.hours
+        AuthenticationToken.one(factory: [:authentication_token,
+                                                created_at: start_of_sessions, user_id: user1.id, user_type: 'active']
+                                ).update_column :updated_at, start_of_sessions + 20.minutes
+        
+        AuthenticationToken.one(factory: [:authentication_token,
+                                                created_at: start_of_sessions, user_id: user2.id, user_type: 'active']
+                                ).update_column :updated_at, start_of_sessions + 30.minutes
+        
+        AuthenticationToken.one(factory: [:authentication_token,
+                                                created_at: start_of_sessions, user_id: user3.id, user_type: 'active']
+                                ).update_column :updated_at, start_of_sessions + 40.minutes
+        
+        #second sessions of users registered two months ago
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_sessions + 5.days, user_id: user1.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_sessions + 12.days, user_id: user2.id, user_type: 'active'])
+        AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_sessions + 10.days, user_id: user3.id, user_type: 'active'])
+        
+        #first sessions of users registered last month
+        start_of_sessions = start_of_last_month + 1.days
+        AuthenticationToken.one(factory: [:authentication_token,
+                                          created_at: start_of_sessions, user_id: user5.id, user_type: 'active']
+                                ).update_column :updated_at, start_of_sessions + 1.hour
+        AuthenticationToken.one(factory: [:authentication_token,
+                                          created_at: start_of_sessions, user_id: user6.id, user_type: 'active']
+                                ).update_column :updated_at, start_of_sessions + 3.hours
+        
+        start_of_registering_time = start_of_2nd_month_ago
+        end_of_registering_time = start_of_last_month.end_of_month
+        
+        first_session_length_metrics = Metric.avarage_first_session_lengths(start_of_registering_time, end_of_registering_time, :month)
+        
+        expect(first_session_length_metrics.count).to be 2
+  
+        metric_of_2nd_month_ago = first_session_length_metrics[0]
+        metric_of_last_month = first_session_length_metrics[1]
+        
+        expect(metric_of_2nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_2nd_month_ago.end_time).to eq start_of_2nd_month_ago.end_of_month
+        expect(metric_of_2nd_month_ago.avarage_first_session_length).to eq 30*60 # 30 minutes
+        
+        expect(metric_of_last_month.start_time).to eq start_of_last_month
+        expect(metric_of_last_month.end_time).to eq end_of_registering_time
+        expect(metric_of_last_month.avarage_first_session_length).to eq 2*60*60 # 2 hours
+        
+      end
+        
+    end
+    
+    describe 'Class#avarage_session_intervals' do
       
       it 'calculates the avarage session interval correctly according to the time range' do
         
@@ -21,7 +83,7 @@ describe Metric do
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 15.hours, user_id: user2.id, user_type: 'active'])
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 10.hours, user_id: user3.id, user_type: 'active'])
         
-        #first sessions of users registered two months ago
+        #second sessions of users registered two months ago
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 5.days, user_id: user1.id, user_type: 'active'])
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 12.days, user_id: user2.id, user_type: 'active'])
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_2nd_month_ago + 10.days, user_id: user3.id, user_type: 'active'])
