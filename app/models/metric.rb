@@ -18,16 +18,12 @@ class << Metric
       (
         SELECT users.id AS user_id, metrics.start_time, metrics.end_time, MIN(authentication_tokens.created_at) AS created_at
         FROM metrics
-        JOIN users 
-        INNER JOIN authentication_tokens ON users.id = authentication_tokens.user_id
-        WHERE users.created_at >= metrics.start_time
-        AND users.created_at <= metrics.end_time
-        AND group_id = #{group_id}
+        LEFT JOIN users ON users.created_at >= metrics.start_time AND users.created_at <= metrics.end_time
+        LEFT JOIN authentication_tokens ON users.id = authentication_tokens.user_id
+        WHERE  group_id = #{group_id}
         GROUP BY users.id, metrics.start_time, metrics.end_time
       ) AS first_sessions
-      JOIN authentication_tokens
-      ON first_sessions.user_id = authentication_tokens.user_id
-      WHERE first_sessions.created_at = authentication_tokens.created_at
+      LEFT JOIN authentication_tokens ON first_sessions.user_id = authentication_tokens.user_id AND first_sessions.created_at = authentication_tokens.created_at
       GROUP BY start_time, end_time
       ORDER BY start_time
     "
@@ -55,11 +51,10 @@ class << Metric
         SELECT metrics.start_time, metrics.end_time,
         TIME_TO_SEC( TIMEDIFF( MIN(authentication_tokens.created_at), users.created_at ) ) AS session_interval
         FROM metrics
-        JOIN users 
-        INNER JOIN authentication_tokens ON users.id = authentication_tokens.user_id
-        WHERE users.created_at >= metrics.start_time
-        AND users.created_at <= metrics.end_time
-        AND group_id = #{group_id}
+        LEFT JOIN users ON users.created_at >= metrics.start_time AND users.created_at <= metrics.end_time
+        LEFT JOIN authentication_tokens ON users.id = authentication_tokens.user_id
+        WHERE 
+        group_id = #{group_id}
         GROUP BY users.id, users.created_at, metrics.start_time, metrics.end_time
       ) AS session_intervals
       GROUP BY start_time, end_time
@@ -94,12 +89,13 @@ class << Metric
     
     select = "AVG( TIME_TO_SEC( TIMEDIFF(authentication_tokens.updated_at, authentication_tokens.created_at) ) ) AS session_length";
     
-    conditions = "authentication_tokens.user_type='active'"
+    join_conditions = "authentication_tokens.user_type='active'"
     
-    avarage_session_length_metrics = execute_metric_query(start_time, end_time, interval, select, conditions)
+    avarage_session_length_metrics = execute_metric_query(start_time, end_time, interval, select, join_conditions)
     
     avarage_session_length_metrics.each do |metric|
       metric.avarage_session_length = metric.attributes['session_length']
+      metric.avarage_session_length = 0 if metric.avarage_session_length.nil?
     end
     
     avarage_session_length_metrics
@@ -110,9 +106,9 @@ class << Metric
     
     select = "COUNT(DISTINCT authentication_tokens.user_id) AS active_users"
     
-    conditions = "authentication_tokens.user_type='active'"
+    join_conditions = "authentication_tokens.user_type='active'"
     
-    active_users_metrics = execute_metric_query(start_time, end_time, interval, select, conditions)
+    active_users_metrics = execute_metric_query(start_time, end_time, interval, select, join_conditions)
     
     active_users_metrics.each do |metric|
       metric.active_users = metric.attributes['active_users']
@@ -156,17 +152,18 @@ class << Metric
   
   private
   
-  def execute_metric_query(start_time, end_time, interval, select, conditions = nil, joins = nil)
+  def execute_metric_query(start_time, end_time, interval, select, join_conditions = nil, conditions = nil, joins = nil)
     
     group_id = create_and_insert_time_ranges(start_time, end_time, interval)
     
     sql = " SELECT metrics.start_time, metrics.end_time, #{select}
       FROM metrics
-      JOIN authentication_tokens
-      #{joins ? "JOIN #{joins}" : ''}
-      WHERE authentication_tokens.created_at >= metrics.start_time
+      LEFT JOIN authentication_tokens
+      ON authentication_tokens.created_at >= metrics.start_time
       AND authentication_tokens.created_at <= metrics.end_time
-      AND group_id = #{group_id}
+      #{join_conditions ? "AND #{join_conditions}" : ''}
+      #{joins ? "JOIN #{joins}" : ''}
+      WHERE group_id = #{group_id}
       #{conditions ? "AND #{conditions}" : ''}
       GROUP BY metrics.start_time, metrics.end_time
       ORDER BY metrics.start_time 

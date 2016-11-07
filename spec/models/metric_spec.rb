@@ -8,6 +8,9 @@ describe Metric do
       
       it 'calculates the avarage first session lengths correctly according to the time range' do
         
+        #three months ago registrations
+        start_of_3nd_month_ago = DateTime.now.beginning_of_month - 3.month
+        
         #two months ago registrations
         start_of_2nd_month_ago = DateTime.now.beginning_of_month - 2.month
         user1, user2, user3, user4 = 4.Users(factory: [:user, created_at: start_of_2nd_month_ago])
@@ -44,17 +47,22 @@ describe Metric do
                                           created_at: start_of_sessions, user_id: user6.id, user_type: 'active']
                                 ).update_column :updated_at, start_of_sessions + 3.hours
         
-        start_of_registering_time = start_of_2nd_month_ago
+        start_of_registering_time = start_of_3nd_month_ago
         end_of_registering_time = start_of_last_month.end_of_month
         
         first_session_length_metrics = Metric.avarage_first_session_lengths(start_of_registering_time, end_of_registering_time, :month)
         
-        expect(first_session_length_metrics.count).to be 2
+        expect(first_session_length_metrics.count).to be 3
   
-        metric_of_2nd_month_ago = first_session_length_metrics[0]
-        metric_of_last_month = first_session_length_metrics[1]
+        metric_of_3nd_month_ago = first_session_length_metrics[0]
+        metric_of_2nd_month_ago = first_session_length_metrics[1]
+        metric_of_last_month = first_session_length_metrics[2]
         
-        expect(metric_of_2nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_3nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_3nd_month_ago.end_time).to eq start_of_3nd_month_ago.end_of_month
+        expect(metric_of_3nd_month_ago.avarage_first_session_length).to eq 0 # no data
+        
+        expect(metric_of_2nd_month_ago.start_time).to eq start_of_2nd_month_ago
         expect(metric_of_2nd_month_ago.end_time).to eq start_of_2nd_month_ago.end_of_month
         expect(metric_of_2nd_month_ago.avarage_first_session_length).to eq 30*60 # 30 minutes
         
@@ -69,6 +77,10 @@ describe Metric do
     describe 'Class#avarage_session_intervals' do
       
       it 'calculates the avarage session interval correctly according to the time range' do
+        
+        #three months ago registrations
+        #no data
+        start_of_3nd_month_ago = DateTime.now.beginning_of_month - 3.month
         
         #two months ago registrations
         start_of_2nd_month_ago = DateTime.now.beginning_of_month - 2.month
@@ -92,17 +104,22 @@ describe Metric do
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_last_month + 1.days, user_id: user5.id, user_type: 'active'])
         AuthenticationToken.one(factory: [:authentication_token, created_at: start_of_last_month + 3.days, user_id: user6.id, user_type: 'active'])
         
-        start_of_registering_time = start_of_2nd_month_ago
+        start_of_registering_time = start_of_3nd_month_ago
         end_of_registering_time = start_of_last_month.end_of_month
         
         session_interval_metrics = Metric.avarage_session_intervals(start_of_registering_time, end_of_registering_time, :month)
         
-        expect(session_interval_metrics.count).to be 2
+        expect(session_interval_metrics.count).to be 3
   
-        metric_of_2nd_month_ago = session_interval_metrics[0]
-        metric_of_last_month = session_interval_metrics[1]
+        metric_of_3nd_month_ago = session_interval_metrics[0]
+        metric_of_2nd_month_ago = session_interval_metrics[1]
+        metric_of_last_month = session_interval_metrics[2]
         
-        expect(metric_of_2nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_3nd_month_ago.start_time).to eq start_of_registering_time
+        expect(metric_of_3nd_month_ago.end_time).to eq start_of_3nd_month_ago.end_of_month
+        expect(metric_of_3nd_month_ago.avarage_session_interval).to eq 0 # no data
+        
+        expect(metric_of_2nd_month_ago.start_time).to eq start_of_2nd_month_ago
         expect(metric_of_2nd_month_ago.end_time).to eq start_of_2nd_month_ago.end_of_month
         expect(metric_of_2nd_month_ago.avarage_session_interval).to eq 10*60*60 # 10 hours
         
@@ -125,12 +142,15 @@ describe Metric do
         #last month registrations
         start_of_last_month = DateTime.now.beginning_of_month - 1.month
         5.Users(factory: [:user, created_at: start_of_last_month + 1.day])
-
+        
+        #two week ago sessions
+        start_of_2nd_week_ago = DateTime.now.beginning_of_week - 2.week
+        AuthenticationToken.one(factory: [:authentication_token, user_type: 'anonymous',created_at: start_of_2nd_week_ago])
+        AuthenticationToken.create_3(factory: [:authentication_token, user_id: users[0].id, user_type: 'active', created_at: start_of_2nd_week_ago + 10.hours])
         
         #last week sessions
         start_of_last_week = DateTime.now.beginning_of_week - 1.week
-        AuthenticationToken.one(factory: [:authentication_token, user_type: 'anonymous',created_at: start_of_last_week])
-        AuthenticationToken.create_3(factory: [:authentication_token, user_id: users[0].id, user_type: 'active', created_at: start_of_last_week + 10.hours])
+        #no data
         
         #this week sessions
         start_of_this_week = DateTime.now.beginning_of_week
@@ -141,19 +161,24 @@ describe Metric do
         
         start_of_registering_time = start_of_2nd_month_ago
         end_of_registering_time = start_of_2nd_month_ago.end_of_month
-        start_time = start_of_last_week
-        end_time = DateTime.now.end_of_hour
+        start_time = start_of_2nd_week_ago
+        end_time = DateTime.now.end_of_day
         
         retention_rate_metrics = Metric.retention_rates(start_of_registering_time, end_of_registering_time, start_time, end_time, :week)
         
-        expect(retention_rate_metrics.count).to be 2
+        expect(retention_rate_metrics.count).to be 3
         
-        metric_of_last_week = retention_rate_metrics[0]
-        metric_of_this_week = retention_rate_metrics[1]
+        metric_of_2nd_week_ago = retention_rate_metrics[0]
+        metric_of_last_week = retention_rate_metrics[1]
+        metric_of_this_week = retention_rate_metrics[2]
+        
+        expect(metric_of_2nd_week_ago.start_time).to eq start_of_2nd_week_ago
+        expect(metric_of_2nd_week_ago.end_time).to eq start_of_2nd_week_ago.end_of_week
+        expect(metric_of_2nd_week_ago.retention_rate).to eq 10 # 3 active tokens, but only one user_id, 10 registrations
         
         expect(metric_of_last_week.start_time).to eq start_of_last_week
         expect(metric_of_last_week.end_time).to eq start_of_last_week.end_of_week
-        expect(metric_of_last_week.retention_rate).to eq 10 # 3 active tokens, but only one user_id, 10 registrations
+        expect(metric_of_last_week.retention_rate).to eq 0 # no data
         
         expect(metric_of_this_week.start_time).to eq start_of_this_week
         expect(metric_of_this_week.end_time).to eq end_time
@@ -163,7 +188,7 @@ describe Metric do
         
     end
     
-    describe 'Class#session_length' do
+    describe 'Class#avarage_session_lengths' do
       
       it 'calculates avarage session lengths correctly according to the time range' do
         
@@ -183,39 +208,45 @@ describe Metric do
                                           user_type: 'active',
                                           created_at: start_of_this_month + 1.days,
                                          ]).update_column(:updated_at,  start_of_this_month + 1.days + 30.minutes)
-        
-        
         #last month
         start_of_last_month = start_of_this_month - 1.month
+        
+        #two month ago
+        start_of_2nd_month_ago = start_of_this_month - 2.month
         AuthenticationToken.one(factory: [:authentication_token,
                                           user_type: 'anonymous',
-                                          created_at: start_of_last_month,
-                                         ]).update_column(:updated_at,  start_of_last_month + 1.days)
+                                          created_at: start_of_2nd_month_ago,
+                                         ]).update_column(:updated_at,  start_of_2nd_month_ago + 1.days)
         
         AuthenticationToken.one(factory: [:authentication_token,
                                             user_type: 'active',
-                                            created_at: start_of_last_month + 1.days,
-                                          ]).update_column(:updated_at,  start_of_last_month + 1.days + 2.hours)
+                                            created_at: start_of_2nd_month_ago + 1.days,
+                                          ]).update_column(:updated_at,  start_of_2nd_month_ago + 1.days + 2.hours)
         
         AuthenticationToken.one(factory: [:authentication_token,
                                           user_type: 'active',
-                                          created_at: start_of_last_month + 1.days,
-                                         ]).update_column(:updated_at,  start_of_last_month + 1.days + 4.hours)
+                                          created_at: start_of_2nd_month_ago + 1.days,
+                                         ]).update_column(:updated_at,  start_of_2nd_month_ago + 1.days + 4.hours)
         
         
-        start_time = start_of_last_month
+        start_time = start_of_2nd_month_ago
         end_time = start_of_this_month.end_of_month
         
         avarage_session_length_metrics = Metric.avarage_session_lengths(start_time, end_time, :month)
         
-        expect(avarage_session_length_metrics.count).to be 2
+        expect(avarage_session_length_metrics.count).to be 3
         
-        metric_of_last_month = avarage_session_length_metrics[0]
-        metric_of_this_month = avarage_session_length_metrics[1]
+        metric_of_2nd_month_ago = avarage_session_length_metrics[0]
+        metric_of_last_month = avarage_session_length_metrics[1]
+        metric_of_this_month = avarage_session_length_metrics[2]
+        
+        expect(metric_of_2nd_month_ago.start_time).to eq start_of_2nd_month_ago
+        expect(metric_of_2nd_month_ago.end_time).to eq start_of_2nd_month_ago.end_of_month
+        expect(metric_of_2nd_month_ago.avarage_session_length).to eq 3*60*60 # 3 hours
         
         expect(metric_of_last_month.start_time).to eq start_of_last_month
         expect(metric_of_last_month.end_time).to eq start_of_last_month.end_of_month
-        expect(metric_of_last_month.avarage_session_length).to eq 3*60*60 # 3 hours
+        expect(metric_of_last_month.avarage_session_length).to eq 0 # 3 no data
         
         expect(metric_of_this_month.start_time).to eq start_of_this_month
         expect(metric_of_this_month.end_time).to eq start_of_this_month.end_of_month
@@ -245,23 +276,32 @@ describe Metric do
         
         #two days ago
         start_of_two_days_ago = start_of_today - 2.days
-        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'anonymous',created_at: start_of_two_days_ago])
-        AuthenticationToken.create_3(factory: [:authentication_token, user_id: 1, user_type: 'active', created_at: start_of_two_days_ago + 10.hours])
+        #no data
         
-        start_time = start_of_two_days_ago
+        #three days ago
+        start_of_three_days_ago = start_of_today - 3.days
+        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'anonymous',created_at: start_of_three_days_ago])
+        AuthenticationToken.create_3(factory: [:authentication_token, user_id: 1, user_type: 'active', created_at: start_of_three_days_ago + 10.hours])
+        
+        start_time = start_of_three_days_ago
         end_time = start_of_today.end_of_day
         
         daily_active_users_metrics = Metric.active_users(start_time, end_time, :day)
         
-        expect(daily_active_users_metrics.count).to be 3
+        expect(daily_active_users_metrics.count).to be 4
         
-        metric_of_two_days_ago = daily_active_users_metrics[0]
-        metric_of_yesterday = daily_active_users_metrics[1]
-        metric_of_today = daily_active_users_metrics[2]
+        metric_of_three_days_ago = daily_active_users_metrics[0]
+        metric_of_two_days_ago = daily_active_users_metrics[1]
+        metric_of_yesterday = daily_active_users_metrics[2]
+        metric_of_today = daily_active_users_metrics[3]
+        
+        expect(metric_of_three_days_ago.start_time).to eq start_of_three_days_ago
+        expect(metric_of_three_days_ago.end_time).to eq start_of_three_days_ago.end_of_day
+        expect(metric_of_three_days_ago.active_users).to eq 1 # 3 active tokens, but only one user_id
         
         expect(metric_of_two_days_ago.start_time).to eq start_of_two_days_ago
         expect(metric_of_two_days_ago.end_time).to eq start_of_two_days_ago.end_of_day
-        expect(metric_of_two_days_ago.active_users).to eq 1 # 3 active tokens, but only one user_id
+        expect(metric_of_two_days_ago.active_users).to eq 0 # 3 no data
         
         expect(metric_of_yesterday.start_time).to eq start_of_yesterday
         expect(metric_of_yesterday.end_time).to eq start_of_yesterday.end_of_day
@@ -296,24 +336,34 @@ describe Metric do
         
         #3rd week ago
         start_of_3rd_week_ago = start_of_current_week - 3.weeks
-        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'anonymous', created_at: start_of_3rd_week_ago])
-        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'just_registered', created_at: start_of_3rd_week_ago.end_of_week])
+        #no data
         
-        start_time = start_of_3rd_week_ago
+        #4rd week ago
+        start_of_4rd_week_ago = start_of_current_week - 4.weeks
+        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'anonymous', created_at: start_of_4rd_week_ago])
+        AuthenticationToken.create_1(factory: [:authentication_token, user_type: 'just_registered', created_at: start_of_4rd_week_ago.end_of_week])
+        
+        
+        start_time = start_of_4rd_week_ago
         end_time = DateTime.now.end_of_week
         
         conversion_rates = Metric.conversion_rates(start_time, end_time)
         
-        expect(conversion_rates.count).to be 4
+        expect(conversion_rates.count).to be 5
         
-        rate_of_3rd_week_ago = conversion_rates[0]
-        rate_of_2nd_week_ago = conversion_rates[1]
-        rate_of_1st_week_ago = conversion_rates[2]
-        rate_of_current_week = conversion_rates[3]
+        rate_of_4rd_week_ago = conversion_rates[0]
+        rate_of_3rd_week_ago = conversion_rates[1]
+        rate_of_2nd_week_ago = conversion_rates[2]
+        rate_of_1st_week_ago = conversion_rates[3]
+        rate_of_current_week = conversion_rates[4]
+        
+        expect(rate_of_4rd_week_ago.start_time).to eq start_of_4rd_week_ago
+        expect(rate_of_4rd_week_ago.end_time).to eq start_of_4rd_week_ago.end_of_week
+        expect(rate_of_4rd_week_ago.conversion_rate).to eq 50 #= (1/(1 + 1))*100
         
         expect(rate_of_3rd_week_ago.start_time).to eq start_of_3rd_week_ago
         expect(rate_of_3rd_week_ago.end_time).to eq start_of_3rd_week_ago.end_of_week
-        expect(rate_of_3rd_week_ago.conversion_rate).to eq 50 #= (1/(1 + 1))*100
+        expect(rate_of_3rd_week_ago.conversion_rate).to eq 0 #= no data
         
         expect(rate_of_2nd_week_ago.start_time).to eq start_of_2nd_week_ago
         expect(rate_of_2nd_week_ago.end_time).to eq start_of_2nd_week_ago.end_of_week
