@@ -45,7 +45,7 @@ RSpec.describe AuthenticationToken, type: :model do
           
         it "duplicates the authentication record" do
           @auth_token.renew
-          dup_auth_token = AuthenticationToken.second
+          dup_auth_token = AuthenticationToken.where('token <> ?', @auth_token.id).first
           expect(dup_auth_token).not_to be nil
           expect(dup_auth_token.created_at.to_i).to eq @created_at.to_i
           expect(dup_auth_token.updated_at.to_i).to eq @updated_at.to_i
@@ -156,8 +156,7 @@ RSpec.describe AuthenticationToken, type: :model do
       it "copies the authentication record" do
         auth_token = AuthenticationToken.one
         auth_token.copy(user_type: 'just_registered')
-        copy_token = AuthenticationToken.second
-        sleep(1)
+        copy_token = AuthenticationToken.where(['token <> ?', auth_token.id]).first
         expect(copy_token).not_to be nil
         expect(copy_token.user_type).to eq 'just_registered'
         expect(copy_token.created_at.to_i).to eq auth_token.created_at.to_i

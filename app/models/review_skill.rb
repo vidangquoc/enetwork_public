@@ -1,25 +1,45 @@
 class ReviewSkill < ActiveRecord::Base
   
+  #SPACING_FACTORS = {
+  #  spelling:     2.5,
+  #  pronouncing:  2.5,
+  #  grammar:      3.5,
+  #  translating:  3.5,
+  #  listening:    2.5
+  #}
+   
   SPACING_FACTORS = {
-    spelling:     2.5,
-    pronouncing:  2.5,
+    interpret:    2.5,
+    pronounce:    2.5,
     grammar:      3.5,
-    translating:  3.5,
-    listening:    2.5
+    verbal:       2.5,
   }
-    
+  
+  #SKILLS = {
+  #  spelling:     0,
+  #  pronouncing:  5,
+  #  grammar:      10,
+  #  translating:  20,
+  #  listening:    40
+  #}
+  
   SKILLS = {
-    spelling:     0,
-    pronouncing:  5,
-    grammar:      10,
-    translating:  20,
-    listening:    40
+    interpret: 0,
+    pronounce: 5,
+    grammar: 10,
+    verbal: 20,
   }
 
+  #SKILLS_TO_BUILD = {
+  #  private:    [:spelling, :pronouncing],
+  #  supporting: [:spelling, :pronouncing],
+  #  valid:      [:spelling, :pronouncing, :translating, :listening]
+  #}
+  
   SKILLS_TO_BUILD = {
-    private:    [:spelling, :pronouncing],
-    supporting: [:spelling, :pronouncing],
-    valid:      [:spelling, :pronouncing, :translating, :listening]
+    private:    [:interpret, :pronounce, :verbal],
+    supporting: [:interpret, :pronounce],
+    valid:      [:interpret, :pronounce, :grammar, :verbal]
   }
   
   scope :due, ->{where ['review_due_date <= ?', Date.today]}
@@ -147,13 +167,13 @@ class << ReviewSkill
     
   end
   
-  def first_built_grammar_skills_for_point(point)
-    
-    skill_symbol = (get_skill_to_built(point) - [:spelling, :pronouncing]).first
-    
-    ReviewSkill::SKILLS[skill_symbol]
-    
-  end
+  #def first_built_grammar_skills_for_point(point)
+  #  
+  #  skill_symbol = (get_skill_to_built(point) - [:spelling, :pronouncing]).first
+  #  
+  #  ReviewSkill::SKILLS[skill_symbol]
+  #  
+  #end
   
   private
   

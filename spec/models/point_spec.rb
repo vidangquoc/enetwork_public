@@ -331,8 +331,8 @@ describe Point do
         
         expect(@user.reviews.map(&:point_id)).to include(Point.first.id)        
         expect(@user.review_skills.count).to be 2
-        expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:spelling)]).count).to be 1
-        expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:pronouncing)]).count).to be 1              
+        expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:interpret)]).count).to be 1
+        expect(@user.review_skills.where(["review_skills.skill = ?", ReviewSkill::SKILLS.fetch(:pronounce)]).count).to be 1              
         
       end
       

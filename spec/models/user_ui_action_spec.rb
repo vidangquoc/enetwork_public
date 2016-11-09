@@ -8,8 +8,6 @@ RSpec.describe UserUiAction, type: :model do
     FactoryGirl.create(:user_ui_action)
   end
   
-  it { is_expected.to validate_presence_of :user_id }
-  
   it { is_expected.to validate_presence_of :action }
   
   it { is_expected.to validate_presence_of :action_time }

@@ -205,27 +205,27 @@ describe ReviewSkill do
       
     end
     
-    describe "Class#first_built_grammar_skil_for_point" do
-      
-      it "returns the first grammar skill according to point type" do
-        
-        point = Point.one
-        
-        point.update_attributes is_private: true
-        
-        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
-        
-        point.update_attributes is_private: false, is_valid: true
-        
-        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:translating)
-        
-        point.update_attributes is_private: false, is_valid: false, is_supporting: true
-        
-        expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
-        
-      end
-      
-    end
+    #describe "Class#first_built_grammar_skil_for_point" do
+    #  
+    #  it "returns the first grammar skill according to point type" do
+    #    
+    #    point = Point.one
+    #    
+    #    point.update_attributes is_private: true
+    #    
+    #    expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
+    #    
+    #    point.update_attributes is_private: false, is_valid: true
+    #    
+    #    expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be ReviewSkill::SKILLS.fetch(:translating)
+    #    
+    #    point.update_attributes is_private: false, is_valid: false, is_supporting: true
+    #    
+    #    expect(ReviewSkill.first_built_grammar_skills_for_point(point)).to be nil
+    #    
+    #  end
+    #  
+    #end
     
     describe "Class#build_skills_for_review" do
       
@@ -243,11 +243,10 @@ describe ReviewSkill do
         skills = ReviewSkill.build_skills_for_review(@review)
         
         expected = {
-          spelling: true,
-          pronouncing: true,
+          interpret: true,
+          pronounce: true,
           grammar: false,
-          translating: false,
-          listening: false
+          verbal: false,
         }
         
         expected.each_pair do |skill_symbol, built|
@@ -263,11 +262,10 @@ describe ReviewSkill do
         skills = ReviewSkill.build_skills_for_review(@review)
         
         expected = {
-          spelling: true,
-          pronouncing: true,
-          grammar: false,
-          translating: true,
-          listening: true
+          interpret: true,
+          pronounce: true,
+          grammar: true,
+          verbal: true,
         }
         
         expected.each_pair do |skill_symbol, built|
@@ -283,11 +281,10 @@ describe ReviewSkill do
         skills = ReviewSkill.build_skills_for_review(@review)
         
         expected = {
-          spelling: true,
-          pronouncing: true,
+          interpret: true,
+          pronounce: true,
           grammar: false,
-          translating: false,
-          listening: false
+          verbal: true,
         }
         
         expected.each_pair do |skill_symbol, built|
@@ -300,9 +297,9 @@ describe ReviewSkill do
         
         @point.update_attributes is_valid: true
         
-        skills = ReviewSkill.build_skills_for_review(@review, [:spelling])
+        skills = ReviewSkill.build_skills_for_review(@review, [:interpret])
         
-        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 10
+        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:interpret)}.effectively_reviewed_times).to be 10
         
       end
       
@@ -310,9 +307,9 @@ describe ReviewSkill do
         
         @point.update_attributes is_valid: true
         
-        skills = ReviewSkill.build_skills_for_review(@review, [], [:spelling])
+        skills = ReviewSkill.build_skills_for_review(@review, [], [:interpret])
         
-        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:spelling)}.effectively_reviewed_times).to be 3
+        expect(skills.find{ |skill| skill.skill == ReviewSkill::SKILLS.fetch(:interpret)}.effectively_reviewed_times).to be 3
         
       end
       

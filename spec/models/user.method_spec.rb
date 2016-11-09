@@ -60,32 +60,29 @@ describe User do
       review1, review2, review3 = @user.has_3_reviews(:assoc).belongs_to(3.Points)
       
       data1 = [
-        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:interpret)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronounce)},
         {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:verbal)},
       ]
       
       data2 = [
-        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:interpret)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronounce)},
         {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:verbal)},
       ]
       
       data3 = [
-        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {:review_due_date => Date.today + 1.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:interpret)},
+        {:review_due_date => Date.today + 2.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:pronounce)},
         {:review_due_date => Date.today + 3.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:review_due_date => Date.today + 5.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {:review_due_date => Date.today + 4.day, last_reviewed_date: Date.today - 1.day, skill: ReviewSkill::SKILLS.fetch(:verbal)},
       ]
        
-      @spelling1, @grammar1 = review1.has_review_skills(data1, :assoc).first(2)
-      @spelling2, @grammar2 = review2.has_review_skills(data2, :assoc).first(2)
-      @spelling3, @grammar3 = review3.has_review_skills(data3, :assoc).first(2)
+      @interpret1, @grammar1 = review1.has_review_skills(data1, :assoc).first(2)
+      @interpret2, @grammar2 = review2.has_review_skills(data2, :assoc).first(2)
+      @interpret3, @grammar3 = review3.has_review_skills(data3, :assoc).first(2)
       
     end
     
@@ -94,12 +91,12 @@ describe User do
     end
     
     it 'favors skills with smaller review_due_date' do
-      expect(@user.points_for_review_early(3).map(&:skill_id).sort).to eq [@spelling1.id, @spelling2.id, @spelling3.id].sort
+      expect(@user.points_for_review_early(3).map(&:skill_id).sort).to eq [@interpret1.id, @interpret2.id, @interpret3.id].sort
     end
     
     it 'excludes points that has already reviewed today' do
-      @spelling1.update_attribute :last_reviewed_date, Date.today
-      expect(@user.points_for_review_early(20).map(&:skill_id).sort).not_to include(@spelling1)
+      @interpret1.update_attribute :last_reviewed_date, Date.today
+      expect(@user.points_for_review_early(20).map(&:skill_id).sort).not_to include(@interpret1)
     end
     
     it 'does not get skills that parent reviews are inactive' do
@@ -167,36 +164,34 @@ describe User do
       @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to [@point1, @point2]
       
       @review1.has_review_skills([
-        {skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {skill: ReviewSkill::SKILLS.fetch(:interpret)},
+        {skill: ReviewSkill::SKILLS.fetch(:pronounce)},
         {skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {skill: ReviewSkill::SKILLS.fetch(:verbal)},
       ], :assoc)
       
       @review2.has_review_skills([
-        {skill: ReviewSkill::SKILLS.fetch(:spelling)},
-        {skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
+        {skill: ReviewSkill::SKILLS.fetch(:interpret)},
+        {skill: ReviewSkill::SKILLS.fetch(:pronounce)},
         {skill: ReviewSkill::SKILLS.fetch(:grammar)},
-        {skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {skill: ReviewSkill::SKILLS.fetch(:listening)}
+        {skill: ReviewSkill::SKILLS.fetch(:verbal)},
       ], :assoc)
       
     end
     
     it 'loads the right skills' do
         
-      points = @user.load_points_by_skills([[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+      points = @user.load_points_by_skills([[@point1.id, 'interpret'], [@point2.id, 'grammar']])
       
-      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'spelling'], [@point2.id, 'grammar']]
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'interpret'], [@point2.id, 'grammar']]
       
     end
     
     it 'returns skills in the correct order' do
       
-      points = @user.load_points_by_skills([[@point2.id, 'grammar'], [@point1.id, 'spelling']])
+      points = @user.load_points_by_skills([[@point2.id, 'grammar'], [@point1.id, 'interpret']])
       
-      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point2.id, 'grammar'], [@point1.id, 'spelling']]
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point2.id, 'grammar'], [@point1.id, 'interpret']]
       
     end
     
@@ -209,13 +204,13 @@ describe User do
       review = user2.has_1_reviews(:assoc).belongs_to([@point1]).first
       
       review.has_review_skills([
-        {skill: ReviewSkill::SKILLS.fetch(:spelling)},        
+        {skill: ReviewSkill::SKILLS.fetch(:interpret)},        
         {skill: ReviewSkill::SKILLS.fetch(:grammar)},
       ], :assoc)
       
-      points = @user.load_points_by_skills([[@point1.id, 'spelling'], [@point2.id, 'grammar']])
+      points = @user.load_points_by_skills([[@point1.id, 'interpret'], [@point2.id, 'grammar']])
       
-      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'spelling'], [@point2.id, 'grammar']]      
+      expect(points.map{|point| [point.id, point.reviewed_skill]}).to eq [[@point1.id, 'interpret'], [@point2.id, 'grammar']]      
       
     end
       
@@ -322,14 +317,14 @@ describe User do
       @level1, @level2, @level3 = 3.Levels
       
       @review_data = [
-        {point_id: @point1.id, skill_symbol: :spelling, reminded_times: 1, is_mastered: false},
-        {point_id: @point1.id, skill_symbol: :pronouncing, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :interpret, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :pronounce, reminded_times: 1, is_mastered: false},
         {point_id: @point1.id, skill_symbol: :grammar, reminded_times: 1, is_mastered: false},
-        {point_id: @point1.id, skill_symbol: :translating, reminded_times: 1, is_mastered: false},
-        {point_id: @point2.id, skill_symbol: :spelling, reminded_times: 1, is_mastered: false},
-        {point_id: @point2.id, skill_symbol: :pronouncing, reminded_times: 1, is_mastered: false},
+        {point_id: @point1.id, skill_symbol: :verbal, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :interpret, reminded_times: 1, is_mastered: false},
+        {point_id: @point2.id, skill_symbol: :pronounce, reminded_times: 1, is_mastered: false},
         {point_id: @point2.id, skill_symbol: :grammar, reminded_times: 1, is_mastered: false},
-        {point_id: @point2.id, skill_symbol: :translating, reminded_times: 1, is_mastered: false},        
+        {point_id: @point2.id, skill_symbol: :verbal, reminded_times: 1, is_mastered: false},        
       ]
       
     end
@@ -381,7 +376,7 @@ describe User do
         @user
         .review_skills
         .where(['reviews.point_id = ?', @point1.id])
-        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:spelling)])
+        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:interpret)])
         .first
         .effectively_reviewed_times
       ).to be 3
@@ -398,7 +393,7 @@ describe User do
         @user
         .review_skills
         .where(['reviews.point_id = ?', @point1.id])
-        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:spelling)])
+        .where(['review_skills.skill = ?', ReviewSkill::SKILLS.fetch(:interpret)])
         .first
         .effectively_reviewed_times
       ).to be 10
@@ -941,18 +936,18 @@ describe User do
       
       @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to 2.Points
       
-      @spelling_1, @pronouncing_1, @translating_1, @listening_1 = @review1.has_review_skills([
-        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:spelling)},        
-        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
-        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:listening)}
+      @interpret_1, @pronounce_1, @verbal_1, @grammar_1 = @review1.has_review_skills([
+        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:interpret)},        
+        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:pronounce)},
+        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:verbal)},
+        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:grammar)}
       ], :assoc)
       
-      @spelling_2, @pronouncing_2, @translating_2, @listening_2 = @review2.has_review_skills([
-        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:spelling)},        
-        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:pronouncing)},
-        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:translating)},
-        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:listening)}
+      @interpret_2, @pronounce_2, @verbal_2, @grammar_2 = @review2.has_review_skills([
+        {:effectively_reviewed_times => 0, skill: ReviewSkill::SKILLS.fetch(:interpret)},        
+        {:effectively_reviewed_times => 1, skill: ReviewSkill::SKILLS.fetch(:pronounce)},
+        {:effectively_reviewed_times => 2, skill: ReviewSkill::SKILLS.fetch(:verbal)},
+        {:effectively_reviewed_times => 3, skill: ReviewSkill::SKILLS.fetch(:grammar)}
       ], :assoc)
       
     end
@@ -960,41 +955,41 @@ describe User do
     it 'sets effectively reviewed times correctly' do
             
       review_data = [
-        [@spelling_1.id, 0],
-        [@pronouncing_1.id, 1],
-        [@translating_2.id, 2],
-        [@listening_2.id, 3],        
+        [@interpret_1.id, 0],
+        [@pronounce_1.id, 1],
+        [@verbal_2.id, 2],
+        [@grammar_2.id, 3],        
       ]
       
       @user.process_review(review_data)
       
-      expect(@spelling_1.reload.effectively_reviewed_times).to be 1
-      expect(@pronouncing_1.reload.effectively_reviewed_times).to be 1
-      expect(@translating_2.reload.effectively_reviewed_times).to be 1
-      expect(@listening_2.reload.effectively_reviewed_times).to be 1
+      expect(@interpret_1.reload.effectively_reviewed_times).to be 1
+      expect(@pronounce_1.reload.effectively_reviewed_times).to be 1
+      expect(@verbal_2.reload.effectively_reviewed_times).to be 1
+      expect(@grammar_2.reload.effectively_reviewed_times).to be 1
           
     end
         
     it 'sets the number of effectively reviewed times for the skills correctly if mastered_skills parameter is passed' do
       
       review_data = [
-        [@spelling_1.id, 0, true],
-        [@pronouncing_1.id, 1, false]
+        [@interpret_1.id, 0, true],
+        [@pronounce_1.id, 1, false]
       ]
       
       @user.process_review(review_data)
       
-      expect(@spelling_1.reload.effectively_reviewed_times).to be 10
+      expect(@interpret_1.reload.effectively_reviewed_times).to be 10
       
     end
         
     it "updates user's core" do
                   
       review_data = [
-        [@spelling_1.id, 0], # + 1 score after being processed
-        [@pronouncing_1.id, 1], # + 0 score after being processed
-        [@translating_2.id, 2], # -1 score after being processed
-        [@listening_2.id, 3] # - 2 score after being processed
+        [@interpret_1.id, 0], # + 1 score after being processed
+        [@pronounce_1.id, 1], # + 0 score after being processed
+        [@verbal_2.id, 2], # -1 score after being processed
+        [@grammar_2.id, 3] # - 2 score after being processed
       ]
       
       expect{@user.process_review(review_data)}.to change{@user.score}.by(-2)
@@ -1004,8 +999,8 @@ describe User do
     it "returns score change" do
       
       review_data = [
-        [@spelling_1.id, 0], # + 1 score after being processed
-        [@pronouncing_1.id, 1] # + 0 score after being processed
+        [@interpret_1.id, 0], # + 1 score after being processed
+        [@pronounce_1.id, 1] # + 0 score after being processed
       ]
       
       result = @user.process_review(review_data)
@@ -1018,8 +1013,8 @@ describe User do
       before :each do                  
         
         @review_data = [
-          [@spelling_1.id, 0], # + 1 score after being processed
-          [@pronouncing_1.id, 0] # + 1 score after being processed
+          [@interpret_1.id, 0], # + 1 score after being processed
+          [@pronounce_1.id, 0] # + 1 score after being processed
         ]
         
       end
@@ -1049,7 +1044,7 @@ describe User do
       
       it "returns -1 if user's level has gone down" do
         @review_data = [
-          [@listening_2.id, 3] # - 2 score after being processed
+          [@grammar_2.id, 3] # - 2 score after being processed
         ]
         @user.update_attributes level_id: @level2.id, score: @level1.highest_score + 1
         result = @user.process_review(@review_data)
@@ -1061,8 +1056,8 @@ describe User do
     it "creates a 'ReviewPoint' action and returns the action id" do
       
       review_data = [
-        [@spelling_1.id, 0], # + 1 score after being processed
-        [@pronouncing_1.id, 1] # + 1 score after being processed
+        [@interpret_1.id, 0], # + 1 score after being processed
+        [@pronounce_1.id, 1] # + 1 score after being processed
       ]
       
       result = @user.process_review(review_data)
@@ -1080,8 +1075,8 @@ describe User do
       @user.update_attributes(score: 1, level: @level1)
       
       review_data = [
-        [@spelling_1.id, 0], # + 1 score after being processed
-        [@pronouncing_1.id, 0] # + 1 score after being processed
+        [@interpret_1.id, 0], # + 1 score after being processed
+        [@pronounce_1.id, 0] # + 1 score after being processed
       ]
       
       result = @user.process_review(review_data)
@@ -1135,14 +1130,13 @@ describe User do
       @review1, @review2 = @user.has_2_reviews(:assoc).belongs_to(2.Points)
       
       @review1.has_review_skills([
-        {skill: ReviewSkill::SKILLS[:spelling], :last_reviewed_date => Date.today - 1.day},
-        {skill: ReviewSkill::SKILLS[:grammar], :last_reviewed_date => Date.today}
+        {skill: ReviewSkill::SKILLS.fetch(:interpret), :last_reviewed_date => Date.today - 1.day},
+        {skill: ReviewSkill::SKILLS.fetch(:grammar), :last_reviewed_date => Date.today}
       ]);
       
       @review2.has_review_skills([
-        {skill: ReviewSkill::SKILLS[:translating], :last_reviewed_date => Date.today - 2.day},
-        {skill: ReviewSkill::SKILLS[:speaking], :last_reviewed_date => Date.today - 3.day},
-        {skill: ReviewSkill::SKILLS[:listening], :last_reviewed_date => Date.today - 4.day}
+        {skill: ReviewSkill::SKILLS.fetch(:verbal), :last_reviewed_date => Date.today - 2.day},
+        {skill: ReviewSkill::SKILLS.fetch(:pronounce), :last_reviewed_date => Date.today - 3.day},
       ]);
       
       @point_not_in_bag = 1.Point.first
@@ -1152,16 +1146,16 @@ describe User do
     it 'returns true if there is at least one skill already reviewed today' do
       expect(@user.today_reviewed_skills_exist?([
         [@review1.point_id, "grammar"], #this skill has been reviewed today
-        [@review1.point_id, "spelling"], 
-        [@review2.point_id, "translating"]
+        [@review1.point_id, "interpret"], 
+        [@review2.point_id, "pronounce"]
       ])).to be true
     end
     
     it 'returns false if there are no skills already reviewed today' do
       expect(@user.today_reviewed_skills_exist?([
-        [@review1.point_id, "spelling"],
-        [@review2.point_id, "translating"],
-        [@point_not_in_bag.id, "spelling"]
+        [@review1.point_id, "interpret"],
+        [@review2.point_id, "pronounce"],
+        [@point_not_in_bag.id, "interpret"]
       ])).to be false
     end
     
