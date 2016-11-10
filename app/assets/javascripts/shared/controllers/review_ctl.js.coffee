@@ -144,10 +144,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
           is_mastered = true
           
       item.is_mastered = is_mastered
-      
-    #remove dictating skill because this skill exists on client side only
-    (item for item in reminded_times when item.skill_symbol != 'dictating')
-    
+     
   finish_review =->
     
     return if no_points()
@@ -231,15 +228,26 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   
   switch_to_reviewing_early_mode =-> $scope.states.mode = 'reviewing_early'
     
-  $scope.next_point =->
+  $scope.next_point = (is_right = true)->
     
     return if check_first_listening()
     
     $scope.states.show_reminding = false
     $scope.states.recorded = null
     
+    if $scope.states.current_stage == 'asking' && !$scope.states.reminded
+      $scope.states.current_stage = 'reminding'
+      return
+    else
+      if !is_right
+        reviewTracker.record_reminding()
+    
     if $scope.current_point.reviewed_skill == 'spelling'
       check_spelling()
+    else if $scope.current_point.reviewed_skill == 'interpret'
+      display_point reviewTracker.next_point()
+    else if $scope.current_point.reviewed_skill == 'pronounce'
+      display_point reviewTracker.next_point()
     else if $scope.current_point.reviewed_skill == 'pronouncing'
       play_sound()
       display_point reviewTracker.next_point()
@@ -302,7 +310,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
     reviewTracker.record_reminding()
     
-    if ['spelling', 'pronouncing', 'speaking'].indexOf($scope.current_point.reviewed_skill) != -1
+    $scope.states.reminded = true
+    
+    if ['interpret', 'pronounce', 'sentence_dictate', 'sentence_reverse_dictate'].indexOf($scope.current_point.reviewed_skill) != -1
     
       play_sound() 
   
@@ -501,6 +511,10 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     $scope.states.chosen_answer_id = null
     
     $scope.states.current_point_id = point.id
+    
+    $scope.states.current_stage = 'asking'
+    
+    $scope.states.reminded = false
     
     focus_input()
     

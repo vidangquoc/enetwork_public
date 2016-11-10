@@ -1,8 +1,28 @@
-<div class='col-xs-12 main_content' id='lesson'>
-  <div>
-    <h3>
-      {{lesson.name}}
-    </h3>
-  </div>
-  <div x-dynamic='lesson.content' x-no-track-action ></div>
-</div>
+.section.alert.alert-info.review_title
+  
+  %span{"ng-show" => "current_point.question.question_type=='choosing'"}			
+    Hãy chọn câu trả lời đúng:
+  
+  %span{"ng-show" => "current_point.question.question_type=='filling_in_right_form'"}
+    Hãy nhập dạng đúng của từ trong ngoặc:
+    
+  %span{"ng-show" => "current_point.question.question_type=='filling_in'"}
+    Điền từ thích hợp vào ô trống:
+
+.section.grammar_question
+
+  %div{"ng-show" => "current_point.reviewed_skill == 'grammar'"}
+
+    %div
+      %span{"x-insert-input" => true, "x-content" => "current_point.question.content", "x-link-input-to" => "states.answer", "x-focus-when" => "states.focus_input", "x-width-specifier" => "current_point.question.answer"}
+			
+    %ul.list-group{"ng-if" => "current_point.question.question_type=='choosing'"}
+      %li.list-group-item{"ng-repeat" => "answer in current_point.question.answers track by answer.id", "ng-class" => "{'right_status': answer.id == $parent.states.answer_with_right_status_id, 'wrong_status': answer.id == $parent.states.answer_with_wrong_status_id}"}
+        %label
+          %input{type: 'radio',
+            'ng-model' => '$parent.states.chosen_answer_id',
+            'name' => 'chosen_anser_id',
+            'value' => '{{answer.id}}',
+            id: "answer_{{answer.id}}",
+            "x-prevent-defaults"=>"keydown.enetwork keyup.enetwork keypress.enetwork"}
+          {{answer.content}}

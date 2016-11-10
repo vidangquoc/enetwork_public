@@ -12,28 +12,40 @@ app.factory 'reviewedSkillBuilder', ->
                 
         if point.reviewed_skill? && point.reviewed_skill #reviewed
           
+          if(point.reviewed_skill == 'verbal')
+            
+            if point.is_valid? && point.is_valid 
+              
+              if point.effectively_review_times < 2
+                
+                point.reviewed_skill == 'sentence_dictate'
+                
+              else
+                
+                point.reviewed_skill == ['sentence_reverse_interpret', 'sentence_listen_and_repeat'][Math.floor(Math.random()*2)]
+                
+            else
+              
+              if point.main_example?
+              
+                point.reviewed_skill == 'sentence_dictate'
+          
           points_with_reviewed_skill.push(point)
           
-          if point.reviewed_skill == 'spelling' && (point.is_private? && point.is_private) && point.main_example?
-            
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'dictating')
-        
         else #new
           
-          points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
+          points_with_reviewed_skill.push @clone_point_for_skill(point, 'interpret')
           
-          points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronouncing')
+          points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronounce')
           
           if point.is_valid
             
             points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar') if point.question?
-            
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'translating') if point.main_example?
           
           
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']    
+      for reviewed_skill in ['interpret', 'pronounce', 'grammar', 'sentence_dictate','sentence_reverse_interpret', 'sentence_listen_and_repeat']    
         
         for point in points_with_reviewed_skill
           
@@ -46,7 +58,7 @@ app.factory 'reviewedSkillBuilder', ->
       
       if skills_to_build == 'all'
         
-        skills_to_build = ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']
+        skills_to_build = ['interpret', 'pronounce', 'grammar', 'sentence_dictate','sentence_reverse_interpret', 'sentence_listen_and_repeat']
       
       else
          
@@ -58,38 +70,34 @@ app.factory 'reviewedSkillBuilder', ->
         
         for skill in skills_to_build
           
-          if skill == 'spelling'
+          if skill == 'interpret'
             
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'spelling')
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'interpret')
             
-          if skill == 'pronouncing'
+          if skill == 'pronounce'
             
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronouncing')
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'pronounce')
           
-          if skill == 'dictating'
-            
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'dictating')
-            
           if skill == 'grammar' && point.question?
         
             points_with_reviewed_skill.push @clone_point_for_skill(point, 'grammar')
-            
-          if skill == 'translating' && point.main_example?
-            
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'translating')
           
-          if skill == 'speaking' && point.main_example?
+          if skill == 'sentence_dictate' && point.main_example?
             
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'speaking')
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'sentence_dictate')
             
-          if skill == 'listening' && point.main_example?
+          if skill == 'sentence_reverse_interpret' && point.main_example?
             
-            points_with_reviewed_skill.push @clone_point_for_skill(point, 'listening')
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'sentence_reverse_interpret')
           
+          if skill == 'sentence_listen_and_repeat' && point.main_example?
+            
+            points_with_reviewed_skill.push @clone_point_for_skill(point, 'sentence_listen_and_repeat')
+            
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['spelling', 'pronouncing', 'dictating', 'grammar', 'translating', 'speaking', 'listening']    
-        
+      for reviewed_skill in ['interpret', 'pronounce', 'grammar', 'sentence_dictate','sentence_reverse_interpret', 'sentence_listen_and_repeat']
+      
         for point in points_with_reviewed_skill
           
           points_groupped_by_skill.push(point) if point.reviewed_skill == reviewed_skill
