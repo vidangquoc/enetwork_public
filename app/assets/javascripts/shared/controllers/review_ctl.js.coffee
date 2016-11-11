@@ -12,7 +12,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   platform        = $injector.get('platform')
   invalidPointDetector  = $injector.get('invalidPointDetector')
   reviewDataStorer      = $injector.get('reviewDataStorer')
-  #reviewInactivityDetector = $injector.get('reviewInactivityDetector')
   reviewedSkillBuilder = $injector.get('reviewedSkillBuilder')
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
   
@@ -56,12 +55,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       if $scope.review_active
         store_review_data()
     , true
-    
-    #reviewInactivityDetector.start(detect_if_reviewing_points_are_submited_somewhere_else)
-    
-    #$scope.$watch "states",( -> reviewInactivityDetector.track_last_activitiy() ), true
-    
-    #$scope.$on('$destroy', -> reviewInactivityDetector.stop())
         
   load_review_data_from_server = ->
     
@@ -232,54 +225,31 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     return if check_first_listening()
     
-    $scope.states.show_reminding = false
-    $scope.states.recorded = null
-    
     if $scope.states.current_stage == 'asking'
       
-      if $scope.current_point.reviewed_skill == 'interpret'
+      if $scope.current_point.reviewed_skill != 'sentence_listen_and_repeat'
         play_sound() 
-      else if $scope.current_point.reviewed_skill == 'pronounce'
-        play_sound()
-      else if $scope.current_point.reviewed_skill == 'grammar'
-        play_sound()
+        
+      if $scope.current_point.reviewed_skill == 'grammar'
+        
         if($scope.current_point.question.question_type == 'choosing')
           set_correct_grammar_answer_of_choosing_type()
         else
           set_correct_grammar_answer_of_filling_in_type()
       
-      if !$scope.states.reminded
+      if !$scope.states.reminded && $scope.current_point.reviewed_skill != 'sentence_dictate'
         $scope.states.current_stage = 'reminding'
         return
-        
-    if !is_right
-      reviewTracker.record_reminding()
     
-    if $scope.current_point.reviewed_skill == 'spelling'
-      check_spelling()
-    else if $scope.current_point.reviewed_skill == 'interpret'
-      display_point reviewTracker.next_point()
-    else if $scope.current_point.reviewed_skill == 'pronounce'
-      display_point reviewTracker.next_point()
-    else if $scope.current_point.reviewed_skill == 'grammar'
-      display_point reviewTracker.next_point()
-    #else if $scope.current_point.reviewed_skill == 'pronouncing'
-    #  play_sound()
-    #  display_point reviewTracker.next_point()
-    #else if $scope.current_point.reviewed_skill == 'grammar'
-    #  if($scope.current_point.question.question_type == 'choosing')
-    #    check_grammar_answer_of_choosing_type()
-    #  else
-    #    check_grammar_answer_of_filling_in_type()
-    #else if $scope.current_point.reviewed_skill == 'translating'
-    #  check_translating()
-    #else if $scope.current_point.reviewed_skill == 'speaking'
-    #  play_sound()
-    #  display_point reviewTracker.next_point()
-    #else if $scope.current_point.reviewed_skill == 'listening' || $scope.current_point.reviewed_skill == 'dictating'
-    #  display_point reviewTracker.next_point()
+    else #current_stage is reminding
+      
+      if !is_right
+        reviewTracker.record_reminding()
+      
+      if $scope.current_point.reviewed_skill == 'sentence_dictate'
+        play_sound()
     
-    invalidPointDetector.detect $scope.current_point
+    display_point reviewTracker.next_point()
     
   next_point_without_checking = ->
     
@@ -341,51 +311,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
       false  
   
-  check_spelling =->
-    
-    if spelling_correct() 
-      
-      play_sound()
-      display_point reviewTracker.next_point()
-      $scope.states.spelling = ''
-      
-    else
-      
-      shake_review_pane()
-  
-  check_translating = ->
-    
-    if translating_correct() 
-      
-      display_point reviewTracker.next_point()
-      $scope.states.spelling = ''
-      
-    else
-      
-      shake_review_pane()
-  
-  spelling_correct =-> $scope.current_point.content.toLowerCase() == $scope.states.spelling.toLowerCase().replace(/\s+/g,' ')
-  
-  translating_correct =->
-    
-    correct_sentences = parse_example_alternatives()
-    
-    correct = false
-    
-    strip_input = strip_periods($scope.states.spelling || '')
-    
-    for sentence in correct_sentences
-    
-      strip_sentence = strip_periods(sentence)
-    
-      if strip_input == strip_sentence
-        
-        correct = true
-        
-        break
-    
-    correct    
-  
   parse_example_alternatives = ->
     
     alternatives = []
@@ -401,37 +326,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
           alternatives.push(parsed_alternative)
     
     alternatives
-  
-  strip_periods = (content)->
-    
-    content.replace(/[.,?!:;'"]+/g, '').toLowerCase().replace(/\s+/g,' ').replace(/\s+$/, '').replace(/^\s+/, '')
-  
-  check_grammar_answer_of_choosing_type  =->
-    
-    clear_grammar_answer_statuses_of_choosing_type()  
-    
-    if ! $scope.states.chosen_answer_id?
-      
-      shake_review_pane()
-      
-    else if right_answer_of_choosing_type_exist() && parseInt($scope.states.chosen_answer_id, 10) != $scope.current_point.question.right_answer_id
-      
-      $scope.states.answer_with_wrong_status_id = $scope.states.chosen_answer_id 
-      shake_review_pane()
-      
-    else
-      
-      display_point reviewTracker.next_point()
-  
-  check_grammar_answer_of_filling_in_type = ->
-    
-    answer = if $scope.states.answer? then $scope.states.answer else ''
-    
-    if(answer.toLowerCase() == $scope.current_point.question.answer.toLowerCase())
-      $scope.states.answer = ''
-      display_point reviewTracker.next_point()
-    else
-      shake_review_pane()
   
   clear_grammar_answer_statuses_of_choosing_type =->
     
@@ -449,23 +343,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   set_correct_grammar_answer_of_filling_in_type =->
     
     $scope.states.answer = $scope.current_point.question.answer
-    
-  right_answer_of_choosing_type_exist =->
-    
-    right_answer = (answer for answer in $scope.current_point.question.answers  when answer.id is $scope.current_point.question.right_answer_id)[0]
-    
-    if right_answer?
-      true
-    else
-      serverLogger.log("No right answer exist for point #" + $scope.current_point.id)
-      false
-      
-  shake_review_pane = ->
-    
-    $scope.review.shake_pane = true
-    
-    focus_input()
-    
+           
   play_sound =->
     
     if $scope.current_point.reviewed_skill != 'interpret' && $scope.current_point.reviewed_skill != 'pronounce'
@@ -507,24 +385,20 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     return if $scope.review.phase_ended
     
-    $scope.states.first_listening = ($scope.current_point?.reviewed_skill != 'listening' && point.reviewed_skill == 'listening')
+    $scope.states.first_listening = ($scope.current_point?.reviewed_skill != 'sentence_listen_and_repeat' && point.reviewed_skill == 'sentence_listen_and_repeat')
     
     reset_states()
     
     $scope.states.current_point_id = point.id
 
-    #focus_input()
-    
     $scope.current_point = point
     
     $scope.review.current_index = reviewTracker.index_of_current_point()
     
-    play_sound() if $scope.current_point.reviewed_skill == 'listening' && !$scope.states.first_listening
+    play_sound() if $scope.current_point.reviewed_skill == 'sentence_listen_and_repeat' && !$scope.states.first_listening
     
-  #focus_input = ->
+    invalidPointDetector.detect $scope.current_point
     
-  #  $scope.states.focus_input = Math.random()
-  
   reset_states = ->
     
     $scope.states.chosen_answer_id = null
@@ -575,16 +449,6 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
       
   review_data_available_in_local_storage = -> return reviewDataStorer.review_data_available()
   
-  #detect_if_reviewing_points_are_submited_somewhere_else = ->
-  #  
-  #  httpApi.post('/reviews/today_reviewed_skills_exist', point_ids: reviewTracker.data().point_ids).then (response) ->
-  #    
-  #    if response.data.exist
-  #    
-  #      reviewDataStorer.clear()
-  #      
-  #      $scope.logout()
-        
   #wrap init_page in $timeout to make sure that initial scope attributes are asigned before they are used
   $timeout -> init_page()
     

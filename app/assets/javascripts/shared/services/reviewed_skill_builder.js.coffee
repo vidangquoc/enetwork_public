@@ -96,7 +96,7 @@ app.factory 'reviewedSkillBuilder', ->
             
       points_groupped_by_skill = []
       
-      for reviewed_skill in ['grammar', 'interpret', 'pronounce', 'sentence_dictate','sentence_reverse_interpret', 'sentence_listen_and_repeat']
+      for reviewed_skill in ['grammar', 'interpret', 'pronounce', 'sentence_dictate', 'sentence_reverse_interpret', 'sentence_listen_and_repeat']
       
         for point in points_with_reviewed_skill
           

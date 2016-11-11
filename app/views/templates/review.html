@@ -3,15 +3,12 @@
   
   <div id='display_screen' ng-cloak x-full-page>
     <div id='review_pane' ng-show='review_active' x-shake='review.shake_pane'>
-      <!--<div ng-include ng-show="current_point.reviewed_skill == 'spelling'" src='"templates/review_spelling.html"'></div>-->
       <div ng-include ng-show="current_point.reviewed_skill == 'interpret'" src='"templates/review_interpret.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'pronounce'" src='"templates/review_pronounce.html"'></div>
-      <!--<div ng-include ng-show="current_point.reviewed_skill == 'dictating'" src='"templates/review_dictating.html"'></div>-->
-      <!--<div ng-include ng-show="current_point.reviewed_skill == 'pronouncing'" src='"templates/review_pronouncing.html"'></div>-->
       <div ng-include ng-show="current_point.reviewed_skill == 'grammar'" src='"templates/review_grammar.html"'></div>
-      <div ng-include ng-show="current_point.reviewed_skill == 'translating'" src='"templates/review_translating.html"'></div>
-      <div ng-include ng-show="current_point.reviewed_skill == 'speaking'" src='"templates/review_speaking.html"'></div>
-      <div ng-include ng-show="current_point.reviewed_skill == 'listening'" src='"templates/review_listening.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'sentence_dictate'" src='"templates/review_sentence_dictate.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'sentence_reverse_interpret'" src='"templates/review_sentence_reverse_interpret.html"'></div>
+      <div ng-include ng-show="current_point.reviewed_skill == 'sentence_listen_and_repeat'" src='"templates/review_sentence_listen_and_repeat.html"'></div>
       <div class='actions_section'>
         <div class='review_progess'>
           {{review.current_index + 1}}/{{review.number_of_points}}
@@ -66,16 +63,6 @@
   <div id='bottom_btns'>
     
     <span ng-show="states.current_stage=='asking'" >
-      <!--
-      <a class='btn btn-lg btn-large-font btn-primary'
-         x-track-action="Previous" x-action-data="{{track_action_data()}}"
-         ng-click='previous_point()'
-         ng-show='review_active'
-         title='Về mục trước'
-      >
-        <i class='fa fa-arrow-left' x-no-track-action ></i>
-      </a>
-      -->
       <a class='btn btn-lg btn-warning bottom_button'
          x-track-action="Help" x-action-data="{{track_action_data()}}"
          ng-click='remind_point()'

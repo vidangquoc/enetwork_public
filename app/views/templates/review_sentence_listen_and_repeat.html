@@ -1,0 +1,63 @@
+<div ng-show="states.current_stage == 'asking'">
+
+  <div class='section alert alert-info review_title'>
+    Nghe và lập lại những gì bạn nghe thấy
+    <span class='pull-right big_icon' id='microphone_listening' ng-show='!states.first_listening'>
+      <i class='fa'
+         x-speech x-speech-active-classes='fa-microphone assertive'
+         x-speech-inactive-classes='fa-microphone calm'
+         x-speech-model='states.recorded'
+         x-speech-trigger-id='microphone_listening'
+         x-speech-unavailable-classes='fa-microphone-slash'
+         x-track-action="Speech"
+         x-action-data="{{track_action_data()}}"
+      ></i>
+    </span>
+    <span class='pull-right big_icon' id='speaker' ng-click='play_sound()' ng-show='!states.first_listening'>
+      <i class='fa fa-volume-up calm'
+         x-track-action="Listen"
+         x-action-data="{{track_action_data()}}"
+      ></i>
+    </span>
+  </div>
+  
+  <div class='section' ng-show='states.recorded || states.first_listening'>
+    <div id='first_listening' ng-show='states.first_listening'>
+      <i class='fa fa-volume-up calm'
+         ng-click='play_sound_for_first_listening();'
+         x-track-action="Listen First"
+         x-action-data="{{track_action_data()}}"
+      ></i>
+    </div>
+    <div class='recorded' ng-show='states.recorded'>
+      <em ng-show='!states.show_reminding'>
+        <small>
+          {{states.recorded}}
+        </small>
+      </em>
+      <span ng-show='states.show_reminding'>
+        {{current_point.main_example.content}}
+      </span>
+    </div>
+  </div>
+  <div class='section alert alert-warning' ng-show='states.show_reminding'>
+    <div class='recorded'>
+      <em left_obj='states.recorded' right_objs="[current_point.main_example.content || '']" x-word-diff-many=''></em>
+    </div>
+  </div>
+
+</div>
+
+<div ng-show="states.current_stage == 'reminding'">
+  <div class='section alert alert-info review_title'>
+    Đáp án
+  </div>
+  <div class='section'>
+    <span>
+      {{current_point.main_example.content}}
+    </span>
+  </div>
+  <div class='section alert alert-info review_title'>
+    Bạn nghe đúng không?
+  </div>
+</div>
