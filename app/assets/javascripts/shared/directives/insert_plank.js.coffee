@@ -4,6 +4,7 @@ app.directive 'insertBlank',[ '$compile', '$timeout', ($compile, $timeout) ->
     
     scope:
       content: '='
+      answer: '='
       
     link: (scope, element, attrs) ->          
       
@@ -16,4 +17,13 @@ app.directive 'insertBlank',[ '$compile', '$timeout', ($compile, $timeout) ->
           element.html scope.content.replace('{...}', blank)
           
           $compile(element.contents()) scope
+          
+      scope.$watch 'answer', (value) ->
+        
+        console.log value
+        
+        if value? && value != ''
+          
+          element.contents('.question_blank').replaceWith("<span class='answer_in_blank'>" + scope.answer + "</span>")
+          
 ]
