@@ -12,18 +12,16 @@ app.directive 'insertBlank',[ '$compile', '$timeout', ($compile, $timeout) ->
         
         if(scope.content?)
           
-          blank = "<span class='question_blank' style='display: inline-block; width: 3em; border-bottom: solid gray 2px'></span>";
+          blank = "<span class='question_blank'></span>";
           
           element.html scope.content.replace('{...}', blank)
           
           $compile(element.contents()) scope
           
-      scope.$watch 'answer', (value) ->
+      scope.$watch 'answer', (answer) ->
         
-        console.log value
-        
-        if value? && value != ''
+        if answer? && answer != ''
           
-          element.contents('.question_blank').replaceWith("<span class='answer_in_blank'>" + scope.answer + "</span>")
+          element.contents('.question_blank').addClass('answer_in_blank').removeClass('question_blank').html(" " + answer + " ");
           
 ]

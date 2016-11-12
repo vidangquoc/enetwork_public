@@ -13,7 +13,7 @@
   <div class='section grammar_question'>
     <div ng-show="current_point.reviewed_skill == 'grammar'">
       <div style='margin-bottom: 1em' >
-        <span x-insert-blank x-content='current_point.question.content'></span>
+        <span x-insert-blank x-content='current_point.question.content' x-answer='states.answer' ></span>
       </div>
       <ul class='list-group' ng-if="current_point.question.question_type=='choosing'">
         <li class='list-group-item'
@@ -37,7 +37,7 @@
   <div class='section grammar_question'>
     <div ng-show="current_point.reviewed_skill == 'grammar'">
       <div style='margin-bottom: 1em' >
-        <span x-insert-blank x-answer='states.answer' x-content='current_point.question.content'></span>
+        <span x-insert-blank x-content='current_point.question.content' x-answer='states.answer' ></span>
       </div>
       <ul class='list-group' ng-if="current_point.question.question_type=='choosing'">
         <li class='list-group-item'

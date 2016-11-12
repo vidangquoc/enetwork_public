@@ -217,5 +217,9 @@
     color: $assertive;
   }
   
+  .question_blank{
+    display: inline-block; width: 3em; border-bottom: solid gray 2px;
+  }
+  
 }
 
