@@ -138,7 +138,9 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
           is_mastered = true
           
       item.is_mastered = is_mastered
-     
+    
+    reminded_times
+    
   finish_review =->
     
     return if no_points()
@@ -307,6 +309,8 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     delete $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill]
   
   $scope.show_action_button = (button_name)->
+    
+    return false if !$scope.current_point?
     
     stage = $scope.states.current_stage
     skill = $scope.current_point.reviewed_skill
