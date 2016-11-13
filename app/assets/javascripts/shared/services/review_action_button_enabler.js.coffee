@@ -6,12 +6,6 @@ app.factory 'reviewActionButtonEnabler', ->
   
     is_enable: (button_name, stage, skill, is_reminding, is_private_point, is_mastered) ->
       
-      #stage = $scope.states.current_stage
-      #skill = $scope.current_point.reviewed_skill
-      #is_reminding = $scope.states.show_reminding
-      #is_private_point = $scope.current_point.is_private
-      #is_mastered = $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill]?
-      
       shown_buttons = []
       
       if stage == 'asking'
@@ -57,11 +51,6 @@ app.factory 'reviewActionButtonEnabler', ->
           shown_buttons.push('view_lesson') if ! is_private_point
           shown_buttons.push('master') if ! is_mastered
           shown_buttons.push('umaster') if is_mastered
-        else if skill == 'sentence_dictate'
-          #shown_buttons.push('edit') if is_private_point
-          #shown_buttons.push('view_lesson') if ! is_private_point
-          #shown_buttons.push('master') if ! is_mastered
-          #shown_buttons.push('umaster') if is_mastered
         else if skill == 'sentence_reverse_interpret'
           shown_buttons.push('edit') if is_private_point
           shown_buttons.push('view_lesson') if ! is_private_point

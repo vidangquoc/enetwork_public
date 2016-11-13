@@ -66,7 +66,7 @@ app.factory 'reviewTracker', ->
           
           point = @points[index]
           
-          key = point.id + "_" + point.reviewed_skill + (if point.skill_id? then "_" +  point.skill_id else "")
+          key = point.id + "---" + point.reviewed_skill + (if point.skill_id? then "---" +  point.skill_id else "")
           
           if reminded_times[key]?
             reminded_times[key] += 1
@@ -75,7 +75,7 @@ app.factory 'reviewTracker', ->
           
       for point in @points
         
-        key = point.id + "_" + point.reviewed_skill + (if point.skill_id? then "_" +  point.skill_id else "")
+        key = point.id + "---" + point.reviewed_skill + (if point.skill_id? then "---" +  point.skill_id else "")
         
         reminded_times[key] = 0 if !reminded_times[key]?
       
@@ -83,7 +83,7 @@ app.factory 'reviewTracker', ->
       
       for key, times of reminded_times
         
-        splits = key.split('_')
+        splits = key.split('---')
         
         point_id = parseInt(splits[0])
         reviewed_skill = splits[1]
