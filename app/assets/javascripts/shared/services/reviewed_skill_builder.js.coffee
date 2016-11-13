@@ -18,17 +18,17 @@ app.factory 'reviewedSkillBuilder', ->
               
               if point.effectively_review_times < 2
                 
-                point.reviewed_skill == 'sentence_dictate'
+                point.reviewed_skill = 'sentence_dictate'
                 
               else
                 
-                point.reviewed_skill == ['sentence_reverse_interpret', 'sentence_listen_and_repeat'][Math.floor(Math.random()*2)]
+                point.reviewed_skill = ['sentence_reverse_interpret', 'sentence_listen_and_repeat'][Math.floor(Math.random()*2)]
                 
             else
               
               if point.main_example?
               
-                point.reviewed_skill == 'sentence_dictate'
+                point.reviewed_skill = 'sentence_dictate'
           
           points_with_reviewed_skill.push(point)
           
