@@ -14,6 +14,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   reviewDataStorer      = $injector.get('reviewDataStorer')
   reviewedSkillBuilder = $injector.get('reviewedSkillBuilder')
   exampleAlternativeParser = $injector.get('exampleAlternativeParser')
+  reviewActionButtonEnabler = $injector.get('reviewActionButtonEnabler')
   
   previewing_lesson = $stateParams.lesson_id?
   
@@ -227,7 +228,7 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
     
     if $scope.states.current_stage == 'asking'
       
-      if $scope.current_point.reviewed_skill != 'sentence_listen_and_repeat'
+      if $scope.current_point.reviewed_skill != 'grammar' && $scope.current_point.reviewed_skill != 'sentence_listen_and_repeat' 
         play_sound() 
         
       if $scope.current_point.reviewed_skill == 'grammar'
@@ -237,19 +238,25 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
         else
           set_correct_grammar_answer_of_filling_in_type()
       
-      if !$scope.states.reminded && $scope.current_point.reviewed_skill != 'sentence_dictate'
+      if $scope.states.reminded || $scope.current_point.reviewed_skill == 'sentence_dictate'
+        
+        if $scope.current_point.reviewed_skill == 'sentence_dictate'
+          
+          play_sound()
+        
+        display_point reviewTracker.next_point()
+        
+      else
+        
         $scope.states.current_stage = 'reminding'
-        return
     
     else #current_stage is reminding
       
       if !is_right
+        
         reviewTracker.record_reminding()
       
-      if $scope.current_point.reviewed_skill == 'sentence_dictate'
-        play_sound()
-    
-    display_point reviewTracker.next_point()
+      display_point reviewTracker.next_point()
     
   next_point_without_checking = ->
     
@@ -298,7 +305,17 @@ app.controller 'ReviewCtrl', ['$scope','$injector', ($scope, $injector) ->
   $scope.mark_as_unmastered = ->
     
     delete $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill]
-        
+  
+  $scope.show_action_button = (button_name)->
+    
+    stage = $scope.states.current_stage
+    skill = $scope.current_point.reviewed_skill
+    is_reminding = $scope.states.show_reminding
+    is_private_point = $scope.current_point.is_private
+    is_mastered = $scope.states.mastered_skills[$scope.current_point.id + ":" + $scope.current_point.reviewed_skill]?
+    
+    reviewActionButtonEnabler.is_enable(button_name, stage, skill, is_reminding, is_private_point, is_mastered)
+     
   check_first_listening = ->
     
     if $scope.states.first_listening

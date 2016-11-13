@@ -1,63 +1,93 @@
 <input ng-init="swf_files_path = '/assets/soundmanager2/swf/soundmanager2.swf'" type='hidden'>
 <div class='col-xs-12' id='review_page'>
   
-  <div id='display_screen' ng-cloak x-full-page>
+  <div id='display_screen' ng-cloak x-full-page >
+    
     <div id='review_pane' ng-show='review_active' x-shake='review.shake_pane'>
+      
       <div ng-include ng-show="current_point.reviewed_skill == 'interpret'" src='"templates/review_interpret.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'pronounce'" src='"templates/review_pronounce.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'grammar'" src='"templates/review_grammar.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'sentence_dictate'" src='"templates/review_sentence_dictate.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'sentence_reverse_interpret'" src='"templates/review_sentence_reverse_interpret.html"'></div>
       <div ng-include ng-show="current_point.reviewed_skill == 'sentence_listen_and_repeat'" src='"templates/review_sentence_listen_and_repeat.html"'></div>
+      
       <div class='actions_section'>
+        
         <div class='review_progess'>
           {{review.current_index + 1}}/{{review.number_of_points}}
         </div>
-        <span ng-show='current_point.is_private'>
-          <a class='btn btn-default'
-              href='#/edit_point?point_id={{current_point.id}}'
-              x-track-action="Edit Word"
-              x-action-data="{{track_action_data()}}"
-           >
-             Chỉnh Sửa
-          </a>
+        
+        <span id='actions' ng-show='!states.first_listening'>
+          
+          <span class='big_icon' ng-click='play_sound()' ng-show="show_action_button('play_sound')" >
+            <i class='fa fa-volume-up calm' x-track-action="Listen" x-action-data="{{track_action_data()}}">
+            </i>
+          </span>
+          
+          <span class='big_icon' id='microphone_dictating' ng-show="show_action_button('speech')">
+            <i class='fa calm'
+               x-on-start="states.recorded = ''"
+               x-speech x-speech-active-classes='fa-microphone assertive'
+               x-speech-inactive-classes='fa-microphone'
+               x-speech-model='states.recorded'
+               x-speech-trigger-id='microphone_dictating'
+               x-speech-unavailable-classes='fa-microphone-slash'
+               x-track-action="Speech" x-action-data="{{track_action_data()}}"
+            ></i>
+          </span>
+          
+          <span ng-show="show_action_button('edit')">
+            <a class='btn btn-default' href='#/edit_point?point_id={{current_point.id}}'
+                x-track-action="Edit Word" x-action-data="{{track_action_data()}}"
+             >
+               Chỉnh Sửa
+            </a>
+          </span>
+          
+          <span ng-show="show_action_button('view_image')">
+            <a class='btn btn-default right_button'
+                x-track-action="View Pictures" x-action-data="{{track_action_data()}}"
+                href='https://www.google.com/search?safe=active&amp;tbm=isch&amp;q={{current_point.google_search_key || current_point.content}}'
+                target='_blank'
+             >
+               Xem Hình
+            </a>
+          </span>
+          
+          <span ng-show="show_action_button('view_lesson')">
+            <a class='btn btn-primary'
+               x-track-action="View Lesson" action-data="{{track_action_data()}}"
+               href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true'
+            >
+              Xem Bài Học
+            </a>
+          </span>
+          
+          <span ng-show='show_action_button("master")'>
+            <a class='btn btn-warning btn-primary'
+               x-track-action="Master" x-action-data="{{track_action_data()}}"
+               ng-click='mark_as_mastered()'
+            >
+              Đã Nắm Vững
+            </a>
+          </span>
+          
+          <span ng-show='show_action_button("unmaster")' >
+            <a class='btn btn-warning btn-primary'
+               x-track-action="Un-master" x-action-data="{{track_action_data()}}"
+               ng-click='mark_as_unmastered()'
+            >
+              Chưa Nắm Vững
+            </a>
+          </span>
+        
         </span>
-        <span ng-show="states.show_reminding && (current_point.reviewed_skill == 'interpret' || current_point.reviewed_skill == 'pronounce')">
-          <a class='btn btn-default right_button'
-              x-track-action="View Pictures"
-              x-action-data="{{track_action_data()}}"
-              href='https://www.google.com/search?safe=active&amp;tbm=isch&amp;q={{current_point.google_search_key || current_point.content}}'
-              target='_blank'
-           >
-             Xem Hình
-          </a>
-        </span>
-        <span ng-show="!current_point.is_private && (current_point.reviewed_skill == 'grammar' || current_point.reviewed_skill == 'translating')">
-          <a class='btn btn-primary'
-             x-track-action="View Lesson" action-data="{{track_action_data()}}"
-             href='#/lessons/{{current_point.main_example.grammar_point.lesson_id || current_point.lesson_id}}?show_back=true'
-          >
-            Xem Bài Học
-          </a>
-        </span>
-        <span ng-show='!states.first_listening'>
-          <a class='btn btn-warning btn-primary'
-             x-track-action="Un-master" x-action-data="{{track_action_data()}}"
-             ng-click='mark_as_unmastered()'
-             ng-show='states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
-          >
-            Chưa Nắm Vững
-          </a>
-          <a class='btn btn-warning btn-primary'
-             x-track-action="Master" x-action-data="{{track_action_data()}}"
-             ng-click='mark_as_mastered()'
-             ng-show='! states.mastered_skills[current_point.id + ":" + current_point.reviewed_skill]'
-          >
-            Đã Nắm Vững
-          </a>
-        </span>
+      
       </div>
+    
     </div>
+  
   </div>
   
   <div id='bottom_btns'>

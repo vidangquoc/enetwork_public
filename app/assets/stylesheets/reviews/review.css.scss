@@ -74,8 +74,6 @@
     height: 100%;
   }
   
-  #beloved{display: none}
-  
   #bottom_navbar form.navbar-form{
     margin: 0px;
     border: 0px;
@@ -128,9 +126,8 @@
     text-align: center;
   }
   
-  .big_icon i{
-    font-size: 1.4em;
-    cursor: pointer;
+  .bottom_button{
+    width: 7em;
   }
   
   .recorded, .translating_reminded{
@@ -171,8 +168,18 @@
     text-align: right;
   }
   
-  #speaker{
-    padding-right: 0.8em;
+  #actions span {
+    margin-right: 0.3em;
+  }
+  
+  #actions span.big_icon{
+    margin-right: 0.8em;
+  }
+  
+  .big_icon i{
+    font-size: 1.7em;
+    cursor: pointer;
+    vertical-align: text-top;
   }
   
   #first_listening{
@@ -185,14 +192,14 @@
     cursor: pointer
   }
   
-  .answer_input{
+  /*.answer_input{
     border-right: none;
     border-left: none;
     border-top: none;
     border-bottom: 1px lightgray solid;
     color: darkgray;
     width: 6em
-  }
+  }*/
   
   .review_progess{
     float: left;
@@ -208,11 +215,7 @@
     right: 0.1em;
     top: 0.5em
   }
-  
-  .bottom_button{
-    width: 7em;
-  }
-  
+    
   .answer_in_blank{
     color: $assertive;
   }

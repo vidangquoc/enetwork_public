@@ -148,7 +148,7 @@ module Api;module V1000
       #@points = Point.where(lesson_id: params[:lesson_id], is_private: false)
       #                .where(["is_valid = ? OR is_supporting = ?", true, true])
       
-      @points = Point.where(lesson_id: params[:lesson_id]).limit(3)
+      @points = Point.where(lesson_id: params[:lesson_id]).limit(1)
                       
       if !params[:limit].nil?
         @points = @points.limit(params[:limit].to_i)  

@@ -1,17 +1,6 @@
 <div ng-show='states.current_stage == "asking"'>
   <div class='section alert alert-info review_title'>
     Đọc câu tiếng anh tương ứng với câu sau:
-    <span class='pull-right big_icon' id='microphone_speaking'>
-      <i class='fa'
-         x-speech x-speech-active-classes='fa-microphone assertive'
-         x-speech-inactive-classes='fa-microphone'
-         x-speech-model='states.recorded'
-         x-speech-trigger-id='microphone_speaking'
-         x-speech-unavailable-classes='fa-microphone-slash'
-         x-track-action="Speach"
-         x-action-data="{{track_action_data()}}"
-      ></i>
-    </span>
   </div>
   <div class='section'>
     {{current_point.main_example.meaning}}
