@@ -1,12 +1,4 @@
 class ReviewSkill < ActiveRecord::Base
-  
-  #SPACING_FACTORS = {
-  #  spelling:     2.5,
-  #  pronouncing:  2.5,
-  #  grammar:      3.5,
-  #  translating:  3.5,
-  #  listening:    2.5
-  #}
    
   SPACING_FACTORS = {
     interpret:    2.5,
@@ -15,14 +7,6 @@ class ReviewSkill < ActiveRecord::Base
     verbal:       2.5,
   }
   
-  #SKILLS = {
-  #  spelling:     0,
-  #  pronouncing:  5,
-  #  grammar:      10,
-  #  translating:  20,
-  #  listening:    40
-  #}
-  
   SKILLS = {
     interpret: 0,
     pronounce: 5,
@@ -30,12 +14,6 @@ class ReviewSkill < ActiveRecord::Base
     verbal: 20,
   }
 
-  #SKILLS_TO_BUILD = {
-  #  private:    [:spelling, :pronouncing],
-  #  supporting: [:spelling, :pronouncing],
-  #  valid:      [:spelling, :pronouncing, :translating, :listening]
-  #}
-  
   SKILLS_TO_BUILD = {
     private:    [:interpret, :pronounce, :verbal],
     supporting: [:interpret, :pronounce],
